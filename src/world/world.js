@@ -111,6 +111,9 @@ export class World {
     this.waterAt = makeWaterAt(this);
     this.chunks = new ChunkManager(this.layout, this.shared, this.root);
     this.collision = new CollisionWorld();
+    // Roadmap 2 S10: tall solid things outside the city grid (airport buildings, fence) for flying:
+    // groups { x0, z0, x1, z1, boxes: [{ x0, z0, x1, z1, y }] } — read by entities/aircraft/obstacles.js.
+    this.skyBoxes = [];
     this.buildColliders();
     this.terrain?.init(this.collision);
     this.landmarks.groundAt = (x, z) => this.terrainAt(x, z); // Roadmap 2 S6: railways follow the land
@@ -176,7 +179,8 @@ export class World {
    * distance-culled part follow; far city chunks are built simple (chunks.js). Cheap to call every
    * frame: it only updates when the boost really changes.
    */
-  setViewBoost(k, simpleFar = true) {
+  setViewBoost(k, simpleFar = true, detail = 1) {
+    this.chunks.detail = detail; // Roadmap 2 S10: share of the normal view kept in full detail (planes)
     const was = this.viewBoost || 1;
     if (Math.abs(k - was) < 0.02 && !(k === 1 && was !== 1)) return;
     this.viewBoost = k;

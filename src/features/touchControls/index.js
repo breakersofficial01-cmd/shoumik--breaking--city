@@ -120,6 +120,7 @@ function makeButtons() {
     el.dataset.label = b.label;
     el.dataset.onFoot = b.label;
     el.dataset.driving = b.drivingLabel || b.label;
+    el.dataset.plane = b.planeLabel || b.drivingLabel || b.label; // Roadmap 2 S10: throttle + / −
     el.textContent = t(b.label);
     const set = (down) => (e) => {
       e.preventDefault();
@@ -174,11 +175,13 @@ export default {
       g.events.on('radio:available', ({ on }) => root.classList.toggle('radio', !!on)), // রেডিও button
       // In a vehicle the same buttons mean Exit / Gas / Handbrake (data/controls.json → drivingLabel).
       // Roadmap 2 S9: 'flying' = driving labels + the up / down buttons, no attack / sprint / jump / weapon.
+      // Roadmap 2 S10: 'plane' = like flying, but ▲ / ▼ are throttle + / − (planeLabel).
       g.events.on('controls:mode', ({ mode }) => {
-        root.classList.toggle('flying', mode === 'flying');
-        if (mode === 'flying') mode = 'driving';
+        const plane = mode === 'plane';
+        root.classList.toggle('flying', mode === 'flying' || plane);
+        if (mode === 'flying' || plane) mode = 'driving';
         root.classList.toggle('driving', mode === 'driving');
-        root.querySelectorAll('.touch-btn').forEach((el) => { el.dataset.label = mode === 'driving' ? el.dataset.driving : el.dataset.onFoot; });
+        root.querySelectorAll('.touch-btn').forEach((el) => { el.dataset.label = plane ? el.dataset.plane : mode === 'driving' ? el.dataset.driving : el.dataset.onFoot; });
         relabel();
       }),
     ];

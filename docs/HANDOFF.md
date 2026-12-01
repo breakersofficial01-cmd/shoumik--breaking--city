@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v19, after Roadmap 2 · S9 — helicopters you can fly)
+# Handoff — how Breaking City is built (v20, after Roadmap 2 · S10 — airport and planes)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -22,6 +22,7 @@ time. Quick map of this file:
 - **S8 cantonment, soldiers, army trucks, tanks, army wanted rules → §12p**
 - **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
 - **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
+- **S10 airport + Sonali Town (built when near), flyable planes, passenger flights → §12s**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -92,6 +93,13 @@ time. Quick map of this file:
   chunks + FPS, the 5-star police helicopter above him, crash into a building, land on another
   tower's pad and get out on the roof, land on a road, buying). Run it after touching
   `src/features/helicopters/`, `heliTower.js`, chunks / far view, the chase camera or the player deck.
+- Airport + planes (Roadmap 2 S10): `node tools/airport-check.js --three <dir> --out <folder> [--quality medium] [--only area,steal,fly,stall,land,crash,buy,flight,heli]`
+  (not built at the start, built when near + map + GPS + photos day/night, stealing a plane = 2 stars,
+  take off / climb / bank + turn / far view + FPS, stall, a soft landing + brake + get out, crash into
+  the terminal, buying in the plane shop, the passenger flight to Sonali Town and back, a helicopter
+  landing on the apron). Run it after touching `src/features/airport/`, `src/features/planes/`,
+  `src/entities/aircraft/`, chunks / far view, `data/airport.json` / `data/planes.json` or the pads.
+  The flight parts are slow headless (~15 minutes for everything); use `--only`.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
   (bus 2 stops + police stop, MRT with a map-picked station, train, fares, passengers per quality,
   night photos). Run it after touching `src/entities/transit/`, buses, metro, railway, the map or
@@ -221,7 +229,12 @@ src/features/ index.js (registry) + player/ (index.js, actions.js) pedestrians/ 
              rewardCodes/  profileCard/  screenshot/  ageGate/  settings/ (rewritten in Session 7)
              autoQuality/ (Session 8: FPS watchdog that lowers quality / resolution)
              streetLights/ (Roadmap 2 S1: lamps glow at night, light pools, real lights nearby)
-             helicopters/ (Roadmap 2 S9: index, heli.js flight, obstacles.js, towers.js, model.js, farView.js)
+             helicopters/ (Roadmap 2 S9: index, heli.js flight, towers.js, model.js)
+             planes/ (Roadmap 2 S10: index spawn / steal / buy / fly / HUD, plane.js arcade flight)
+             airport/ (Roadmap 2 S10: index build-when-near + tickets + rides, site.js, airport.js,
+               town.js, runway.js, boards.js, flight.js airliner + route)
+src/entities/aircraft/ (S10, shared by helicopters / planes / airport): obstacles.js (top(x, z),
+             incl. world.skyBoxes), farView.js, frame.js (PadFrame: pad-local metres), planeModels.js
 src/ui/      fonts.js, i18n.js (t, tl = fixed language, numIn/moneyIn), loading.js, overlay.js
              (createOverlay: pause + Esc + save on close, esc()), styles.css, panels.css (Session 5),
              combat.css (Session 6), vibe.css (Session 7), quiz.js + quizScreens.js (quiz engine + question screens, shared
@@ -346,6 +359,11 @@ posters/     poster pictures + README.md (how to add one)
 
 | `interior:changed` | `{ inside, id }` Shoumik walked into / out of a hotel (S4) | hotels → dayNight (indoor light), weather (no drops) |
 | `hotel:ate` | `{ hotel, items }` a meal was finished | hotels |
+| `airport:built` | `{ id: 'airport'\|'town' }` that field was built near Shoumik (S10) | airport → planes (park the planes) |
+| `plane:grant` | `{ type }` he bought a plane (S10) | shops → planes |
+| `plane:entered` / `plane:exited` | `{ id, type, stolen? }` (S10) | planes |
+| `plane:crash` / `plane:exploded` | `{ id, speed }` / `{ x, z }` (S10) | planes |
+| `controls:mode` | `{ mode: 'onFoot'\|'driving'\|'flying'\|'plane' }` ('plane' = S10: ▲ / ▼ are throttle + / −) | vehicles, helicopters, planes, Rider → touchControls |
 
 S5 animals only LISTEN (weapon:fired, police:fired, explosion, danger:raised, vehicle:crashed); no new events.
 
@@ -1098,10 +1116,10 @@ controls `data/controls.json` (`up` / `down` actions + flyingOnly buttons); poli
 - **Feature** `src/features/helicopters/` (runs BEFORE `player` in LOADERS so Shoumik is drawn in
   the moved seat): `index.js` (spawn / tidy / enter / exit / lift / prompts / HUD / blips / damage),
   `heli.js` (`Helicopter`: arcade flight, 9 hull probes against `top(x, z)`, landing, tilt, rotors),
-  `obstacles.js` (`makeTop`: ground, building roofs from the layout, tower roofs, other landmarks and
-  props as fixed heights — the collision world is 2D), `towers.js` (world positions of pads, lifts,
-  decks; lift rings), `model.js` (code-built helicopter; `loadHeliGlb` for a CC0 GLB later),
-  `farView.js`.
+  `towers.js` (world positions of pads, lifts, decks; lift rings), `model.js` (code-built
+  helicopter). Since S10 `obstacles.js` (`makeTop`: ground, world.skyBoxes, building roofs from the
+  layout, tower roofs, other landmarks and props as fixed heights — the collision world is 2D) and
+  `farView.js` live in `src/entities/aircraft/` (shared with the planes and the passenger flights).
 - A helicopter looks like a vehicle (`x y z heading speed vx vz position distanceTo`) and is
   `player.vehicle` while flown (mode 'vehicle'); `controls:mode { mode: 'flying' }` shows ▲/▼ and
   hides attack / sprint / jump / weapon. Residents: pad 1 of every tower within `showDistance`
@@ -1129,6 +1147,62 @@ controls `data/controls.json` (`up` / `down` actions + flyingOnly buttons); poli
   enter(h), exitSpot(), damage(h, hp)); `BC.world.setViewBoost(2)`; debug panel lines `heli`, `chunks
   … simple N view M m`.
 - **Test**: `node tools/heli-check.js --three <dir> --out <folder> [--quality medium] [--only towers,lift,steal,fly,crash,land,ground,buy]`.
+
+## 12s. Airport, planes and passenger flights (Roadmap 2, Session 10)
+Settings `data/airport.json` (both fields' layouts in pad-local metres, the airliner, flights + the
+`via` loop over the city), `data/planes.json` (types, physics, obstacles, enter, farView); pads
+`airport` / `town` + highways `airport-road` / `sonali-road` in `data/terrain.json` (the S3 lotus pond
+moved to [5.6, −1.4] to make room); streaming areas `airport` / `town` (no files: code-built);
+prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crimes.stealPlane`; shop
+`plane-shop` (kind `planes`, NEW: `pad` + `at` instead of col/row/corner) in `data/shops.json`; cabin
+`transit.json → cabins.plane` + `passengers.count.*.plane` + `camera.outsideScale.plane`; camera
+`camera.json → plane`; touch labels `controls.json → planeLabel`; strings `plane.*`, `airport.*`,
+`controls.throttleUp/Down`, `map.group.airports / planes`.
+- **Pad frame** (`src/entities/aircraft/frame.js`): `padFrame(world, padId, angle)` → `toWorld(x, z)`,
+  `toLocal`, `heading(deg)` (0 = facing +z/south, 90 = east). Every airport/town number is local metres
+  from the pad centre. The shops feature uses it for a shop with `pad` + `at`.
+- **Sky boxes** (NEW, `world.skyBoxes`): groups `{ x0, z0, x1, z1, boxes: [{ x0, z0, x1, z1, y }] }` of
+  tall solid things OUTSIDE the city grid; `obstacles.js → makeTop` checks them first, so helicopters
+  and planes crash into the airport buildings, the fence (2.4 m: wheels stop at it, flying over is fine)
+  and the town. `Site.solid(x0, z0, x1, z1, h)` adds a walking collider + a sky box in one call.
+- **Feature `airport`** (`src/features/airport/`): builds each field on `stream:loaded { group }`
+  (fallback: within 700 m when the streamer is off) with `Site` (Kit → lit + glow meshes, colliders,
+  sky boxes; name boards = canvas textures after the fonts, one-sided with a backing box), then parks
+  the airliners (stand A = the one that flies, stand B decoration; a collider each) and the ticket ring,
+  and sends `airport:built { id }`. Map blips `airports` (gate / town entrance, routeable).
+- **Passenger flight** (`flight.js`): `Airliner` is a transit unit (kind `plane`; `pose`, `cabin` =
+  `getCabin('plane')`, `outsideY`, `forward`, `speed`) so the shared `Rider` (HUD, views, fade, ⏩) and
+  `Passengers` work unchanged; the feature calls `rider.update` itself after moving the plane.
+  `makeRoute(from, to, F, toWorldCR)` = taxiOut → takeoff.from (roll `rollLength`) → climb-out →
+  `flights.via["from-to"]` (junction units, cruiseAltitude) → approach point (`approachDistance` before
+  the destination's `landing.touchdown`) → touchdown → rollout → taxiIn; corners rounded (`groundCorner`
+  / `airCorner`), a speed per point. `Flight` moves along it (pitch from the slope, bank from the turn
+  rate) and has `phase` / `arrived` / `skip()` / `secondsLeft()`. On arrival the plane parked at the
+  destination gate is removed (the arriving one takes its place); after he gets off the origin gets a
+  new parked airliner. A FarView (planes' numbers) runs during the ride. Busted / died on board =
+  the ride ends at the origin's exit (jail / hospital then move him).
+- **Feature `planes`** (`src/features/planes/`, runs BEFORE `player` like the helicopters):
+  `plane.js` (`Plane`: arcade physics — throttle, rolling friction / brake, nose-wheel steering,
+  rotate + lift-off, pitch with auto-level, bank → turn, stall, 5 probes against `top(x, z)`, landing
+  damage from sink speed / bank / nose-down, wall crash), `index.js` (parking spots from
+  `airport.json → <field>.parking` once `airport:built`; residents / owned (`save.data.owned.planes`
+  [{ type }], new field) / tidy by distance; enter (fade, `crime:committed stealPlane` for residents),
+  exit only stopped on the ground, `controls:mode { mode: 'plane' }`, camera mode `plane`, HUD
+  `#plane-hud`, the player model is hidden in the cockpit, targets + `fleet.blast` explosion, dynamic
+  collider when parked). Input: stick y → pitch (`invertPitch`), x → turn, `held.sprint`/`up` = throttle
+  up, `held.down` (Ctrl / ▼) = throttle down (= brake at 0), `held.jump` (Space) = brake.
+- **Models** (`src/entities/aircraft/planeModels.js`): `buildPlaneModel(id, T)` by `T.style`
+  (`highwing`, `lowwing`, `airliner`) — VBuilder lofts (`loft`), wing panels, octagon wheels; one shared
+  body geometry per type (never dispose it), prop + blur disc, nav lights + beacon (glow).
+  `loadPlaneGlb(game, T.model)` swaps in a GLB later (nose +z, wheels on y = 0, child `prop` spins):
+  add the file to `data/assets.json`, set `types.<id>.model`, compress it.
+- **Chunks for fast flying** (`chunks.js`): `chunks.detail` (share of the normal view built in full
+  while boosted) and `chunks.lead` (queue sorted by distance from the point the craft will reach);
+  `world.setViewBoost(k, simpleFar, detail)`. `FarView.update(dt, null)` does nothing once back at
+  normal, so the three FarViews (helicopters, planes, passenger flight) never fight.
+- Debug: `BC.planes` (list, fields, driving, farView, top(x, z), spawn(type, {x, z, heading}),
+  enter(p), exitSpot(), damage(p, hp)), `BC.airport` (fields, ride, passengers, build(id), fly(id),
+  skip(), getOff(), ticket(id), report()); debug panel lines `plane` and `airport`.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

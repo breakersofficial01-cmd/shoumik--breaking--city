@@ -22,6 +22,8 @@ const LOADERS = {
   // Roadmap 2 S9: helipad towers + flyable helicopters (before the player for the same reason:
   // the helicopter moves first, then Shoumik is drawn in the pilot seat).
   helicopters: () => import('./helicopters/index.js'),
+  // Roadmap 2 S10: flyable planes (before the player, same reason as the helicopters).
+  planes: () => import('./planes/index.js'),
   player: () => import('./player/index.js'),
   pedestrians: () => import('./pedestrians/index.js'),
   hotspots: () => import('./hotspots/index.js'),
@@ -35,6 +37,8 @@ const LOADERS = {
   // Roadmap 2 S7: drive boats on the lakes, river and sea; ride the Buriganga launch.
   boats: () => import('./boats/index.js'),
   ferry: () => import('./ferry/index.js'),
+  // Roadmap 2 S10: the airport + Sonali Town airstrip (built when near) and the passenger flights.
+  airport: () => import('./airport/index.js'),
   entrances: () => import('./entrances/index.js'),
   classes: () => import('./classes/index.js'),
   shops: () => import('./shops/index.js'),
