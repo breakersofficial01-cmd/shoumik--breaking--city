@@ -1,0 +1,4 @@
+product_id,kind,name_en,name_bn,price,image_url,model_url,description,active,notes
+skybird,helicopters,Skybird Helicopter,স্কাইবার্ড হেলিকপ্টার,300000,,,Light helicopter. Waits on every sky tower helipad,TRUE,Roadmap 2 S9
+rescue,helicopters,Orange Rescue Helicopter,কমলা উদ্ধার হেলিকপ্টার,420000,,,Tough helicopter (more health),TRUE,Roadmap 2 S9
+executive,helicopters,Executive Helicopter,এক্সিকিউটিভ হেলিকপ্টার,700000,,,Fastest helicopter,TRUE,Roadmap 2 S9

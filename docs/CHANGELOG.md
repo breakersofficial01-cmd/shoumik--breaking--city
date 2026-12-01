@@ -1372,3 +1372,72 @@ Known issues
 - Police officers and soldiers hit by a car still fall the old way (see NEXT.md).
 - On Low the bodies are the simple code-built people, so the fall is an animation, not a ragdoll.
 
+
+## 2026-12-01 — Roadmap 2 S9: helicopters you can fly
+Four sky towers with rooftop helipads, helicopters to steal or buy, arcade flying on phone and PC,
+and a far-city view while flying.
+
+- **Helipad towers** (new landmark type `heliTower`, `src/world/landmarks/heliTower.js`): Banani Sky
+  Tower, Gulshan Heliport Tower (next to Breaking Hotel), Hatirjheel Sky Tower (next to Shoumik's
+  Culinary), Motijheel Trade Tower — 24 floors (84 m), two-tone glass, neon floor lines, the name on
+  top; on the roof two **H pads** (yellow ring, white H, green edge lights that glow at night), a
+  lift room, red beacons. On the map (🚁, "Helipads", GPS works). Built in code (no download).
+- **Lift**: the yellow ring at the lobby → E → short fade → on the roof; the ring by the roof lift
+  room takes him down. NEW roof deck in the player feature (`game.player.deck`): he walks on the roof
+  and cannot fall off; saving on a roof stores the lift door downstairs.
+- **Helicopters** (`src/features/helicopters/`, code-built, no logos): Skybird, Executive (fastest),
+  Orange Rescue (toughest). A resident's helicopter waits on pad 1 of each tower — taking it = crime
+  `stealHelicopter` (2 stars). Buy one at **Banani Sky Helicopters** (৳3,00,000 / ৳4,20,000 /
+  ৳7,00,000; Products-tab kind `helicopters`, rows in `tools/sheets/products-roadmap2-s9.csv`): it
+  waits on pad 2 of whichever tower he goes up (`save.data.owned.helicopters`).
+- **Flying** (arcade, all numbers in `data/helicopters.json`): rotor spins up, stick = forward / back
+  + turn, new ▲ / ▼ buttons (phone) or Space / Shift / Ctrl (PC) = up / down; tilts into the move and
+  turns, hover bob, spinning rotor with a blur disc, soft "flare" when landing. Buildings have their
+  real height (`obstacles.js`): flying into one stops it, bounces back and costs health; smoke when
+  badly hurt, then fire and an explosion. Get out (E) only when landed on the ground or a helipad.
+  HUD: name, km/h, height, health bar.
+- **Far-city view**: from 25 m to 90 m above the ground the camera pulls back (up to 1.8×) and the
+  view distance grows (Low ×1.45, Medium ×1.75, High ×2 — `world.setViewBoost`); city chunks past
+  the normal view are built **simple** (ground + walls only) and rebuilt in full when near again.
+  The chase camera ignores its flat walls when the target is high (helicopter, roof).
+- **Police helicopter** (5 stars) now stays 14 m above a flying Shoumik and flies 40 m/s to keep up.
+- The black-flicker near fade and the car-hit ragdolls are untouched (no changes to those files).
+- New: `data/helicopters.json`, `tools/heli-check.js`; changed: chunks / world / dayNight (view
+  boost), chase camera (`pull`, `wallsBelow`, `flying` mode), input (`up` / `down`, Ctrl key),
+  touch controls (flying mode), player (deck), shops / validators (kind `helicopters`), police
+  helicopter, places / landmarks / economy / shops / strings / controls / camera / police data.
+- Tests (headless): `tools/heli-check.js` (Medium) — all checks pass: 4 towers, 2 pads each, a
+  resident helicopter waits, pads on the map; lift up (on the deck at 84.2 m) / walking stays on the
+  roof / lift down; stealing = crime + 2 stars; took off and climbed to 111 m, flies forward, turns;
+  far view 300 → 523 m, camera pull 1.8, 11 of 22 chunks simple; the 5-star police helicopter flies
+  above him; a crash into a 50 m building stops it at the wall and costs health; a soft landing on
+  another tower's helipad, out onto its roof, view back to normal, lift down; an empty helicopter
+  sinks to the road, hop + land on the road, out on the street; buying → it waits on pad 2; no
+  console errors. Headless FPS (software GL, compare only): Medium 6.3 on the pad → 6.3 flying high,
+  Low 17.9 → 16.5 (Low: 3 simple chunks, view 303 m) — flying high costs about the same as the street.
+  Also passing: `tools/smoke-test.js` (Low), `tools/camera-check.js` (worst frame 27 % dark pixels,
+  as after the flicker fix; no black frames).
+
+Known issues
+- Helicopters are code-built: no CC0 helicopter model could be downloaded (Poly Pizza answered with
+  a Cloudflare check; Kenney and Quaternius have no helicopter). The GLB hook is ready (NEXT.md).
+- No rotor sound yet; no rotor wash (dust / people ducking).
+- Obstacle heights for other landmarks and props are fixed numbers (32 m / 9 m), not their real shape.
+- Real-phone FPS while flying still has to be measured.
+
+## 2026-12-01 — Real helicopter models (owner's upload)
+- The flyable helicopters now use the owner's **UH-1N** model (`assets/helicopters/utility.glb`,
+  ~24k triangles, 229 KB), repainted per type (white Skybird, navy Executive, orange Rescue); the 5-star
+  **police helicopter** uses the owner's **Apache** model (`assets/helicopters/police.glb`, ~12k triangles,
+  171 KB, dark police blue). Both stream in after the start (`data/streaming.json → afterStart
+  model.heli.*`); the code-built helicopters show until they arrive and if they fail.
+- Cleaned for the game: textures with real US Marines markings, the star roundel and serial numbers
+  removed (plain role colours: Paint, Glass, Dark, Metal, Interior, Red); weapons, rocket / missile
+  pods, the camera turret, emblems and seats removed; main and tail rotors split off and spinning.
+- New: `tools/heli-kit/pack-heli.mjs` + `helis.json` (OBJ → GLB), `src/entities/helicopters/glbHeli.js`
+  (shared loader + repaint for both features); `data/assets.json` ids `model.heli.utility`,
+  `model.heli.police`; `data/helicopters.json → types.<id>.model / seatGlb`; `data/police.json →
+  helicopter.model / modelOffsetY`.
+- Licence: CGTrader Royalty Free License (no AI), not CC0 — the owner's temporary exception
+  (`assets/CREDITS.md`); to be replaced by another model later.
+- Tests: `tools/heli-check.js` (Medium) all checks pass with the real models, no console errors.

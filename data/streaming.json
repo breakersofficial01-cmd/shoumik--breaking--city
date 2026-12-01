@@ -46,6 +46,10 @@
       "id": "model.boats"
     },
     {
+      "_comment": "Roadmap 2 S9: the owner's helicopter models (flyable helicopters + the police helicopter); code-built ones show until they arrive.",
+      "id": "model.heli.*"
+    },
+    {
       "id": "model.people",
       "qualities": [
         "medium",

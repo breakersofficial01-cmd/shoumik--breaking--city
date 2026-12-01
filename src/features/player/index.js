@@ -10,7 +10,9 @@
 //               player:damage { amount, x?, z?, by? }  bullets, fire, blasts (armour takes a share first)
 //               player:armour { amount | full } body armour from the weapon shop
 //               explosion { x, z, radius }      hurts him when he is on foot nearby
-//               player:teleport { x, z, heading }  move him (after busted / wasted)
+//               player:teleport { x, z, heading, deck? }  move him (after busted / wasted).
+//                               Roadmap 2 S9: with `deck` { x0, z0, x1, z1, y } he stands on a raised
+//                               floor (a helipad roof): game.player.deck; without it the deck is cleared.
 //               player:revive {}                stand up again with full health
 //               player:freeze { on }            hold him still (busted: hands up)
 // Shared state other features write: game.player.weapon ({ id, type } from the weapons
@@ -49,6 +51,7 @@ const state = {
   heading: 0,          // radians; 0 faces +z (south), turning towards +x (east)
   speed: 0,            // ground speed, m/s
   grounded: true,
+  deck: null,          // Roadmap 2 S9: raised floor he stands on { x0, z0, x1, z1, y, exit: { x, z } } (helipad roof)
   mode: 'onFoot',      // 'vehicle' while entering / driving / riding (the vehicles feature places him)
   vehicle: null,       // the vehicle he is in, or null
   model: null,         // THREE.Group
@@ -110,10 +113,16 @@ function spawnPoint() {
   return { x: c.x + off, z: c.z + off, heading: s.heading };
 }
 
+/** Ground under him: the deck he stands on (helipad roof, Roadmap 2 S9) or the world's ground. */
+function groundAt(x, z) {
+  return state.deck ? state.deck.y : game.world.heightAt(x, z);
+}
+
 function placeAt(p) {
+  state.deck = p.deck || null;
   state.position.x = p.x;
   state.position.z = p.z;
-  state.position.y = game.world.heightAt(p.x, p.z);
+  state.position.y = groundAt(p.x, p.z);
   state.heading = p.heading ?? 0;
   state.velocity.x = state.velocity.y = state.velocity.z = 0;
 }
@@ -190,8 +199,8 @@ export default {
         const d = Math.hypot(state.position.x - x, state.position.z - z);
         if (d < radius) hurt(cc.explosionDamage * (1 - d / radius), by, x, z);
       }),
-      g.events.on('player:teleport', ({ x, z, heading = 0 }) => {
-        placeAt({ x, z, heading });
+      g.events.on('player:teleport', ({ x, z, heading = 0, deck = null }) => {
+        placeAt({ x, z, heading, deck });
         g.cameraRig.setTarget(state, 'onFoot', true);
         this.syncModel();
       }),
@@ -209,7 +218,9 @@ export default {
     g.player = state;
     g.cameraRig.setTarget(state, 'onFoot', true);
     g.save.onBeforeSave((data) => {
-      data.player = { x: +state.position.x.toFixed(2), z: +state.position.z.toFixed(2), heading: +state.heading.toFixed(3) };
+      // On a helipad roof the game is saved as if he stood at the lift door downstairs.
+      const at = state.deck?.exit || state.position;
+      data.player = { x: +at.x.toFixed(2), z: +at.z.toFixed(2), heading: +state.heading.toFixed(3) };
     });
     this.syncModel();
     g.events.emit('player:spawned', { x: state.position.x, z: state.position.z });
@@ -218,7 +229,7 @@ export default {
   /** Animate and place the model. */
   syncModel(dt = 0) {
     const p = state.position;
-    const ground = game.world.heightAt(p.x, p.z);
+    const ground = state.mode === 'onFoot' ? groundAt(p.x, p.z) : game.world.heightAt(p.x, p.z);
     const walking = state.mode === 'onFoot';
     const pose = animator.update(dt, { speed: walking ? state.speed : 0, grounded: walking ? state.grounded : true, vy: state.velocity.y });
     model.update(p.x, p.y, p.z, state.heading, pose, ground, { dt, speed: walking ? state.speed : 0, vy: state.velocity.y });
@@ -274,12 +285,19 @@ export default {
     const beforeX = pos.x, beforeZ = pos.z;
     pos.x += vel.x * dt;
     pos.z += vel.z * dt;
-    world.collision.resolveCircle(pos, cfg.radius);
-    if (world.collision.resolveDynamic(pos, cfg.radius, state)) world.collision.resolveCircle(pos, cfg.radius);
+    const deck = state.deck;
+    if (deck) {
+      // Roadmap 2 S9: on a raised deck (helipad roof) the street walls do not apply; stay on it.
+      pos.x = Math.max(deck.x0 + cfg.radius, Math.min(deck.x1 - cfg.radius, pos.x));
+      pos.z = Math.max(deck.z0 + cfg.radius, Math.min(deck.z1 - cfg.radius, pos.z));
+    } else {
+      world.collision.resolveCircle(pos, cfg.radius);
+      if (world.collision.resolveDynamic(pos, cfg.radius, state)) world.collision.resolveCircle(pos, cfg.radius);
+    }
     state.speed = dt > 0 ? Math.hypot(pos.x - beforeX, pos.z - beforeZ) / dt : 0;
 
     // 4) Jump + gravity; follow the ground (kerbs) smoothly.
-    const ground = world.heightAt(pos.x, pos.z);
+    const ground = groundAt(pos.x, pos.z);
     if (state.grounded) {
       if (input.pressed.jump && !actions.locked && !still) {
         animator.stop();

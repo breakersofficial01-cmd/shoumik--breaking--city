@@ -53,8 +53,9 @@ function apply(force) {
   const q = game.quality;
   const f = game.config.get('world').fog;
   const near = 1 - rain * (1 - wet.fogFactor);
-  game.scene.fog.near = q.viewDistance * f.nearFactor * near;
-  game.scene.fog.far = q.viewDistance * f.farFactor * (0.6 + 0.4 * near);
+  const view = game.world.viewDistance ?? q.viewDistance; // Roadmap 2 S9: grows while flying
+  game.scene.fog.near = view * f.nearFactor * near;
+  game.scene.fog.far = view * f.farFactor * (0.6 + 0.4 * near);
 
   game.graphics.setExposure(k.exposure * (1 - rain * 0.08));
   game.graphics.setBloomStrength(k.bloom);

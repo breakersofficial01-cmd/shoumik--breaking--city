@@ -102,6 +102,14 @@
       "bigSign": { "background": ["#053d2c", "#06231f"], "text": "#ffffff", "accent": "#8dff5a" },
       "forecourt": "#30493f", "neonA": "#8dff5a", "neonB": "#ffe14a", "glass": "#8fc9a8", "roof": "#243029", "podium": "#12241d", "door": "#e6ffd0", "step": "#8aa698", "signBack": "#06231a", "beacon": "#ff2a2a"
     },
+    "heliTower": {
+      "_comment": "Roadmap 2 S9: a tall glass tower with two helipads on the roof (src/world/landmarks/heliTower.js). floors x floorHeight = roof height (the helicopters feature reads it too); the roof pads and lift doors are in data/helicopters.json -> towers.roof.",
+      "ground": "plaza", "floors": 24, "floorHeight": 3.5,
+      "bigSign": { "background": ["#0a1a3a", "#06102a"], "text": "#ffffff", "accent": "#ffd23a" },
+      "glass": "#6f8fb8", "glass2": "#8fb0d6", "fin": "#c9d2de", "roof": "#3a3f48", "podium": "#20242c", "forecourt": "#4a4e58",
+      "neon": "#36e6ff", "neon2": "#ffd23a", "pad": "#4a4f57", "padMark": "#f4f4ef", "padRing": "#ffd23a", "padLight": "#7dffb0",
+      "beacon": "#ff2a2a", "door": "#bff3ff", "signBack": "#0a1226"
+    },
     "gulshanTowers": {
       "ground": "plaza", "heights": [96, 118, 72, 84],
       "podium": "#3d4a57", "roof": "#4a4d52", "neon": "#36e6ff", "fin": "#d9dee2", "beacon": "#ff2a2a", "glassA": "#8fb0c4", "glassB": "#a8c4d4", "glassC": "#c7d9cf", "plaza": "#a8a296"

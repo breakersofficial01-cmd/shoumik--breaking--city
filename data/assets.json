@@ -17,6 +17,14 @@
       "type": "model",
       "url": "assets/food/food.glb"
     },
+    "model.heli.utility": {
+      "type": "model",
+      "url": "assets/helicopters/utility.glb"
+    },
+    "model.heli.police": {
+      "type": "model",
+      "url": "assets/helicopters/police.glb"
+    },
     "model.boats": {
       "type": "model",
       "url": "assets/boats/boats.glb"

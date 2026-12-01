@@ -115,7 +115,7 @@ function makeButtons() {
   for (const b of cfg.buttons) {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}`;
+    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}${b.flyingOnly ? ' flying-only' : ''}`;
     el.dataset.action = b.action;
     el.dataset.label = b.label;
     el.dataset.onFoot = b.label;
@@ -173,7 +173,10 @@ export default {
       g.events.on('settings:controls', applyLayout),
       g.events.on('radio:available', ({ on }) => root.classList.toggle('radio', !!on)), // রেডিও button
       // In a vehicle the same buttons mean Exit / Gas / Handbrake (data/controls.json → drivingLabel).
+      // Roadmap 2 S9: 'flying' = driving labels + the up / down buttons, no attack / sprint / jump / weapon.
       g.events.on('controls:mode', ({ mode }) => {
+        root.classList.toggle('flying', mode === 'flying');
+        if (mode === 'flying') mode = 'driving';
         root.classList.toggle('driving', mode === 'driving');
         root.querySelectorAll('.touch-btn').forEach((el) => { el.dataset.label = mode === 'driving' ? el.dataset.driving : el.dataset.onFoot; });
         relabel();

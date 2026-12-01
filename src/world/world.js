@@ -166,12 +166,31 @@ export class World {
     log.info(`collision: ${count + 4} boxes`);
   }
 
+  /** Roadmap 2 S9: the view distance right now (quality × the flying boost). */
+  get viewDistance() {
+    return (this.quality?.viewDistance ?? 300) * (this.viewBoost || 1);
+  }
+
+  /**
+   * Roadmap 2 S9: grow the view while flying (1 = normal). Fog, the camera's far plane and every
+   * distance-culled part follow; far city chunks are built simple (chunks.js). Cheap to call every
+   * frame: it only updates when the boost really changes.
+   */
+  setViewBoost(k, simpleFar = true) {
+    const was = this.viewBoost || 1;
+    if (Math.abs(k - was) < 0.02 && !(k === 1 && was !== 1)) return;
+    this.viewBoost = k;
+    this.chunks.boost = k;
+    this.chunks.simpleFar = simpleFar;
+    if (this.quality) this.sky.setViewDistance(this.viewDistance, this.game.camera);
+  }
+
   setQuality(quality) {
     this.quality = quality;
     this.chunks.setQuality(quality);
     if (quality.heroBuildings && this.hero && !this.hero.lib) this.loadHero();
     this.hero?.setEnabled(!!quality.heroBuildings);
-    this.sky.setViewDistance(quality.viewDistance, this.game.camera);
+    this.sky.setViewDistance(this.viewDistance, this.game.camera);
     this.terrain?.setQuality(quality);
   }
 
@@ -205,10 +224,11 @@ export class World {
     this.chunks.update(focus.x, focus.z);
     this.water.update(dt);
     this.sky.update(this.game.camera);
-    this.landmarks.update(focus, this.quality.viewDistance);
-    this.hero.update(focus, this.quality.viewDistance);
+    const view = this.viewDistance; // Roadmap 2 S9: bigger while flying high
+    this.landmarks.update(focus, view);
+    this.hero.update(focus, view);
     this.street.update(focus, this.quality.viewDistance);
-    this.terrain?.update(focus, this.quality.viewDistance, this.game.camera);
-    debugLine('chunks', `chunks ${this.chunks.stats.visible}/${this.chunks.stats.built} queue ${this.chunks.queue.length}`);
+    this.terrain?.update(focus, view, this.game.camera);
+    debugLine('chunks', `chunks ${this.chunks.stats.visible}/${this.chunks.stats.built} simple ${this.chunks.stats.simple} queue ${this.chunks.queue.length}${this.viewBoost > 1 ? ` view ${view.toFixed(0)} m` : ''}`);
   }
 }
