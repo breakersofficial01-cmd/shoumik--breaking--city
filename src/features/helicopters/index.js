@@ -66,6 +66,7 @@ function spawn(type, at, tags = {}) {
   const h = new Helicopter(nextId++, type, T, cfg.physics, buildHeliModel(type, T));
   h.tags = { ...tags };
   h.place(at.x, at.y, at.z, at.heading);
+  h.grounded = at.y <= top(at.x, at.z) + 0.1; // placed in the air: it sinks down (no pilot)
   root.add(h.mesh);
   h.target = game.targets.add({
     kind: 'helicopter', bleeds: false, x: h.x, y: h.y + 1.4, z: h.z, r: 2.2, h: 2.4, owner: h, priority: -0.6,

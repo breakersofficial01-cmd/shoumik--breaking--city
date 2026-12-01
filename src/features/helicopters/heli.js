@@ -96,11 +96,12 @@ export class Helicopter {
 
     // Up / down.
     let wantVy;
-    if (power) wantVy = inp.lift > 0 ? inp.lift * P.climbRate * T.climb : inp.lift * P.descendRate;
-    // Flare: close above whatever is below it, a powered helicopter sinks slower (soft landings).
-    const over = this.y - this.floorY;
-    if (power && over < P.flareHeight) wantVy = Math.max(wantVy, -(P.landingSpeed + (P.descendRate - P.landingSpeed) * Math.max(0, over) / P.flareHeight));
-    else wantVy = this.grounded ? 0 : -P.gravity * 2;
+    if (power) {
+      wantVy = inp.lift > 0 ? inp.lift * P.climbRate * T.climb : inp.lift * P.descendRate;
+      // Flare: close above whatever is below it, a powered helicopter sinks slower (soft landings).
+      const over = this.y - this.floorY;
+      if (over < P.flareHeight) wantVy = Math.max(wantVy, -(P.landingSpeed + (P.descendRate - P.landingSpeed) * Math.max(0, over) / P.flareHeight));
+    } else wantVy = this.grounded ? 0 : -P.gravity * 2;
     this.vy = toward(this.vy, wantVy, (power ? P.verticalAccel : P.gravity) * dt);
     if (this.grounded && this.vy < 0) this.vy = 0;
 

@@ -258,9 +258,9 @@ const server = http.createServer((req, res) => {
     console.log('--- land on the ground');
     const spot = await page.evaluate(() => { const L = window.BC.world.layout, c = L.crossingCentre(6, 6); return { x: c.x, z: c.z + 30 }; });
     await ev('player:teleport', { x: spot.x + 5, z: spot.z, heading: 0 });
-    await page.evaluate((spot) => { const g = window.BC; g.helicopters.spawn('rescue', { x: spot.x, y: g.world.heightAt(spot.x, spot.z) + 40, z: spot.z, heading: 0 }); }, spot);
+    const id = await page.evaluate((spot) => { const g = window.BC; return g.helicopters.spawn('rescue', { x: spot.x, y: g.world.heightAt(spot.x, spot.z) + 40, z: spot.z, heading: 0 }).id; }, spot);
     await sleep(400);
-    check(await wait(() => window.BC.helicopters.list.some((h) => h.type === 'rescue' && h.grounded), null, 60000), 'an empty helicopter sinks down and stands on the road');
+    check(await wait((id) => window.BC.helicopters.list.some((h) => h.id === id && h.grounded), id, 60000), 'an empty helicopter sinks down and stands on the road');
     await pressE(); await sleep(2500);
     await holdUntil('Space', () => { const h = window.BC.helicopters.driving; return h && h.y - window.BC.world.heightAt(h.x, h.z) > 15; }, null, 60000);
     await holdUntil('ShiftLeft', () => window.BC.helicopters.driving?.grounded, null, 60000);
