@@ -20,7 +20,7 @@ time. Quick map of this file:
 - **S6 riding buses / MRT / railway with passengers → §12n**
 - **S7 boats (lakes, river, sea), ghats, boat club, Buriganga launch → §12o**
 - **S8 cantonment, soldiers, army trucks, tanks, army wanted rules → §12p**
-- **Jolt Physics extras: debris, flying wrecks, thrown people (Medium/High) → §12q**
+- **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -76,8 +76,9 @@ time. Quick map of this file:
   water, `data/boats.json`.
 - Jolt extras: `node tools/physics-check.js --three <dir> --jolt <dir of jolt-physics@1.1.1> --out <folder> [--only low,blast,wreck,clean]`
   (`npm i jolt-physics@1.1.1` in a scratch folder; --jolt = its node_modules/jolt-physics). Low never
-  downloads Jolt; Medium loads it after the start; debris lands on the ground, people are thrown
-  and land, an exploding car flies and lies where it lands, everything is cleaned up. Test browsers
+  downloads Jolt; Medium loads it after the start; debris lands on the ground; a blast next to a 3D
+  person makes a ragdoll (11 pieces, joints stay joined, lies on the ground, cap per quality; close-up
+  photos); an exploding car flies and lies where it lands; everything is cleaned up. Test browsers
   skip Jolt unless the URL has `?jolt=1` (so the other tools behave as before).
 - Army (Roadmap 2 S8): `node tools/army-check.js --three <dir> --out <folder> [--quality medium] [--only base,pass,gate,attack,counts,night]`
   (the base is built only when near; flat ground, solid walls, map + zone name; residents; a tank
@@ -1053,12 +1054,22 @@ service worker caches the CDN, so it works offline after the first load). NOT in
   addBox, addCapsule, setVelocity, pose, active, remove, step). Add new Jolt uses through it.
 - `src/features/physicsFx/` — `index.js` (load, Jolt walls around a blast from world.collision +
   a ground slab, fixed-step stepping only while something moves, clean-up), `debris.js` (one
-  InstancedMesh of chunks), `flights.js` (wrecks + thrown people).
+  InstancedMesh of chunks), `flights.js` (flying wrecks + the ragdoll list), `ragdoll.js` (one ragdoll).
+- **Ragdolls**: only 3D people (realPeople slots: Medium/High, near the camera) whose Animator plays
+  'down' after the blast (the people / police / army features knocked them down or killed them —
+  they handle `explosion` before physicsFx). 11 capsules from `data/physics.json → ragdoll.parts`
+  (bone → tip bone of the Kenney skeleton: Hips, Spine, Neck, Left/RightArm, ForeArm, UpLeg, Leg),
+  joints `ragdoll.joints` (hinges around the person's LEFT axis: knee 0…140°, elbow −140…0°; cone
+  joints for neck, shoulders, hips), one collision group per ragdoll (no self-collision). `max` moving
+  at once per quality; a resting ragdoll drops its Jolt bodies but keeps its pose until the person
+  gets up (Animator leaves 'down' → back to the animations at the person's real spot) or is removed.
+  `person.ragdoll` → realPeople.js keeps that person's 3D slot, skips the mixer and calls
+  `ragdoll.apply()`; the root and the contact shadow follow `ragdoll.anchor`.
 - **Hooks in the old code** (small, safe when Jolt is off): `vehicle.flight` (fleet skips its physics)
   and `vehicle.flightQuat` (syncVisual uses the full rotation; the fleet drops it when the wreck is
-  pushed again); `person.fly = { x, y, z, quat }` (crowd.js and realPeople.js draw the body there).
-- Ideas: real ragdolls (Jolt RagdollSettings on the Kenney skeleton), breakable street props,
-  tumbling boats, crates in the vehicle yard (docs/NEXT.md).
+  pushed again); `person.ragdoll` (realPeople.js; crowd.js puts the shadow under it).
+- Ideas: breakable street props, tumbling boats, crates in the vehicle yard, ragdolls for gunshot
+  deaths / car hits too (docs/NEXT.md).
 - Debug: `BC.physicsFx.report()`, `BC.physicsFx.blast(x, z)` (harmless blast with flames).
 
 ## 13. Notes for the next sessions (historical)

@@ -1,5 +1,5 @@
 {
-  "_comment": "Jolt Physics extras (owner-approved 2026-12-01, src/features/physicsFx/). Jolt (MIT, jolt-physics on npm, pinned in index.html's import map) is used ONLY for visual extras: explosion debris, wrecks that fly and tumble, people thrown by blasts. Driving, walking, collisions and everything else stay on the game's own arcade physics. qualities = where Jolt is downloaded and used (after the game has started; Low never downloads it). If it fails to load, explosions look as before. Automated test browsers skip it unless the URL has ?jolt=1.",
+  "_comment": "Jolt Physics extras (owner-approved 2026-12-01, src/features/physicsFx/). Jolt (MIT, jolt-physics on npm, pinned in index.html's import map) is used ONLY for visual extras: explosion debris, wrecks that fly and tumble, people thrown by blasts (real ragdolls). Driving, walking, collisions and everything else stay on the game's own arcade physics. qualities = where Jolt is downloaded and used (after the game has started; Low never downloads it). If it fails to load, explosions look as before. Automated test browsers skip it unless the URL has ?jolt=1.",
   "qualities": ["medium", "high"],
   "loadDelaySeconds": 4,
   "gravity": 15,
@@ -35,17 +35,41 @@
     "restitution": 0.15,
     "friction": 0.8
   },
-  "people": {
-    "_comment": "People (pedestrians, police, soldiers) inside radiusShare × the blast radius are thrown: a Jolt capsule flies away from the blast, the person's body follows it, tumbling, and lies where it lands; after holdSeconds the body eases back over returnSeconds to where the person really is (a survivor gets up there). max per blast per quality. up / out in m/s, spin rad/s, radius / halfHeight = the capsule (m).",
-    "radiusShare": 1.0,
-    "max": { "medium": 4, "high": 8 },
+  "ragdoll": {
+    "_comment": "Real ragdolls (2026-12-01): a 3D person (Medium/High, near the camera) knocked down or killed by a blast becomes 11 Jolt capsules joined like a body and flies, flops and lands; the person's bones follow the capsules. Everyone else simply falls with the normal animation. max = ragdolls moving at once per quality (resting ones cost nothing and lie still until the person gets up or is removed); maxDistance = metres from the camera; up / out = m/s at the throw (more near the middle of the blast), spin = rad/s. parts: bone → tip (bone name, or tipLength metres along the bone), radius in metres. joints: hinge = elbow / knee around the person's left-right axis, limits in degrees (positive = the shin goes back); swing = cone joint, cone = [normal, plane] half angles, twist = [min, max] degrees. damping slows tumbling a little; maxSeconds = the pieces are put to rest after this long.",
+    "max": { "medium": 2, "high": 4 },
+    "maxDistance": 45,
     "up": [4, 8],
     "out": [5, 10],
-    "spin": 8,
-    "radius": 0.28,
-    "halfHeight": 0.55,
-    "holdSeconds": 3,
-    "returnSeconds": 0.8,
-    "maxSeconds": 4
+    "spin": 5,
+    "damping": 0.1,
+    "friction": 0.8,
+    "restitution": 0.05,
+    "maxSeconds": 6,
+    "parts": [
+      { "id": "pelvis", "bone": "Hips", "tip": "Spine", "radius": 0.13 },
+      { "id": "torso", "bone": "Spine", "tip": "Neck", "radius": 0.15 },
+      { "id": "head", "bone": "Neck", "tipLength": 0.3, "radius": 0.12 },
+      { "id": "upperArmL", "bone": "LeftArm", "tip": "LeftForeArm", "radius": 0.055 },
+      { "id": "foreArmL", "bone": "LeftForeArm", "tip": "LeftHand", "radius": 0.05 },
+      { "id": "upperArmR", "bone": "RightArm", "tip": "RightForeArm", "radius": 0.055 },
+      { "id": "foreArmR", "bone": "RightForeArm", "tip": "RightHand", "radius": 0.05 },
+      { "id": "thighL", "bone": "LeftUpLeg", "tip": "LeftLeg", "radius": 0.08 },
+      { "id": "shinL", "bone": "LeftLeg", "tip": "LeftFoot", "radius": 0.065 },
+      { "id": "thighR", "bone": "RightUpLeg", "tip": "RightLeg", "radius": 0.08 },
+      { "id": "shinR", "bone": "RightLeg", "tip": "RightFoot", "radius": 0.065 }
+    ],
+    "joints": [
+      { "part": "torso", "parent": "pelvis", "type": "swing", "cone": [25, 25], "twist": [-20, 20] },
+      { "part": "head", "parent": "torso", "type": "swing", "cone": [40, 40], "twist": [-45, 45] },
+      { "part": "upperArmL", "parent": "torso", "type": "swing", "cone": [80, 80], "twist": [-40, 40] },
+      { "part": "upperArmR", "parent": "torso", "type": "swing", "cone": [80, 80], "twist": [-40, 40] },
+      { "part": "foreArmL", "parent": "upperArmL", "type": "hinge", "limits": [-140, 0] },
+      { "part": "foreArmR", "parent": "upperArmR", "type": "hinge", "limits": [-140, 0] },
+      { "part": "thighL", "parent": "pelvis", "type": "swing", "cone": [60, 35], "twist": [-20, 20] },
+      { "part": "thighR", "parent": "pelvis", "type": "swing", "cone": [60, 35], "twist": [-20, 20] },
+      { "part": "shinL", "parent": "thighL", "type": "hinge", "limits": [0, 140] },
+      { "part": "shinR", "parent": "thighR", "type": "hinge", "limits": [0, 140] }
+    ]
   }
 }

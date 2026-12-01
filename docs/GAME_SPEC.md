@@ -722,7 +722,10 @@ and every explosion (grenades, the grenade launcher, cars blowing up, tank shell
   vanish after ~8 s (12 per blast on Medium, 22 on High);
 - sends the exploding vehicle flying and tumbling; it lies where it lands (on its roof or side,
   too) until something pushes it;
-- throws nearby people through the air (up to 4 on Medium, 8 on High); they land and lie there.
+- people the blast knocks down or kills near the camera become **real ragdolls** (up to 2 flying
+  at once on Medium, 4 on High): the body flies, arms and legs flop, knees and elbows only bend the
+  natural way, and it lands sprawled on the ground. A survivor gets up later; others just fall over
+  with the normal animation.
 On Low (and if Jolt cannot load) explosions look exactly as before. Driving, walking and
 collisions do not use Jolt. Numbers: `data/physics.json`.
 
