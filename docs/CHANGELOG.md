@@ -1372,3 +1372,12 @@ Known issues
 - Police officers and soldiers hit by a car still fall the old way (see NEXT.md).
 - On Low the bodies are the simple code-built people, so the fall is an animation, not a ragdoll.
 
+
+## 2026-12-01 — Owner test money link
+- New feature `testCash` (`src/features/testCash/`, settings in `data/testing.json`): opening the
+  game with `?testcash=<amount>&key=<secret key>` sets the signed-in player's cash, saves it and
+  sends it to the Players tab with the normal sync. Only the SHA-256 hash of the key is in the
+  repo; the owner has the key. Wrong key = nothing happens. The two words are removed from the
+  address after use. Use count: `save.data.stats.testCashUsed`.
+- Why: editing `save_json` in the sheet loses to any open game, which uploads its own save
+  every 60 seconds.

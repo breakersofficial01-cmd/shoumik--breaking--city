@@ -791,3 +791,10 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Start**: ৳1,000 + pistol with 30 bullets (`data/economy.json → startCash, starter`).
 - **Update 9b**: health 0 = dead → new session at the start point, only ৳500 cut, everything kept.
   After paying bail / finishing jail questions he is free: all police leave, no new stars for 60 s.
+
+### Owner test money (2026-12-01)
+`?testcash=<amount>&key=<secret key>` sets the signed-in player's cash (capped by
+`data/testing.json → testCash.maxAmount`; `enabled:false` turns it off). The key is checked
+against `testCash.keyHash` (SHA-256); the key itself is not in the repo. To give a player money,
+use this link while signed in as them. Do not hand-edit `save_json` in the sheet while their
+game is open: the game overwrites it within a minute.
