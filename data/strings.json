@@ -234,6 +234,7 @@
     "power.back": { "en": "Power is back", "bn": "বিদ্যুৎ ফিরে এসেছে" },
     "controls.radio": { "en": "Radio", "bn": "রেডিও" },
     "radio.off": { "en": "Radio off", "bn": "রেডিও বন্ধ" },
+    "testCash.done": { "en": "Test money: cash set to ৳{amount}", "bn": "টেস্ট টাকা: ক্যাশ এখন ৳{amount}" },
     "reward.unlocked": { "en": "Reward code unlocked: {title} — see your profile card!", "bn": "রিওয়ার্ড কোড পেয়েছ: {title} — প্রোফাইল কার্ডে দেখো!" },
     "profile.title": { "en": "Profile card", "bn": "প্রোফাইল কার্ড" },
     "profile.copy": { "en": "Copy", "bn": "কপি" },

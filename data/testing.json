@@ -1,0 +1,4 @@
+{
+  "_comment": "Owner test tools. testCash: open the game with ?testcash=<amount>&key=<secret key> to SET the signed-in player's cash to <amount> (for testing shops). Only the SHA-256 hash of the secret key is stored here, so the public code does not reveal it. To change the key: put the SHA-256 (hex) of a new key in keyHash. enabled=false switches the link off. maxAmount = the biggest amount the link may set.",
+  "testCash": { "enabled": true, "keyHash": "06d3a648b1ae1dc54f514fe7ab1b4e21512151fde94754773181c942d4e23184", "maxAmount": 100000000 }
+}

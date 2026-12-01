@@ -24,6 +24,7 @@
   "radio": true,
   "profileCard": true,
   "rewardCodes": true,
+  "testCash": true,
   "screenshot": true,
   "ageGate": true,
   "autoQuality": true,

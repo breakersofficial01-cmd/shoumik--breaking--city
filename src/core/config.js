@@ -20,6 +20,7 @@ const FILES = [
   'transit', 'boats',
   'army', 'physics',
   'helicopters',
+  'testing',
 ];
 
 const store = new Map();

@@ -69,6 +69,8 @@ const LOADERS = {
   autoQuality: () => import('./autoQuality/index.js'),
   // Roadmap 2 G1: downloads the rest (trains, guns, new areas) bit by bit while you play.
   streaming: () => import('./streaming/index.js'),
+  // Owner tool: ?testcash=<amount>&key=<secret> sets the player's cash (data/testing.json).
+  testCash: () => import('./testCash/index.js'),
   touchControls: () => import('./touchControls/index.js'),
   hud: () => import('./hud/index.js'),
   minimap: () => import('./minimap/index.js'),
