@@ -112,6 +112,8 @@ export class RealPeople {
     s.mixer.stopAllAction();
     s.cur = null;
     s.curAct = null;
+    s.from = null;
+    this.setOpacity(s, 1);
   }
 
   release(s) {
@@ -124,6 +126,8 @@ export class RealPeople {
     s.extra.geometry.dispose();
     s.extra.geometry = new THREE.BufferGeometry();
     s.extra.visible = false;
+    s.from = null;
+    this.setOpacity(s, 1);
   }
 
   /** Choose who is real now: the nearest people with an Animator, within the quality's distance. */
@@ -155,6 +159,29 @@ export class RealPeople {
       if (!s) break;
       this.attach(s, p);
     }
+  }
+
+  /**
+   * Remember the pose the bones have NOW (a ragdoll lying on the ground) and blend from it into
+   * whatever the animations do next over `seconds` (2026-12-01: getting up after a car hit).
+   */
+  blendFromPose(s, seconds) {
+    const bones = s.body.skeleton.bones.map((b) => [b, b.quaternion.clone(), b.position.clone()]);
+    s.from = { bones, t: 0, dur: Math.max(0.05, seconds) };
+  }
+
+  /** person.opacity < 1 fades the 3D body out (the dead after a car hit, 2026-12-01). */
+  setOpacity(s, a) {
+    if (a >= 1 && !s.fading) return;
+    if (!s.fadeExtra) s.fadeExtra = this.attachMaterial.clone();
+    const on = a < 1;
+    s.fading = on;
+    for (const m of [s.body.material, s.fadeExtra]) {
+      m.transparent = on;
+      m.opacity = on ? Math.max(0, a) : 1;
+      m.depthWrite = !on;
+    }
+    s.extra.material = on ? s.fadeExtra : this.attachMaterial;
   }
 
   /** Which clip this person should play now (from the Animator's state). */
@@ -195,6 +222,7 @@ export class RealPeople {
       if (!p) continue;
       s.root.visible = p.visible;
       if (!p.visible) continue;
+      this.setOpacity(s, p.opacity ?? 1);
       if (p.ragdoll) {
         // Jolt extras (src/features/physicsFx/ragdoll.js): the bones come from the ragdoll's pieces
         // instead of an animation; the root stays under the body (so it is not culled away).
@@ -220,6 +248,7 @@ export class RealPeople {
           if (prev && prev !== next) next.crossFadeFrom(prev, fade, false);
           else next.fadeIn(s.cur ? fade : 0);
           if (want.loop && !s.cur) next.time = Math.random() * next.getClip().duration; // not in step
+          if (want.ts < 0) next.time = next.getClip().duration; // played backwards (getUp = fall reversed)
         }
         s.cur = want;
         s.curAct = want.act || null;
@@ -230,6 +259,13 @@ export class RealPeople {
       const far = Math.hypot(p.x - focus.x, p.z - focus.z) > this.cfg.farUpdate;
       s.skip += dt;
       if (!far || (this.frame & 1) === 0) { s.mixer.update(s.skip); s.skip = 0; }
+      if (s.from) {
+        // Blend out of a remembered pose (a ragdoll that gets up) into the animation.
+        s.from.t += dt;
+        const w = Math.min(1, s.from.t / s.from.dur), e = w * w * (3 - 2 * w);
+        for (const [b, q, pos] of s.from.bones) { b.quaternion.slerpQuaternions(q, b.quaternion, e); b.position.lerpVectors(pos, b.position, e); }
+        if (w >= 1) s.from = null;
+      }
       if (p.carryObject) {
         s.root.updateMatrixWorld(true);
         s.hands[0].getWorldPosition(_a);
@@ -251,6 +287,7 @@ export class RealPeople {
       s.mixer.stopAllAction();
       s.body.material.dispose();
       s.extra.geometry.dispose();
+      s.fadeExtra?.dispose();
     }
     this.slots = [];
     this.painter.dispose();

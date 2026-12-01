@@ -266,7 +266,8 @@ posters/     poster pictures + README.md (how to add one)
 | `player:attack` | `{ x, z, heading, range, arc, kind, power }` a punch lands | player |
 | `player:hit` | `{ x, z, power }` somebody hit Shoumik from (x, z) | pedestrians (later police) → player |
 | `outfit:set` / `outfit:changed` | `{ id }` | settings (later clothes shop) → player / player |
-| `ped:hit` | `{ x, z, down }` | pedestrians |
+| `ped:hit` | `{ x, z, down, byVehicle?, byExplosion? }` | pedestrians |
+| `ped:struck` | `{ person, x, z, vx, vz, speed, side, killed, byPlayer, handled }` a vehicle hit someone; physicsFx sets `handled` when a ragdoll takes over (2026-12-01) | pedestrians → physicsFx, sound |
 | `ped:killed` / `police:killed` | `{ x, z, by }` (`by` = 'player', 'police', 'traffic', null) | pedestrians / police → crime (stats, wanted) |
 | `player:damage` | `{ amount, by?, x?, z? }` bullets, fire, blasts — armour takes `armourShare` first | police, weapons (fire) → player |
 | `player:armour` / `armour:changed` | `{ amount \| full }` / `{ value, max }` | shops → player / player → hud |

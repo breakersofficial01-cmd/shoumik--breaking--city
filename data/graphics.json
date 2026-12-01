@@ -11,6 +11,12 @@
     "hemiIntensity": 1.4,
     "ambientIntensity": 0.22
   },
+  "nearFade": {
+    "_comment": "Fix for one-frame black flashes while driving (2026-12-01): tree crowns, lamp posts, poles, benches and other street props are not drawn closer than `hidden` metres to the camera and fade in (dithered) up to `fade` metres. The camera still steers round buildings as before. enabled: false turns it off (?camprops=0 does the same for a test).",
+    "enabled": true,
+    "hidden": 0.8,
+    "fade": 1.5
+  },
   "bloom": {
     "_comment": "Glow around very bright things (neon, signs, the sun). threshold: how bright a pixel must be to glow (lower = more glow). strength: how strong. radius: how far it spreads (0-1).",
     "threshold": 1.05,

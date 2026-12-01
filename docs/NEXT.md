@@ -275,3 +275,13 @@
 - Boats that flip in explosions; a tank shell that knocks cars over (bigger push for heavy blasts).
 - Crates and oil drums in the cantonment yard that can be shot and scattered.
 - A "Physics extras: On/Off" switch in Settings (now only by quality).
+
+## Ideas from the car-hit / camera fix (2026-12-01)
+- Police officers and soldiers run over by a car still use their old fall (police/officers.js,
+  army): send `ped:struck` from their runOver() too so they get ragdolls / the fall arcs.
+- The car is not in Jolt, so after a fast hit the still-moving car can drive "through" the flying
+  ragdoll. A kinematic Jolt box for the player's car for ~1 s after a hit would make the body roll
+  over the bonnet and windscreen.
+- The near fade only covers the street props. LED billboards, MRT pillars and footbridges use the
+  building material; if a flash is ever seen at one of those, give them a faded copy of it.
+- A real get-up clip (Mixamo "Getting Up" / "Stand Up") instead of the fall clip played backwards.

@@ -2,7 +2,7 @@
 // through the shared mixer game.audio (src/audio/audio.js). All sounds are made in code unless a
 // file is added in data/assets.json (see audio.js). Numbers: data/audio.json.
 //
-// Listens: weapon:fired, police:fired, explosion, ped:hit, vehicle:crashed, power:cut,
+// Listens: weapon:fired, police:fired, explosion, ped:hit, ped:struck, vehicle:crashed, power:cut,
 //          wanted:changed, shop:purchased / lesson:completed (small chime)
 // Every frame (cheap, throttled): engine of the vehicle he drives, crowd murmur, distant
 // traffic, sirens of police vehicles nearby, fire of burning vehicles, generators during
@@ -119,7 +119,9 @@ export default {
       g.events.on('weapon:fired', ({ id, x, z }) => A.play(W[id] || 'gun.pistol', { x, z })),
       g.events.on('police:fired', ({ x, z, rifle }) => A.play(rifle ? W.policeRifle : W.police, { x, z })),
       g.events.on('explosion', ({ x, z, power = 1 }) => A.play('explosion', { x, z, volume: Math.min(1, 0.5 + power * 0.5) })),
-      g.events.on('ped:hit', ({ x, z }) => A.play('punch', { x, z })),
+      g.events.on('ped:hit', ({ x, z, byVehicle }) => { if (!byVehicle) A.play('punch', { x, z }); }),
+      // Hit by a car (2026-12-01): a heavier thump, louder the faster the car.
+      g.events.on('ped:struck', ({ x, z, speed }) => A.play('carHit', { x, z, volume: Math.min(1, 0.35 + (speed || 5) / 20) })),
       g.events.on('vehicle:crashed', ({ x, z, speed }) => A.play('crash', { x, z, volume: Math.min(1, (speed || 5) / 15) })),
       g.events.on('power:cut', ({ rect, on }) => { cut = on ? rect : null; }),
       g.events.on('lesson:completed', ({ earned }) => { if (earned > 0) A.play('reward', { bus: 'sfx' }); }),

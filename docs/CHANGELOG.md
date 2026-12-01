@@ -1320,3 +1320,55 @@ Known issues
 - A survivor who gets up snaps back to where the blast knocked him down (his game position does not
   move with the ragdoll).
 - Gunshot deaths and people hit by cars still use the normal fall animation.
+
+## 2026-12-01 — Fix: black flicker while driving · real car hits
+Two bugs from the owner's 43-second phone recording.
+
+**Black flicker (one-frame dark blocks while driving fast).** Cause found and measured: the chase
+camera only steers round buildings; tree crowns, lamp posts, poles and other street props are
+walk-only obstacles, and a tree crown is much wider (1.3–2.3 m) than its trunk collider. Driving
+near the kerb (where the props stand, 7.5 m from the road's middle), the trailing camera passed
+straight through them; for one frame a crown or pole right at the lens filled the view.
+`tools/camera-check.js` (a car driving the streets at 80 km/h near the kerb, 900 frames at 1/45 s)
+caught it: a tree crown 0.6 m in front of the lens, **99 % of the view nearly black**.
+- Fix: the street-prop materials (trees, poles, lamps, benches, bins, scaffolding, lamp heads) skip
+  every pixel closer than 0.8 m to the camera and fade in with a fine dither up to 1.5 m
+  (`src/world/graphics/nearFade.js`, `data/graphics.json → nearFade`). Same frame after the fix:
+  27 % dark pixels (normal road and shadows), the street visible through the crown. One distance
+  test per prop pixel, no extra draw calls, shadows unchanged. The camera no longer has to dodge
+  props, so it does not pump in and out along tree-lined streets.
+- Safety net: the bloom ignores NaN / overflowing pixels, so one broken pixel on a phone GPU can no
+  longer be blurred into a black block (`postfx.js`). Checked and ruled out: render targets are only
+  resized on a window resize; rain is thin lines; no big transparent sheet sits at the camera.
+- Debug: `?debug=1&camdebug=1` shows the closest mesh in front of the camera every frame and counts
+  frames with a prop at the lens (`src/entities/cameraDebug.js`, `BC.cameraRig.stats`);
+  `?camprops=0` turns the fade off for a before/after.
+
+**Pedestrians hit by a car fell like a stiff plank** (the code-built fall rotated the whole body as
+one piece after an instant 1.4 m jump). Now (`src/features/pedestrians/impact.js`):
+- Medium/High, 3D people near the camera: a real Jolt ragdoll (11 bodies, hinge knees and elbows,
+  cone hips/shoulders/neck) built from the walking pose at the moment of impact and thrown by the
+  car — more speed to the legs than the head plus a hip spin, so slow = shoved over, fast = thrown
+  up and over (sideways when hit off-centre). At most 3 move at once; a new hit freezes the oldest.
+  Bodies sleep when still; fixed 60 Hz step (as before).
+- Low / far people / Jolt not loaded: three new fall animations — stumble, knocked back, flip over
+  — picked by speed, on a physics arc with up to 2 bounces and a slide; walls stop the body.
+- Survivors get up where they landed (new getUp animation; 3D people blend from the ragdoll pose
+  into the fall clip played backwards), then run. The dead (≥ 50 km/h) fade out after 9 s; blood
+  pool where the body stops. Survivors of blasts also get up where their ragdoll landed now (no
+  more snapping back).
+- Heavier thump sound by speed; camera shake by speed when it is Shoumik's car
+  (`data/camera.json → shake`).
+- Ragdolls at once: now 3 on Medium and High (was 2 / 4), for blasts too.
+- Tests (headless): `tools/carhit-check.js` — all pass: Medium slow hit 5 m/s → ragdoll shoved
+  1.9 m, gets up; fast 20 m/s → thrown 16–18 m, hips 1.8–2.1 m high, joints within 7–9 cm, lies on
+  the ground, fades and is removed; 5 hits at once → 3 moving (cap); camera shakes. Low: stumble on
+  a 0.8 m shove, gets up; flip on a 0.9 m high arc with a bounce, fades. No console errors.
+  `tools/camera-check.js` as above; `tools/physics-check.js --only low,ragdoll` and
+  `tools/smoke-test.js` still pass.
+
+Known issues
+- The car is not part of the physics, so after a fast hit it can drive through the flying body.
+- Police officers and soldiers hit by a car still fall the old way (see NEXT.md).
+- On Low the bodies are the simple code-built people, so the fall is an animation, not a ragdoll.
+

@@ -5,8 +5,10 @@
 // moving circles in world.collision.dynamic that are marked  kind: 'vehicle'  (they carry
 // vx, vz, speed and `owner` = the vehicle). Numbers: data/pedestrians.json → behaviour.vehicles.
 
+import { vehicleImpact } from './impact.js';
+
 export class RoadSense {
-  /** @param {object} ctx { game, cfg (behaviour), radius, brain, rng, shout, killSpeed, kill(ped, by, dx, dz) } */
+  /** @param {object} ctx { game, cfg (behaviour), radius, brain, rng, shout, killSpeed, kill(ped, by, dx, dz, opts) } */
   constructor(ctx) {
     this.ctx = ctx;
     this.moving = [];
@@ -40,20 +42,15 @@ export class RoadSense {
           ped.z -= vdx * sign * 0.06;
           continue;
         }
-        // Run over: thrown forward and to the side, lies on the road for a while.
-        ped.x += vdx * V.throw + vdz * sign * 0.5;
-        ped.z += vdz * V.throw - vdx * sign * 0.5;
-        game.world.collision.resolveCircle(ped, radius);
-        if (o.speed >= this.ctx.killSpeed) {
-          // Too fast to survive (data/combat.json → people.runOverKillSpeed).
-          this.ctx.kill(ped, byPlayer ? 'player' : 'traffic', vdx, vdz);
-          game.events.emit('danger:raised', { x: ped.x, z: ped.z, radius: V.hitDangerRadius, source: byPlayer ? 'player' : 'traffic' });
-          if (byPlayer) game.events.emit('crime:committed', { type: 'hitPedestrian', x: ped.x, z: ped.z });
-          return true;
+        // Run over (2026-12-01): a ragdoll or a fall animation on a physics arc (./impact.js).
+        const killed = o.speed >= this.ctx.killSpeed;     // data/combat.json → people.runOverKillSpeed
+        if (killed) this.ctx.kill(ped, byPlayer ? 'player' : 'traffic', vdx, vdz, { byVehicle: true });
+        else {
+          brain.knockDown(ped);
+          shout(ped, 'pain');
         }
-        brain.knockDown(ped);
-        shout(ped, 'pain');
-        game.events.emit('ped:hit', { x: ped.x, z: ped.z, down: true, byVehicle: true });
+        vehicleImpact(this.ctx, ped, o, side, killed, byPlayer);
+        if (!killed) game.events.emit('ped:hit', { x: ped.x, z: ped.z, down: true, byVehicle: true });
         game.events.emit('danger:raised', { x: ped.x, z: ped.z, radius: V.hitDangerRadius, source: byPlayer ? 'player' : 'traffic' });
         if (byPlayer) game.events.emit('crime:committed', { type: 'hitPedestrian', x: ped.x, z: ped.z });
         return true;

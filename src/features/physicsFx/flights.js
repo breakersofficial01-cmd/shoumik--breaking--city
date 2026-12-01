@@ -107,12 +107,39 @@ export class Flights {
     }
   }
 
+  /**
+   * Hit by a vehicle (2026-12-01): a 3D person near the camera becomes a ragdoll thrown by the car
+   * (Ragdoll.pushByVehicle). At most `max` ragdolls move at once: when the limit is reached the
+   * OLDEST moving one is frozen in its current pose (it lies still and costs nothing).
+   * @returns {boolean} true when a ragdoll was made (else the owner uses the fall animation)
+   */
+  hitPerson(p, hit, max) {
+    const R = this.ctx.cfg.ragdoll;
+    const cam = this.ctx.game.camera.position;
+    if (!p?.real || p.ragdoll || !p.visible || max <= 0) return false;
+    if (Math.hypot(p.x - cam.x, p.z - cam.z) > R.maxDistance) return false;
+    const moving = this.ragdolls.filter((r) => r.moving);
+    if (moving.length >= max) moving[0].rest();                 // oldest first (list is in order)
+    const rd = new Ragdoll(this.ctx, p.real, p, { x: p.x, z: p.z, k: 0, hit });
+    if (!rd.ok) { rd.dispose(); return false; }
+    p.ragdoll = rd;
+    this.ragdolls.push(rd);
+    this.thrown++;
+    this.hits = (this.hits || 0) + 1;
+    return true;
+  }
+
   /** End a ragdoll: the person plays animations again (from where the owner keeps him). */
   endRagdoll(rd) {
     rd.dispose();
     const p = rd.person;
     if (p.ragdoll === rd) p.ragdoll = null;
-    if (rd.slot.person === p) { rd.slot.mixer.stopAllAction(); rd.slot.cur = null; }
+    if (rd.slot.person === p) {
+      // Getting up: blend from the pose he lies in into the get-up animation (no snap).
+      this.ctx.game.crowd?.real?.blendFromPose(rd.slot, this.ctx.cfg.ragdoll.getUpBlendSeconds ?? 0.5);
+      rd.slot.mixer.stopAllAction();
+      rd.slot.cur = null;
+    }
   }
 
   updatePeople(dt) {

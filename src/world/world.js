@@ -28,6 +28,7 @@ import { makePoleGeometry, makeTankGeometry, makeTreeGeometry } from './props.js
 import { Landmarks, landmarkBlocks } from './landmarks/index.js';
 import { HeroBuildings } from './hero/index.js';
 import { SignAtlas } from './signboards.js';
+import { addNearFade, setNearFade } from './graphics/nearFade.js';
 import { fontsReady } from '../ui/fonts.js';
 import { CityShading } from './cityShading.js';
 import { StreetDressing } from './street/index.js';
@@ -82,10 +83,12 @@ export class World {
     this.shared = {
       facadeMaterial: new THREE.MeshLambertMaterial({ map: facades, vertexColors: true }),
       groundMaterial: new THREE.MeshLambertMaterial({ map: ground, vertexColors: true }),
-      propMaterial: new THREE.MeshLambertMaterial({ vertexColors: true }),
+      // Trees, poles, lamps, benches...: hidden right in front of the lens (graphics/nearFade.js).
+      propMaterial: addNearFade(new THREE.MeshLambertMaterial({ vertexColors: true })),
       wireMaterial: new THREE.LineBasicMaterial({ color: this.cfg.props.wire.color }),
       poleGeo, tankGeo, treeGeo, treeModels,
     };
+    setNearFade(config.get('graphics').nearFade);
     // Session 7: Bangla shop signs (fonts are loaded before the world) and the night/rain shading.
     try {
       this.shared.signAtlas = new SignAtlas(config.get('signboards'));

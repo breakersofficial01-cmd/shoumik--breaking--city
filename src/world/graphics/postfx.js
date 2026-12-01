@@ -61,6 +61,13 @@ export class PostFx {
 
     this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), cfg.bloom.strength, cfg.bloom.radius, cfg.bloom.threshold);
     this.bloom.enabled = !!quality.bloom;
+    // NaN / Inf guard (2026-12-01): one broken pixel (a phone GPU overflowing a half-float
+    // highlight) would be blurred by every bloom level into a big black block. Its first pass
+    // (the bright-pixel filter) now turns such a pixel into black before anything is blurred.
+    const hp = this.bloom.materialHighPassFilter;
+    hp.fragmentShader = hp.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );', `vec4 texel = texture2D( tDiffuse, vUv );
+      if ( !( texel.r < 65000.0 && texel.g < 65000.0 && texel.b < 65000.0 && texel.r >= 0.0 && texel.g >= 0.0 && texel.b >= 0.0 ) ) texel = vec4( 0.0 );`);
+    hp.needsUpdate = true;
     this.composer.addPass(this.bloom);
 
     this.composer.addPass(new OutputPass()); // tone mapping + sRGB, uses renderer.toneMapping

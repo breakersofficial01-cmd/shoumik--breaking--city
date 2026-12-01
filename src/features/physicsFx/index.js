@@ -6,6 +6,7 @@
 //   - throws debris chunks that bounce off the ground and the walls   (./debris.js)
 //   - sends an exploding vehicle flying, tumbling, landing on its roof / side   (./flights.js)
 //   - knocked-down 3D people near the camera become real ragdolls (./ragdoll.js, ./flights.js)
+// and every person hit by a vehicle near the camera becomes a ragdoll thrown by the car (2026-12-01).
 // Nothing else changes: driving, walking, collisions, damage and wanted stars stay on the game's
 // own arcade physics. On Low, when Jolt fails to load, or with the feature off, explosions look
 // exactly as before. Automated test browsers skip Jolt unless the URL has ?jolt=1.
@@ -14,7 +15,8 @@
 // world.collision within statics.radius (walls / buildings as boxes statics.height tall). They are
 // removed again when nothing is flying any more, and the step only runs while something moves.
 //
-// Events  listens explosion { x, z, radius, power }, vehicle:exploded { id }, quality:changed, game:started
+// Events  listens explosion { x, z, radius, power }, vehicle:exploded { id }, quality:changed, game:started,
+//                 ped:struck { person, x, z, vx, vz, speed, side } (a vehicle hit someone: ragdoll, sets e.handled)
 // Debug   BC.physicsFx.report(), BC.physicsFx.blast(x, z)  (?debug=1)
 
 import { debug, debugLine, log } from '../../core/debug.js';
@@ -103,6 +105,14 @@ function onExplosion({ x, z, radius = 6 }) {
   flights.throwPeople(x, z, radius, cfg.ragdoll.max[q] ?? cfg.ragdoll.max.medium);
 }
 
+/** A vehicle hit a person (pedestrians feature, 2026-12-01). Sets `handled` when a ragdoll took over. */
+function onStruck(e) {
+  if (state !== 'ready' || !e.person) return;
+  const q = game.qualityName;
+  addStatics(e.x, e.z);
+  if (flights.hitPerson(e.person, { vx: e.vx, vz: e.vz, speed: e.speed, side: e.side }, cfg.ragdoll.max[q] ?? cfg.ragdoll.max.medium)) e.handled = true;
+}
+
 function onVehicleExploded({ id }) {
   if (state !== 'ready') return;
   const v = game.fleet?.vehicles.find((x) => x.id === id);
@@ -122,6 +132,7 @@ export default {
     offs = [
       g.events.on('vehicle:exploded', onVehicleExploded), // before 'explosion' (same blast)
       g.events.on('explosion', onExplosion),
+      g.events.on('ped:struck', onStruck),         // run over: a real ragdoll (2026-12-01)
       g.events.on('quality:changed', () => {
         if (!wanted()) { if (state === 'ready') unload(); state = 'off'; }
         else if (state === 'off') { state = 'waiting'; wait = 0; }
@@ -140,7 +151,7 @@ export default {
       report: () => ({
         state, blasts, bodies: ctx?.world.count || 0, statics: statics.size, debris: debris?.list.length || 0,
         spawned: debris?.spawned || 0, wrecksFlying: flights?.wrecks.length || 0, wrecksFlown: flights?.flown || 0,
-        ragdolls: flights?.thrown || 0, ragdollsMoving: flights?.ragdolls.filter((r) => r.moving).length || 0, ragdollsLying: flights?.ragdolls.filter((r) => !r.moving).length || 0, stepMs: +stepMs.toFixed(3),
+        ragdolls: flights?.thrown || 0, carHits: flights?.hits || 0, ragdollsMoving: flights?.ragdolls.filter((r) => r.moving).length || 0, ragdollsLying: flights?.ragdolls.filter((r) => !r.moving).length || 0, stepMs: +stepMs.toFixed(3),
         lastLanding: flights?.lastLanding || null,
       }),
     };

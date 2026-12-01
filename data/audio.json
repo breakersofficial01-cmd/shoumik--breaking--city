@@ -16,6 +16,7 @@
     "glass":        { "kind": "glass", "gain": 0.6, "length": 0.35 },
     "punch":        { "kind": "thud", "gain": 0.7, "freq": 110, "length": 0.12, "hear": 40 },
     "crash":        { "kind": "thud", "gain": 0.9, "freq": 70, "length": 0.35, "hear": 120 },
+    "carHit":       { "kind": "thud", "gain": 0.95, "freq": 88, "length": 0.22, "hear": 70 },
     "crow":         { "kind": "crow", "gain": 0.35, "hear": 90 },
     "hawker":       { "kind": "hawker", "gain": 0.28, "hear": 50 },
     "thunder":      { "kind": "thunder", "gain": 0.9, "length": 3.5 },

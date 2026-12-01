@@ -1,10 +1,13 @@
 {
-  "_comment": "Fighting, hurting and dying (Session 6). people.life = life points of a pedestrian or police officer (weapons take data/weapons.json -> damage). deadSeconds = how long a body stays before it is cleared away. runOverKillSpeed = a vehicle this fast (m/s, about 50 km/h) kills instead of knocking down. explosionKillShare = inside this share of a blast radius people die. player: armour.max, armourShare = share of damage the armour takes first. bulletHitHeight = what counts as a body (m). blood: decals = how many blood pools can be on the ground at once, poolSeconds = how long a pool stays, colour, spray = drops per hit. Blood can be switched off in Settings (Blood: On/Off). tracers = the short bright lines bullets leave. hitMarkerSeconds = how long the red cross shows when you hit someone.",
+  "_comment": "Fighting, hurting and dying (Session 6). people.life = life points of a pedestrian or police officer (weapons take data/weapons.json -> damage). deadSeconds = how long a body stays before it is cleared away (vehicleDeadSeconds after a car hit; the last fadeSeconds it fades out — code-built bodies sink sinkDepth metres into the road instead). runOverKillSpeed = a vehicle this fast (m/s, about 50 km/h) kills instead of knocking down. explosionKillShare = inside this share of a blast radius people die. player: armour.max, armourShare = share of damage the armour takes first. bulletHitHeight = what counts as a body (m). blood: decals = how many blood pools can be on the ground at once, poolSeconds = how long a pool stays, colour, spray = drops per hit. Blood can be switched off in Settings (Blood: On/Off). tracers = the short bright lines bullets leave. hitMarkerSeconds = how long the red cross shows when you hit someone.",
   "people": {
     "life": 100,
     "policeLife": 120,
     "swatLife": 180,
     "deadSeconds": 35,
+    "vehicleDeadSeconds": 9,
+    "fadeSeconds": 1.5,
+    "sinkDepth": 0.5,
     "runOverKillSpeed": 14,
     "explosionKillShare": 0.6,
     "bodyHeight": 1.75,

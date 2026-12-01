@@ -36,8 +36,8 @@
     "friction": 0.8
   },
   "ragdoll": {
-    "_comment": "Real ragdolls (2026-12-01): a 3D person (Medium/High, near the camera) knocked down or killed by a blast becomes 11 Jolt capsules joined like a body and flies, flops and lands; the person's bones follow the capsules. Everyone else simply falls with the normal animation. max = ragdolls moving at once per quality (resting ones cost nothing and lie still until the person gets up or is removed); maxDistance = metres from the camera; up / out = m/s at the throw (more near the middle of the blast), spin = rad/s. parts: bone → tip (bone name, or tipLength metres along the bone), radius in metres. joints: hinge = elbow / knee around the person's left-right axis, limits in degrees (positive = the shin goes back); swing = cone joint, cone = [normal, plane] half angles, twist = [min, max] degrees. damping slows tumbling a little; maxSeconds = the pieces are put to rest after this long.",
-    "max": { "medium": 2, "high": 4 },
+    "_comment": "Real ragdolls (2026-12-01): a 3D person (Medium/High, near the camera) knocked down or killed by a blast becomes 11 Jolt capsules joined like a body and flies, flops and lands; the person's bones follow the capsules. Everyone else simply falls with the normal animation. max = ragdolls moving at once per quality (owner 2026-12-01: at most 3) (resting ones cost nothing and lie still until the person gets up or is removed); maxDistance = metres from the camera; up / out = m/s at the throw (more near the middle of the blast), spin = rad/s. parts: bone → tip (bone name, or tipLength metres along the bone), radius in metres. joints: hinge = elbow / knee around the person's left-right axis, limits in degrees (positive = the shin goes back); swing = cone joint, cone = [normal, plane] half angles, twist = [min, max] degrees. damping slows tumbling a little; maxSeconds = the pieces are put to rest after this long.",
+    "max": { "medium": 3, "high": 3 },
     "maxDistance": 45,
     "up": [4, 8],
     "out": [5, 10],
@@ -46,6 +46,18 @@
     "friction": 0.8,
     "restitution": 0.05,
     "maxSeconds": 6,
+    "getUpBlendSeconds": 0.5,
+    "vehicleHit": {
+      "_comment": "2026-12-01: a 3D person hit by a vehicle (near the camera) becomes a ragdoll thrown by the car (Ragdoll.pushByVehicle). k = 0 at minSpeed .. 1 at fullSpeed (m/s). Every piece gets share + bias × k of the car's speed forward (the legs more than the head, so a fast car sweeps the legs and throws him over the bonnet), up = upward m/s [at minSpeed, at fullSpeed] times liftBias per piece, side = sideways m/s when hit off-centre, spin = rad/s the hips turn head-over-heels at fullSpeed. When `max` ragdolls already move, the oldest is frozen in its pose. getUpBlendSeconds = how long a survivor blends from the ragdoll pose into the get-up animation.",
+      "minSpeed": 3.2,
+      "fullSpeed": 22,
+      "share": 0.75,
+      "bias": { "shin": 0.35, "thigh": 0.3, "pelvis": 0.15, "torso": -0.05, "upperArm": 0, "foreArm": 0, "head": -0.15 },
+      "liftBias": { "shin": 1.4, "thigh": 1.25, "pelvis": 1.0, "torso": 0.8, "upperArm": 0.9, "foreArm": 0.9, "head": 0.7 },
+      "up": [0.8, 6.5],
+      "side": [0.3, 2.0],
+      "spin": 6
+    },
     "parts": [
       { "id": "pelvis", "bone": "Hips", "tip": "Spine", "radius": 0.13 },
       { "id": "torso", "bone": "Spine", "tip": "Neck", "radius": 0.15 },

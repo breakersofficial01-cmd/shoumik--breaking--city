@@ -3,6 +3,7 @@
 //   pause  stand a while (phone, looking around)         flee   run away from danger
 //   cower  crouch with hands over the head               fight  chase the player and punch
 //   down   knocked to the ground, gets up after a while
+//   getup  after a car hit: the get-up animation, then runs away (2026-12-01)
 //   dive   jumps out of the way of a vehicle, lands on the ground, then gets up
 //   dead   killed (Session 6): lies still until the feature clears the body
 // Numbers: data/pedestrians.json → behaviour. The feature (index.js) owns spawning and events.
@@ -171,8 +172,24 @@ export class Brain {
       case 'dead':
         ped.speed = 0;
         return;
+      case 'getup':
+        ped.speed = 0;
+        if (ped.timer <= 0) {
+          ped.hp = cfg.health;
+          this.startFlee(ped, player ? player.position : ped, true);
+          ped.runSpeed *= 0.8;
+        }
+        break;
       case 'down':
         ped.speed = 0;
+        // Hit by a car (2026-12-01): stays down while still flying / tumbling, then gets up properly.
+        if (ped.airborne && ped.timer < 0.3) ped.timer = 0.3;
+        if (ped.timer <= 0 && ped.getUpAfter) {
+          ped.getUpAfter = false;
+          ped.animator.play('getUp');
+          this.setState(ped, 'getup', cfg.vehicles.getUpSeconds);
+          break;
+        }
         if (ped.timer <= 0) {
           ped.animator.stop('down');
           ped.hp = cfg.health;
@@ -185,7 +202,7 @@ export class Brain {
     }
 
     // People step out of the player's way instead of blocking him.
-    if (player && ped.state !== 'down') {
+    if (player && ped.state !== 'down' && ped.state !== 'getup') {
       const dx = ped.x - player.position.x, dz = ped.z - player.position.z;
       const d = Math.hypot(dx, dz);
       if (d < cfg.playerPushRadius && d > 1e-3 && ped.state !== 'fight') {

@@ -11,6 +11,7 @@
 // scaffolding, nets, footbridges (meshes.js, footbridges.js). Numbers: data/street.json.
 
 import * as THREE from 'three';
+import { addNearFade } from '../graphics/nearFade.js';
 import { hashInts } from '../../core/rng.js';
 import { log } from '../../core/debug.js';
 import { StreetPlan, STREET_KINDS, emptyStreet } from './plan.js';
@@ -155,6 +156,7 @@ export class StreetDressing {
     // Load-shedding: lamps in the dark district go out too.
     this.world.cityShading?.patchCut(this.materials.bulb);
     this.world.cityShading?.patchCut(this.materials.pool);
+    addNearFade(this.materials.bulb); // lamp heads: hidden right in front of the lens like the posts
 
     this.heads = this.collectHeads();
     this.footbridges = new Footbridges(this.plan.footbridges, cfg.footbridges, { lit: shared.facadeMaterial, glow: this.materials.bulb }, this.world.root);
