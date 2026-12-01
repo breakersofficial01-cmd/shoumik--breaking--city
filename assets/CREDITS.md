@@ -60,3 +60,12 @@ bags...) are recoloured / added in code (`src/entities/people/real/`). No logos.
 Animals (dogs, cats, cows, goats, crows, ducks) are built in code (`src/features/animals/models.js`).
 The Quaternius Ultimate Animated Character Pack, Animated Men/Women and animal packs were the first
 choice, but Google Drive refused every download on 2026-11-26 ("Quota exceeded"); see docs/NEXT.md.
+
+Helicopters and helipad towers (Roadmap 2 S9): no new files. The four sky towers with their helipads
+(`src/world/landmarks/heliTower.js`) and the helicopters (`src/features/helicopters/model.js`) are
+built in code, plain colours, no real brand, airline, army or police markings. No CC0 helicopter
+model could be downloaded on 2026-12-01 (poly.pizza answered with a Cloudflare browser check; the
+Kenney and Quaternius catalogues have no helicopter). To add one later: a CC0 GLB in
+`assets/helicopters/`, compressed with `tools/compress-models.js`, an id in `data/assets.json`, the
+id as `model` (+ `modelLength`) on the type in `data/helicopters.json`, an `afterStart` line in
+`data/streaming.json`, and a row in this table.

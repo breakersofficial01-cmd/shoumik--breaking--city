@@ -285,3 +285,20 @@
 - The near fade only covers the street props. LED billboards, MRT pillars and footbridges use the
   building material; if a flash is ever seen at one of those, give them a faded copy of it.
 - A real get-up clip (Mixamo "Getting Up" / "Stand Up") instead of the fall clip played backwards.
+
+## Ideas from Roadmap 2 S9 — helicopters (2026-12-01)
+- A real CC0 helicopter GLB (Poly Pizza CC0 when its Cloudflare check lets the download through, or
+  the owner uploads one): `data/helicopters.json → types.<id>.model` is already read by
+  `src/features/helicopters/model.js` (the code-built rotor stays and keeps spinning).
+- Rotor sound (a loop in `src/audio/synth.js`, louder when climbing) and rotor wash: dust on the
+  ground, ripples on water, people ducking under a landing helicopter.
+- A searchlight on his helicopter at night; a camera button that looks straight down for landing.
+- Helicopter tours: a passenger seat, a sightseeing ride from a tower to Sadarghat for a fare.
+- Hover over the river and lower a rope to pick up a crate (a mission-free "job" for Taka is off
+  the rules — keep it as sightseeing / photos only).
+- Police / army helicopters that chase him in the air at 4–5 stars and try to force him down;
+  missiles from the army at the 5-star army level (S8 rules).
+- More pads: the hotels' roofs (Breaking Hotel, Shoumik's Culinary), the airport (S10), the
+  cantonment (army only), a rooftop landing spot on his Gulshan house.
+- Simple far chunks could use one merged "impostor" box per block for even cheaper far views on
+  Low phones; real phone FPS while flying still has to be measured by the owner.

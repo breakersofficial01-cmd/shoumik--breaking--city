@@ -1,0 +1,94 @@
+{
+  "_comment": "Roadmap 2 S9 — helicopters you can fly (src/features/helicopters/). Metres, seconds, m/s, radians. towers = the helipad towers (landmark type 'heliTower': where they stand = data/places.json, colours + size = data/landmarks.json → types.heliTower; the roof numbers below are LOCAL metres of that tower, +z = its front, and must fit its roof). Each roof has two H pads: pads[0] = a resident's helicopter (taking it = crime 'stealHelicopter', data/economy.json → wanted.crimes), pads[1] = where YOUR helicopter (bought in the helicopter shop, shop kind 'helicopters') waits. liftStreet = the lift door ring in front of the tower, liftRoof = the lift door ring on the roof (E = short fade up / down). types = flyable helicopters (code-built model in src/features/helicopters/model.js; 'model' = an asset id in data/assets.json for a CC0 GLB later — used only if that id exists). physics = arcade flying, each type scales speed / turn / climb; flareHeight / landingSpeed = within this many metres of what is below, a powered helicopter sinks at most this fast (soft landings; landCrashSpeed only hurts falls). obstacles = how tall things count for crashes (city buildings use their real height). farView = while flying high the camera pulls back, the view distance grows by 'boost' (per quality) and far city chunks are drawn simple (ground + walls only); it blends in between minAltitude and fullAltitude (metres above the ground). The police helicopter's numbers while he flies: data/police.json → helicopter.aboveFlying / flyingSpeed.",
+  "towers": {
+    "roof": {
+      "pads": [[-10.5, -11], [10.5, -11]],
+      "padRadius": 7.5,
+      "deck": [-21.5, -25.5, 21.5, 10.3],
+      "liftRoof": [0, 8.6],
+      "liftStreet": [0, 21]
+    },
+    "liftRange": 2.6,
+    "ringColor": "#ffd23a"
+  },
+  "types": {
+    "skybird": {
+      "name": { "en": "Skybird Helicopter", "bn": "স্কাইবার্ড হেলিকপ্টার" },
+      "colors": { "body": "#e8ecef", "stripe": "#ff4fb0", "dark": "#22262c", "glass": "#1d3346", "rotor": "#16181b" },
+      "speed": 1,
+      "turn": 1,
+      "climb": 1,
+      "health": 260,
+      "camera": 1
+    },
+    "executive": {
+      "name": { "en": "Executive Helicopter", "bn": "এক্সিকিউটিভ হেলিকপ্টার" },
+      "colors": { "body": "#1f2a44", "stripe": "#ffd23a", "dark": "#14161a", "glass": "#26405a", "rotor": "#101214" },
+      "speed": 1.2,
+      "turn": 1.05,
+      "climb": 1.15,
+      "health": 340,
+      "camera": 1.1
+    },
+    "rescue": {
+      "name": { "en": "Orange Rescue Helicopter", "bn": "কমলা উদ্ধার হেলিকপ্টার" },
+      "colors": { "body": "#ff7a1a", "stripe": "#ffffff", "dark": "#2a2a2a", "glass": "#1d3346", "rotor": "#16181b" },
+      "speed": 0.9,
+      "turn": 0.95,
+      "climb": 1.05,
+      "health": 420,
+      "camera": 1.1
+    }
+  },
+  "residents": ["skybird", "executive", "rescue"],
+  "physics": {
+    "maxSpeed": 34,
+    "backSpeed": 10,
+    "accel": 9,
+    "drag": 0.6,
+    "turnRate": 1.5,
+    "turnAccel": 3.5,
+    "climbRate": 9,
+    "descendRate": 8,
+    "flareHeight": 10,
+    "landingSpeed": 2.5,
+    "verticalAccel": 7,
+    "gravity": 9,
+    "spinUpSeconds": 2.2,
+    "liftOffRpm": 0.85,
+    "maxAltitude": 260,
+    "radius": 4.2,
+    "clearance": 0.4,
+    "stepUp": 1.2,
+    "tiltForward": 0.22,
+    "tiltSide": 0.3,
+    "hoverBob": 0.12,
+    "bounce": 0.35,
+    "crashSpeed": 9,
+    "landCrashSpeed": 7,
+    "damagePerSpeed": 9,
+    "explodeRadius": 9,
+    "explodeDamage": 220,
+    "burnSeconds": 4,
+    "rotorSpin": 32
+  },
+  "obstacles": {
+    "_comment": "landmark = height of any other landmark building (no exact roof data); prop = trees, poles, lamps, pillars (anything solid in the city that is not a building); roofExtra = stair rooms and water tanks on ordinary roofs.",
+    "landmark": 32,
+    "prop": 9,
+    "roofExtra": 2.5
+  },
+  "enter": {
+    "range": 6,
+    "exitMaxSpeed": 2,
+    "groundTolerance": 0.8
+  },
+  "farView": {
+    "minAltitude": 25,
+    "fullAltitude": 90,
+    "boost": { "low": 1.45, "medium": 1.75, "high": 2.0 },
+    "simpleChunks": true
+  },
+  "showDistance": 650,
+  "mapColor": "#ffd23a"
+}

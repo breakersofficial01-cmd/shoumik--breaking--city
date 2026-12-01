@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v18, after Roadmap 2 · S8 — the cantonment and the army)
+# Handoff — how Breaking City is built (v19, after Roadmap 2 · S9 — helicopters you can fly)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -21,6 +21,7 @@ time. Quick map of this file:
 - **S7 boats (lakes, river, sea), ghats, boat club, Buriganga launch → §12o**
 - **S8 cantonment, soldiers, army trucks, tanks, army wanted rules → §12p**
 - **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
+- **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -86,6 +87,11 @@ time. Quick map of this file:
   → 5 stars, extra soldiers, trucks, a tank that fires shells; stars stay in a car; wasted; counts per
   quality; day/night photos). Run it after touching `src/features/army/`, police officers/pursuit,
   crime, `data/army.json` or the terrain pads. ~10 minutes headless.
+- Helicopters (Roadmap 2 S9): `node tools/heli-check.js --three <dir> --out <folder> [--quality medium] [--only towers,lift,steal,fly,crash,land,ground,buy]`
+  (towers + pads + map, lift up / down, stealing = 2 stars, take off / fly / turn / far view + simple
+  chunks + FPS, the 5-star police helicopter above him, crash into a building, land on another
+  tower's pad and get out on the roof, land on a road, buying). Run it after touching
+  `src/features/helicopters/`, `heliTower.js`, chunks / far view, the chase camera or the player deck.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
   (bus 2 stops + police stop, MRT with a map-picked station, train, fares, passengers per quality,
   night photos). Run it after touching `src/entities/transit/`, buses, metro, railway, the map or
@@ -215,6 +221,7 @@ src/features/ index.js (registry) + player/ (index.js, actions.js) pedestrians/ 
              rewardCodes/  profileCard/  screenshot/  ageGate/  settings/ (rewritten in Session 7)
              autoQuality/ (Session 8: FPS watchdog that lowers quality / resolution)
              streetLights/ (Roadmap 2 S1: lamps glow at night, light pools, real lights nearby)
+             helicopters/ (Roadmap 2 S9: index, heli.js flight, obstacles.js, towers.js, model.js, farView.js)
 src/ui/      fonts.js, i18n.js (t, tl = fixed language, numIn/moneyIn), loading.js, overlay.js
              (createOverlay: pause + Esc + save on close, esc()), styles.css, panels.css (Session 5),
              combat.css (Session 6), vibe.css (Session 7), quiz.js + quizScreens.js (quiz engine + question screens, shared
@@ -1072,6 +1079,49 @@ service worker caches the CDN, so it works offline after the first load). NOT in
 - Ideas: breakable street props, tumbling boats, crates in the vehicle yard, ragdolls for gunshot
   deaths / car hits too (docs/NEXT.md).
 - Debug: `BC.physicsFx.report()`, `BC.physicsFx.blast(x, z)` (harmless blast with flames).
+
+## 12r. Helicopters and helipad towers (Roadmap 2, Session 9)
+Settings `data/helicopters.json` (tower roof layout, types, physics, obstacles, enter, farView);
+tower look `data/landmarks.json → types.heliTower` (floors × floorHeight = roof height); where the
+towers stand `data/places.json` (4 places with `landmark.type = "heliTower"`); prices
+`data/economy.json → prices.helicopters`; crime `wanted.crimes.stealHelicopter`; shop `heli-shop`
+(kind `helicopters`) in `data/shops.json`; camera `data/camera.json → flying`, `wallsBelow`;
+controls `data/controls.json` (`up` / `down` actions + flyingOnly buttons); police helicopter
+`data/police.json → helicopter.aboveFlying / flyingSpeed`; strings `heli.*`, `controls.up/down`.
+- **Towers**: a landmark builder (`src/world/landmarks/heliTower.js`, Kit; built with the other
+  landmarks at loading, code only, ~3k triangles each). `towerHeight(C)` and `TOWER` (footprint) are
+  exported so the feature agrees with the building. Solid on the street only.
+- **Roof deck** (NEW, player feature): `game.player.deck = { x0, z0, x1, z1, y, exit }` — a raised
+  floor he stands on. While set, the ground is `deck.y`, he is clamped inside the rectangle (street
+  walls do not apply) and the save stores `deck.exit` (the lift door downstairs) instead of the roof.
+  Set it with `player:teleport { x, z, heading, deck }`; any teleport without `deck` clears it.
+- **Feature** `src/features/helicopters/` (runs BEFORE `player` in LOADERS so Shoumik is drawn in
+  the moved seat): `index.js` (spawn / tidy / enter / exit / lift / prompts / HUD / blips / damage),
+  `heli.js` (`Helicopter`: arcade flight, 9 hull probes against `top(x, z)`, landing, tilt, rotors),
+  `obstacles.js` (`makeTop`: ground, building roofs from the layout, tower roofs, other landmarks and
+  props as fixed heights — the collision world is 2D), `towers.js` (world positions of pads, lifts,
+  decks; lift rings), `model.js` (code-built helicopter; `loadHeliGlb` for a CC0 GLB later),
+  `farView.js`.
+- A helicopter looks like a vehicle (`x y z heading speed vx vz position distanceTo`) and is
+  `player.vehicle` while flown (mode 'vehicle'); `controls:mode { mode: 'flying' }` shows ▲/▼ and
+  hides attack / sprint / jump / weapon. Residents: pad 1 of every tower within `showDistance`
+  (`tags.resident`, taking one = `crime:committed stealHelicopter` once). Owned:
+  `save.data.owned.helicopters` [{ type }] (new field, default []), the first one not out waits on
+  pad 2 of the nearest tower. A landed one on a street adds a `collision.dynamic` circle. They are
+  `game.targets` (bullets hurt them); 0 health = burning → `fleet.blast` explosion.
+- **Exit rule**: only when grounded and slow, on a helipad tower roof (→ deck) or on the ground
+  (`|y − heightAt| < enter.groundTolerance`); any other roof → toast `heli.notHere`.
+- **Far view** (`farView.js` → `world.setViewBoost(k)` NEW): `world.viewDistance` = quality view ×
+  boost; fog (dayNight now reads `world.viewDistance`), camera far plane, landmarks, hero zones and
+  terrain use it; `chunks.js` builds chunks beyond the normal view **simple** (ground + walls, no
+  signs/props/street/wires/balconies, `node.userData.simple`) and rebuilds them in full when they
+  come within the normal view; they unload as usual when the boost ends. `cameraRig.pull` (NEW)
+  multiplies the chase distance; the chase camera ignores its 2D walls when the target is more
+  than `camera.json → wallsBelow` metres above the ground (helicopter, roof).
+- Debug: `BC.helicopters` (list, towers, driving, farView, top(x, z), spawn(type, {x,y,z,heading}),
+  enter(h), exitSpot(), damage(h, hp)); `BC.world.setViewBoost(2)`; debug panel lines `heli`, `chunks
+  … simple N view M m`.
+- **Test**: `node tools/heli-check.js --three <dir> --out <folder> [--quality medium] [--only towers,lift,steal,fly,crash,land,ground,buy]`.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

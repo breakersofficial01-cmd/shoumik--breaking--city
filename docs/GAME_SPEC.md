@@ -23,7 +23,16 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 
 Money only comes from answering lesson questions. YouTube links open outside the game.
 
-## 2. What you can do today (after Roadmap 2 · Session 8, 2026-11-26)
+## 2. What you can do today (after Roadmap 2 · Session 9, 2026-12-01)
+- **S9 — helicopters:** four glass **sky towers** (24 floors, 84 m) with two glowing **H helipads**
+  on the roof — **Banani Sky Tower**, **Gulshan Heliport Tower** (next to Breaking Hotel),
+  **Hatirjheel Sky Tower** (next to Shoumik's Culinary) and **Motijheel Trade Tower** (🚁 on the
+  map). The yellow ring at the lobby is the lift: E → up on the roof (and back down). A helicopter
+  waits on every tower — taking it is a crime (2 stars) — or buy your own at **Banani Sky
+  Helicopters** (Skybird ৳3,00,000, Orange Rescue ৳4,20,000, Executive ৳7,00,000); it then waits on
+  the second pad of whichever tower you go up. Arcade flying (stick = forward / back + turn, ▲ / ▼
+  buttons = up / down), crash damage, get out only on the ground or a helipad. Flying high pulls the
+  camera back and shows much more of the city. Section 10n.
 - **S8 — cantonment and army:** **Dhaka Cantonment** (🪖 on the map) stands in the fields north of
   the city, west of the Northern Highway (Cantonment Road leads to its gate). Walled base with a
   gate, barrier and guard post, barracks, office, mess, parade ground, vehicle yard, watchtowers.
@@ -440,6 +449,17 @@ In a vehicle (the same buttons, with new labels):
 Anywhere: screenshot = camera button (left, under the gear) or P. Settings can make the touch
 buttons small / normal / large and mirror them for left-handed players (buttons left, joystick right).
 
+In a helicopter (Roadmap 2 S9):
+
+| Action | Phone | Computer |
+|---|---|---|
+| Forward / back | left joystick up / down | W / S |
+| Turn | left joystick left / right | A / D |
+| Up (climb, take off) | ▲ ওপরে | Space |
+| Down (sink, land) | ▼ নিচে | Shift or Ctrl |
+| Get out (landed on the ground or a helipad) | নামো | E |
+| Lift up to / down from a helipad (yellow ring) | ঢোকো | E |
+
 Phones must be in landscape; in portrait a "rotate your phone" screen shows and the game
 pauses.
 
@@ -755,6 +775,34 @@ camera filled the view with a dark block (the "black flicker"). Buildings still 
 as before. Bloom also ignores broken (NaN / too bright) pixels so one cannot become a black block.
 `data/graphics.json → nearFade`; test: `tools/camera-check.js`; `?debug=1&camdebug=1` shows the
 closest mesh in front of the camera every frame (`?camprops=0` turns the fade off to compare).
+
+## 10n. Helicopters and helipad towers (Roadmap 2, Session 9)
+- **Towers** (`data/places.json`, landmark type `heliTower`): Banani Sky Tower (block 9,1), Gulshan
+  Heliport Tower (12,3, next to Breaking Hotel), Hatirjheel Sky Tower (12,8, next to Shoumik's
+  Culinary), Motijheel Trade Tower (10,11, near Shapla Chattar). 24 floors (84 m) of two-tone glass
+  with fins, neon floor lines, the name on top, a lobby with a canopy; on the roof a parapet, the
+  lift room, red beacons and two pads (dark disc, glowing yellow ring, white H, green edge lights —
+  brighter at night). On the map (🚁, group "Helipads"; "show the way" works).
+- **Lift**: the yellow ring in front of the lobby → E → short fade → on the roof; the ring by the
+  roof lift room takes him down. On the roof he walks freely but cannot fall off.
+- **Helicopters** (built in code, no logos): Skybird (white, pink stripe), Executive (navy, gold,
+  fastest), Orange Rescue (toughest). A resident's helicopter waits on pad 1 of every tower near
+  him — taking it = crime "stealHelicopter" (2 stars). Bought ones (shop **Banani Sky
+  Helicopters**, Products tab kind `helicopters`) wait on pad 2 of the tower he goes up; any number
+  can be owned. A helicopter left on a street stays there until he is far away.
+- **Flying**: the rotor spins up (~2 s) before it lifts; then stick forward / back, turn, ▲ climb,
+  ▼ sink, gentle hover bob, tilts into the move and the turn, max ~120 km/h (Executive ~150),
+  ceiling 260 m above the ground. Buildings have their real height: flying into one stops the
+  helicopter, bounces it back and costs health (a hard landing too). Smoke below 35 % health; at 0
+  it burns for a few seconds and explodes (he is thrown out first). It can be shot. Get out only
+  when landed on the ground or a helipad roof (other roofs: "land on the ground or a helipad").
+- **Far view**: from 25 m to 90 m above the ground the camera pulls back (up to 1.8×) and the view
+  distance grows (Low ×1.45 → 305 m, Medium ×1.75 → 525 m, High ×2 → 860 m); city chunks beyond the
+  normal view are drawn simple (ground + walls only) and get full detail when he comes near again.
+  Back to normal after landing.
+- **Police**: at 5 stars the police helicopter flies 14 m above him and keeps up (40 m/s).
+- Settings: `data/helicopters.json`, `data/landmarks.json → types.heliTower`, `data/camera.json →
+  flying`; prices `data/economy.json → prices.helicopters`.
 
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
