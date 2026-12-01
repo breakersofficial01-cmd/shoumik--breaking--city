@@ -27,6 +27,8 @@ const REAL_IDS = ['model.people', 'image.people.skins'];
 
 const _m = new THREE.Matrix4();
 const _root = new THREE.Matrix4();
+const _fp = new THREE.Vector3();
+const _fs = new THREE.Vector3();
 
 export class Crowd {
   /** @param {object} game  @param {{capacity:number, farEvery:number, shadowRadius:number, shadowOpacity:number}} cfg */
@@ -142,12 +144,19 @@ export class Crowd {
     for (const p of this.people) {
       if (!p.visible) continue;
       const look = p.look;
+      // Jolt extras (src/features/physicsFx): p.fly = { x, y, z, quat } — thrown by a blast, the
+      // body is drawn there (feet point + full rotation) instead of at p.x / p.y / p.z.
+      const fly = p.fly;
       if (p.real) {
         // Drawn by RealPeople; keep only the soft contact shadow.
-        if (shadows < this.capacity) { _m.makeTranslation(p.x, p.groundY + 0.03, p.z); _m.toArray(sArr, shadows * 16); shadows++; }
+        if (shadows < this.capacity && !fly) { _m.makeTranslation(p.x, p.groundY + 0.03, p.z); _m.toArray(sArr, shadows * 16); shadows++; }
         continue;
       }
-      if (p.fresh || !p.far || (this.frame + p.tick) % farEvery === 0) {
+      if (fly) {
+        _root.compose(_fp.set(fly.x, fly.y, fly.z), fly.quat, _fs.set(look.scale, look.scale, look.scale));
+        computeBones(p.pose, look.dims, _root, p.bones);
+        p.fresh = true; // back to the normal root next frame
+      } else if (p.fresh || !p.far || (this.frame + p.tick) % farEvery === 0) {
         setRoot(_root, p.x, p.y, p.z, p.heading, look.scale);
         computeBones(p.pose, look.dims, _root, p.bones);
         p.fresh = false;
@@ -164,7 +173,7 @@ export class Crowd {
         layer.mesh.instanceColor.array.set(part.color, layer.n * 3);
         layer.n++;
       }
-      if (!p.far && shadows < this.capacity) {
+      if (!p.far && !fly && shadows < this.capacity) {
         _m.makeTranslation(p.x, p.groundY + 0.03, p.z);
         _m.toArray(sArr, shadows * 16);
         shadows++;

@@ -1269,3 +1269,29 @@ Known issues
 - The police also come at 5 stars (their helicopter too), so the army level is crowded on High.
 - A tank chasing through the city follows the road grid but can still get stuck on corners for a
   moment (it backs off and tries again).
+
+## 2026-12-01 — Jolt Physics extras (owner-approved)
+Explosions now throw things around on Medium and High.
+
+- **Debris**: every explosion (grenade, launcher shell, car blowing up, tank shell) throws chunks of
+  burnt metal, concrete and glass that bounce off the ground and walls and vanish after ~8 s.
+- **Flying wrecks**: an exploding vehicle flies up, spins and lies where it lands — on its roof or
+  side, too — until something pushes it. Tanks, buses and army trucks only hop.
+- **Thrown people**: people near a blast are thrown through the air, tumble and land.
+- Jolt Physics (MIT, `jolt-physics@1.1.1`, WebAssembly, ~0.9 MB compressed) is pinned in the import
+  map and downloaded only on Medium/High, 4 s after the start (not before playing). Low never
+  downloads it; if it fails to load, explosions look as before. Driving, walking and collisions
+  still use the game's own arcade physics (CLAUDE.md updated with the owner's approval).
+- Code: `src/entities/physics/joltWorld.js` (the only file that talks to Jolt),
+  `src/features/physicsFx/` (index, debris, flights), small hooks in `vehicle.js`, `fleet.js`,
+  `crowd.js`, `realPeople.js`; `data/physics.json`; `tools/physics-check.js`.
+- Tests (headless): `tools/physics-check.js` — all checks pass (Low: no Jolt download, explosion as
+  before; Medium: Jolt loads after the start; 12 chunks fly up to 4.5 m and land on the ground, none
+  below it; a pedestrian is thrown and lands; an exploding car flies 3.3 m high and lies on its roof;
+  everything cleaned up; Jolt step ~0.01–0.6 ms per frame; no console errors).
+
+Known issues
+- Thrown people tumble as one stiff body (no bending limbs yet — real ragdolls are an idea in NEXT.md).
+- Jolt only knows the ground and the collision boxes near a blast, so a chunk may rest on a
+  building's collision box at a few metres' height instead of its real roof shape.
+- Only explosions use Jolt; car crashes without an explosion are unchanged.

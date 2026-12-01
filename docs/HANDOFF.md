@@ -20,6 +20,7 @@ time. Quick map of this file:
 - **S6 riding buses / MRT / railway with passengers → §12n**
 - **S7 boats (lakes, river, sea), ghats, boat club, Buriganga launch → §12o**
 - **S8 cantonment, soldiers, army trucks, tanks, army wanted rules → §12p**
+- **Jolt Physics extras: debris, flying wrecks, thrown people (Medium/High) → §12q**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -73,6 +74,11 @@ time. Quick map of this file:
   (ghats, drive a country boat on the river and into the bank, buy a speedboat + yacht, sea run,
   the Sadarghat launch to the Sea Mouth Ghat, night photos). Run it after touching boats, ferry,
   water, `data/boats.json`.
+- Jolt extras: `node tools/physics-check.js --three <dir> --jolt <dir of jolt-physics@1.1.1> --out <folder> [--only low,blast,wreck,clean]`
+  (`npm i jolt-physics@1.1.1` in a scratch folder; --jolt = its node_modules/jolt-physics). Low never
+  downloads Jolt; Medium loads it after the start; debris lands on the ground, people are thrown
+  and land, an exploding car flies and lies where it lands, everything is cleaned up. Test browsers
+  skip Jolt unless the URL has `?jolt=1` (so the other tools behave as before).
 - Army (Roadmap 2 S8): `node tools/army-check.js --three <dir> --out <folder> [--quality medium] [--only base,pass,gate,attack,counts,night]`
   (the base is built only when near; flat ground, solid walls, map + zone name; residents; a tank
   and a truck driving inside; visitor pass; warning → 1 star → arrested (busted); shooting a soldier
@@ -1035,6 +1041,25 @@ type `data/vehicles.json → types.tank`; strings `army.*`.
   wasted / bail → `wanted:changed 0` / `police:standDown` → `standDown()`.
 - Debug: `BC.army.report()`, `BC.army.units` (soldiers, tanks, drivers, chasers), `BC.army.rules`
   (pass, warnings), `BC.army.shells`, `BC.army.attack()` (start the alert), `BC.army.toWorld(x, z)`.
+
+## 12q. Jolt Physics extras (owner-approved 2026-12-01)
+Settings `data/physics.json`. Jolt = `jolt-physics@1.1.1` (MIT, WebAssembly) in index.html's import
+map (`dist/jolt-physics.wasm.js` + its `.wasm` next to it on the CDN; ~0.9 MB compressed; the
+service worker caches the CDN, so it works offline after the first load). NOT in the modulepreload list.
+- **Only visual extras.** The game's own arcade physics still drives vehicles, people and
+  collisions. Jolt is loaded `loadDelaySeconds` after the start on `qualities` (Medium/High), never on
+  Low, never in automated browsers unless `?jolt=1`. If it fails: a warning, explosions as before.
+- `src/entities/physics/joltWorld.js` — the ONLY file that talks to Jolt (`JoltWorld`: addStatic,
+  addBox, addCapsule, setVelocity, pose, active, remove, step). Add new Jolt uses through it.
+- `src/features/physicsFx/` — `index.js` (load, Jolt walls around a blast from world.collision +
+  a ground slab, fixed-step stepping only while something moves, clean-up), `debris.js` (one
+  InstancedMesh of chunks), `flights.js` (wrecks + thrown people).
+- **Hooks in the old code** (small, safe when Jolt is off): `vehicle.flight` (fleet skips its physics)
+  and `vehicle.flightQuat` (syncVisual uses the full rotation; the fleet drops it when the wreck is
+  pushed again); `person.fly = { x, y, z, quat }` (crowd.js and realPeople.js draw the body there).
+- Ideas: real ragdolls (Jolt RagdollSettings on the Kenney skeleton), breakable street props,
+  tumbling boats, crates in the vehicle yard (docs/NEXT.md).
+- Debug: `BC.physicsFx.report()`, `BC.physicsFx.blast(x, z)` (harmless blast with flames).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

@@ -44,6 +44,8 @@ const LOADERS = {
   police: () => import('./police/index.js'),
   // Roadmap 2 S8: the cantonment, soldiers, army trucks and tanks (after police: uses its officer brain).
   army: () => import('./army/index.js'),
+  // Jolt Physics extras (owner-approved 2026-12-01): debris, flying wrecks, thrown people (Medium/High).
+  physicsFx: () => import('./physicsFx/index.js'),
   jail: () => import('./jail/index.js'),
   // Session 7: time of day + load-shedding, monsoon rain, all sounds, radio, profile card,
   // reward codes, screenshots, the 17+ age screen.

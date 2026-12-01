@@ -170,12 +170,12 @@
         },
         "body": {
           "en": [
-            "three.js — MIT licence, by the three.js authors.",
+            "three.js — MIT licence, by the three.js authors.", "Jolt Physics (debris and flying wrecks) — MIT licence, by Jorrit Rouwe and contributors (JoltPhysics.js).",
             "Hind Siliguri — SIL Open Font License, by the Indian Type Foundry (via Google Fonts).",
             "All sounds and radio music are made in code for this game."
           ],
           "bn": [
-            "three.js — MIT লাইসেন্স, three.js এর লেখকরা।",
+            "three.js — MIT লাইসেন্স, three.js এর লেখকরা।", "Jolt Physics (ধ্বংসাবশেষ আর উড়ে যাওয়া গাড়ি) — MIT লাইসেন্স, Jorrit Rouwe ও সহযোগীরা (JoltPhysics.js)।",
             "Hind Siliguri — SIL Open Font License, Indian Type Foundry (Google Fonts এর মাধ্যমে)।",
             "সব শব্দ আর রেডিওর গান এই গেমের জন্য কোডে বানানো।"
           ]

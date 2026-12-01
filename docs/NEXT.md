@@ -266,3 +266,12 @@
 - Tanks: tracks that leave marks, dust behind them on the fields, the turret's machine gun firing
   when he is close, a crushed-car effect when a tank drives over a car.
 - The pass could be a Products-tab row (kind `pass`) so the owner can change the price from the Sheet.
+
+## Ideas from the Jolt Physics extras (2026-12-01)
+- Real ragdolls with limbs (Jolt RagdollSettings mapped onto the Kenney 3D-people skeleton) instead
+  of the tumbling body.
+- Breakable street props: bins, cones, barriers, fruit carts, tea-stall stools that scatter when a car
+  hits them.
+- Boats that flip in explosions; a tank shell that knocks cars over (bigger push for heavy blasts).
+- Crates and oil drums in the cantonment yard that can be shot and scattered.
+- A "Physics extras: On/Off" switch in Settings (now only by quality).

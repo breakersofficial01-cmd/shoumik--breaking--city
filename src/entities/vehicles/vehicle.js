@@ -100,7 +100,11 @@ export class Vehicle {
     this.wheelSpin += (this.forwardSpeed / T.wheel.radius) * dt;
     const m = this.mesh;
     m.position.set(this.x, this.y, this.z);
-    m.rotation.set(this.pitch, this.heading, this.roll);
+    // Jolt extras (src/features/physicsFx): a wreck flying / lying where it landed has a full
+    // rotation (on its roof, on its side) instead of heading + small pitch / roll.
+    const fq = this.flightQuat;
+    if (fq) m.quaternion.set(fq.x, fq.y, fq.z, fq.w);
+    else m.rotation.set(this.pitch, this.heading, this.roll);
     m.updateMatrix();
     const fx = Math.sin(this.heading), fz = Math.cos(this.heading);
     for (const c of this.circles) {
