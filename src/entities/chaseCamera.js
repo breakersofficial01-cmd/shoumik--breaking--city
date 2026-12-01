@@ -1,12 +1,16 @@
 // Vice-City style chase camera: behind and slightly above the target. Drag (touch) or
 // mouse moves it around; when you stop dragging it swings back behind the target. It
 // pulls in instead of going through buildings. Numbers: data/camera.json.
+// Thin street props (trees, poles, lamps) are NOT camera obstacles: they are hidden when they come
+// right in front of the lens instead (src/world/graphics/nearFade.js, data/graphics.json → nearFade).
 //
 // The target is any object with { position:{x,y,z}, heading, speed }. On foot that is the
 // player; the vehicles feature (Session 3) will call setTarget(vehicle, 'driving') and add
 // a "driving" block to data/camera.json.
 
 import { COLLIDE } from '../world/collision.js';
+import { config } from '../core/config.js';
+import { CameraDebug } from './cameraDebug.js';
 
 const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -33,7 +37,20 @@ export class ChaseCamera {
     this.insideYaw = 0;
     this.insidePitch = 0;
     this.insideLimits = { yaw: 1.6, pitch: 0.6 };
+    // ?debug=1&camdebug=1: closest mesh in front of the lens, every frame (src/entities/cameraDebug.js).
+    this.dbg = CameraDebug.create(camera, world, config.get('graphics').nearFade?.hidden ?? 0.8);
   }
+
+  /**
+   * Shake the view (2026-12-01: hitting someone with a car). amount 0..1 adds "trauma"; the shake is
+   * trauma² strong and dies away. Numbers: data/camera.json → shake.
+   */
+  shake(amount) {
+    this.trauma = Math.min(1, (this.trauma || 0) + amount);
+  }
+
+  /** Debug only (?camdebug=1): closest mesh and frames with a prop right at the lens. */
+  get stats() { return this.dbg?.stats || null; }
 
   /** Inside view on (eye object, kept up to date by the caller) or off (null). */
   setInside(eye, limits = null) {
@@ -126,5 +143,20 @@ export class ChaseCamera {
     const cy = Math.max(this.world.heightAt(cx, cz) + 0.35, ty + Math.sin(this.pitch) * d);
     this.camera.position.set(cx, cy, cz);
     this.camera.lookAt(tx, ty, tz);
+    if (this.trauma > 0) this.applyShake(dt);
+    this.dbg?.update();
+  }
+
+  /** Smooth shake on top of the chase view (offset + a little roll), fading with the trauma. */
+  applyShake(dt) {
+    const S = this.cfg.shake;
+    this.shakeT = (this.shakeT || 0) + dt * S.frequency;
+    const k = this.trauma * this.trauma, t = this.shakeT;
+    const n = (a, b) => Math.sin(t * a) * 0.6 + Math.sin(t * b + 1.3) * 0.4;   // cheap smooth noise -1..1
+    this.camera.position.x += n(1.0, 2.3) * S.offset * k;
+    this.camera.position.y += n(1.7, 3.1) * S.offset * k * 0.6;
+    this.camera.position.z += n(1.3, 2.9) * S.offset * k;
+    this.camera.rotateZ(n(0.9, 2.1) * S.roll * k);
+    this.trauma = Math.max(0, this.trauma - S.decay * dt);
   }
 }

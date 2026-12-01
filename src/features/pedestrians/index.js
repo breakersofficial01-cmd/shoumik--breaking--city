@@ -32,6 +32,7 @@ import { SidewalkNav } from './navigation.js';
 import { Brain } from './brain.js';
 import { Bubbles } from '../../ui/bubbles.js';
 import { RoadSense } from './roadSense.js';
+import { updateImpact } from './impact.js';
 import { acquireCombatFx } from '../../entities/effects/combatFx.js';
 
 const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -50,6 +51,7 @@ let peds = [];      // the pool
 let active = 0;
 let warm = true;    // first fill: people may appear anywhere, even in view
 let offs = [];
+let impact = null;  // context for ./impact.js (car hits)
 
 function makePed() {
   const ped = {
@@ -69,17 +71,23 @@ function makePed() {
   return ped;
 }
 
-/** He dies: lies where he fell, a blood pool spreads, the body is cleared after a while. */
-function kill(ped, by = null, dirX = 0, dirZ = 0) {
+/**
+ * He dies: lies where he fell, a blood pool spreads, the body is cleared after a while.
+ * opts.byVehicle (2026-12-01): run over — the body flies first (./impact.js), so the blood pool
+ * waits until it lands, and it fades out after people.vehicleDeadSeconds.
+ */
+function kill(ped, by = null, dirX = 0, dirZ = 0, opts = {}) {
   if (ped.state === 'dead') return;
   ped.life = 0;
   ped.target.dead = true;
   ped.animator.play('down');
   ped.speed = 0;
   ped.state = 'dead';
-  ped.timer = combat.deadSeconds;
+  ped.timer = opts.byVehicle ? combat.vehicleDeadSeconds : combat.deadSeconds;
   if (dirX || dirZ) ped.heading = Math.atan2(-dirX, -dirZ); // falls away from the shot
-  fx?.pool(ped.x + dirX * 0.5, ped.z + dirZ * 0.5);
+  ped.hitByCar = !!opts.byVehicle;
+  if (opts.byVehicle) ped.poolPending = true;
+  else fx?.pool(ped.x + dirX * 0.5, ped.z + dirZ * 0.5);
   shout(ped, 'pain');
   game.events.emit('ped:killed', { x: ped.x, z: ped.z, by });
   if (by === 'player') game.events.emit('crime:committed', { type: 'murder', x: ped.x, z: ped.z });
@@ -125,6 +133,7 @@ function spawn(ped, spot, district, archetype = null) {
     state: 'walk', timer: 0, crossing: false, speed: 0, stuck: 0, markX: spot.x, markZ: spot.z,
     walkSpeed: rng.range(arch.speed[0], arch.speed[1]),
     fighter: rng.chance(arch.brave), fleeFrom: null, hitIn: -1,
+    fly: null, airborne: false, getUpAfter: false, hitByCar: false, poolPending: false, // car hits (./impact.js)
   });
   ped.hp = ped.fighter ? cfg.behaviour.fighterHealth : cfg.behaviour.health;
   ped.life = combat.life;
@@ -297,6 +306,7 @@ export default {
       hitPlayer: (ped) => g.events.emit('player:hit', { x: ped.x, z: ped.z, power: cfg.behaviour.punchPower }),
     });
     roadSense = new RoadSense({ game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, brain, rng, shout, killSpeed: combat.runOverKillSpeed, kill });
+    impact = { game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, fx, combat };
     const most = Math.max(...Object.values(g.config.get('quality').levels).map((q) => q.pedestrians || 0));
     peds = Array.from({ length: most }, makePed);
     active = 0;
@@ -322,17 +332,18 @@ export default {
       const dist = Math.hypot(ped.x - p.x, ped.z - p.z);
       if (dist > s.despawnDistance || (ped.state === 'dead' && ped.timer <= 0)) { despawn(ped); continue; }
       const near = dist < s.collideDistance;
-      if (traffic && near && ped.state !== 'down' && ped.state !== 'dive' && ped.state !== 'dead') roadSense.check(ped);
+      if (traffic && near && ped.state !== 'down' && ped.state !== 'dive' && ped.state !== 'dead' && ped.state !== 'getup') roadSense.check(ped);
+      const flying = updateImpact(impact, ped, dt); // thrown by a car: arc / ragdoll / fade (./impact.js)
       brain.update(ped, dt, near);
       const ground = game.world.heightAt(ped.x, ped.z);
-      ped.y += (ground - ped.y) * Math.min(1, 14 * dt);
+      if (!flying) ped.y += (ground - ped.y) * Math.min(1, 14 * dt);
       ped.circle.x = ped.x;
       ped.circle.z = ped.z;
       ped.circle.r = ped.state === 'down' || ped.state === 'dead' ? 0 : s.radius;
       ped.target.x = ped.x; ped.target.y = ped.y; ped.target.z = ped.z;
       ped.animator.update(dt, { speed: ped.speed, panic: ped.state === 'flee' });
       const person = ped.person;
-      person.x = ped.x; person.y = ped.y; person.z = ped.z;
+      person.x = ped.x; person.y = ped.y - (person.sink || 0); person.z = ped.z;
       person.heading = ped.heading;
       person.groundY = ground;
       person.far = dist > lod;

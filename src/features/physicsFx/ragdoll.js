@@ -27,7 +27,8 @@ export class Ragdoll {
    * @param {object} ctx   { world (JoltWorld), cfg (physics.json), rng }
    * @param {object} slot  realPeople slot ({ root, body })
    * @param {object} p     the crowd person
-   * @param {{x:number, z:number, k:number}} blast  where the blast was; k = 0..1 (1 = in the middle)
+   * @param {{x:number, z:number, k:number, hit?:object}} blast  where the blast was; k = 0..1 (1 = in the
+   *   middle). Hit by a vehicle instead (2026-12-01): { hit: { vx, vz, speed, side } } — see pushByVehicle().
    */
   constructor(ctx, slot, p, blast) {
     this.ctx = ctx;
@@ -89,18 +90,50 @@ export class Ragdoll {
         relChild: c.start.clone().sub(c.centre0).applyQuaternion(c.qInv0),
       });
     }
-    // Thrown away from the blast (every piece the same push + a little spin on the hips).
     const pel = this.byId.get('pelvis');
-    const dx = p.x - blast.x, dz = p.z - blast.z, d = Math.hypot(dx, dz) || 1;
-    const out = rng.range(R.out[0], R.out[1]) * (0.5 + blast.k), up = rng.range(R.up[0], R.up[1]) * (0.5 + blast.k);
-    const spin = { x: rng.range(-R.spin, R.spin), y: rng.range(-R.spin, R.spin) * 0.5, z: rng.range(-R.spin, R.spin) };
-    for (const part of this.parts) {
-      world.setVelocity(part.id, { x: (dx / d) * out + rng.range(-0.5, 0.5), y: up + rng.range(-0.5, 0.5), z: (dz / d) * out + rng.range(-0.5, 0.5) }, part === pel ? spin : null);
+    if (blast.hit) this.pushByVehicle(blast.hit);
+    else {
+      // Thrown away from the blast (every piece the same push + a little spin on the hips).
+      const dx = p.x - blast.x, dz = p.z - blast.z, d = Math.hypot(dx, dz) || 1;
+      const out = rng.range(R.out[0], R.out[1]) * (0.5 + blast.k), up = rng.range(R.up[0], R.up[1]) * (0.5 + blast.k);
+      const spin = { x: rng.range(-R.spin, R.spin), y: rng.range(-R.spin, R.spin) * 0.5, z: rng.range(-R.spin, R.spin) };
+      for (const part of this.parts) {
+        world.setVelocity(part.id, { x: (dx / d) * out + rng.range(-0.5, 0.5), y: up + rng.range(-0.5, 0.5), z: (dz / d) * out + rng.range(-0.5, 0.5) }, part === pel ? spin : null);
+      }
     }
     this.moving = true;
     this.t = 0;
     this.anchor = { x: p.x, y: p.groundY ?? p.y, z: p.z }; // where the body lies (root + shadow)
     this.maxGap = 0;
+  }
+
+  /**
+   * Hit by a vehicle (2026-12-01). The car sweeps the legs: low pieces get more of its speed than the
+   * head, and at speed the legs are also scooped up and the hips spun round the person's sideways
+   * axis — so a slow car shoves him over and a fast one throws him up and over the bonnet. A hit
+   * off-centre (side = -1 / 1) adds a sideways push. Numbers: data/physics.json → ragdoll.vehicleHit.
+   * @param {{vx:number, vz:number, speed:number, side:number}} hit  the vehicle's velocity at impact
+   */
+  pushByVehicle(hit) {
+    const V = this.ctx.cfg.ragdoll.vehicleHit, world = this.ctx.world, rng = this.ctx.rng;
+    const sp = Math.max(0.1, hit.speed);
+    const dx = hit.vx / sp, dz = hit.vz / sp;                   // the car's direction
+    const k = Math.max(0, Math.min(1, (sp - V.minSpeed) / (V.fullSpeed - V.minSpeed)));
+    const lerp = (r) => r[0] + (r[1] - r[0]) * k;
+    const up = lerp(V.up), side = lerp(V.side) * (hit.side || 0);
+    const sx = dz, sz = -dx;                                    // sideways (right of the car)
+    const spin = V.spin * k;
+    for (const part of this.parts) {
+      const kind = part.def.id.replace(/[LR]$/, '');
+      const bias = V.bias[kind] ?? 0;                          // legs > hips > chest > head
+      const share = V.share + bias * k;
+      const lift = up * (V.liftBias[kind] ?? 1) + rng.range(-0.3, 0.3);
+      world.setVelocity(part.id, {
+        x: dx * sp * share + sx * side + rng.range(-0.3, 0.3),
+        y: lift,
+        z: dz * sp * share + sz * side + rng.range(-0.3, 0.3),
+      }, part.def.id === 'pelvis' ? { x: -dz * spin, y: rng.range(-1, 1) * k, z: dx * spin } : null); // ω = dir × up: the legs swing forward
+    }
   }
 
   /** Read the capsules (while moving). Returns true while any piece still moves. */

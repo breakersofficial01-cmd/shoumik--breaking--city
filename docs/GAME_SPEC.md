@@ -722,12 +722,39 @@ and every explosion (grenades, the grenade launcher, cars blowing up, tank shell
   vanish after ~8 s (12 per blast on Medium, 22 on High);
 - sends the exploding vehicle flying and tumbling; it lies where it lands (on its roof or side,
   too) until something pushes it;
-- people the blast knocks down or kills near the camera become **real ragdolls** (up to 2 flying
-  at once on Medium, 4 on High): the body flies, arms and legs flop, knees and elbows only bend the
-  natural way, and it lands sprawled on the ground. A survivor gets up later; others just fall over
-  with the normal animation.
+- people the blast knocks down or kills near the camera become **real ragdolls** (at most 3 flying
+  at once): the body flies, arms and legs flop, knees and elbows only bend the
+  natural way, and it lands sprawled on the ground. A survivor gets up later (where the body lies);
+  others just fall over with the normal animation.
 On Low (and if Jolt cannot load) explosions look exactly as before. Driving, walking and
 collisions do not use Jolt. Numbers: `data/physics.json`.
+
+## 10l. Hit by a car (2026-12-01)
+- **Medium / High, near the camera**: the person becomes a real ragdoll (Jolt) thrown by the car —
+  the car sweeps the legs, so a slow car (below ~25 km/h) shoves him over and a fast one throws him
+  up and over (or sideways when hit off-centre); limbs flop and settle on the ground. At most 3
+  ragdolls move at once; a new hit freezes the oldest one in its pose.
+- **Everyone else (Low, far away, before Jolt has loaded)**: a fall picked by the car's speed —
+  stumble (slow), knocked back, flip over (fast) — while the body flies a physics arc, bounces and
+  slides to a stop (walls stop it too).
+- Survivors stay down a few seconds and **get up** (get-up animation; 3D people blend from the
+  ragdoll pose into it) where the body came to rest, then run. People hit at 50 km/h or more die;
+  the body lies for ~9 s, then fades out (3D) or sinks into the road (code-built). The blood pool
+  appears where the body stops.
+- A heavier thump sound (louder the faster the car) and, when it is Shoumik's car, a camera shake
+  that grows with the speed.
+- Numbers: `data/pedestrians.json → behaviour.vehicles.impact`, `data/physics.json →
+  ragdoll.vehicleHit / max`, `data/combat.json → people.vehicleDeadSeconds / fadeSeconds`,
+  `data/camera.json → shake`, `data/audio.json → sounds.carHit`.
+
+## 10m. Camera near fade (2026-12-01)
+Tree crowns, lamp posts, poles, lamp heads, benches and other street props are not drawn closer
+than 0.8 m to the camera and fade in (dithered) up to 1.5 m. Before, a car driving along the kerb
+dragged the chase camera straight through them, and for one frame a tree crown or pole cut by the
+camera filled the view with a dark block (the "black flicker"). Buildings still push the camera in
+as before. Bloom also ignores broken (NaN / too bright) pixels so one cannot become a black block.
+`data/graphics.json → nearFade`; test: `tools/camera-check.js`; `?debug=1&camdebug=1` shows the
+closest mesh in front of the camera every frame (`?camprops=0` turns the fade off to compare).
 
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,

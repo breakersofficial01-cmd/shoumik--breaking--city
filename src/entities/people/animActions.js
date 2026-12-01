@@ -141,8 +141,8 @@ function dance(o, u, t, ctx) {
   DANCES[((v % 3) + 3) % 3](o, b);
 }
 
-function down(o, u, t, ctx) {
-  const w = seg(u, 0, 1);
+/** The lying pose every fall ends in (on the back, limbs loose). w = 0 standing .. 1 lying. */
+function lying(o, w, ctx) {
   o.fill(0);
   o[P.RX] = -1.5 * w;
   o[P.Y] = -((ctx.hipY || 0.92) - 0.15) * w;
@@ -152,6 +152,74 @@ function down(o, u, t, ctx) {
   arm(o, -1, -0.15 * w, 0, 0.9 * w, 0.35);
   leg(o, 1, -0.1 * w, 0.2 * w, 0.2 * w);
   leg(o, -1, 0.05 * w, 0.14 * w, 0.05);
+}
+
+// Knocked down. ctx.variant picks how (2026-12-01, hit by a vehicle — the pedestrians feature
+// picks it from the impact speed; the flight itself is a physics arc on the person's position):
+//   0 / none  simple fall onto the back (punches, blasts — as before)
+//   1 stumble   shoved by a slow car: staggers back with flailing arms, then sits down hard and rolls back
+//   2 knockBack thrown back: jack-knifed in the air (arms and legs forward), lands on the back
+//   3 flip      thrown up and over: a full somersault with tucked limbs, lands sprawled
+// All of them end in the same lying pose, so getUp (below) works after any of them.
+function down(o, u, t, ctx) {
+  const v = ctx.variant || 0;
+  if (v === 1) return stumble(o, u, ctx);
+  if (v === 2) return knockBack(o, u, ctx);
+  if (v === 3) return flip(o, u, ctx);
+  lying(o, seg(u, 0, 1), ctx);
+}
+
+function stumble(o, u, ctx) {
+  const st = seg(u, 0, 0.55), fallW = seg(u, 0.5, 1);
+  const wob = sin(u * 26) * (1 - fallW);
+  lying(o, fallW, ctx);
+  // Staggering back: leaning back, stepping, arms windmilling (fades out as he goes down).
+  const k = 1 - fallW;
+  o[P.RX] += -0.32 * st * k + wob * 0.06;
+  o[P.RZ] += wob * 0.1;
+  o[P.SX] += 0.25 * st * k;
+  o[P.Y] += -0.08 * st * k;
+  o[P.ARX] += (-1.6 + sin(u * 20) * 0.9) * k; o[P.ARY] += 0.7 * k;
+  o[P.ALX] += (-1.4 - sin(u * 20 + 1.5) * 0.9) * k; o[P.ALY] += -0.7 * k;
+  o[P.LRX] += sin(u * 18) * 0.5 * k; o[P.KR] += abs(sin(u * 18)) * 0.6 * k;
+  o[P.LLX] += -sin(u * 18) * 0.5 * k; o[P.KL] += abs(cos(u * 18)) * 0.6 * k;
+}
+
+function knockBack(o, u, ctx) {
+  const air = seg(u, 0, 0.25) * (1 - seg(u, 0.6, 0.9));     // jack-knife while flying
+  lying(o, seg(u, 0.05, 0.75), ctx);
+  o[P.SX] += 0.6 * air; o[P.HX] += 0.4 * air;
+  o[P.ARX] += -1.3 * air; o[P.ARY] += 0.4 * air; o[P.ER] += 0.4 * air;
+  o[P.ALX] += -1.2 * air; o[P.ALY] += -0.4 * air; o[P.EL] += 0.5 * air;
+  o[P.LRX] += -1.0 * air; o[P.LLX] += -0.8 * air;
+  o[P.KR] += 0.5 * air; o[P.KL] += 0.7 * air;
+}
+
+function flip(o, u, ctx) {
+  const tuck = seg(u, 0.05, 0.3) * (1 - seg(u, 0.65, 0.9));
+  const spin = seg(u, 0, 0.8);
+  lying(o, seg(u, 0.55, 0.9), ctx);
+  if (spin < 1) o[P.RX] += -2 * PI * spin;                    // a full turn head-over-heels, then lying
+  o[P.Y] += 0.25 * tuck;
+  o[P.SX] += 0.5 * tuck; o[P.HX] += 0.3 * tuck;
+  leg(o, 1, -1.5 * tuck + o[P.LRX] * (1 - tuck), o[P.LRZ], 2.0 * tuck + o[P.KR] * (1 - tuck));
+  leg(o, -1, -1.4 * tuck + o[P.LLX] * (1 - tuck), o[P.LLZ], 1.9 * tuck + o[P.KL] * (1 - tuck));
+  o[P.ARX] += -1.0 * tuck; o[P.ALX] += -1.0 * tuck; o[P.ER] += 1.2 * tuck; o[P.EL] += 1.2 * tuck;
+}
+
+/** Getting up from the lying pose: sit up with hands on the ground, then stand. */
+function getUp(o, u, ctx) {
+  const sitUp = seg(u, 0, 0.45), stand = seg(u, 0.45, 1);
+  lying(o, 1 - sitUp, ctx);
+  const hipY = ctx.hipY || 0.92;
+  const crouch = sitUp * (1 - stand);
+  o[P.RX] += 0.25 * crouch;
+  o[P.Y] = lerp(o[P.Y], -(hipY - 0.45), crouch);
+  o[P.SX] += 0.45 * crouch;
+  o[P.LRX] += -1.3 * crouch; o[P.KR] += 1.9 * crouch;
+  o[P.LLX] += -1.1 * crouch; o[P.KL] += 1.7 * crouch;
+  o[P.ARX] += 0.3 * crouch; o[P.ARY] += 0.35 * crouch;
+  o[P.ALX] += 0.3 * crouch; o[P.ALY] += -0.35 * crouch;
 }
 
 function cower(o, u, t) {
@@ -202,6 +270,7 @@ export const ACTIONS = {
   sit:          { fn: sit, duration: null, mask: 'full', fadeIn: 0.15, fadeOut: 0.2 },
   dance:        { fn: dance, duration: null, mask: 'full', fadeIn: 0.25, fadeOut: 0.25 },
   down:         { fn: down, duration: 0.45, mask: 'full', fadeIn: 0.05, fadeOut: 0.7, hold: true },
+  getUp:        { fn: getUp, duration: 1.1, mask: 'full', fadeIn: 0.02, fadeOut: 0.25 },
   cower:        { fn: cower, duration: null, mask: 'full', fadeIn: 0.25, fadeOut: 0.35 },
   shout:        { fn: shout, duration: 1.4, mask: 'upper', fadeIn: 0.15, fadeOut: 0.3 },
   hit:          { fn: hit, duration: 0.4, mask: 'full', fadeIn: 0.04, fadeOut: 0.15 },

@@ -26,6 +26,13 @@
     "positionSmooth": 10,
     "wallPadding": 0.4
   },
+  "shake": {
+    "_comment": "Camera shake (2026-12-01, e.g. when Shoumik's car hits someone): offset = metres, roll = radians at full shake; decay = how fast it dies away per second; frequency = how fast it wobbles. Strength comes from the caller (0..1).",
+    "offset": 0.22,
+    "roll": 0.035,
+    "decay": 1.8,
+    "frequency": 28
+  },
   "aim": {
     "_comment": "While aiming a gun (desktop: hold the right mouse button): zoom = share of the normal distance, shoulder = metres the view moves to the right.",
     "zoom": 0.6,
