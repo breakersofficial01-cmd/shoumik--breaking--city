@@ -42,7 +42,12 @@ export class ChunkManager {
       }
     }
     this.queue = [];
-    this.stats = { built: 0, visible: 0 };
+    this.stats = { built: 0, visible: 0, simple: 0 };
+    // Roadmap 2 S9: while flying the view grows (world.setViewBoost). Chunks beyond the normal
+    // view distance are then built SIMPLE (ground + walls only: no props, signs, wires, street
+    // furniture, balconies) and rebuilt in full detail when Shoumik comes near again.
+    this.boost = 1;
+    this.simpleFar = true;
   }
 
   setQuality(quality) {
@@ -61,11 +66,14 @@ export class ChunkManager {
   }
 
   buildChunk(chunk) {
-    const { layout, world, shared, quality } = this;
+    const { layout, world, shared } = this;
+    const simple = this.boost > 1 && this.simpleFar && chunk.dist > this.quality.viewDistance;
+    const quality = simple ? { ...this.quality, balconies: false } : this.quality;
+    if (chunk.node) this.disposeChunk(chunk); // a simple chunk being rebuilt in full detail
     const facades = new GeoBuilder();
     const ground = new GeoBuilder();
     const signGb = new GeoBuilder();
-    const signs = shared.signAtlas ? { gb: signGb, atlas: shared.signAtlas } : null;
+    const signs = shared.signAtlas && !simple ? { gb: signGb, atlas: shared.signAtlas } : null;
     const lists = { poles: [], tanks: [], trees: [] };
     const wires = [];
     const pieces = [];
@@ -76,6 +84,10 @@ export class ChunkManager {
         meshGroundPiece(ground, layout, p);
         const c = p.content;
         if (!c) continue;
+        if (simple) {
+          for (const b of c.buildings) meshBuilding(facades, b, world.buildings, layout.districts[p.district].palette, p.y, quality, null);
+          continue;
+        }
         const palette = layout.districts[p.district].palette;
         for (const b of c.buildings) meshBuilding(facades, b, world.buildings, palette, p.y, quality, signs);
         for (const x of c.poles) lists.poles.push(x);
@@ -89,6 +101,15 @@ export class ChunkManager {
     if (!ground.isEmpty) node.add(new THREE.Mesh(ground.build(), shared.groundMaterial));
     if (!facades.isEmpty) node.add(new THREE.Mesh(facades.build(), shared.facadeMaterial));
     if (!signGb.isEmpty) node.add(new THREE.Mesh(signGb.build(), shared.signAtlas.material)); // Bangla shop signs
+    node.userData.simple = simple;
+    if (simple) {
+      this.stats.simple++;
+      node.traverse((o) => { o.matrixAutoUpdate = false; });
+      chunk.node = node;
+      this.group.add(node);
+      this.stats.built++;
+      return;
+    }
     const districtOf = (x, z) => layout.districtAt(x, z)?.id || null;
     for (const mesh of buildProps(lists, world, shared, quality, layout.kerb, districtOf)) node.add(mesh);
     // Roadmap 2 S1: lamps, benches, bins, transformers, scaffolding... (src/world/street/).
@@ -104,6 +125,7 @@ export class ChunkManager {
   disposeChunk(chunk) {
     if (!chunk.node) return;
     this.group.remove(chunk.node);
+    if (chunk.node.userData.simple) this.stats.simple--;
     chunk.node.traverse((o) => {
       // Shared prop geometries and all materials are reused, so only free per-chunk geometry.
       if (o.isInstancedMesh) o.dispose();
@@ -129,15 +151,19 @@ export class ChunkManager {
 
   /** Decide which chunks are needed around (x, z); show/hide/queue/unload. */
   refresh(x, z) {
-    const view = this.quality.viewDistance;
+    const detail = this.quality.viewDistance;
+    const view = detail * this.boost;
     const unload = view + this.world.chunk.unloadMargin;
     this.queue.length = 0;
     let visible = 0;
     for (const c of this.chunks) {
       c.dist = this.distanceTo(c, x, z);
       if (c.dist <= view) {
-        if (c.node) { c.node.visible = true; visible++; this.treeDetail(c); }
-        else this.queue.push(c);
+        if (c.node) {
+          c.node.visible = true; visible++;
+          if (c.node.userData.simple) { if (c.dist <= detail) this.queue.push(c); } // near again: full detail
+          else this.treeDetail(c);
+        } else this.queue.push(c);
       } else if (c.node) {
         c.node.visible = false;
         if (c.dist > unload) this.disposeChunk(c);

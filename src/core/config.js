@@ -19,6 +19,7 @@ const FILES = [
   'people', 'animals',
   'transit', 'boats',
   'army', 'physics',
+  'helicopters',
   'testing',
 ];
 

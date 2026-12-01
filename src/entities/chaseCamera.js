@@ -30,6 +30,8 @@ export class ChaseCamera {
     this.zoom = 1;      // < 1 pulls the camera closer (aiming: data/camera.json → aim)
     this.shoulder = 0;  // metres the view shifts to the right (over-the-shoulder aiming)
     this.zoomTarget = 1;
+    // Roadmap 2 S9: extra pull-back while flying high (the helicopters feature sets it, 1 = none).
+    this.pull = 1;
     this.shoulderTarget = 0;
     // Roadmap 2 S6: inside view while riding a bus / train. { x, y, z, heading } kept up to date
     // by the ride (src/entities/transit/rider.js); dragging turns the head (insideYaw/Pitch).
@@ -127,12 +129,15 @@ export class ChaseCamera {
     this.shoulder += (this.shoulderTarget - this.shoulder) * Math.min(1, 8 * dt);
     // Right of the view is (-fz, fx) rotated: right() = (-cos yaw, sin yaw).
     const tx = t.position.x - Math.cos(this.yaw) * this.shoulder, tz = t.position.z + Math.sin(this.yaw) * this.shoulder;
-    const full = m.distance * this.scale * this.zoom;
+    const full = m.distance * this.scale * this.zoom * this.pull;
     const ty = this.focusY + m.targetHeight * this.scale;
 
     // Pull the camera in if a building is between it and the target.
     const flat = Math.cos(this.pitch) * full;
-    const free = this.world.collision.raycast(tx, tz, -fx, -fz, flat + m.wallPadding, COLLIDE.CAMERA) - m.wallPadding;
+    // Roadmap 2 S9: the walls are 2D (no height), so high up (a helicopter, a helipad roof) they are
+    // ignored — otherwise the tower under him would pull the camera onto his back.
+    const high = t.position.y - this.world.heightAt(t.position.x, t.position.z) > (this.cfg.wallsBelow ?? 6);
+    const free = high ? flat + m.wallPadding : this.world.collision.raycast(tx, tz, -fx, -fz, flat + m.wallPadding, COLLIDE.CAMERA) - m.wallPadding;
     const wanted = Math.max(m.minDistance, Math.min(full, (free / Math.max(0.001, flat)) * full));
     if (wanted < this.distance) this.distance = wanted;                          // in: at once
     else this.distance += (wanted - this.distance) * Math.min(1, 4 * dt);        // out: gently

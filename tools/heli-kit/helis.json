@@ -1,0 +1,40 @@
+{
+  "_comment": "Recipes for tools/heli-kit/pack-heli.mjs (Roadmap 2 S9: the owner's helicopter models from CGTrader, Royalty Free License (no AI) — the owner's temporary exception to the CC0 rule, see assets/CREDITS.md). Each output = one GLB with three nodes: body, rotor (spins round its own y axis), tail (tail rotor, spins round its own x axis). Materials are ROLES the game repaints per helicopter type (data/helicopters.json → types.<id>.colors): Paint, Glass, Dark, Metal, Interior, Red. No textures (the original textures carry real military markings). files = OBJ file → node ('split' = one-mesh model sorted by the split boxes); roles = OBJ material → role (others use 'default'); drop = OBJ materials left out (weapons, emblems, seats). split boxes are in OBJ units [x0, y0, z0, x1, y1, z1]; a connected piece goes to the FIRST rule (drop, tail, rotor) whose box holds its whole bounding box, else the body; rotorNear = a rotor piece must also be a long blade (span > minSpan) or sit on the axis (centre within hubRadius). After packing, simplify = share of triangles to keep (gltf-transform simplify --ratio, see the header of pack-heli.mjs), then compress. Output is in metres (scale × OBJ units), the rotor axis at x = z = 0, the lowest point at y = 0, the nose towards +z.",
+  "utility": {
+    "out": "assets/helicopters/utility.glb",
+    "scale": 0.0000752,
+    "files": {
+      "main.obj": "body", "pilot_door.obj": "body", "co_pilot_door.obj": "body",
+      "cargo_door_l.obj": "body", "cargo_door_r.obj": "body", "grass.obj": "body", "main_prop.obj": "body",
+      "prop_ground.obj": "rotor", "sub_prop.obj": "tail"
+    },
+    "default": "Metal",
+    "roles": {
+      "navy": "Paint", "navy_dk": "Paint", "side_l": "Paint", "side_r": "Paint",
+      "clear": "Glass", "lenz": "Glass",
+      "bl": "Dark", "steel_bl": "Dark", "steel_bl1": "Dark", "dk_steel": "Dark", "gum": "Dark", "mat_bl": "Dark", "blade": "Dark", "SN0001": "Dark",
+      "inside": "Interior", "floar": "Interior", "pit": "Interior", "mat3": "Interior", "mat6": "Interior", "olive": "Interior",
+      "red_grow": "Red"
+    },
+    "drop": ["minigun", "chaf", "seat", "mat1", "mat2", "green_grass"],
+    "rotorAxis": [0, 0],
+    "tailAxis": [-3848, 42996, -105882],
+    "simplify": 0.35
+  },
+  "police": {
+    "out": "assets/helicopters/police.glb",
+    "scale": 1.2,
+    "files": { "apache ah-64.obj": "split" },
+    "default": "Paint",
+    "split": {
+      "drop": [[0, -1, -9, 7.6, 1.6, 5], [10.5, -1, -9, 20, 1.6, 5]],
+      "tail": [[9.38, 1.9, -8.2, 9.6, 3.7, -6.3]],
+      "rotor": [[0, 2.7, -9, 20, 2.9, 5]],
+      "rotorNear": { "minSpan": 1.5, "hubRadius": 0.45 }
+    },
+    "smallDark": 30,
+    "rotorAxis": [9.07, -0.45],
+    "tailAxis": [9.5, 2.8, -7.1],
+    "simplify": 0.7
+  }
+}

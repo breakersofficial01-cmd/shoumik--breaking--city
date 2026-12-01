@@ -35,6 +35,7 @@ import { curzonHall, dhakaUniversity, tsc, dhakaMedical, buet, notreDame, ssmc }
 import { ahsanManzil, lalbaghFort, sadarghat, nilkhet } from './oldDhaka.js';
 import { breakingCampus, gulshanTowers, karwanBazar, lakeDecor } from './modern.js';
 import { hotel } from './hotels.js';
+import { heliTower } from './heliTower.js';
 
 export const BUILDERS = {
   sangsad, shaheedMinar, shaplaChattar, curzonHall, dhakaUniversity, tsc, dhakaMedical, buet,
@@ -42,6 +43,8 @@ export const BUILDERS = {
   breakingSchool: breakingCampus, breakingBiology: breakingCampus, // same building, own colours and name
   // Roadmap 2 S4: the three hotels (one builder, three styles; the inside: src/features/hotels/).
   breakingHotel: hotel, shoumikCulinary: hotel, bengaliHeritage: hotel,
+  // Roadmap 2 S9: glass towers with two helipads on the roof (the flying: src/features/helicopters/).
+  heliTower,
 };
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };

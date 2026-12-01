@@ -11,7 +11,10 @@
 
 import { events } from './events.js';
 
-const ACTIONS = ['sprint', 'jump', 'action', 'attack', 'weapon', 'horn', 'open', 'aim', 'radio', 'photo', 'map']; // map: Session 9 (M)
+// up / down: Roadmap 2 S9 (helicopter climb / descend; the touch buttons only show while flying).
+const ACTIONS = ['sprint', 'jump', 'action', 'attack', 'weapon', 'horn', 'open', 'aim', 'radio', 'photo', 'map', 'up', 'down']; // map: Session 9 (M)
+// Keys that are themselves modifiers (Ctrl = descend in a helicopter) are not filtered out.
+const MODIFIER_KEYS = new Set(['ControlLeft', 'ControlRight']);
 
 export class Input {
   constructor(controlsCfg, canvas) {
@@ -39,7 +42,7 @@ export class Input {
   bind() {
     const onKey = (down) => (e) => {
       const action = this.keyMap.get(e.code);
-      if (!action || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!action || e.metaKey || e.altKey || (e.ctrlKey && !MODIFIER_KEYS.has(e.code))) return;
       if (e.target?.closest?.('input, textarea, select')) return;
       e.preventDefault();
       if (down && e.repeat) return;
@@ -90,7 +93,7 @@ export class Input {
   }
 
   anyKeyDown(action) {
-    return this.cfg.keyboard[action].some((code) => this.keys.has(code));
+    return (this.cfg.keyboard[action] || []).some((code) => this.keys.has(code));
   }
 
   /** Touch joystick writes here. */

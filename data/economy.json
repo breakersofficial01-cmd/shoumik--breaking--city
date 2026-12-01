@@ -33,7 +33,8 @@
       "luxury": 120000,
       "truck": 80000
     },
-    "boats": {"speedboat": 60000, "speedboatGreen": 75000, "yacht": 250000}, "homes": {
+    "boats": {"speedboat": 60000, "speedboatGreen": 75000, "yacht": 250000},
+    "helicopters": {"skybird": 300000, "rescue": 420000, "executive": 700000}, "homes": {
       "old-dhaka-mess": 12000,
       "dhanmondi-flat": 60000,
       "gulshan-house": 200000
@@ -153,7 +154,7 @@
     }
   },
   "wanted": {
-    "_comment": "Wanted stars. Every crime adds heat points; the number of stars = how many starAt values the heat has passed. When no police officer, car or helicopter has seen Shoumik for fadeSeconds, one star fades (heat drops to the level of one star less). witnessRange = police inside this distance count as seeing him even behind a wall. Crime ids are sent by the game as crime:committed { type }. Roadmap 2 S8: trespassArmy (entering the cantonment without a pass) = 1 star, attackArmy (hurting a soldier or an army vehicle) = straight to 5 stars.",
+    "_comment": "Wanted stars. Every crime adds heat points; the number of stars = how many starAt values the heat has passed. When no police officer, car or helicopter has seen Shoumik for fadeSeconds, one star fades (heat drops to the level of one star less). witnessRange = police inside this distance count as seeing him even behind a wall. Crime ids are sent by the game as crime:committed { type }. Roadmap 2 S8: trespassArmy (entering the cantonment without a pass) = 1 star, attackArmy (hurting a soldier or an army vehicle) = straight to 5 stars. Roadmap 2 S9: stealHelicopter (taking a resident's helicopter from a helipad) = 2 stars.",
     "starAt": [
       30,
       120,
@@ -177,6 +178,7 @@
       "killPolice": 150,
       "destroyPolice": 150,
       "stealPolice": 90,
+      "stealHelicopter": 120,
       "trespassArmy": 30,
       "attackArmy": 1000
     }

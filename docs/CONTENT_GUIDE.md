@@ -11,7 +11,8 @@ Everything below can now be edited in the shared sheet **Breaking City — Game 
 is connected (`tools/sheets/README.md`, 5 minutes, once).
 - **Products**: `product_id | kind | name_en | name_bn | price | image_url | model_url | description | active | notes | heal`.
   Roadmap 2 S4: kind `drink` and the `heal` column (food / drink only) are for the hotel menu.
-  kind = vehicles, weapons, outfits, food, homes, health. Only ids the game knows work (the rows
+  kind = vehicles, weapons, outfits, food, homes, health (Roadmap 2: also fare, boats and — S9 —
+  helicopters: ids skybird, rescue, executive; rows in `tools/sheets/products-roadmap2-s9.csv`). Only ids the game knows work (the rows
   already there). `model_url` is noted for Claude (3D models need a code step).
 - **Classes**: `class_id | institute | subject | chapter | title | youtube_link | thumbnail_url | description | reward_per_correct | language | active | notes`.
   institute = `breaking-school` or `breaking-biology`. One row = one class on the landing page.
@@ -154,7 +155,7 @@ Change colours freely (hex codes). `style` must be one of `tee`, `polo`, `panjab
 `data/economy.json → prices.outfits` and add its id to the clothes shop's `stock` in `data/shops.json`.
 
 ## Shops, prices and homes — `data/shops.json` + `data/economy.json → prices`
-- A shop = `id`, `kind` (`vehicles`, `homes`, `weapons`, `outfits`, `food`), `name` (en + bn), the
+- A shop = `id`, `kind` (`vehicles`, `homes`, `weapons`, `outfits`, `food`, Roadmap 2: `boats`, `helicopters`), `name` (en + bn), the
   road junction `col`/`row` and the `corner` it stands on (NE/NW/SE/SW), and `stock` (ids).
 - Prices live in `data/economy.json → prices.<kind>.<id>`; an item without a price is not sold.
 - Food: name and `heal` in `data/shops.json → food`. Homes: name, ring position and `garage`
@@ -194,6 +195,8 @@ A place whose junction is inside a lake or park is ignored. Bad rows are skipped
 - `block` = the city BLOCK it stands on (block col,row is south-east of junction col,row), or
   `area` = a plaza from `data/districts.json` (Sangsad uses `sangsad-grounds`).
 - `facing` = which way the front looks: `N`, `S`, `E`, `W`. One landmark per block.
+- Roadmap 2 S9: a new helipad tower = one more place with `"landmark": { "type": "heliTower", "block": [col, row], "facing": "N" }`
+  on a free city block (it gets pads, a waiting helicopter, the lift and a map pin by itself).
 - Moving a landmark = changing `block`. A brand-new kind of building needs code (ask Claude).
 
 ## Vehicles, traffic and fares

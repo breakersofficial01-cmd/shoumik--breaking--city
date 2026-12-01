@@ -1,5 +1,5 @@
 {
-  "_comment": "Shops and homes (Session 5). Every shop is a glowing ring on a sidewalk corner of a road junction: col/row = the junction (see the map in docs/GAME_SPEC.md), corner = preferred corner (NE, NW, SE, SW; if it is blocked another corner is used). kind = what the shop sells: vehicles | homes | weapons | outfits | food. stock = item ids (prices are in data/economy.json → prices; food heal amounts below). Homes: owned homes get their own ring (sleep = full health + save + spawn point) and their garage is where owned vehicles park. Session 9: a shop can have its own 'icon' (shown on its sign and on the map). kind 'health' = clinics/hospitals (stock ids from 'health' below: share = part of max health healed, 1 = full). Every shop is listed on the full map (tap the minimap). ammoOfferSeconds = after running out of bullets, the 'go to the weapon shop' offer comes back at most this often.",
+  "_comment": "Shops and homes (Session 5). Every shop is a glowing ring on a sidewalk corner of a road junction: col/row = the junction (see the map in docs/GAME_SPEC.md), corner = preferred corner (NE, NW, SE, SW; if it is blocked another corner is used). kind = what the shop sells: vehicles | homes | weapons | outfits | food (Roadmap 2: boats, helicopters — a bought helicopter waits on the 'yours' pad of every helipad tower). stock = item ids (prices are in data/economy.json → prices; food heal amounts below). Homes: owned homes get their own ring (sleep = full health + save + spawn point) and their garage is where owned vehicles park. Session 9: a shop can have its own 'icon' (shown on its sign and on the map). kind 'health' = clinics/hospitals (stock ids from 'health' below: share = part of max health healed, 1 = full). Every shop is listed on the full map (tap the minimap). ammoOfferSeconds = after running out of bullets, the 'go to the weapon shop' offer comes back at most this often.",
   "marker": {
     "radius": 1.25,
     "height": 2.2,
@@ -12,6 +12,7 @@
   },
   "kinds": {
     "boats": {"color": "#36c6ff", "icon": "🚤", "minimap": "#36c6ff"},
+    "helicopters": {"color": "#ffd23a", "icon": "🚁", "minimap": "#ffd23a"},
     "vehicles": {
       "color": "#4be3ff",
       "icon": "🚗",
@@ -52,6 +53,7 @@
     }
   },
   "shops": [
+    {"id": "heli-shop", "kind": "helicopters", "name": {"en": "Banani Sky Helicopters", "bn": "বনানী স্কাই হেলিকপ্টার"}, "col": 9, "row": 2, "corner": "NE", "stock": ["skybird", "rescue", "executive"]},
     {"id": "boat-shop", "kind": "boats", "name": {"en": "Hatirjheel Boat Club", "bn": "হাতিরঝিল বোট ক্লাব"}, "col": 10, "row": 6, "corner": "SE", "stock": ["speedboat", "speedboatGreen", "yacht"]},
     {
       "id": "car-showroom",

@@ -142,6 +142,10 @@
 
 /* ------------------------------------------------------------ touch controls: radio, sizes, left-handed */
 #touch:not(.driving) .driving-only { display: none; }
+/* Roadmap 2 S9: helicopter buttons */
+#touch:not(.flying) .flying-only { display: none; }
+#touch.flying .touch-attack, #touch.flying .touch-sprint, #touch.flying .touch-jump, #touch.flying .touch-weapon { display: none; }
+#touch .touch-up, #touch .touch-down { border-color: #ffd23a; font-size: 20px; }
 #touch:not(.radio) .touch-radio { display: none; } /* only in vehicles with a radio */
 .touch-radio { border-color: var(--pink); font-size: 12px; }
 #touch.size-small .touch-btn { font-size: 12px; }
@@ -150,3 +154,9 @@
 #touch.mirrored .touch-look { right: auto; left: 0; }
 #touch.mirrored .joy-base { left: auto; right: calc(var(--safe-right) + var(--joy-left)); margin: calc(var(--joy-size) / -2) calc(var(--joy-size) / -2) 0 0; }
 #touch.mirrored .joy-base.active { right: auto; margin: calc(var(--joy-size) / -2) 0 0 calc(var(--joy-size) / -2); }
+
+/* Roadmap 2 S9: helicopter HUD (name, speed, height, health bar) — same look as the boat HUD */
+#heli-hud { position: absolute; left: 50%; top: calc(var(--safe-top) + 8px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 4px 14px; border: 2px solid var(--ink); border-radius: 999px; background: rgba(20, 12, 40, 0.72); font-size: 16px; font-weight: 700; color: #fff; z-index: 16; white-space: nowrap; }
+#heli-hud .drive-speed, #heli-hud .heli-alt { color: var(--gold); }
+#heli-hud .heli-hpbar { width: 56px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+#heli-hud .heli-hp { display: block; height: 100%; width: 100%; background: #7dff9b; }

@@ -60,7 +60,9 @@ flat colours, no big textures), add ids to `data/assets.json`.
 - [x] **S8 — Cantonment and army.** (done 2026-11-26, see CHANGELOG; tanks code-built because
   Google Drive blocked the Quaternius Tank Pack) Walled cantonment with gate, barracks, parade ground,
   **tanks** (parked and moving; can chase at 5 stars), army trucks, soldiers.
-- [ ] **S9 — Helicopters you can fly.** **Large buildings with rooftop helipads** where a
+- [x] **S9 — Helicopters you can fly.** (done 2026-12-01, see CHANGELOG; helicopters code-built
+  because no CC0 helicopter could be downloaded — Poly Pizza answered with a Cloudflare check, Kenney
+  and Quaternius have no helicopter pack) **Large buildings with rooftop helipads** where a
   helicopter waits; buy or take one; arcade controls on phone (up/down, turn, forward) and PC;
   far-city view for flying.
 - [ ] **S10 — Airport and planes.** Airport with runway, terminal, hangars (expanded area);

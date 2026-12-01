@@ -19,6 +19,9 @@ const LOADERS = {
   // traffic + vehicles run BEFORE the player: vehicles move first, then Shoumik is drawn on his seat.
   traffic: () => import('./traffic/index.js'),
   vehicles: () => import('./vehicles/index.js'),
+  // Roadmap 2 S9: helipad towers + flyable helicopters (before the player for the same reason:
+  // the helicopter moves first, then Shoumik is drawn in the pilot seat).
+  helicopters: () => import('./helicopters/index.js'),
   player: () => import('./player/index.js'),
   pedestrians: () => import('./pedestrians/index.js'),
   hotspots: () => import('./hotspots/index.js'),

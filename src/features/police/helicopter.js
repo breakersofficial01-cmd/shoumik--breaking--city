@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { markGlow } from '../../world/graphics/glow.js';
+import { loadHeliGlb } from '../../entities/helicopters/glbHeli.js';
 
 const DOWN = new THREE.Vector3(0, -1, 0);
 const _dir = new THREE.Vector3();
@@ -62,6 +63,18 @@ export class Helicopter {
     this.spin = 0;
     this.timer = 0;
     game.scene.add(m.group);
+    // Roadmap 2 S9: the real model (assets/helicopters/police.glb, plain police colours, no markings)
+    // replaces the code-built body and rotors once it has loaded (data/police.json → helicopter.model).
+    if (H.model) {
+      loadHeliGlb(game, H.model, { body: H.bodyColor, dark: '#16181b', glass: '#1d3346', metal: '#5c636b', red: '#ff3040' }, 'police-heli').then((glb) => {
+        if (!glb || this.state === 'gone' || !m.group.parent) return;
+        for (const c of [...m.group.children]) if (c !== m.lamp) c.visible = false;
+        glb.obj.position.y = H.modelOffsetY ?? -1.1;
+        m.group.add(glb.obj);
+        if (glb.rotor) m.rotor = glb.rotor;
+        if (glb.tail) m.tail = glb.tail;
+      });
+    }
     // Spotlight: a soft cone from the helicopter to the ground and a bright circle under it.
     const coneMat = new THREE.MeshBasicMaterial({ color: H.spotlightColor, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     this.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 4, 1, 16, 1, true).translate(0, -0.5, 0), coneMat);
@@ -115,14 +128,18 @@ export class Helicopter {
       this.z += Math.cos(this.heading) * H.speed * dt;
       if (this.timer > 10) this.state = 'gone';
     } else {
-      // Circle around him at orbitRadius, at height above the ground.
+      // Circle around him at orbitRadius, at height above the ground. Roadmap 2 S9: when he flies a
+      // helicopter it stays aboveFlying metres above him and flies faster to keep up.
+      const flying = p.y - game.world.heightAt(p.x, p.z) > 6;
+      const speed = flying ? (H.flyingSpeed ?? H.speed) : H.speed;
       this.angle += dt * (H.speed / Math.max(8, H.orbitRadius)) * 0.35;
       const gx = p.x + Math.sin(this.angle) * H.orbitRadius, gz = p.z + Math.cos(this.angle) * H.orbitRadius;
       const dx = gx - this.x, dz = gz - this.z;
       const d = Math.hypot(dx, dz);
-      const step = Math.min(d, H.speed * dt);
+      const step = Math.min(d, speed * dt);
       if (d > 0.01) { this.x += (dx / d) * step; this.z += (dz / d) * step; }
-      const wantY = Math.max(game.world.heightAt(p.x, p.z), ground) + H.height;
+      let wantY = Math.max(game.world.heightAt(p.x, p.z), ground) + H.height;
+      if (flying) wantY = Math.max(wantY, p.y + (H.aboveFlying ?? 14));
       this.y += (wantY - this.y) * Math.min(1, dt * 0.8);
       this.heading += wrap(Math.atan2(p.x - this.x, p.z - this.z) - this.heading) * Math.min(1, dt * 2);
       this.fireIn -= dt;
