@@ -22,6 +22,7 @@ time. Quick map of this file:
 - **S8 cantonment, soldiers, army trucks, tanks, army wanted rules → §12p**
 - **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
 - **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
+- **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12s**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -92,6 +93,11 @@ time. Quick map of this file:
   chunks + FPS, the 5-star police helicopter above him, crash into a building, land on another
   tower's pad and get out on the roof, land on a road, buying). Run it after touching
   `src/features/helicopters/`, `heliTower.js`, chunks / far view, the chase camera or the player deck.
+- Villa (2026-12-01): `node tools/villa-check.js --three <dir> --out <folder> [--quality medium] [--only outside,enter,rest,tv,sleep]`
+  (photos outside day/night, walk in + stars cleared, sofa heals, TV app over the TV picture, tabs,
+  search, play, cache, pasted link, quota message, full screen, power, bed sleep +8 h / full health /
+  home). All YouTube requests are faked by the tool — it never spends the owner's quota. Run it after
+  touching `src/features/villa/`, `villa.js`, `data/villa.json` or the chase camera's inside view.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
   (bus 2 stops + police stop, MRT with a map-picked station, train, fares, passengers per quality,
   night photos). Run it after touching `src/entities/transit/`, buses, metro, railway, the map or
@@ -1129,6 +1135,25 @@ controls `data/controls.json` (`up` / `down` actions + flyingOnly buttons); poli
   enter(h), exitSpot(), damage(h, hp)); `BC.world.setViewBoost(2)`; debug panel lines `heli`, `chunks
   … simple N view M m`.
 - **Test**: `node tools/heli-check.js --three <dir> --out <folder> [--quality medium] [--only towers,lift,steal,fly,crash,land,ground,buy]`.
+
+## 12s. Shoumik Villa (2026-12-01)
+- Outside = landmark builder `src/world/landmarks/villa.js` (exports `VILLA_SHELL`, `VILLA_YARD`, shared
+  with the feature). Inside = feature `villa` (`src/features/villa/`):
+  `interior.js` (Kit geometry: rooms, furniture, colliders; `INNER`, `PARTITION`), `screens.js` (TV
+  pictures + logo plates as CanvasTextures from `image.brand.*`; `corners(id)` for the DOM overlay),
+  `life.js` (seats, healing, seat bar, sleep), `tvApp.js` (the DOM YouTube app), `youtube.js` (Data API
+  client, localStorage cache + daily search count, `parseVideoId`), `index.js` (inside detection,
+  safe house, door, watch mode).
+- Watch mode: `cameraRig.setInside(eye)` with the eye on the TV axis at the distance where the picture
+  fills `tv.screenFill` of the width; every frame the four picture corners are projected and the app's
+  `.tv-screen` is placed on that rectangle (CSS container units scale the text). While watching, the app
+  root covers the screen so game controls get no touches; `audio.setDuck()` turns game sound down.
+- YouTube: browser key in `data/villa.json → tv.apiKey` (Google Cloud project "breaking city 01",
+  restricted to `https://breakersofficial01-cmd.github.io/*` + YouTube Data API v3 only). Local tests
+  from `localhost` get 403 from the real API (wrong referrer) — use `tools/villa-check.js`, which fakes
+  it. Channel ids: Breaking School `UCILQlqjO8kLwSV-n_QiG-uQ`, Breaking Biology `UCgP3f1m1yArq_47D9tNnOlA`
+  (uploads playlist = UC→UU). Add the owner's playlists as rows `{ type: "playlist", playlistId }`.
+- Sign atlas (`signs.js`) now grows in height (was a fixed square that overflowed with 9 big signs).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

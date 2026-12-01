@@ -36,6 +36,7 @@
     { "id": "banani-sky-tower", "name": { "en": "Banani Sky Tower", "bn": "বনানী স্কাই টাওয়ার" }, "col": 10, "row": 1, "ride": true, "landmark": { "type": "heliTower", "block": [9, 1], "facing": "N" } },
     { "id": "gulshan-heliport", "name": { "en": "Gulshan Heliport Tower", "bn": "গুলশান হেলিপোর্ট টাওয়ার" }, "col": 13, "row": 4, "ride": true, "landmark": { "type": "heliTower", "block": [12, 3], "facing": "S" } },
     { "id": "hatirjheel-sky-tower", "name": { "en": "Hatirjheel Sky Tower", "bn": "হাতিরঝিল স্কাই টাওয়ার" }, "col": 13, "row": 9, "ride": true, "landmark": { "type": "heliTower", "block": [12, 8], "facing": "E" } },
+    { "id": "shoumik-villa", "name": { "en": "Shoumik Villa", "bn": "শৌমিক ভিলা" }, "col": 2, "row": 7, "ride": true, "landmark": { "type": "shoumikVilla", "block": [2, 7], "facing": "N" } },
     { "id": "motijheel-trade-tower", "name": { "en": "Motijheel Trade Tower", "bn": "মতিঝিল ট্রেড টাওয়ার" }, "col": 10, "row": 12, "ride": true, "landmark": { "type": "heliTower", "block": [10, 11], "facing": "W" } }
   ]
 }

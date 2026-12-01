@@ -40,5 +40,6 @@
   "ferry": true,
   "army": true,
   "physicsFx": true,
-  "helicopters": true
+  "helicopters": true,
+  "villa": true
 }

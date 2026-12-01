@@ -24,6 +24,10 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 Money only comes from answering lesson questions. YouTube links open outside the game.
 
 ## 2. What you can do today (after Roadmap 2 · Session 9, 2026-12-01)
+- **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
+  (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
+  saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
+  Breaking Biology videos, trending, categories, search anything, pasted links. Section 10o.
 - **S9 — helicopters:** four glass **sky towers** (24 floors, 84 m) with two glowing **H helipads**
   on the roof — **Banani Sky Tower**, **Gulshan Heliport Tower** (next to Breaking Hotel),
   **Hatirjheel Sky Tower** (next to Shoumik's Culinary) and **Motijheel Trade Tower** (🚁 on the
@@ -810,6 +814,25 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Police**: at 5 stars the police helicopter flies 14 m above him and keeps up (40 m/s).
 - Settings: `data/helicopters.json`, `data/landmarks.json → types.heliTower`, `data/camera.json →
   flying`; prices `data/economy.json → prices.helicopters`.
+
+## 10o. Shoumik Villa — home, rest, sleep, YouTube TV (2026-12-01)
+- **Where**: block 2,7 in Dhanmondi between the two arms of Dhanmondi Lake (place `shoumik-villa`,
+  landmark type `shoumikVilla`, gate facing north). Free — it is always his.
+- **Outside**: two-storey cream house, balcony, water tank, dish, lit windows, garden (lamps, flowers,
+  bushes, gazebo, parking), boundary wall + gate, Breaking School logo plate and name plate at the gate.
+- **Inside** (ground floor): living + dining, bedroom, study. Upstairs is not enterable yet.
+- **Walking in** clears all wanted stars ("Safe at home — the police lost you!").
+- **Sofa / bed**: E to sit; +4 health per second while sitting; bar: Watch TV · Sleep (bed) · Stand up.
+- **Sleep**: clock +8 h, full health, stars cleared, saved; `save.data.home` = beside the bed, so a
+  restart without a usable saved spot starts here (a bought home's "Live here" changes it back).
+- **TV**: camera in front of the TV, the app over the picture (or full screen). Tabs from
+  `data/villa.json → tv.rows` (uploads of a channel, a playlist, trending + YouTube categories), search,
+  suggestion chips, pasted links, YouTube's own player (youtube-nocookie.com). Off = Breaking School logo.
+  Game sound ducks to 12 % while watching. No money for watching.
+- **Quota**: search 100 units (cached 24 h, 40 new a day per phone), lists 1 unit (cached 3 h); out of
+  quota → friendly message, tabs + links keep working.
+- Settings: `data/villa.json` (seats, TVs, heal, sleep hours, safe house, TV rows / key / limits),
+  colours `data/landmarks.json → types.shoumikVilla`, strings `villa.*`, `tv.*`.
 
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,

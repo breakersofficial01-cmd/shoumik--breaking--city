@@ -1,0 +1,62 @@
+{
+ "_comment": "Shoumik Villa (owner request 2026-12-01): Shoumik's own house by Dhanmondi Lake. Outside = landmark 'shoumikVilla' (data/places.json + data/landmarks.json → types.shoumikVilla, src/world/landmarks/villa.js). Inside + resting + sleeping + the YouTube TV = src/features/villa/. All positions are LOCAL metres of the villa plot (+z = the gate / front door; the ground floor is x -13…13, z -10…8, see VILLA_SHELL in villa.js).",
+ "place": "shoumik-villa",
+ "showDistance": 110,
+ "fadeSeconds": 0.5,
+ "indoorLight": { "ambient": 0.6, "selfLight": 0.32 },
+ "camera": {
+  "_comment": "Indoor chase camera (closer than outside so the rooms fit).",
+  "distance": 3.6, "minDistance": 0.9, "targetHeight": 1.5, "pitch": 0.3, "pitchMin": -0.1, "pitchMax": 0.62,
+  "followSpeed": 1.5, "followDelay": 1.2, "positionSmooth": 12, "wallPadding": 0.3
+ },
+ "door": { "_comment": "The wooden front door swings open when he is this close (metres).", "openDistance": 3.2, "speed": 2.5, "color": "#6b3f22", "handle": "#d9b44a" },
+ "seats": {
+  "_comment": "Where he can sit. kind 'sofa' = rest + TV, 'bed' = rest + TV + sleep. x/z = where he sits, heading = which way he faces (radians, 0 = +z). tv = which TV he watches. reach = how close he must stand to sit down.",
+  "reach": 1.9,
+  "list": [
+   { "id": "sofa", "kind": "sofa", "x": 6, "z": 2.05, "heading": 3.1416, "tv": "living" },
+   { "id": "bed", "kind": "bed", "x": -7, "z": -7.05, "heading": 0, "tv": "bedroom" }
+  ]
+ },
+ "tvs": {
+  "_comment": "TV screens (local metres): centre x/y/z, width/height of the picture, facing = 1 (towards +z) or -1 (towards -z).",
+  "living": { "x": 6, "y": 1.5, "z": -2.78, "width": 2.2, "height": 1.24, "facing": 1 },
+  "bedroom": { "x": -7, "y": 1.5, "z": -3.22, "width": 2.0, "height": 1.125, "facing": -1 }
+ },
+ "rest": { "_comment": "Health (of 100) gained per second while sitting on the sofa or the bed.", "healPerSecond": 4 },
+ "sleep": { "_comment": "Sleeping in the bed: the clock jumps `hours` ahead, health and armour are not touched except health = full, the game is saved and the villa becomes the place he wakes up after a restart.", "hours": 8, "fadeSeconds": 2.6 },
+ "safeHouse": { "_comment": "Owner 2026-12-01: walking into the villa clears ALL wanted stars (police and army stop chasing).", "clearWanted": true },
+ "logoPlate": { "_comment": "Breaking School logo plate on the boundary wall left of the gate (local metres).", "x": -7.2, "y": 1.15, "width": 3.6, "image": "image.brand.horizontalAmber", "background": "#121417" },
+ "tv": {
+  "_comment": "The in-game YouTube TV (owner-approved 2026-12-01, see CLAUDE.md → YouTube rule). Search + lists use the YouTube Data API v3 with the owner's browser key (restricted to the GitHub Pages site in Google Cloud). Daily free quota = 10,000 units for ALL players together: a search costs 100 units, every list below (channel uploads, playlists, trending, categories) costs 1. So searches are cached on the phone (cacheHours) and the home screen only uses the cheap lists. The video itself plays in YouTube's own player (youtube-nocookie.com), never pays Taka.",
+  "apiKey": "AIzaSyAGRMv7PgxHAgZLkgqoH0lnAk2qcb8bxaI",
+  "apiBase": "https://www.googleapis.com/youtube/v3",
+  "regionCode": "BD",
+  "safeSearch": "moderate",
+  "maxResults": 24,
+  "cacheHours": { "search": 24, "list": 3 },
+  "searchesPerDay": 40,
+  "rows": [
+   { "_comment": "Home screen tabs, in order. type: uploads (a channel's newest videos, by channelId) | playlist (playlistId) | popular (YouTube's trending in regionCode, optional categoryId). Add the owner's playlists here: { \"id\": \"pl-1\", \"type\": \"playlist\", \"playlistId\": \"PL…\", \"name\": { \"en\": \"…\", \"bn\": \"…\" } }.", "id": "breaking-school", "type": "uploads", "channelId": "UCILQlqjO8kLwSV-n_QiG-uQ", "name": { "en": "Breaking School", "bn": "ব্রেকিং স্কুল" } },
+   { "id": "breaking-biology", "type": "uploads", "channelId": "UCgP3f1m1yArq_47D9tNnOlA", "name": { "en": "Breaking Biology", "bn": "ব্রেকিং বায়োলজি" } },
+   { "id": "trending", "type": "popular", "name": { "en": "Trending", "bn": "ট্রেন্ডিং" } },
+   { "id": "music", "type": "popular", "categoryId": "10", "name": { "en": "Music", "bn": "গান" } },
+   { "id": "sports", "type": "popular", "categoryId": "17", "name": { "en": "Sports", "bn": "খেলা" } },
+   { "id": "gaming", "type": "popular", "categoryId": "20", "name": { "en": "Gaming", "bn": "গেমিং" } },
+   { "id": "comedy", "type": "popular", "categoryId": "23", "name": { "en": "Comedy", "bn": "কমেডি" } },
+   { "id": "entertainment", "type": "popular", "categoryId": "24", "name": { "en": "Entertainment", "bn": "বিনোদন" } }
+  ],
+  "suggestions": ["Breaking School", "HSC Biology", "Bangla natok", "Cricket highlights", "Bangla song", "Science documentary"],
+  "player": {
+   "_comment": "YouTube's own embedded player. nocookie host = no tracking cookies until the video plays. rel=0 = related videos from the same channel only.",
+   "host": "https://www.youtube-nocookie.com",
+   "params": "autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3"
+  },
+  "screenFill": 0.84,
+  "_screenFill": "How much of the screen width the TV picture covers while watching (the camera moves to the TV until it does).",
+  "duckGameSound": 0.12,
+  "_duckGameSound": "Game sound (city, radio) is turned down to this share while the TV is on.",
+  "logo": "image.brand.horizontalAmber",
+  "offColors": ["#1c1f25", "#050607"]
+ }
+}

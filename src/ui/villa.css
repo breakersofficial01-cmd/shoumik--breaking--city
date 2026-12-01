@@ -1,0 +1,90 @@
+/* Shoumik Villa (2026-12-01): the seat button bar, the sleep fade and the YouTube TV app.
+   The TV app's .tv-screen is placed by code exactly over the 3D TV picture; its text sizes use
+   container units (cqw) so the app scales with the TV on any screen. Amber = Breaking School. */
+
+/* ---- seat bar (sitting on the sofa / bed) */
+.villa-seatbar {
+  position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 18px); transform: translateX(-50%);
+  z-index: 19; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  padding: 8px 10px; max-width: calc(100% - 300px); min-width: 260px;
+  border: 2px solid var(--ink); border-radius: 18px; background: rgba(20, 12, 40, 0.78);
+}
+.villa-seatbar button {
+  padding: 9px 14px; border-radius: 999px; border: 2px solid var(--ink); background: #ffb21e; color: var(--ink);
+  font: inherit; font-size: 16px; font-weight: 800; white-space: nowrap;
+}
+.villa-seatbar button[data-act="up"] { background: #fff; }
+.villa-rest { width: 100%; text-align: center; font-size: 13px; color: #b8ffcc; }
+@media (max-width: 760px) { .villa-seatbar { max-width: calc(100% - 24px); bottom: calc(var(--safe-bottom) + 150px); } }
+
+/* ---- sleeping */
+.villa-sleep {
+  position: absolute; inset: 0; z-index: 29; background: #04050c; opacity: 0; pointer-events: none;
+  transition-property: opacity; transition-timing-function: ease-in-out;
+  display: flex; align-items: center; justify-content: center;
+}
+.villa-sleep.on { opacity: 1; }
+.villa-zzz { font-size: 26px; font-weight: 800; color: #ffd890; }
+
+/* ---- the TV app */
+.villa-tv { position: absolute; inset: 0; z-index: 28; background: transparent; }
+.villa-tv .tv-screen {
+  position: absolute; overflow: hidden; container-type: size; background: #0b0c10; color: #fff;
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+.villa-tv.full .tv-screen { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.villa-tv .tv-ui { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1.6cqw 2cqw; gap: 1cqw; font-size: clamp(10px, 2.15cqw, 20px); }
+.villa-tv .tv-top { display: flex; align-items: center; gap: 2cqw; }
+.villa-tv .tv-brand { flex: none; font-weight: 800; color: #ffb21e; letter-spacing: 0.02em; }
+.villa-tv .tv-search { flex: 1 1 auto; display: flex; gap: 0.8cqw; min-width: 0; }
+.villa-tv .tv-search input {
+  flex: 1 1 auto; min-width: 0; padding: 0.7cqw 1.4cqw; border-radius: 999px; border: 2px solid #ffb21e;
+  background: #fff; color: #111; font: inherit; font-size: 1em; -webkit-user-select: text; user-select: text;
+}
+.villa-tv .tv-search button, .villa-tv .tv-chip, .villa-tv .tv-tab, .villa-tv .tv-more {
+  font: inherit; color: inherit; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px; padding: 0.5cqw 1.4cqw; white-space: nowrap; cursor: pointer;
+}
+.villa-tv .tv-search button { background: #ffb21e; border-color: #ffb21e; color: #111; }
+.villa-tv .tv-tabs, .villa-tv .tv-suggest { display: flex; gap: 0.8cqw; overflow-x: auto; flex: none; scrollbar-width: none; }
+.villa-tv .tv-tabs::-webkit-scrollbar, .villa-tv .tv-suggest::-webkit-scrollbar { display: none; }
+.villa-tv .tv-tab { font-weight: 700; }
+.villa-tv .tv-tab.on { background: #ffb21e; border-color: #ffb21e; color: #111; }
+.villa-tv .tv-chip { font-size: 0.85em; opacity: 0.85; }
+.villa-tv .tv-heading { flex: none; font-weight: 700; opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.villa-tv .tv-body { flex: 1 1 auto; overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.villa-tv .tv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4cqw; }
+.villa-tv .tv-card {
+  display: flex; flex-direction: column; gap: 0.4cqw; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; text-align: left; cursor: pointer; border-radius: 6px;
+}
+.villa-tv .tv-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #222; }
+.villa-tv .tv-card:focus-visible img, .villa-tv .tv-card:hover img { outline: 3px solid #ffb21e; }
+.villa-tv .tv-title {
+  font-size: 0.82em; font-weight: 700; line-height: 1.25; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.villa-tv .tv-channel { font-size: 0.72em; opacity: 0.65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.villa-tv .tv-more { display: block; margin: 1.6cqw auto 0.6cqw; }
+.villa-tv .tv-msg { padding: 6cqw 4cqw; text-align: center; opacity: 0.9; line-height: 1.5; }
+.villa-tv .tv-msg small { opacity: 0.7; }
+.villa-tv .tv-player { position: absolute; inset: 0; background: #000; }
+.villa-tv .tv-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.villa-tv .tv-back-btn {
+  position: absolute; left: 1cqw; top: 1cqw; padding: 0.5cqw 1.4cqw; border-radius: 999px; border: 0;
+  background: rgba(0, 0, 0, 0.55); color: #fff; font: inherit; font-size: clamp(11px, 1.8cqw, 16px); cursor: pointer;
+}
+
+/* ---- the remote under the TV */
+.villa-tv .tv-remote {
+  position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2;
+  padding: 5px 8px; border-radius: 999px; background: rgba(10, 10, 14, 0.82); border: 2px solid #ffb21e;
+}
+.villa-tv.full .tv-remote { top: auto !important; bottom: calc(var(--safe-bottom) + 8px); opacity: 0.85; }
+.villa-tv .tv-remote button {
+  display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; border: 0;
+  background: rgba(255, 255, 255, 0.1); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.villa-tv .tv-remote button[data-act="power"] { background: #c0392b; }
+.villa-tv .tv-remote button span { font-size: 17px; }
+@media (max-height: 430px) { .villa-tv .tv-remote button small { display: none; } }

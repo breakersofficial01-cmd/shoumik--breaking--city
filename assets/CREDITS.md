@@ -78,3 +78,8 @@ public, so these two files should be replaced by CC0 models when possible (docs/
 text could not be read from the session (CGTrader blocks automated readers): the owner should confirm
 it on the two pages. The helipad towers (`src/world/landmarks/heliTower.js`) and the fallback
 helicopters (`src/features/helicopters/model.js`) are built in code.
+
+## Breaking School logos (`assets/brand/`, 2026-12-01)
+The owner's own Breaking School logos (SVG: horizontal amber / white, wordmark amber / colour, amber
+tile), uploaded by the owner for Shoumik Villa (TV "off" screen, gate plate, living-room frame).
+Owned by Breaking School — not for reuse outside its own products.
