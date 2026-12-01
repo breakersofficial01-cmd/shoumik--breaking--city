@@ -715,6 +715,17 @@ weapons (`data/economy.json → wasted`).
   `data/economy.json → wanted.crimes` (trespassArmy 30, attackArmy 1000), the tank type
   `data/vehicles.json → types.tank`, strings `army.*`.
 
+## 10k. Jolt Physics extras (2026-12-01)
+On Medium and High, a few seconds after the start, the game downloads Jolt Physics (about 0.9 MB)
+and every explosion (grenades, the grenade launcher, cars blowing up, tank shells) also:
+- throws chunks of burnt metal, concrete and glass that bounce off the ground and walls and
+  vanish after ~8 s (12 per blast on Medium, 22 on High);
+- sends the exploding vehicle flying and tumbling; it lies where it lands (on its roof or side,
+  too) until something pushes it;
+- throws nearby people through the air (up to 4 on Medium, 8 on High); they land and lie there.
+On Low (and if Jolt cannot load) explosions look exactly as before. Driving, walking and
+collisions do not use Jolt. Numbers: `data/physics.json`.
+
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
   landscape, fullscreen, purple/sunset "BC" icon. Settings → অ্যাপ → install button when the

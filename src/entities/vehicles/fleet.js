@@ -183,6 +183,10 @@ export class Fleet {
     const P = cfg.physics;
     const world = game.world;
     for (const v of this.vehicles) {
+      // Jolt extras: a wreck flying through the air is moved by src/features/physicsFx (v.flight);
+      // once it lies still it keeps its landed rotation until something pushes it.
+      if (v.flight) continue;
+      if (v.flightQuat && v.speed > 1) v.flightQuat = null;
       // Parked, untouched vehicles sleep (no physics at all).
       if (!v.driver && !v.airborne && v.speed < P.sleepSpeed) { v.vx = v.vz = 0; v.speed = v.forwardSpeed = v.yawRate = 0; continue; }
       this.physics.step(v, dt);

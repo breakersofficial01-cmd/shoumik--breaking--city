@@ -18,7 +18,7 @@ const FILES = [
   'hotels', 'menu',
   'people', 'animals',
   'transit', 'boats',
-  'army',
+  'army', 'physics',
 ];
 
 const store = new Map();

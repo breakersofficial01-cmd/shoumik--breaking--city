@@ -23,7 +23,10 @@ Always read `docs/GAME_SPEC.md`, `docs/CHANGELOG.md` and `docs/CHARACTER.md` (if
 - Performance: 30+ fps (aim 60) on a mid-range Android (4GB RAM) in Chrome, landscape. Also
   desktop browsers. InstancedMesh, merged static geometry, chunked city with distance culling,
   capped pixel ratio, Low/Medium/High quality.
-- Physics: lightweight custom arcade physics. No heavy physics engine.
+- Physics: lightweight custom arcade physics for everything that plays (driving, walking,
+  collisions). Owner-approved 2026-12-01: **Jolt Physics** (`jolt-physics`, one pinned version in
+  the import map) ONLY for visual extras on Medium/High (explosion debris, flying wrecks, thrown
+  people — `src/features/physicsFx/`), loaded after the start; the game must work without it.
 - Save: localStorage, versioned save format with migrations (`src/core/save.js`).
 
 ## Architecture rules (these keep the game updatable)

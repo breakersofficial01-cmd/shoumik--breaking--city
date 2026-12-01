@@ -1,0 +1,51 @@
+{
+  "_comment": "Jolt Physics extras (owner-approved 2026-12-01, src/features/physicsFx/). Jolt (MIT, jolt-physics on npm, pinned in index.html's import map) is used ONLY for visual extras: explosion debris, wrecks that fly and tumble, people thrown by blasts. Driving, walking, collisions and everything else stay on the game's own arcade physics. qualities = where Jolt is downloaded and used (after the game has started; Low never downloads it). If it fails to load, explosions look as before. Automated test browsers skip it unless the URL has ?jolt=1.",
+  "qualities": ["medium", "high"],
+  "loadDelaySeconds": 4,
+  "gravity": 15,
+  "step": { "_comment": "Fixed physics step (s) and the most steps per frame (slow frames then move in slow motion instead of freezing).", "seconds": 0.016667, "maxPerFrame": 2 },
+  "maxBodies": 400,
+  "statics": {
+    "_comment": "Around each blast the walls and buildings of the collision map (world.collision) within radius metres become Jolt walls of `height` metres; the ground is a flat slab (slab metres wide) at the blast's ground height. They are removed once nothing is flying any more.",
+    "radius": 26,
+    "height": 8,
+    "slab": 70
+  },
+  "debris": {
+    "_comment": "Chunks thrown by every explosion. count per quality (per blast), max = most chunks at once, size = [min, max] metres, speed = [min, max] m/s outwards, up = [min, max] m/s upwards, spin = rad/s, life = seconds before a chunk shrinks away (over shrink seconds). colors = picked at random (burnt metal, concrete, glass, fire-orange).",
+    "count": { "medium": 12, "high": 22 },
+    "max": { "medium": 48, "high": 90 },
+    "size": [0.12, 0.5],
+    "speed": [4, 13],
+    "up": [5, 13],
+    "spin": 12,
+    "life": 7,
+    "shrink": 1.2,
+    "restitution": 0.25,
+    "friction": 0.7,
+    "colors": ["#2b2724", "#3b3631", "#6d665c", "#8c857a", "#9fb7c2", "#d0661f", "#1c1a18"]
+  },
+  "wrecks": {
+    "_comment": "A vehicle that explodes flies up and tumbles (a Jolt box of its size), then lies where it lands — on its roof or side, too. up = [min, max] m/s, out = sideways m/s, spin = [min, max] rad/s, maxSeconds = it is put down after this long at the latest. heavy types only hop (upShare, spinShare).",
+    "up": [7, 11],
+    "out": 3,
+    "spin": [2, 5],
+    "maxSeconds": 6,
+    "heavy": { "types": ["tank", "bus", "army_truck"], "upShare": 0.35, "spinShare": 0.3 },
+    "restitution": 0.15,
+    "friction": 0.8
+  },
+  "people": {
+    "_comment": "People (pedestrians, police, soldiers) inside radiusShare × the blast radius are thrown: a Jolt capsule flies away from the blast, the person's body follows it, tumbling, and lies where it lands; after holdSeconds the body eases back over returnSeconds to where the person really is (a survivor gets up there). max per blast per quality. up / out in m/s, spin rad/s, radius / halfHeight = the capsule (m).",
+    "radiusShare": 1.0,
+    "max": { "medium": 4, "high": 8 },
+    "up": [4, 8],
+    "out": [5, 10],
+    "spin": 8,
+    "radius": 0.28,
+    "halfHeight": 0.55,
+    "holdSeconds": 3,
+    "returnSeconds": 0.8,
+    "maxSeconds": 4
+  }
+}
