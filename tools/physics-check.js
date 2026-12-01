@@ -2,12 +2,14 @@
 //   low     on Low, Jolt is never downloaded and explosions still work (no flying debris)
 //   ready   on Medium, Jolt loads a few seconds after the start (?jolt=1: test browsers skip it otherwise)
 //   blast   an explosion in a street: debris chunks fly and land ON the ground (never fall
-//           through), people nearby are thrown and land; photos while it happens
+//           through); photos while it happens
+//   ragdoll a blast next to a 3D person: a real ragdoll (11 pieces) flies, the limbs stay joined,
+//           it lies on the ground; the cap of moving ragdolls per quality holds; close-up photos
 //   wreck   a car blows up: it flies up, tumbles and lies where it lands; the fleet keeps it there
 //   clean   after a while every chunk is gone, the Jolt walls are removed, the world is empty
 // plus the time Jolt takes per frame, and no console errors.
 //
-//   node tools/physics-check.js --three <dir of three@0.170.0> --jolt <dir of jolt-physics@1.1.1> --out <folder> [--only low,blast,wreck,clean]
+//   node tools/physics-check.js --three <dir of three@0.170.0> --jolt <dir of jolt-physics@1.1.1> --out <folder> [--only low,blast,ragdoll,wreck,clean]
 // (npm i jolt-physics@1.1.1 in a scratch folder; --jolt = its node_modules/jolt-physics)
 
 const http = require('http');
@@ -20,7 +22,7 @@ const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); r
 const threeDir = arg('three', null);
 const joltDir = arg('jolt', null);
 const outDir = arg('out', path.join(ROOT, 'shots'));
-const only = arg('only', 'low,blast,wreck,clean').split(',');
+const only = arg('only', 'low,blast,ragdoll,wreck,clean').split(',');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.glb': 'model/gltf-binary', '.webmanifest': 'application/json' };
 const SUB = '/shoumik--breaking--city';
 
@@ -114,7 +116,6 @@ async function openGame(browser, quality, problems, joltRequests) {
     const mid = await page.evaluate(() => window.BC.physicsFx.report());
     console.log(`  ${JSON.stringify(mid)}`);
     check(mid.debris > 0 && mid.statics > 0, `debris chunks fly (${mid.debris}) with Jolt ground / walls (${mid.statics} statics)`);
-    check(!near.ped || mid.peopleThrown > 0, `people near the blast are thrown (${mid.peopleThrown})`);
     const high = await page.evaluate(() => { const g = window.BC; return Math.max(0, ...g.physicsFx.debris.list.map((c) => c.pos.y - g.world.heightAt(c.pos.x, c.pos.z))); });
     console.log(`  highest chunk ${high.toFixed(1)} m above the ground`);
     await page.waitForTimeout(800);
@@ -124,16 +125,74 @@ async function openGame(browser, quality, problems, joltRequests) {
     const below = rest.filter((d) => d < -0.4).length;
     check(rest.length > 0 && below === 0, `the chunks land on the ground (${rest.length} chunks, ${below} below it)`);
     await shot('blast-landed');
-    // Headless runs in slow motion: wait (game time) until every thrown person is down.
-    await wait(page, () => window.BC.physicsFx.flights.people.every((f) => f.state !== 'fly'), null, 60000);
+  }
+
+  // ---------------------------------------------------------------- ragdoll
+  if (only.includes('ragdoll')) {
+    console.log('--- ragdoll');
+    check(await wait(page, () => window.BC.crowd.realState === 'ready' && [...window.BC.crowd.people].some((p) => p.real && p.anim), null, 120000), '3D people are there');
+    const R = await page.evaluate(() => window.BC.config.get('physics').ragdoll);
+    // A blast right next to the nearest 3D person (knocks him down → ragdoll).
+    const info = await page.evaluate(() => {
+      const g = window.BC, p0 = g.player.position;
+      let best = null, bd = 40;
+      for (const q of g.crowd.people) { if (!q.real || !q.anim || q.ragdoll) continue; const d = Math.hypot(q.x - p0.x, q.z - p0.z); if (d < bd) { bd = d; best = q; } }
+      if (!best) return null;
+      const x = best.x + 1.2, z = best.z + 0.4;
+      g.__rdTarget = best;
+      const cx = best.x - 6, cz = best.z + 6;
+      g.cameraRig.lookOverride = { x: cx, y: g.world.heightAt(cx, cz) + 2.5, z: cz, tx: best.x, ty: g.world.heightAt(best.x, best.z) + 1, tz: best.z };
+      g.physicsFx.blast(x, z, 6);
+      return { down: best.anim.current, ragdoll: !!best.ragdoll };
+    });
+    check(!!info, 'a 3D person near the blast');
+    console.log(`  after the blast: ${JSON.stringify(info)} ${JSON.stringify(await page.evaluate(() => window.BC.physicsFx.report()))}`);
+    check(!!info?.ragdoll, 'the knocked-down 3D person becomes a ragdoll');
+    const parts = await page.evaluate(() => window.BC.__rdTarget.ragdoll?.parts.length || 0);
+    check(parts === R.parts.length, `all ${R.parts.length} pieces are made (${parts})`);
+    // Follow it with the camera while it flies.
+    await page.evaluate(() => {
+      const g = window.BC, rd = g.__rdTarget.ragdoll;
+      const follow = () => { if (!rd || !g.cameraRig.lookOverride) return; const a = rd.anchor; const o = g.cameraRig.lookOverride; o.tx = a.x; o.tz = a.z; o.ty = (rd.byId.get('pelvis')?.pos.y ?? a.y) + 0.2; requestAnimationFrame(follow); };
+      follow();
+    });
     await page.waitForTimeout(500);
-    await shot('blast-people-landed');
+    await shot('ragdoll-flying');
+    await page.waitForTimeout(500);
+    await shot('ragdoll-flying2');
+    check(await wait(page, () => !window.BC.__rdTarget.ragdoll || !window.BC.__rdTarget.ragdoll.moving, null, 90000), 'it comes to rest');
+    const res = await page.evaluate(() => {
+      const g = window.BC, rd = g.__rdTarget.ragdoll;
+      if (!rd) return null;
+      const c = rd.check((x, z) => g.world.heightAt(x, z));
+      const pel = rd.byId.get('pelvis').pos;
+      return { gap: rd.maxGap, low: c.low, lying: pel.y - g.world.heightAt(pel.x, pel.z), t: rd.t };
+    });
+    if (res) console.log(`  flight ${res.t.toFixed(1)} s · biggest joint gap ${(res.gap * 100).toFixed(1)} cm · lowest piece ${res.low.toFixed(2)} m · pelvis ${res.lying.toFixed(2)} m above the ground`);
+    check(!!res, 'the ragdoll lies there (kept until the person gets up or is removed)');
+    check(!!res && res.gap < 0.15, `the limbs stay joined (biggest gap ${res ? (res.gap * 100).toFixed(1) : '?'} cm)`);
+    check(!!res && res.low > -0.15 && res.lying < 0.8, 'it lies on the ground (not under it, not floating)');
+    await page.waitForTimeout(400);
+    await shot('ragdoll-landed');
+    await page.evaluate(() => {
+      const g = window.BC, rd = g.__rdTarget.ragdoll;
+      if (!rd) return;
+      const a = rd.anchor, y = g.world.heightAt(a.x, a.z);
+      g.cameraRig.lookOverride = { x: a.x + 2.2, y: y + 1.6, z: a.z + 1.8, tx: a.x, ty: y + 0.15, tz: a.z };
+    });
+    await page.waitForTimeout(500);
+    await shot('ragdoll-closeup');
+    // The cap: several blasts in a crowd at once never make more moving ragdolls than allowed.
+    const cap = await page.evaluate(async () => {
+      const g = window.BC, p0 = g.player.position;
+      let most = 0;
+      const ppl = [...g.crowd.people].filter((q) => q.real && q.anim && !q.ragdoll).sort((a, b) => Math.hypot(a.x - p0.x, a.z - p0.z) - Math.hypot(b.x - p0.x, b.z - p0.z));
+      for (const q of ppl.slice(0, 6)) g.physicsFx.blast(q.x + 1, q.z, 6);
+      for (let i = 0; i < 20; i++) { most = Math.max(most, g.physicsFx.report().ragdollsMoving); await new Promise((r) => setTimeout(r, 100)); }
+      return { most, max: g.config.get('physics').ragdoll.max[g.qualityName] };
+    });
+    check(cap.most <= cap.max, `moving ragdolls at once: ${cap.most} (max ${cap.max} on this quality)`);
     await page.evaluate(() => { window.BC.cameraRig.lookOverride = null; });
-    const ppl = await page.evaluate(() => window.BC.physicsFx.flights.people.map((f) => ({ state: f.state, dy: f.p.fly ? f.p.fly.y - window.BC.world.heightAt(f.p.fly.x, f.p.fly.z) : 0 })));
-    if (ppl.length) {
-      console.log(`  thrown people: ${ppl.map((p) => `${p.state} ${p.dy.toFixed(2)} m`).join(', ')}`);
-      check(ppl.every((p) => p.state !== 'fly' && Math.abs(p.dy) < 0.5), 'thrown people have landed on the ground');
-    }
   }
 
   // ---------------------------------------------------------------- wreck
@@ -170,9 +229,9 @@ async function openGame(browser, quality, problems, joltRequests) {
   if (only.includes('clean')) {
     console.log('--- clean');
     const C = await page.evaluate(() => window.BC.config.get('physics'));
-    const ok = await wait(page, () => { const r = window.BC.physicsFx.report(); return r.debris === 0 && r.statics === 0 && r.bodies === 0 && r.peopleFlying === 0; }, null, (C.debris.life + C.debris.shrink + C.people.holdSeconds + 20) * 4000);
+    const ok = await wait(page, () => { const r = window.BC.physicsFx.report(); return r.debris === 0 && r.statics === 0 && r.bodies === 0 && r.ragdollsMoving === 0; }, null, (C.debris.life + C.debris.shrink + C.ragdoll.maxSeconds + 20) * 4000);
     const r = await page.evaluate(() => window.BC.physicsFx.report());
-    check(ok, `everything is cleaned up (${r.debris} debris, ${r.statics} statics, ${r.bodies} bodies, ${r.peopleFlying} people)`);
+    check(ok, `everything is cleaned up (${r.debris} debris, ${r.statics} statics, ${r.bodies} bodies, ${r.ragdollsMoving} moving ragdolls)`);
     console.log(`  Jolt time per frame (smoothed): ${r.stepMs} ms (headless, slow software browser)`);
   }
 

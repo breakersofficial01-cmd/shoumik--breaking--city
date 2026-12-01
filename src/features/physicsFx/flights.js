@@ -1,16 +1,17 @@
 // Flying wrecks and thrown people (Jolt extras). Used only by ./index.js.
-// Numbers: data/physics.json → wrecks, people.
+// Numbers: data/physics.json → wrecks, ragdoll.
 //
 // Wrecks: a vehicle that explodes becomes a Jolt box of its size for a few seconds: it flies up,
 // spins and lands — maybe on its roof or side — and then lies like that (vehicle.flightQuat; the
 // fleet skips its own physics while vehicle.flight is set and drops the rotation when something
 // pushes the wreck again).
-// People: crowd people near a blast get a Jolt capsule; their body is drawn where the capsule is,
-// tumbling (person.fly, read by entities/people/crowd.js and real/realPeople.js). On landing the
-// body turns upright (the person's own 'down' pose lies on the ground), stays a moment, then eases
-// back to where the person really is and person.fly is removed.
+// People: real ragdolls (./ragdoll.js) for 3D people a blast knocked down or killed; person.ragdoll
+// is read by entities/people/real/realPeople.js (bones from the pieces instead of an animation).
+// A resting ragdoll keeps its pose until the person gets up (then the animations take over) or is
+// removed (the dead).
 
 import * as THREE from 'three';
+import { Ragdoll } from './ragdoll.js';
 
 const _q = new THREE.Quaternion();
 const _y = new THREE.Quaternion();
@@ -23,12 +24,12 @@ export class Flights {
   constructor(ctx) {
     this.ctx = ctx;
     this.wrecks = [];
-    this.people = [];
+    this.ragdolls = [];
     this.thrown = 0;
     this.flown = 0;
   }
 
-  get active() { return this.wrecks.length > 0 || this.people.some((f) => f.id); }
+  get active() { return this.wrecks.length > 0 || this.ragdolls.some((r) => r.moving); }
 
   // ---------------------------------------------------------------- wrecks
   launch(v) {
@@ -77,69 +78,55 @@ export class Flights {
     }
   }
 
-  // ---------------------------------------------------------------- people
+  // ---------------------------------------------------------------- people (real ragdolls)
+  /**
+   * People the blast knocked down or killed (their Animator plays 'down' — the owners of the people
+   * react to the same `explosion` before this feature), drawn in 3D (Medium/High, near the camera),
+   * become ragdolls: at most ragdoll.max moving at once. Everyone else falls with the normal animation.
+   */
   throwPeople(x, z, radius, max) {
-    const { game, world, rng, cfg } = this.ctx;
-    const P = cfg.people;
+    const { game } = this.ctx;
+    const R = this.ctx.cfg.ragdoll;
     const crowd = game.crowd;
-    if (!crowd || max <= 0) return;
+    const free = max - this.ragdolls.filter((r) => r.moving).length;
+    if (!crowd?.real || free <= 0) return;
+    const cam = game.camera.position;
     const near = [];
     for (const p of crowd.people) {
-      if (!p.anim || !p.visible || p.fly) continue; // vehicle riders have no animator: they stay seated
+      if (!p.real || p.ragdoll || !p.anim || !p.visible || p.anim.current !== 'down') continue;
       const d = Math.hypot(p.x - x, p.z - z);
-      if (d < radius * P.radiusShare) near.push([d, p]);
+      if (d < radius && Math.hypot(p.x - cam.x, p.z - cam.z) < R.maxDistance) near.push([d, p]);
     }
     near.sort((a, b) => a[0] - b[0]);
-    for (const [d, p] of near.slice(0, max)) {
-      const lift = P.halfHeight + P.radius;
-      const id = world.addCapsule(P.halfHeight, P.radius, { x: p.x, y: (p.groundY ?? p.y) + lift + 0.05, z: p.z }, { restitution: 0.1, friction: 0.8 });
-      if (!id) break;
-      const dx = (p.x - x) / (d || 1), dz = (p.z - z) / (d || 1);
-      const k = 1 - d / (radius * P.radiusShare + 0.01);
-      const out = rng.range(P.out[0], P.out[1]) * (0.5 + k), up = rng.range(P.up[0], P.up[1]) * (0.5 + k);
-      world.setVelocity(id, { x: dx * out, y: up, z: dz * out }, { x: rng.range(-P.spin, P.spin), y: rng.range(-1, 1), z: rng.range(-P.spin, P.spin) });
-      const yaw = new THREE.Quaternion().setFromAxisAngle(UP, p.heading);
-      p.fly = { x: p.x, y: p.groundY ?? p.y, z: p.z, quat: yaw.clone() };
-      this.people.push({ p, id, lift, yaw, t: 0, state: 'fly', pos: { x: 0, y: 0, z: 0 }, quat: { x: 0, y: 0, z: 0, w: 1 } });
+    for (const [d, p] of near.slice(0, free)) {
+      const rd = new Ragdoll(this.ctx, p.real, p, { x, z, k: 1 - d / (radius + 0.01) });
+      if (!rd.ok) { rd.dispose(); continue; }
+      p.ragdoll = rd;
+      this.ragdolls.push(rd);
       this.thrown++;
     }
   }
 
+  /** End a ragdoll: the person plays animations again (from where the owner keeps him). */
+  endRagdoll(rd) {
+    rd.dispose();
+    const p = rd.person;
+    if (p.ragdoll === rd) p.ragdoll = null;
+    if (rd.slot.person === p) { rd.slot.mixer.stopAllAction(); rd.slot.cur = null; }
+  }
+
   updatePeople(dt) {
-    const { world, cfg, game } = this.ctx;
-    const P = cfg.people;
-    const crowd = game.crowd;
-    for (let i = this.people.length - 1; i >= 0; i--) {
-      const f = this.people[i], p = f.p, fly = p.fly;
-      f.t += dt;
-      if (!crowd?.people.has(p) || !fly) { if (f.id) world.remove(f.id); if (p) p.fly = null; this.people.splice(i, 1); continue; }
-      if (f.state === 'fly') {
-        world.pose(f.id, f.pos, f.quat);
-        _q.set(f.quat.x, f.quat.y, f.quat.z, f.quat.w);
-        _up.set(0, f.lift, 0).applyQuaternion(_q);
-        fly.x = f.pos.x - _up.x; fly.y = f.pos.y - _up.y; fly.z = f.pos.z - _up.z;
-        fly.quat.copy(_q).multiply(f.yaw);
-        if ((f.t > 0.4 && !world.active(f.id)) || f.t > P.maxSeconds) {
-          world.remove(f.id);
-          f.id = 0;
-          f.state = 'hold';
-          f.t = 0;
-          _e.setFromQuaternion(fly.quat);
-          f.rest = new THREE.Quaternion().setFromAxisAngle(UP, _e.y);
-          f.from = { x: fly.x, z: fly.z };
-        }
-      } else {
-        // Upright again (the 'down' pose lies on the ground), on the ground where it landed.
-        fly.quat.slerp(f.rest, Math.min(1, dt * 8));
-        const g = game.world.heightAt(fly.x, fly.z);
-        fly.y += (g - fly.y) * Math.min(1, dt * 10);
-        if (f.state === 'hold' && f.t > P.holdSeconds) { f.state = 'return'; f.t = 0; }
-        if (f.state === 'return') {
-          const k = Math.min(1, f.t / P.returnSeconds);
-          fly.x = f.from.x + (p.x - f.from.x) * k;
-          fly.z = f.from.z + (p.z - f.from.z) * k;
-          if (k >= 1) { p.fly = null; this.people.splice(i, 1); }
-        }
+    const crowd = this.ctx.game.crowd;
+    const R = this.ctx.cfg.ragdoll;
+    for (let i = this.ragdolls.length - 1; i >= 0; i--) {
+      const rd = this.ragdolls[i], p = rd.person;
+      // Gone, lost its 3D body, or got up again (a survivor): back to the normal animations.
+      const over = !crowd?.people.has(p) || p.real !== rd.slot || (!rd.moving && p.anim?.current !== 'down');
+      if (over) { this.endRagdoll(rd); this.ragdolls.splice(i, 1); continue; }
+      if (rd.moving) {
+        const any = rd.read(dt);
+        rd.check((x, z) => this.ctx.game.world.heightAt(x, z));
+        if ((rd.t > 0.5 && !any) || rd.t > R.maxSeconds) rd.rest();
       }
     }
   }
@@ -152,8 +139,8 @@ export class Flights {
   clear() {
     const world = this.ctx.world;
     for (const f of this.wrecks) { world.remove(f.id); f.v.flight = null; f.v.airborne = false; }
-    for (const f of this.people) { if (f.id) world.remove(f.id); f.p.fly = null; }
+    for (const rd of this.ragdolls) this.endRagdoll(rd);
     this.wrecks = [];
-    this.people = [];
+    this.ragdolls = [];
   }
 }

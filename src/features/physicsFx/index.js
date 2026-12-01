@@ -5,7 +5,7 @@
 // index.html's import map) is downloaded. Then every explosion also:
 //   - throws debris chunks that bounce off the ground and the walls   (./debris.js)
 //   - sends an exploding vehicle flying, tumbling, landing on its roof / side   (./flights.js)
-//   - throws nearby people through the air; they land and lie there   (./flights.js)
+//   - knocked-down 3D people near the camera become real ragdolls (./ragdoll.js, ./flights.js)
 // Nothing else changes: driving, walking, collisions, damage and wanted stars stay on the game's
 // own arcade physics. On Low, when Jolt fails to load, or with the feature off, explosions look
 // exactly as before. Automated test browsers skip Jolt unless the URL has ?jolt=1.
@@ -100,7 +100,7 @@ function onExplosion({ x, z, radius = 6 }) {
   addStatics(x, z);
   const q = game.qualityName;
   debris.spawn(x, game.world.heightAt(x, z), z, cfg.debris.count[q] ?? cfg.debris.count.medium);
-  flights.throwPeople(x, z, radius, cfg.people.max[q] ?? cfg.people.max.medium);
+  flights.throwPeople(x, z, radius, cfg.ragdoll.max[q] ?? cfg.ragdoll.max.medium);
 }
 
 function onVehicleExploded({ id }) {
@@ -140,7 +140,7 @@ export default {
       report: () => ({
         state, blasts, bodies: ctx?.world.count || 0, statics: statics.size, debris: debris?.list.length || 0,
         spawned: debris?.spawned || 0, wrecksFlying: flights?.wrecks.length || 0, wrecksFlown: flights?.flown || 0,
-        peopleThrown: flights?.thrown || 0, peopleFlying: flights?.people.length || 0, stepMs: +stepMs.toFixed(3),
+        ragdolls: flights?.thrown || 0, ragdollsMoving: flights?.ragdolls.filter((r) => r.moving).length || 0, ragdollsLying: flights?.ragdolls.filter((r) => !r.moving).length || 0, stepMs: +stepMs.toFixed(3),
         lastLanding: flights?.lastLanding || null,
       }),
     };
@@ -161,12 +161,12 @@ export default {
       let n = 0;
       while (acc >= S.seconds && n < S.maxPerFrame) { ctx.world.step(S.seconds, 1); acc -= S.seconds; n++; }
       stepMs += (performance.now() - t0 - stepMs) * 0.1;
-    } else if (statics.size && !flights.people.length) {
+    } else if (statics.size) {
       clearStatics();
     }
     debris.update(dt);
     flights.update(dt);
-    debugLine('physicsFx', `jolt ${ctx.world.count} bodies · ${debris.list.length} debris · ${flights.wrecks.length} wrecks · ${flights.people.length} people · ${stepMs.toFixed(2)} ms`);
+    debugLine('physicsFx', `jolt ${ctx.world.count} bodies · ${debris.list.length} debris · ${flights.wrecks.length} wrecks · ${flights.ragdolls.length} ragdolls · ${stepMs.toFixed(2)} ms`);
   },
 
   dispose() {

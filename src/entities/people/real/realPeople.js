@@ -137,6 +137,8 @@ export class RealPeople {
         if (!p.anim || !p.look.desc || !p.visible) continue;
         const d = Math.hypot(p.x - focus.x, p.z - focus.z);
         const limit = (p.real ? dist * this.cfg.keepFactor : dist) * (p.carryObject ? 2 : 1);
+        // A ragdoll (Jolt extras) keeps its body whatever happens.
+        if (p.ragdoll) { cand.push([-1, p]); continue; }
         // Already real: keep (no flicker). Carrying something (hotel waiters): always first.
         if (d < limit) cand.push([(p.real ? d * 0.85 : d) * (p.carryObject ? 0.3 : 1), p]);
       }
@@ -193,15 +195,19 @@ export class RealPeople {
       if (!p) continue;
       s.root.visible = p.visible;
       if (!p.visible) continue;
-      const want = this.plan(s, p);
-      if (p.fly) {
-        // Jolt extras: thrown by a blast (src/features/physicsFx) — feet point + full rotation.
-        s.root.position.set(p.fly.x, p.fly.y + want.y, p.fly.z);
-        s.root.quaternion.copy(p.fly.quat);
-      } else {
-        s.root.position.set(p.x, p.y + want.y, p.z);
+      if (p.ragdoll) {
+        // Jolt extras (src/features/physicsFx/ragdoll.js): the bones come from the ragdoll's pieces
+        // instead of an animation; the root stays under the body (so it is not culled away).
+        const a = p.ragdoll.anchor;
+        s.root.position.set(a.x, a.y, a.z);
         s.root.rotation.set(0, p.heading, 0);
+        s.root.updateMatrixWorld(true);
+        p.ragdoll.apply();
+        continue;
       }
+      const want = this.plan(s, p);
+      s.root.position.set(p.x, p.y + want.y, p.z);
+      s.root.rotation.set(0, p.heading, 0);
       const restart = want.act && want.act !== s.curAct && !want.loop;
       if (!s.cur || s.cur.name !== want.name || restart) {
         const next = this.action(s, want.name);

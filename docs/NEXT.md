@@ -268,8 +268,8 @@
 - The pass could be a Products-tab row (kind `pass`) so the owner can change the price from the Sheet.
 
 ## Ideas from the Jolt Physics extras (2026-12-01)
-- Real ragdolls with limbs (Jolt RagdollSettings mapped onto the Kenney 3D-people skeleton) instead
-  of the tumbling body.
+- Ragdolls also for gunshot deaths and people hit by cars (now only blasts); a get-up animation that
+  starts from the ragdoll's lying pose (now a survivor snaps back to where he was knocked down).
 - Breakable street props: bins, cones, barriers, fruit carts, tea-stall stools that scatter when a car
   hits them.
 - Boats that flip in explosions; a tank shell that knocks cars over (bigger push for heavy blasts).

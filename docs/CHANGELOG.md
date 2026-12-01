@@ -1295,3 +1295,28 @@ Known issues
 - Jolt only knows the ground and the collision boxes near a blast, so a chunk may rest on a
   building's collision box at a few metres' height instead of its real roof shape.
 - Only explosions use Jolt; car crashes without an explosion are unchanged.
+
+## 2026-12-01 — Real ragdolls (Jolt)
+People knocked down or killed by an explosion near the camera now fly as real ragdolls instead of
+one stiff body.
+
+- 11 Jolt pieces per ragdoll (hips, torso, head, upper and lower arms, thighs, shins) built from the
+  person's pose at that moment and joined like a body: knees and elbows are hinges that only bend
+  the natural way, the neck, shoulders and hips are limited cone joints; the pieces of one body never
+  collide with each other. The 3D person's bones follow the pieces, so arms and legs flop and fold
+  when they hit the ground.
+- Only 3D people (Medium/High, near the camera), at most 2 flying at once on Medium and 4 on High
+  (`data/physics.json → ragdoll`). A ragdoll at rest costs nothing and lies there until the person
+  gets up or is removed. Everyone else falls with the normal animation (no more stiff tumbling body).
+- Code: `src/features/physicsFx/ragdoll.js` (new), `flights.js` (ragdoll list instead of thrown
+  capsules), `src/entities/physics/joltWorld.js` (hinge + cone joints, one collision group per body),
+  `realPeople.js` (keeps a ragdoll's 3D body, bones from the pieces), `crowd.js` (shadow under it).
+- Tests (headless, Medium): `tools/physics-check.js --only ragdoll` — a blast next to a 3D person makes
+  a ragdoll with all 11 pieces, the joints never pulled more than 7–8 cm apart, it came to rest lying
+  on the ground (pelvis 0.13 m above it, nothing below it), the cap held (2 at once on Medium) with six
+  blasts at once; close-up photos (flying, landed face-down, sprawled); no console errors.
+
+Known issues
+- A survivor who gets up snaps back to where the blast knocked him down (his game position does not
+  move with the ragdoll).
+- Gunshot deaths and people hit by cars still use the normal fall animation.
