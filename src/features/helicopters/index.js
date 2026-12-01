@@ -24,7 +24,8 @@ import { log, debugLine } from '../../core/debug.js';
 import { t, pickName, formatNumber } from '../../ui/i18n.js';
 import { acquireRider } from '../../entities/transit/rider.js';
 import { Helicopter } from './heli.js';
-import { buildHeliModel, loadHeliGlb, disposeHeliModel } from './model.js';
+import { buildHeliModel, disposeHeliModel } from './model.js';
+import { loadHeliGlb } from '../../entities/helicopters/glbHeli.js';
 import { makeTop } from './obstacles.js';
 import { planTowers, buildRings, liftAt } from './towers.js';
 import { FarView } from './farView.js';
@@ -73,7 +74,16 @@ function spawn(type, at, tags = {}) {
     onHit: (info) => { damage(h, (info.damage || 0) * (info.kind === 'bullet' ? 1 : 0.6)); return h.state === 'ok' ? 'hit' : 'killed'; },
   });
   helis.push(h);
-  loadHeliGlb(game, T).then((obj) => { if (obj && !h.removed) { h.m.body.visible = false; h.mesh.add(obj); } });
+  // The real model (streamed after the start): hide the code-built body and rotors, spin the real ones.
+  loadHeliGlb(game, T.model, T.colors, `heli-${type}`).then((glb) => {
+    if (!glb || h.removed) return;
+    const m = h.m;
+    m.body.visible = m.rotor.visible = m.tail.visible = false;
+    h.mesh.add(glb.obj);
+    if (glb.rotor) { m.rotor = glb.rotor; m.blur.position.y = glb.rotor.position.y + 0.06; }
+    if (glb.tail) m.tail = glb.tail;
+    h.seat = T.seatGlb || null;
+  });
   return h;
 }
 
@@ -217,7 +227,7 @@ function forceOut() {
 
 function seatPlayer() {
   const h = driving, p = game.player;
-  h.localToWorld(SEAT, _s);
+  h.localToWorld(h.seat || SEAT, _s);
   p.position.x = _s.x; p.position.y = _s.y + (h.mesh.position.y - h.y); p.position.z = _s.z;
   p.heading = h.heading;
   p.speed = 0;

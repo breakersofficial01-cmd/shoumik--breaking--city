@@ -1,5 +1,5 @@
 {
-  "_comment": "Roadmap 2 S9 — helicopters you can fly (src/features/helicopters/). Metres, seconds, m/s, radians. towers = the helipad towers (landmark type 'heliTower': where they stand = data/places.json, colours + size = data/landmarks.json → types.heliTower; the roof numbers below are LOCAL metres of that tower, +z = its front, and must fit its roof). Each roof has two H pads: pads[0] = a resident's helicopter (taking it = crime 'stealHelicopter', data/economy.json → wanted.crimes), pads[1] = where YOUR helicopter (bought in the helicopter shop, shop kind 'helicopters') waits. liftStreet = the lift door ring in front of the tower, liftRoof = the lift door ring on the roof (E = short fade up / down). types = flyable helicopters (code-built model in src/features/helicopters/model.js; 'model' = an asset id in data/assets.json for a CC0 GLB later — used only if that id exists). physics = arcade flying, each type scales speed / turn / climb; flareHeight / landingSpeed = within this many metres of what is below, a powered helicopter sinks at most this fast (soft landings; landCrashSpeed only hurts falls). obstacles = how tall things count for crashes (city buildings use their real height). farView = while flying high the camera pulls back, the view distance grows by 'boost' (per quality) and far city chunks are drawn simple (ground + walls only); it blends in between minAltitude and fullAltitude (metres above the ground). The police helicopter's numbers while he flies: data/police.json → helicopter.aboveFlying / flyingSpeed.",
+  "_comment": "Roadmap 2 S9 — helicopters you can fly (src/features/helicopters/). Metres, seconds, m/s, radians. towers = the helipad towers (landmark type 'heliTower': where they stand = data/places.json, colours + size = data/landmarks.json → types.heliTower; the roof numbers below are LOCAL metres of that tower, +z = its front, and must fit its roof). Each roof has two H pads: pads[0] = a resident's helicopter (taking it = crime 'stealHelicopter', data/economy.json → wanted.crimes), pads[1] = where YOUR helicopter (bought in the helicopter shop, shop kind 'helicopters') waits. liftStreet = the lift door ring in front of the tower, liftRoof = the lift door ring on the roof (E = short fade up / down). types = flyable helicopters: model = asset id of the real model (data/assets.json → assets/helicopters/*.glb, repainted with 'colors': body, glass, dark, metal, interior; the code-built one in src/features/helicopters/model.js shows until it has loaded or if it fails), seatGlb = pilot seat [left, up, forward] in the real model. physics = arcade flying, each type scales speed / turn / climb; flareHeight / landingSpeed = within this many metres of what is below, a powered helicopter sinks at most this fast (soft landings; landCrashSpeed only hurts falls). obstacles = how tall things count for crashes (city buildings use their real height). farView = while flying high the camera pulls back, the view distance grows by 'boost' (per quality) and far city chunks are drawn simple (ground + walls only); it blends in between minAltitude and fullAltitude (metres above the ground). The police helicopter's numbers while he flies: data/police.json → helicopter.aboveFlying / flyingSpeed.",
   "towers": {
     "roof": {
       "pads": [[-10.5, -11], [10.5, -11]],
@@ -14,6 +14,8 @@
   "types": {
     "skybird": {
       "name": { "en": "Skybird Helicopter", "bn": "স্কাইবার্ড হেলিকপ্টার" },
+      "model": "model.heli.utility",
+      "seatGlb": [-0.5, 1.15, 2.2],
       "colors": { "body": "#e8ecef", "stripe": "#ff4fb0", "dark": "#22262c", "glass": "#1d3346", "rotor": "#16181b" },
       "speed": 1,
       "turn": 1,
@@ -23,6 +25,8 @@
     },
     "executive": {
       "name": { "en": "Executive Helicopter", "bn": "এক্সিকিউটিভ হেলিকপ্টার" },
+      "model": "model.heli.utility",
+      "seatGlb": [-0.5, 1.15, 2.2],
       "colors": { "body": "#1f2a44", "stripe": "#ffd23a", "dark": "#14161a", "glass": "#26405a", "rotor": "#101214" },
       "speed": 1.2,
       "turn": 1.05,
@@ -32,6 +36,8 @@
     },
     "rescue": {
       "name": { "en": "Orange Rescue Helicopter", "bn": "কমলা উদ্ধার হেলিকপ্টার" },
+      "model": "model.heli.utility",
+      "seatGlb": [-0.5, 1.15, 2.2],
       "colors": { "body": "#ff7a1a", "stripe": "#ffffff", "dark": "#2a2a2a", "glass": "#1d3346", "rotor": "#16181b" },
       "speed": 0.9,
       "turn": 0.95,

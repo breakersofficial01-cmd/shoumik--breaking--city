@@ -64,9 +64,11 @@
     "lifeSeconds": 60
   },
   "helicopter": {
-    "_comment": "Police helicopter (5 stars). height above ground (m), orbitRadius around Shoumik, speed (m/s), fireEvery (s), accuracy, damage per hit, health. spotlight = the light cone it points at him. Roadmap 2 S9: aboveFlying = while Shoumik flies a helicopter it stays this many metres above him; flyingSpeed = its speed then (m/s, it must keep up).",
+    "_comment": "Police helicopter (5 stars). height above ground (m), orbitRadius around Shoumik, speed (m/s), fireEvery (s), accuracy, damage per hit, health. spotlight = the light cone it points at him. Roadmap 2 S9: aboveFlying = while Shoumik flies a helicopter it stays this many metres above him; flyingSpeed = its speed then (m/s, it must keep up). model = asset id of the real model (data/assets.json; code-built until it loads), modelOffsetY = metres it is lowered to sit where the code-built one was.",
     "height": 26,
     "aboveFlying": 14,
+    "model": "model.heli.police",
+    "modelOffsetY": -1.1,
     "flyingSpeed": 40,
     "orbitRadius": 18,
     "speed": 22,

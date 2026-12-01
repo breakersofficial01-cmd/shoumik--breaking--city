@@ -1118,6 +1118,13 @@ controls `data/controls.json` (`up` / `down` actions + flyingOnly buttons); poli
   come within the normal view; they unload as usual when the boost ends. `cameraRig.pull` (NEW)
   multiplies the chase distance; the chase camera ignores its 2D walls when the target is more
   than `camera.json → wallsBelow` metres above the ground (helicopter, roof).
+- **Real models** (owner's upload, CGTrader royalty-free — temporary exception, `assets/CREDITS.md`):
+  `assets/helicopters/utility.glb` (all flyable types) and `police.glb` (police helicopter), made by
+  `node tools/heli-kit/pack-heli.mjs --three <dir> --gt <@gltf-transform/core dir> --dir <obj folder> --recipe utility|police`
+  then `gltf-transform simplify` + `tools/compress-models.js`. Nodes body / rotor / tail, ROLE materials
+  repainted by `src/entities/helicopters/glbHeli.js` (`loadHeliGlb(game, id, colors, key)`), used by the
+  helicopters feature (`types.<id>.model`, `seatGlb`) and police/helicopter.js (`police.json → helicopter.model`).
+  To swap in a new model: same node names and role material names, or change the recipe.
 - Debug: `BC.helicopters` (list, towers, driving, farView, top(x, z), spawn(type, {x,y,z,heading}),
   enter(h), exitSpot(), damage(h, hp)); `BC.world.setViewBoost(2)`; debug panel lines `heli`, `chunks
   … simple N view M m`.

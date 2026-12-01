@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { markGlow } from '../../world/graphics/glow.js';
+import { loadHeliGlb } from '../../entities/helicopters/glbHeli.js';
 
 const DOWN = new THREE.Vector3(0, -1, 0);
 const _dir = new THREE.Vector3();
@@ -62,6 +63,18 @@ export class Helicopter {
     this.spin = 0;
     this.timer = 0;
     game.scene.add(m.group);
+    // Roadmap 2 S9: the real model (assets/helicopters/police.glb, plain police colours, no markings)
+    // replaces the code-built body and rotors once it has loaded (data/police.json → helicopter.model).
+    if (H.model) {
+      loadHeliGlb(game, H.model, { body: H.bodyColor, dark: '#16181b', glass: '#1d3346', metal: '#5c636b', red: '#ff3040' }, 'police-heli').then((glb) => {
+        if (!glb || this.state === 'gone' || !m.group.parent) return;
+        for (const c of [...m.group.children]) if (c !== m.lamp) c.visible = false;
+        glb.obj.position.y = H.modelOffsetY ?? -1.1;
+        m.group.add(glb.obj);
+        if (glb.rotor) m.rotor = glb.rotor;
+        if (glb.tail) m.tail = glb.tail;
+      });
+    }
     // Spotlight: a soft cone from the helicopter to the ground and a bright circle under it.
     const coneMat = new THREE.MeshBasicMaterial({ color: H.spotlightColor, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     this.cone = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 4, 1, 16, 1, true).translate(0, -0.5, 0), coneMat);

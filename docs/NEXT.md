@@ -287,9 +287,9 @@
 - A real get-up clip (Mixamo "Getting Up" / "Stand Up") instead of the fall clip played backwards.
 
 ## Ideas from Roadmap 2 S9 — helicopters (2026-12-01)
-- A real CC0 helicopter GLB (Poly Pizza CC0 when its Cloudflare check lets the download through, or
-  the owner uploads one): `data/helicopters.json → types.<id>.model` is already read by
-  `src/features/helicopters/model.js` (the code-built rotor stays and keeps spinning).
+- Replace the two CGTrader helicopter models (royalty-free, not CC0, in a public repo) with CC0 ones
+  when the owner uploads them: run `tools/heli-kit/pack-heli.mjs` with a new recipe (nodes body / rotor
+  / tail, role materials), keep the asset ids `model.heli.utility` / `model.heli.police`.
 - Rotor sound (a loop in `src/audio/synth.js`, louder when climbing) and rotor wash: dust on the
   ground, ripples on water, people ducking under a landing helicopter.
 - A searchlight on his helicopter at night; a camera button that looks straight down for landing.

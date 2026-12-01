@@ -790,8 +790,10 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   brighter at night). On the map (🚁, group "Helipads"; "show the way" works).
 - **Lift**: the yellow ring in front of the lobby → E → short fade → on the roof; the ring by the
   roof lift room takes him down. On the roof he walks freely but cannot fall off.
-- **Helicopters** (built in code, no logos): Skybird (white, pink stripe), Executive (navy, gold,
-  fastest), Orange Rescue (toughest). A resident's helicopter waits on pad 1 of every tower near
+- **Helicopters** (the owner's UH-1N model repainted, no markings; code-built until it loads): Skybird
+  (white), Executive (navy, fastest), Orange Rescue (toughest). The police helicopter is the owner's
+  Apache model in dark police blue (weapon pods removed). Both are a temporary licence exception
+  (assets/CREDITS.md). A resident's helicopter waits on pad 1 of every tower near
   him — taking it = crime "stealHelicopter" (2 stars). Bought ones (shop **Banani Sky
   Helicopters**, Products tab kind `helicopters`) wait on pad 2 of the tower he goes up; any number
   can be owned. A helicopter left on a street stays there until he is far away.

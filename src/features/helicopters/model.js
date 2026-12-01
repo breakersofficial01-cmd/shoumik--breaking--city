@@ -3,8 +3,8 @@
 //   buildHeliModel(id, T)      code-built helicopter for type T (data/helicopters.json → types.<id>):
 //                              { group, body, rotor, blur, tail, beacon } — rotor / tail spin, blur is
 //                              a see-through disc shown when the rotor runs fast
-//   loadHeliGlb(game, T)       Promise<Object3D|null>: a CC0 GLB body from the asset registry when
-//                              T.model is an asset id that exists in data/assets.json (null otherwise)
+// The real model (T.model = an asset id, e.g. model.heli.utility) comes from
+// src/entities/helicopters/glbHeli.js; this code-built one shows until it has loaded, or if it fails.
 // Local frame like vehicles: +z = forward (nose), +x = LEFT, y = up, the skids stand on y = 0.
 // Plain colours, no real brand, airline, army or police markings.
 
@@ -85,24 +85,6 @@ export function buildHeliModel(id, T) {
   beacon.position.set(0, 3.45, -6.9);
   group.add(beacon);
   return { group, body, rotor, blur, tail, beacon };
-}
-
-/** A GLB body (fitted to T.modelLength metres), if the type names an asset id that exists. */
-export async function loadHeliGlb(game, T) {
-  if (!T.model || !game.assets.url(T.model)) return null;
-  try {
-    const root = await game.assets.load(T.model);
-    const obj = root.clone(true);
-    const box = new THREE.Box3().setFromObject(obj);
-    const size = box.getSize(new THREE.Vector3());
-    const k = (T.modelLength || 10) / Math.max(size.x, size.z, 0.01);
-    obj.scale.setScalar(k);
-    obj.position.y = -box.min.y * k;
-    obj.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-    return obj;
-  } catch {
-    return null;
-  }
 }
 
 /** Free the helicopter's own materials (geometries are shared). */

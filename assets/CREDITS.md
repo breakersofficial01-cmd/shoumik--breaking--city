@@ -61,11 +61,20 @@ Animals (dogs, cats, cows, goats, crows, ducks) are built in code (`src/features
 The Quaternius Ultimate Animated Character Pack, Animated Men/Women and animal packs were the first
 choice, but Google Drive refused every download on 2026-11-26 ("Quota exceeded"); see docs/NEXT.md.
 
-Helicopters and helipad towers (Roadmap 2 S9): no new files. The four sky towers with their helipads
-(`src/world/landmarks/heliTower.js`) and the helicopters (`src/features/helicopters/model.js`) are
-built in code, plain colours, no real brand, airline, army or police markings. No CC0 helicopter
-model could be downloaded on 2026-12-01 (poly.pizza answered with a Cloudflare browser check; the
-Kenney and Quaternius catalogues have no helicopter). To add one later: a CC0 GLB in
-`assets/helicopters/`, compressed with `tools/compress-models.js`, an id in `data/assets.json`, the
-id as `model` (+ `modelLength`) on the type in `data/helicopters.json`, an `afterStart` line in
-`data/streaming.json`, and a row in this table.
+Helicopters (Roadmap 2 S9, 2026-12-01) — **owner's temporary exception to the CC0 rule** (the owner
+will replace them with another model later):
+
+| File | Source | Author | Licence |
+|---|---|---|---|
+| `assets/helicopters/utility.glb` (the flyable Skybird / Executive / Orange Rescue helicopters) | "U.S. Marines UH-1N", CGTrader free model, https://www.cgtrader.com/free-3d-models/aircraft/military-aircraft/u-s-marines-uh-1n (files uploaded by the owner 2026-12-01) | CGTrader uploader (name not shown on the downloaded files) | CGTrader Royalty Free License (no AI) — NOT CC0 |
+| `assets/helicopters/police.glb` (the 5-star police helicopter) | "Apache AH-64" CGTrader free model (owner's link: https://www.cgtrader.com/items/4268591/download-page) | CGTrader uploader | CGTrader Royalty Free License (no AI) — NOT CC0 |
+
+Changed for the game by `tools/heli-kit/pack-heli.mjs` (recipes `tools/heli-kit/helis.json`): all textures
+removed (they carried real US Marines markings, the star roundel and serial numbers), plain role
+colours only; weapons, rocket / missile pods, the camera turret, emblems and seats removed; rotors
+split off so they spin; simplified and meshopt-compressed. The raw downloads are NOT in this repo.
+Note: a royalty-free licence usually forbids sharing the model files themselves; this repo and site are
+public, so these two files should be replaced by CC0 models when possible (docs/NEXT.md). The licence
+text could not be read from the session (CGTrader blocks automated readers): the owner should confirm
+it on the two pages. The helipad towers (`src/world/landmarks/heliTower.js`) and the fallback
+helicopters (`src/features/helicopters/model.js`) are built in code.

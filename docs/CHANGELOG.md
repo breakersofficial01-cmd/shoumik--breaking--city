@@ -1424,3 +1424,20 @@ Known issues
 - No rotor sound yet; no rotor wash (dust / people ducking).
 - Obstacle heights for other landmarks and props are fixed numbers (32 m / 9 m), not their real shape.
 - Real-phone FPS while flying still has to be measured.
+
+## 2026-12-01 — Real helicopter models (owner's upload)
+- The flyable helicopters now use the owner's **UH-1N** model (`assets/helicopters/utility.glb`,
+  ~24k triangles, 229 KB), repainted per type (white Skybird, navy Executive, orange Rescue); the 5-star
+  **police helicopter** uses the owner's **Apache** model (`assets/helicopters/police.glb`, ~12k triangles,
+  171 KB, dark police blue). Both stream in after the start (`data/streaming.json → afterStart
+  model.heli.*`); the code-built helicopters show until they arrive and if they fail.
+- Cleaned for the game: textures with real US Marines markings, the star roundel and serial numbers
+  removed (plain role colours: Paint, Glass, Dark, Metal, Interior, Red); weapons, rocket / missile
+  pods, the camera turret, emblems and seats removed; main and tail rotors split off and spinning.
+- New: `tools/heli-kit/pack-heli.mjs` + `helis.json` (OBJ → GLB), `src/entities/helicopters/glbHeli.js`
+  (shared loader + repaint for both features); `data/assets.json` ids `model.heli.utility`,
+  `model.heli.police`; `data/helicopters.json → types.<id>.model / seatGlb`; `data/police.json →
+  helicopter.model / modelOffsetY`.
+- Licence: CGTrader Royalty Free License (no AI), not CC0 — the owner's temporary exception
+  (`assets/CREDITS.md`); to be replaced by another model later.
+- Tests: `tools/heli-check.js` (Medium) all checks pass with the real models, no console errors.
