@@ -1,0 +1,103 @@
+{
+  "_comment": "Roadmap 2 S10: Breaking City International Airport + Sonali Town airstrip + passenger flights (src/features/airport/). Each field stands on a flat terrain pad (data/terrain.json → pads, same id) and is laid out in METRES from the pad centre: x = east, z = south (angle turns the layout, 0 = none). Headings in degrees (0 = facing south +z, 90 = east, 180 = north, 270 = west). Built in code when Shoumik comes near (data/streaming.json → areas 'airport' / 'town'), so the first play stays small. Colours '#rrggbb'. No real airport, airline or brand logos.",
+  "mapIcon": "✈️",
+  "mapColor": "#7fd0ff",
+  "airliner": {
+    "_comment": "The passenger plane (code-built twin jet, src/entities/aircraft/planeModels.js). Plain white with a teal cheat line and tail — no airline logo. camera = chase distance scale for the outside ride view.",
+    "style": "airliner",
+    "length": 34,
+    "colors": { "body": "#dcdfe3", "belly": "#c2c7cd", "stripe": "#14a3a8", "tail": "#14a3a8", "window": "#1d2733", "door": "#d8dde2", "engine": "#b9bfc6", "dark": "#3a3d42" }
+  },
+  "flights": {
+    "_comment": "Passenger flight between the airport and Sonali Town (either way). Fare: data/economy.json → fares.plane (Products tab kind fare, id plane). ticketRange = how close to the ticket ring. via = the loop over the city. The route is made from each field's 'flight' block: taxi out → take-off roll (rollLength m, reaching rotateSpeed) → climb (climbLength m to climbAltitude) → cruise (cruiseAltitude, cruiseSpeed) → approach (approachDistance m before the touchdown point at approachAltitude) → landing roll (rolloutLength m, down to taxiSpeed) → taxi in → the stand. Speeds m/s, heights metres above the pad. groundCorner / airCorner = how round the turns are (m). boardSeconds = sitting at the gate before it moves. leaveDistance = the arrived plane is put away when Shoumik is this far from it.",
+    "line": { "en": "Breaking Air flight", "bn": "ব্রেকিং এয়ার ফ্লাইট" },
+    "icon": "✈️",
+    "fareId": "plane",
+    "ticketRange": 2.4,
+    "boardSeconds": 3,
+    "via": { "_comment": "The sightseeing loop over Breaking City between take-off and the approach: [col, row] road-grid junction units (see the map in docs/GAME_SPEC.md), flown at cruiseAltitude.", "airport-town": [[3, 1], [2, 6], [8, 5.5], [9.5, 0.5]], "town-airport": [[8, 1], [11, 6], [6, 9], [1.5, 5], [-2.5, 1]] },
+    "taxiSpeed": 18,
+    "rotateSpeed": 64,
+    "climbSpeed": 72,
+    "cruiseSpeed": 84,
+    "approachSpeed": 66,
+    "touchdownSpeed": 60,
+    "rollLength": 420,
+    "climbLength": 650,
+    "climbAltitude": 70,
+    "cruiseAltitude": 170,
+    "approachDistance": 950,
+    "approachAltitude": 95,
+    "rolloutLength": 380,
+    "groundCorner": 14,
+    "airCorner": 320,
+    "maxBank": 0.42,
+    "leaveDistance": 700
+  },
+  "airport": {
+    "padId": "airport",
+    "angle": 0,
+    "name": { "en": "Breaking City International Airport", "bn": "ব্রেকিং সিটি আন্তর্জাতিক বিমানবন্দর" },
+    "fence": { "inset": 8, "height": 2.4, "postEvery": 6, "color": "#9aa0a6", "post": "#5d6166", "gate": { "z": 150, "half": 10, "color": "#e4e1d8", "band": "#14a3a8", "height": 6.5 } },
+    "runway": { "z": -110, "x0": -272, "x1": 272, "width": 30, "shoulder": 5, "color": "#38393c", "shoulderColor": "#727369", "line": "#f4f2ea", "lightEvery": 30, "edgeLight": "#fff1c4", "endLight": "#ff3a30", "startLight": "#3aff6a", "approachLights": 5, "numbers": { "west": "09", "east": "27" } },
+    "taxiway": { "z": -55, "x0": -255, "x1": 255, "width": 16, "links": [-250, -20, 250], "color": "#45464a", "line": "#ffcc2e", "light": "#3a86ff", "lightEvery": 40 },
+    "apron": { "x0": -285, "z0": -47, "x1": 268, "z1": 64, "color": "#8e8e88", "line": "#ffcc2e" },
+    "terminal": { "x0": 70, "z0": 70, "x1": 215, "z1": 108, "height": 15, "color": "#e6e8ea", "glass": "#5c8fb5", "frame": "#3a4652", "roof": "#c9ccd0", "neon": "#36c6ff", "canopy": "#d9dde1" },
+    "tower": { "x": 35, "z": 90, "height": 30, "base": 5, "shaft": 2.4, "cab": 4.8, "color": "#e3e1dc", "glass": "#4f86ad", "roof": "#596068", "beacon": "#ff3040" },
+    "hangar": { "z0": 6, "z1": 56, "height": 13, "vault": 5, "color": "#a9b0b6", "roof": "#7d868e", "door": "#22272c", "stripe": "#14a3a8" },
+    "hangars": [{ "x0": -265, "x1": -220 }, { "x0": -205, "x1": -160 }, { "x0": -145, "x1": -100 }],
+    "stands": [
+      { "id": "A", "x": 175, "z": 30, "heading": 90 },
+      { "id": "B", "x": 105, "z": 30, "heading": 90, "parked": true }
+    ],
+    "helipad": { "x": -30, "z": 28, "r": 11, "ring": "#ffd23a", "mark": "#f4f2ea" },
+    "windsock": { "x": -150, "z": -150, "height": 7 },
+    "landside": { "roadZ": 150, "roadWidth": 13, "road": "#4a4a4c", "forecourt": [60, 108, 225, 143], "forecourtColor": "#b6b2a8", "park": [80, 160, 212, 188], "parkColor": "#5a5a5c", "line": "#e8e2c8" },
+    "lamps": { "every": 40, "height": 9, "color": "#3b3f44", "glow": "#fff0c8", "masts": [[-200, 60], [-60, 60], [60, 60], [230, 60]], "mastHeight": 18 },
+    "ticket": [145, 126],
+    "exit": [145, 130, 0],
+    "parking": [
+      { "x": -242, "z": -16, "heading": 180, "type": "sparrow" },
+      { "x": -182, "z": -16, "heading": 180, "type": "falcon" },
+      { "x": -122, "z": -16, "heading": 180, "type": "trainer" },
+      { "x": -60, "z": -16, "heading": 180, "owned": true }
+    ],
+    "flight": {
+      "stand": "A",
+      "taxiOut": [[175, 30], [250, 30], [250, -80]],
+      "takeoff": { "from": [258, -110], "dir": [-1, 0] },
+      "landing": { "touchdown": [-215, -110], "dir": [1, 0] },
+      "taxiIn": [[250, -80], [250, 30], [175, 30]]
+    }
+  },
+  "town": {
+    "padId": "town",
+    "angle": 0,
+    "name": { "en": "Sonali Town Airstrip", "bn": "সোনালি টাউন এয়ারস্ট্রিপ" },
+    "runway": { "z": -40, "x0": -232, "x1": 232, "width": 22, "shoulder": 3, "color": "#4b4a46", "shoulderColor": "#b59c6a", "line": "#f0ece0", "lightEvery": 40, "edgeLight": "#fff1c4", "endLight": "#ff3a30", "startLight": "#3aff6a", "approachLights": 3, "numbers": { "west": "09", "east": "27" } },
+    "apron": { "x0": -242, "z0": -29, "x1": -148, "z1": 30, "color": "#9b958a", "line": "#ffcc2e" },
+    "shed": { "x0": -215, "z0": 40, "x1": -165, "z1": 62, "height": 5.5, "color": "#e9dcc0", "roof": "#b2452f", "glass": "#5c8fb5" },
+    "street": { "z": 85, "x0": -240, "x1": 48, "width": 10, "toX": 38, "color": "#4f4d49" },
+    "houses": [
+      [-140, 66, -124, 78, 7, "#e7c9a0"], [-118, 66, -100, 78, 10, "#cfe0d2"], [-92, 66, -76, 78, 6, "#f0d58a"], [-68, 66, -50, 78, 9, "#d9b3b0"], [-42, 66, -24, 78, 6.5, "#c9d6e8"], [-16, 64, 4, 78, 12, "#e2e0d6"],
+      [-232, 93, -212, 108, 8, "#d9c7a4"], [-204, 93, -184, 108, 6, "#bfd8c8"], [-176, 93, -152, 108, 11, "#efd1b0"], [-144, 93, -122, 108, 7, "#d5c3dc"], [-114, 93, -94, 108, 9, "#e6e0b8"], [-86, 93, -62, 108, 6, "#c8d4dc"], [-54, 93, -36, 108, 13, "#e8c8b8"], [-28, 93, -8, 108, 7, "#d6e2c6"]
+    ],
+    "tank": { "x": 20, "z": 50, "height": 12, "r": 3.2, "color": "#3d6fa8", "legs": "#6a6d70" },
+    "windsock": { "x": 60, "z": -75, "height": 6 },
+    "lamps": { "every": 32, "height": 7, "color": "#3b3f44", "glow": "#fff0c8" },
+    "stands": [{ "id": "A", "x": -195, "z": 2, "heading": 90 }],
+    "ticket": [-190, 70],
+    "exit": [-190, 74, 0],
+    "parking": [
+      { "x": -163, "z": 18, "heading": 270, "type": "trainer" },
+      { "x": -163, "z": -14, "heading": 270, "owned": true }
+    ],
+    "flight": {
+      "stand": "A",
+      "taxiOut": [[-195, 2], [-232, 2], [-232, -30]],
+      "takeoff": { "from": [-226, -40], "dir": [1, 0] },
+      "landing": { "touchdown": [205, -40], "dir": [-1, 0] },
+      "taxiIn": [[-195, -22], [-195, 2]]
+    }
+  }
+}

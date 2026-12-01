@@ -1,0 +1,71 @@
+{
+  "_comment": "Roadmap 2 S10: small planes you can fly (src/features/planes/). Speeds in m/s (× 3.6 = km/h), accelerations in m/s², angles in radians, times in seconds. Where they wait: data/airport.json → airport.parking (residents: taking one = crime stealPlane, 2 stars) and owned (a bought plane, save.data.owned.planes). Prices: data/economy.json → prices.planes; shop 'plane-shop' (kind planes) in data/shops.json. showDistance = planes appear when Shoumik is this near the airport. Controls: stick / W-S = pitch (pull back = stick down / S = nose UP when invertPitch is false), A-D = bank + turn (steers the nose wheel on the ground), ▲ / Shift = throttle up, ▼ / Ctrl = throttle down, Space = wheel brake; E = get in / out (out only when stopped on the ground).",
+  "showDistance": 520,
+  "invertPitch": false,
+  "enter": { "range": 4.5, "exitMaxSpeed": 2.5, "groundTolerance": 1.5 },
+  "obstacles": { "_comment": "Heights of things in the city a plane can hit (like data/helicopters.json → obstacles): roofExtra = metres above a building's roof (stair rooms, tanks), landmark = height of other landmarks, prop = trees / poles / lamps.", "roofExtra": 3, "landmark": 32, "prop": 9 },
+  "physics": {
+    "_comment": "throttleRate = throttle change per second (0..1). rollFriction / brake = slowing on the wheels (brake: Space, or throttle down while already at 0). groundTurn = nose-wheel steering (rad/s at walking speed, less when fast). rotateShare = share of the take-off speed from which pulling back lifts the nose; liftPitch = nose-up angle at which it leaves the ground. pitchRate / maxPitch / pitchReturn = nose up-down speed, limit, and how fast it levels by itself. Landing assist: below settleHeight metres with throttle under settleThrottle and the stick let go, the nose settles settlePitch down instead of level (a gentle sink to touch down). maxBank / bankRate = wing roll; turn rate at full bank = types.<id>.turnRate. verticalAccel = how quickly climb/sink follows the nose. climbCost = speed lost climbing (× gravity × sin pitch). stallSink = falling speed when stalled; stallNoseDrop = nose drops by itself while stalled. maxAltitude = above the ground. stepUp = what the wheels roll over. crashSpeed = wall hits slower than this do no harm; landCrashSpeed = sink speed (m/s) a landing takes without damage; landRoll = bank angle that damages a landing; damagePerSpeed = health per m/s above those. burnSeconds = burning before it explodes. propSpin = propeller turns (rad/s at full throttle).",
+    "gravity": 9.8,
+    "throttleRate": 0.6,
+    "rollFriction": 0.45,
+    "brake": 7,
+    "groundTurn": 0.85,
+    "rotateShare": 0.8,
+    "liftPitch": 0.1,
+    "pitchRate": 0.75,
+    "maxPitch": 0.5,
+    "pitchReturn": 0.3,
+    "settleHeight": 12,
+    "settleThrottle": 0.5,
+    "settlePitch": 0.07,
+    "maxBank": 0.8,
+    "bankRate": 1.6,
+    "verticalAccel": 8,
+    "climbCost": 0.55,
+    "stallSink": 14,
+    "stallNoseDrop": 0.5,
+    "maxAltitude": 450,
+    "stepUp": 0.6,
+    "crashSpeed": 5,
+    "landCrashSpeed": 6.5,
+    "landRoll": 0.45,
+    "damagePerSpeed": 7,
+    "burnSeconds": 5,
+    "explodeRadius": 9,
+    "explodeDamage": 140,
+    "propSpin": 70
+  },
+  "types": {
+    "sparrow": {
+      "name": { "en": "Sparrow light plane", "bn": "স্প্যারো হালকা প্লেন" },
+      "style": "highwing", "model": null,
+      "maxSpeed": 62, "accel": 5.5, "takeoffSpeed": 26, "stallSpeed": 19, "turnRate": 0.62,
+      "health": 260, "length": 8.4, "span": 11.2, "camera": 1.0, "seat": [0.3, 0.9, 0.8],
+      "colors": { "body": "#e4e1da", "stripe": "#d2402f", "belly": "#cfccc4", "glass": "#26445c", "dark": "#3a3d42" }
+    },
+    "falcon": {
+      "name": { "en": "Falcon sport plane", "bn": "ফ্যালকন স্পোর্টস প্লেন" },
+      "style": "lowwing", "model": null,
+      "maxSpeed": 92, "accel": 8.5, "takeoffSpeed": 36, "stallSpeed": 27, "turnRate": 0.85,
+      "health": 230, "length": 9.2, "span": 9.6, "camera": 1.1, "seat": [0, 0.85, 0.2],
+      "colors": { "body": "#1f4fa8", "stripe": "#ffc21a", "belly": "#e9edf2", "glass": "#1a2e40", "dark": "#2b2e33" }
+    },
+    "trainer": {
+      "name": { "en": "Trainer light plane", "bn": "ট্রেইনার হালকা প্লেন" },
+      "style": "highwing", "model": null,
+      "maxSpeed": 58, "accel": 5.0, "takeoffSpeed": 25, "stallSpeed": 18, "turnRate": 0.6,
+      "health": 260, "length": 8.4, "span": 11.2, "camera": 1.0, "seat": [0.3, 0.9, 0.8],
+      "colors": { "body": "#f4d23c", "stripe": "#1d6e4a", "belly": "#e6c534", "glass": "#26445c", "dark": "#3a3d42" }
+    }
+  },
+  "farView": {
+    "_comment": "Far view while flying high (shared code src/entities/aircraft/farView.js, like the helicopters): from minAltitude to fullAltitude metres above the ground the camera pulls back (data/camera.json → plane.maxPull) and the view distance grows by boost[quality]; detail[quality] = share of the normal view still built in full detail when high (the rest is simple: walls only) — planes are fast, so less rebuilding; leadSeconds = the chunks the plane flies into (velocity × seconds ahead) are built first.",
+    "minAltitude": 25,
+    "fullAltitude": 130,
+    "boost": { "low": 1.5, "medium": 1.8, "high": 2.1 },
+    "detail": { "low": 0.55, "medium": 0.65, "high": 0.75 },
+    "simpleChunks": true,
+    "leadSeconds": 3
+  }
+}

@@ -99,7 +99,9 @@
       { "id": "marine-drive", "name": { "en": "Marine Drive", "bn": "মেরিন ড্রাইভ" }, "points": [[18.2, -10.6], [18.2, 6], [18.2, 15.6]] },
       { "id": "north-link", "name": { "en": "Fields Link Road", "bn": "মাঠের সংযোগ সড়ক" }, "points": [[14, 1], [16, -1], [18.2, -2]] },
       { "id": "char-road", "name": { "en": "Char Road", "bn": "চর সড়ক" }, "points": [[3, 20.6], [3, 22], [8, 22.5], [15, 22.5]] },
-      { "id": "cantonment-road", "name": { "en": "Cantonment Road", "bn": "ক্যান্টনমেন্ট সড়ক" }, "points": [[7, -4], [4.3, -4]] }
+      { "id": "cantonment-road", "name": { "en": "Cantonment Road", "bn": "ক্যান্টনমেন্ট সড়ক" }, "points": [[7, -4], [4.3, -4]] },
+      { "id": "airport-road", "name": { "en": "Airport Road", "bn": "এয়ারপোর্ট রোড" }, "points": [[7, -1.2375], [8.45, -1.2375]] },
+      { "id": "sonali-road", "name": { "en": "Sonali Town Road", "bn": "সোনালি টাউন রোড" }, "points": [[0, 0], [-1.2, -1.2], [-4.6, -1.2], [-4.6, -2.5]] }
     ]
   },
   "bridge": {
@@ -119,7 +121,9 @@
   "pads": {
     "_comment": "Roadmap 2 S8: flat ground for areas built later (cantonment; the airport of S10 can use the same). rect in junction units, height in metres, margin = metres over which the land blends back, color = ground colour, mapColor = colour on the map. Nothing grows on a pad and no pond is placed there; zoneAt names it (the HUD shows the name when Shoumik walks in).",
     "list": [
-      { "id": "cantonment", "name": { "en": "Dhaka Cantonment", "bn": "ঢাকা সেনানিবাস" }, "rect": { "col0": 1.5, "row0": -5.5, "col1": 4.5, "row1": -2.5 }, "height": 0, "margin": 36, "color": "#7f9a4c", "mapColor": "#8a9a5a" }
+      { "id": "cantonment", "name": { "en": "Dhaka Cantonment", "bn": "ঢাকা সেনানিবাস" }, "rect": { "col0": 1.5, "row0": -5.5, "col1": 4.5, "row1": -2.5 }, "height": 0, "margin": 36, "color": "#7f9a4c", "mapColor": "#8a9a5a" },
+      { "_comment": "Roadmap 2 S10: the airport (data/airport.json → airport), north-east of the city between the city edge and the railway.", "id": "airport", "name": { "en": "Breaking City International Airport", "bn": "ব্রেকিং সিটি আন্তর্জাতিক বিমানবন্দর" }, "rect": { "col0": 8.3, "row0": -4.9, "col1": 14.6, "row1": -0.7 }, "height": 0, "margin": 40, "color": "#86965f", "mapColor": "#b9bba8" },
+      { "_comment": "Roadmap 2 S10: Sonali Town airstrip (data/airport.json → town), the far stop of the passenger flight, in the north-west desert at the foot of the hills.", "id": "town", "name": { "en": "Sonali Town Airstrip", "bn": "সোনালি টাউন এয়ারস্ট্রিপ" }, "rect": { "col0": -7.6, "row0": -5.0, "col1": -2.4, "row1": -2.6 }, "height": 0, "margin": 40, "color": "#c8ad78", "mapColor": "#d8c08a" }
     ]
   },
   "ponds": {
@@ -130,7 +134,7 @@
     "bankColor": "#6b5a3a",
     "list": [
       { "id": "oasis", "at": [-6.2, 10.5], "radius": 34, "palms": true },
-      { "id": "lotus-pond", "at": [9, -3], "radius": 26 }
+      { "id": "lotus-pond", "at": [5.6, -1.4], "radius": 26 }
     ]
   },
   "props": {

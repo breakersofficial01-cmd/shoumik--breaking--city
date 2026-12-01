@@ -260,7 +260,7 @@ export function validateRewards(raw) {
 }
 
 // 'drink' (Roadmap 2 S4): hotel drinks; food + drink rows may also have a `heal` column.
-const PRODUCT_KINDS = ['vehicles', 'weapons', 'outfits', 'food', 'drink', 'homes', 'health', 'fare', 'boats', 'helicopters']; // fare: Roadmap 2 S6 (bus / metro / train / launch), boats: S7, helicopters: S9
+const PRODUCT_KINDS = ['vehicles', 'weapons', 'outfits', 'food', 'drink', 'homes', 'health', 'fare', 'boats', 'helicopters', 'planes']; // fare: Roadmap 2 S6 (bus / metro / train / launch, S10: plane), boats: S7, helicopters: S9, planes: S10
 
 /**
  * Validate products (Session 9: the Products tab of the Google Sheet, or data/products.json).

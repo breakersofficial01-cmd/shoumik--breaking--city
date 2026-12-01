@@ -1,0 +1,4 @@
+product_id,kind,name_en,name_bn,price,image_url,model_url,description,active,notes
+sparrow,planes,Sparrow Light Plane,স্প্যারো হালকা প্লেন,550000,,,High-wing light plane. Waits by the airport hangars,TRUE,Roadmap 2 S10
+falcon,planes,Falcon Sport Plane,ফ্যালকন স্পোর্টস প্লেন,950000,,,Fast sport plane. Waits by the airport hangars,TRUE,Roadmap 2 S10
+plane,fare,Passenger flight,যাত্রী ফ্লাইট,1200,,,One flight between the airport and Sonali Town,TRUE,Roadmap 2 S10

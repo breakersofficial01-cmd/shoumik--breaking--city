@@ -65,9 +65,10 @@ flat colours, no big textures), add ids to `data/assets.json`.
   and Quaternius have no helicopter pack) **Large buildings with rooftop helipads** where a
   helicopter waits; buy or take one; arcade controls on phone (up/down, turn, forward) and PC;
   far-city view for flying.
-- [ ] **S10 — Airport and planes.** Airport with runway, terminal, hangars (expanded area);
-  fly a small plane (arcade take-off / landing); later: ride a passenger plane between the
-  airport and a far "town" stop.
+- [x] **S10 — Airport and planes.** (done 2026-12-01, see CHANGELOG; planes code-built because no
+  CC0 plane could be downloaded — Kenney and Quaternius have none, Poly Pizza answers 403) Airport
+  with runway, terminal, hangars (expanded area); fly a small plane (arcade take-off / landing);
+  ride a passenger plane between the airport and a far "town" stop (Sonali Town airstrip).
 - [ ] **S11 — Enter buildings.** Interiors for owned homes (sleep, wardrobe, garage door),
   shops, restaurants, Breaking School / Breaking Biology classrooms, Police HQ; a few apartments.
 

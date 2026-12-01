@@ -48,6 +48,16 @@ export class ChunkManager {
     // furniture, balconies) and rebuilt in full detail when Shoumik comes near again.
     this.boost = 1;
     this.simpleFar = true;
+    // Roadmap 2 S10: fast planes. detail = share of the normal view built in full detail while the
+    // view is boosted (1 = all of it, like S9); lead = metres ahead of the player (his velocity × a
+    // few seconds) that the build queue sorts by, so the chunks he flies into come first.
+    this.detail = 1;
+    this.lead = { x: 0, z: 0 };
+  }
+
+  /** Normal-detail distance right now (smaller while a fast plane flies high, see detail). */
+  get detailDistance() {
+    return this.quality.viewDistance * (this.boost > 1 ? this.detail : 1);
   }
 
   setQuality(quality) {
@@ -67,7 +77,7 @@ export class ChunkManager {
 
   buildChunk(chunk) {
     const { layout, world, shared } = this;
-    const simple = this.boost > 1 && this.simpleFar && chunk.dist > this.quality.viewDistance;
+    const simple = this.boost > 1 && this.simpleFar && chunk.dist > this.detailDistance;
     const quality = simple ? { ...this.quality, balconies: false } : this.quality;
     if (chunk.node) this.disposeChunk(chunk); // a simple chunk being rebuilt in full detail
     const facades = new GeoBuilder();
@@ -151,8 +161,8 @@ export class ChunkManager {
 
   /** Decide which chunks are needed around (x, z); show/hide/queue/unload. */
   refresh(x, z) {
-    const detail = this.quality.viewDistance;
-    const view = detail * this.boost;
+    const detail = this.detailDistance;
+    const view = this.quality.viewDistance * this.boost;
     const unload = view + this.world.chunk.unloadMargin;
     this.queue.length = 0;
     let visible = 0;
@@ -169,7 +179,11 @@ export class ChunkManager {
         if (c.dist > unload) this.disposeChunk(c);
       }
     }
-    this.queue.sort((a, b) => a.dist - b.dist);
+    if (this.lead.x || this.lead.z) {
+      const lx = x + this.lead.x, lz = z + this.lead.z;
+      for (const c of this.queue) c.order = this.distanceTo(c, lx, lz);
+      this.queue.sort((a, b) => a.order - b.order);
+    } else this.queue.sort((a, b) => a.dist - b.dist);
     this.stats.visible = visible;
   }
 

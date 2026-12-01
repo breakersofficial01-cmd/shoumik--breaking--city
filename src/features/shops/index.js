@@ -23,6 +23,7 @@ import { createOverlay, esc } from '../../ui/overlay.js';
 import { log } from '../../core/debug.js';
 import { Catalog } from './catalog.js';
 import { cornerPoint, makeMarker } from './markers.js';
+import { padFrame } from '../../entities/aircraft/frame.js';
 import { PricePreview } from './preview.js';
 
 let game = null;
@@ -39,7 +40,9 @@ let preview = null;
 let ammoOfferAt = -1e9;   // performance.now() of the last out-of-bullets offer
 
 function placeSpot(def, kind, extra) {
-  const p = cornerPoint(game.world, def.col, def.row, def.corner, game.config.get('player').radius + 0.2);
+  // Roadmap 2 S10: a shop outside the city stands on a terrain pad (pad id + at [x, z] metres).
+  const p = def.pad ? padFrame(game.world, def.pad)?.toWorld(def.at[0], def.at[1])
+    : cornerPoint(game.world, def.col, def.row, def.corner, game.config.get('player').radius + 0.2);
   if (!p) { log.warn(`shops: no free corner for "${extra.id}" at junction ${def.col},${def.row}`); return null; }
   const spot = { ...extra, kind, name: def.name, icon: def.icon || cfg.kinds[kind]?.icon || '', x: p.x, z: p.z };
   spot.marker = makeMarker(game, spot, cfg.marker, cfg.kinds[kind]);
