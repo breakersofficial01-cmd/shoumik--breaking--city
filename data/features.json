@@ -18,6 +18,7 @@
   "crime": true,
   "police": true,
   "jail": true,
+  "wantedClass": true,
   "dayNight": true,
   "weather": true,
   "sound": true,

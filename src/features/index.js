@@ -50,6 +50,8 @@ const LOADERS = {
   // Jolt Physics extras (owner-approved 2026-12-01): debris, flying wrecks, thrown people (Medium/High).
   physicsFx: () => import('./physicsFx/index.js'),
   jail: () => import('./jail/index.js'),
+  // Owner rule 2026-12-01: tap the wanted stars → do a class and get rid of the police.
+  wantedClass: () => import('./wantedClass/index.js'),
   // Session 7: time of day + load-shedding, monsoon rain, all sounds, radio, profile card,
   // reward codes, screenshots, the 17+ age screen.
   dayNight: () => import('./dayNight/index.js'),

@@ -121,6 +121,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
 - Crimes give wanted stars; police come on foot, in pickups, with road blocks and a helicopter
   (section 10e). BUSTED → pay bail or study your way out of jail; WASTED → wake up at Dhaka
   Medical College.
+- While wanted, tap the stars to do a short class: pass it and the police leave you alone (10e).
 - Posters everywhere (section 3c). Look at one that has a link and tap it (or the
   "পোস্টার খুলুন ↗" button, or F) to open the link.
 
@@ -643,6 +644,12 @@ No real police names, crests or logos.
 bail = ৳1,000 × stars. Enough cash → pay and walk out at Police HQ. Not enough → **jail**: his cash
 goes towards the bail and he answers Lesson Check questions (Bangla, Bangla digits, 30 s each);
 every right answer pays ৳250 of the bail (progress bar) until he walks out. Jail is saved.
+**Do the class, lose the police** (owner rule 2026-12-01, `src/features/wantedClass/`): while
+wanted, the HUD stars become a button. Tap them → (game paused) "ক্লাস করো, পুলিশ থেকে মুক্তি পাও":
+2 + 1 per star Lesson Check questions (Bangla, Bangla digits, 25 s each). At least 60 % right →
+free: every unit leaves, stars clear, no new stars for 30 s. Fail or quit → stars stay and the next
+try waits 90 s (game time). No Taka is paid. A toast tells him about it once per chase. Numbers:
+`data/economy.json → wantedClass`.
 **WASTED** (health 0): he wakes up at Dhaka Medical College, pays 10 % of his cash and loses his
 weapons (`data/economy.json → wasted`).
 

@@ -1450,3 +1450,15 @@ Known issues
   address after use. Use count: `save.data.stats.testCashUsed`.
 - Why: editing `save_json` in the sheet loses to any open game, which uploads its own save
   every 60 seconds.
+
+## 2026-12-01 — Do the class, lose the police (owner rule)
+- New feature `wantedClass` (`src/features/wantedClass/`, switch in `data/features.json`, numbers in
+  `data/economy.json → wantedClass`): while wanted, tap the HUD stars → an offer screen in Bangla →
+  questionsBase + questionsPerStar × stars Lesson Check questions. passShare (60 %) right → free
+  (`police:standDown` + `wanted:amnesty { freeSeconds }`). Fail / quit → stars stay, retrySeconds
+  (90 s game time) before the next try. No Taka paid. One hint toast per chase.
+- HUD: stars get the `tappable` look while wanted and send `wanted:tapped { stars }`.
+- Strings `wantedClass.*` (en + bn). Styles in `src/ui/combat.css`.
+- Test: `tools/wanted-class-check.js` — all checks pass, no console errors.
+- Known: only 3 active questions in `data/lessons.json` today, so every star level asks at most 3
+  until more lessons are added.

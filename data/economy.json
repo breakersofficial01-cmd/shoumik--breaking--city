@@ -183,6 +183,16 @@
       "attackArmy": 1000
     }
   },
+  "wantedClass": {
+    "_comment": "Owner rule 2026-12-01: while police chase him, tapping the wanted stars offers 'do a class and get rid of the police'. Questions = questionsBase + questionsPerStar x stars (from every active Lesson Check question, in Bangla). At least passShare of them right = FREE: every police / army unit leaves and no crime adds stars for freeSeconds. Fail or quit = stars stay and he must wait retrySeconds (game time) before the next try. No Taka is paid for these answers. hintToast = show 'tap the stars' once per chase.",
+    "questionsBase": 2,
+    "questionsPerStar": 1,
+    "passShare": 0.6,
+    "timePerQuestionSec": 25,
+    "retrySeconds": 90,
+    "freeSeconds": 30,
+    "hintToast": true
+  },
   "bail": {
     "_comment": "Busted: bail = perStar x stars. Enough cash -> pay and walk out at Police HQ. Not enough -> jail: the cash he has is taken as part of the bail and the rest is earned by answering questions in jail (perCorrect Taka of bail per right answer, questionsPerRound per round, timePerQuestionSec each). freeSeconds (Update 9b): after the bail is paid or the jail questions are done, every police unit leaves and no crime adds stars for this many seconds (so he walks out free).",
     "perStar": 1000,

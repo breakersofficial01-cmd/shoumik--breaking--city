@@ -8,6 +8,8 @@
 //   toast:show { key, vars?, text?, seconds? }   a short message under the district name (Session 7:
 //              load-shedding, reward codes, radio station, screenshot saved…)
 // Sends:  profile:open  when the name is tapped (the profile card shows the player's details).
+//         wanted:tapped { stars }  when the stars are tapped while wanted (owner rule 2026-12-01:
+//         the wantedClass feature offers 'do a class and get rid of the police').
 
 import { formatMoney, pickName, t } from '../../ui/i18n.js';
 
@@ -42,6 +44,7 @@ function renderStars() {
     box.appendChild(s);
   }
   box.classList.toggle('unseen', stars > 0 && !seen);
+  box.classList.toggle('tappable', stars > 0);
 }
 
 function renderArmour(a) {
@@ -119,6 +122,10 @@ export default {
     nameBtn.querySelector('i').textContent = [...name.trim()][0]?.toUpperCase() || '?';
     nameBtn.setAttribute('aria-label', t('hud.profile'));
     nameBtn.addEventListener('click', () => g.events.emit('profile:open', {}));
+    // Tap the stars while wanted → wantedClass offers a class to get rid of the police.
+    root.querySelector('.hud-stars').addEventListener('click', () => {
+      if (stars > 0) g.events.emit('wanted:tapped', { stars });
+    });
 
     renderCash();
     renderStars();

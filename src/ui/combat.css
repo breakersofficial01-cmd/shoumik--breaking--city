@@ -60,3 +60,13 @@
 .jail-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7dff9b, #4be3ff); transition: width 0.4s ease; }
 .jail-line { margin: 6px 0; }
 .jail-big { font-size: 1.25em; font-weight: 700; }
+
+/* Owner rule 2026-12-01: tap the wanted stars → "do the class and get rid of the police" (features/wantedClass). */
+.hud-stars.tappable {
+  pointer-events: auto; cursor: pointer;
+  padding: 2px 6px; margin: -2px -6px; border-radius: 10px;
+  background: rgba(20, 13, 38, 0.35); box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.55);
+}
+.wanted-class-stars { font-size: 1.4em; color: var(--pink); letter-spacing: 2px; margin: 4px 0; }
+.wanted-class-pass { color: #7dffb0; }
+.wanted-class-fail { color: #ff8a8a; }
