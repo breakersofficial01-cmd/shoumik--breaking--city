@@ -70,3 +70,13 @@
 .wanted-class-stars { font-size: 1.4em; color: var(--pink); letter-spacing: 2px; margin: 4px 0; }
 .wanted-class-pass { color: #7dffb0; }
 .wanted-class-fail { color: #ff8a8a; }
+
+/* Aim mode (2026-12-01, features/weapons/aiming.js): the 🎯 নিশানা button, scope and red crosshair. */
+#touch:not(.armed) .armed-only, #touch.driving .armed-only, #touch.flying .armed-only { display: none; }
+.touch-aim { border-color: #ff4a4a; font-size: 13px; line-height: 1.05; }
+.touch-aim.on { background: rgba(255, 74, 74, 0.72); box-shadow: 0 0 10px #ff4a4a; }
+#crosshair.on-target::before, #crosshair.on-target::after { background: #ff3b3b; }
+#crosshair.scope { width: 46vh; height: 46vh; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.6); }
+#crosshair.scope::before { left: calc(50% - 1px); top: 0; height: 100%; }
+#crosshair.scope::after { top: calc(50% - 1px); left: 0; width: 100%; }

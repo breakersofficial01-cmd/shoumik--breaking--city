@@ -30,6 +30,11 @@ export class ChaseCamera {
     this.zoom = 1;      // < 1 pulls the camera closer (aiming: data/camera.json → aim)
     this.shoulder = 0;  // metres the view shifts to the right (over-the-shoulder aiming)
     this.zoomTarget = 1;
+    // Aim mode (2026-12-01): field-of-view zoom (scopes) and slower look for fine aiming.
+    this.baseFov = camera.fov;
+    this.fovScale = 1;
+    this.fovTarget = 1;
+    this.lookScale = 1;
     // Roadmap 2 S9: extra pull-back while flying high (the helicopters feature sets it, 1 = none).
     this.pull = 1;
     this.shoulderTarget = 0;
@@ -63,11 +68,17 @@ export class ChaseCamera {
     if (eye) this.yaw = eye.heading;
   }
 
-  /** Over-the-shoulder aiming view on/off (the weapons feature calls this). */
-  setAim(on) {
+  /**
+   * Over-the-shoulder aiming view on/off (the weapons feature calls this).
+   * fov = share of the normal field of view while aiming (scopes: < 1 zooms in); look = share of
+   * the normal look speed (slower = finer aim). Both 1 when off.
+   */
+  setAim(on, { fov = 1, look = 1 } = {}) {
     const a = this.cfg.aim || { zoom: 0.62, shoulder: 0.55 };
     this.zoomTarget = on ? a.zoom : 1;
     this.shoulderTarget = on ? a.shoulder : 0;
+    this.fovTarget = on ? fov : 1;
+    this.lookScale = on ? look : 1;
   }
 
   setTarget(target, modeName = 'onFoot', snap = false, scale = 1) {
@@ -91,6 +102,8 @@ export class ChaseCamera {
       this.insidePitch = Math.max(-L.pitch, Math.min(L.pitch, this.insidePitch + dy));
       return;
     }
+    dx *= this.lookScale;
+    dy *= this.lookScale;
     this.yaw = wrapAngle(this.yaw - dx);
     this.pitch = Math.min(this.mode.pitchMax, Math.max(this.mode.pitchMin, this.pitch + dy));
     this.sinceLook = 0;
@@ -127,6 +140,12 @@ export class ChaseCamera {
     const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     this.zoom += (this.zoomTarget - this.zoom) * Math.min(1, 8 * dt);
     this.shoulder += (this.shoulderTarget - this.shoulder) * Math.min(1, 8 * dt);
+    if (Math.abs(this.fovTarget - this.fovScale) > 1e-3) {
+      this.fovScale += (this.fovTarget - this.fovScale) * Math.min(1, 10 * dt);
+      if (Math.abs(this.fovTarget - this.fovScale) <= 1e-3) this.fovScale = this.fovTarget;
+      this.camera.fov = this.baseFov * this.fovScale;
+      this.camera.updateProjectionMatrix();
+    }
     // Right of the view is (-fz, fx) rotated: right() = (-cos yaw, sin yaw).
     const tx = t.position.x - Math.cos(this.yaw) * this.shoulder, tz = t.position.z + Math.sin(this.yaw) * this.shoulder;
     const full = m.distance * this.scale * this.zoom * this.pull;

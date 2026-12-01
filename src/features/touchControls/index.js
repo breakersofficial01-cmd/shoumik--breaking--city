@@ -4,6 +4,9 @@
 // Shown on touch devices (or with ?touch=1 for testing on a computer).
 // Session 7: Settings → control size / left-handed layout (applyLayout, settings:controls event);
 // buttons with drivingOnly (radio) are hidden on foot.
+// Aim (2026-12-01): buttons with armedOnly show only on foot with a gun / throwable in hand
+// (event aim:available { on } from the weapons feature); toggle buttons stay on after a tap until
+// the next tap (or until aim:available { on: false } turns them off).
 
 import { debug } from '../../core/debug.js';
 import { t } from '../../ui/i18n.js';
@@ -115,7 +118,7 @@ function makeButtons() {
   for (const b of cfg.buttons) {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}${b.flyingOnly ? ' flying-only' : ''}`;
+    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}${b.flyingOnly ? ' flying-only' : ''}${b.armedOnly ? ' armed-only' : ''}`;
     el.dataset.action = b.action;
     el.dataset.label = b.label;
     el.dataset.onFoot = b.label;
@@ -128,12 +131,27 @@ function makeButtons() {
       el.classList.toggle('down', down);
       game.input.setButton(b.action, down);
     };
-    el.addEventListener('pointerdown', set(true));
-    el.addEventListener('pointerup', set(false));
-    el.addEventListener('pointercancel', set(false));
+    if (b.toggle) {
+      // A tap flips it: on → held until the next tap.
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        game.input.usingTouch = true;
+        setToggle(el, b.action, !el.classList.contains('on'));
+      });
+    } else {
+      el.addEventListener('pointerdown', set(true));
+      el.addEventListener('pointerup', set(false));
+      el.addEventListener('pointercancel', set(false));
+    }
     el.addEventListener('contextmenu', (e) => e.preventDefault());
     root.appendChild(el);
   }
+}
+
+/** Turn a toggle button on/off (and the input action it holds). */
+function setToggle(el, action, on) {
+  el.classList.toggle('on', on);
+  game.input.setButton(action, on);
 }
 
 function show() {
@@ -172,6 +190,11 @@ export default {
       g.events.on('language:changed', relabel),
       g.events.on('settings:controls', applyLayout),
       g.events.on('radio:available', ({ on }) => root.classList.toggle('radio', !!on)), // রেডিও button
+      // 🎯 aim button: only with a gun / throwable in hand on foot; switched off when that ends.
+      g.events.on('aim:available', ({ on }) => {
+        root.classList.toggle('armed', !!on);
+        if (!on) root.querySelectorAll('.touch-btn.on').forEach((el) => setToggle(el, el.dataset.action, false));
+      }),
       // In a vehicle the same buttons mean Exit / Gas / Handbrake (data/controls.json → drivingLabel).
       // Roadmap 2 S9: 'flying' = driving labels + the up / down buttons, no attack / sprint / jump / weapon.
       g.events.on('controls:mode', ({ mode }) => {

@@ -1462,3 +1462,16 @@ Known issues
 - Test: `tools/wanted-class-check.js` — all checks pass, no console errors.
 - Known: only 3 active questions in `data/lessons.json` today, so every star level asks at most 3
   until more lessons are added.
+
+## 2026-12-01 — Aim mode for every weapon (owner request)
+- New `src/features/weapons/aiming.js`: 🎯 নিশানা toggle button on phones (`data/controls.json`, new
+  button options `toggle` / `armedOnly`), right mouse on desktop. Over-the-shoulder view, slower look
+  (`aim.mode.lookScale`), crosshair (red over a target), shots go to the crosshair, phone thumb help
+  (`stickyDegrees`). Per-weapon `aimFov` zoom: sniper 0.32 and marksman 0.45 with a scope ring,
+  rifles / launcher a little. Heavy weapons (launcher, grenade, molotov) show the flight arc and a
+  landing ring sized to the blast / fire.
+- Camera (`src/entities/chaseCamera.js`): `setAim(on, { fov, look })` — FOV zoom and look speed.
+- Aim works for throwables too (also on desktop with the right mouse).
+- Tests: new `tools/aim-check.js` (all pass: shot hits under the crosshair, launcher lands 0.6 m and
+  grenade 0.8 m from the predicted ring); `tools/crime-check.js` still passes. No console errors.
+- Known: the arc line is 1 px thin (WebGL lines); could become a ribbon later (docs/NEXT.md).

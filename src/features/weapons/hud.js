@@ -47,6 +47,12 @@ export class WeaponHud {
     this.cross.hidden = !on;
   }
 
+  /** Aim mode: scope = round scope ring (sniper / marksman), onTarget = red crosshair over a target. */
+  setCrosshairStyle({ scope, onTarget }) {
+    this.cross.classList.toggle('scope', !!scope);
+    this.cross.classList.toggle('on-target', !!onTarget);
+  }
+
   /** Put the lock-on ring over a target (or hide it with null). */
   showLock(t) {
     if (!t) { this.lock.hidden = true; return; }

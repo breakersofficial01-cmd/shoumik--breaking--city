@@ -302,3 +302,5 @@
   cantonment (army only), a rooftop landing spot on his Gulshan house.
 - Simple far chunks could use one merged "impostor" box per block for even cheaper far views on
   Low phones; real phone FPS while flying still has to be measured by the owner.
+
+- Aim mode: draw the heavy-weapon arc as a thicker ribbon / dotted beads (WebGL lines are 1 px). Optional: hold-to-aim setting instead of tap toggle.

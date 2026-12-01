@@ -616,6 +616,14 @@ switches between the weapons he owns; the badge next to the minimap shows the we
 - People have 100 life (police 120, the black-uniform unit 180, `data/combat.json`). Dead people lie
   in a spreading blood pool for 35 s. Running someone over faster than ~50 km/h kills.
 - Phones: **aim assist** locks on to the best target in front of the camera (red ring).
+- **Aim mode** (2026-12-01, every gun and throwable; `src/features/weapons/aiming.js`): phones tap
+  the **🎯 নিশানা** button (shown only on foot with a gun / grenade / molotov in hand; tap again to
+  stop), desktop holds the right mouse button. The camera goes over the shoulder, look is slower
+  for fine aim, a crosshair shows (red over a target) and the shot goes where it points; on phones a
+  target within 4° of the crosshair counts. Sniper / marksman zoom in with a scope (`aimFov`), rifles
+  and the launcher zoom a little. **Heavy weapons** (grenade launcher, grenades, molotovs) draw their
+  flight arc and a red ring as big as the blast where they will land. Numbers:
+  `data/weapons.json → aim.mode` and each weapon's `aimFov`; button in `data/controls.json`.
   Computer: **free aim** at the crosshair; hold the right mouse button for a closer view.
 - Bullets stop at walls; vehicles take damage and explode; the guns are real 3D models in his hand
   (code-built bat, machete and bottle).

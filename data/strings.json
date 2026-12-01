@@ -17,6 +17,7 @@
     "controls.jump": { "en": "Jump", "bn": "লাফ" },
     "controls.action": { "en": "Enter", "bn": "ঢোকো" },
     "controls.weapon": { "en": "Gun", "bn": "অস্ত্র" },
+    "controls.aim": { "en": "🎯 Aim", "bn": "🎯 নিশানা" },
     "controls.horn": { "en": "Horn", "bn": "হর্ন" },
     "settings.title": { "en": "Settings", "bn": "সেটিংস" },
     "settings.quality": { "en": "Graphics", "bn": "গ্রাফিক্স" },
