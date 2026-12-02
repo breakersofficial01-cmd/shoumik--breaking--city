@@ -27,7 +27,7 @@ const FILES = [
   'effects', // Roadmap 2 G4
   'villa',
   'testing',
-  'cities', // Roadmap 3
+  'cities', 'travel', // Roadmap 3 (C1, C2)
 ];
 
 const store = new Map();

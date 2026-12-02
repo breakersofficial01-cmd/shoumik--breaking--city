@@ -1858,3 +1858,30 @@ Known issues
 - The owner named the new cities: City 2 = **Shoumik City** (সৌমিক সিটি, New York look),
   City 3 = **White Mountain City** (হোয়াইট মাউন্টেন সিটি, London look). Changed in
   `data/cities.json` and the unlock rows of the Products tab. Ids (`city2`, `city3`) stay the same.
+
+## 2026-12-02 — Shoumik City in Bangla
+- সৌমিক সিটি (was শৌমিক সিটি) in `data/cities.json` and the Products tab.
+
+## 2026-12-02 — Roadmap 3, C2: travel between cities
+- **Travel counters** in Breaking City (green rings, "Other cities" on the map): the airport, Kamalapur
+  station, Sadarghat, the roof of Gulshan Heliport and a new **toll plaza** on the Northern Highway.
+  On foot: ring → E. By car: stop under the toll plaza.
+- **City menu**: unlock a city once with Taka (Shoumik City ৳15,000, White Mountain City ৳25,000),
+  then go for the trip fare (plane ৳1,200, train ৳300, ship ৳250, helicopter ৳3,000, toll ৳100 — all
+  in the Products tab). The new cities show "Coming soon" until they are built (C5 / C6).
+  No trips with wanted stars, from jail or during a ride.
+- **Travel scenes** while the next city loads: plane above clouds over fields, a river and desert;
+  helicopter; intercity train through the fields; ship on the sea; car waiting at a toll plaza until
+  the barrier opens, then driving on. The trip never ends before the city (and its extra models)
+  has loaded; then "Tap to continue" (this tap also brings back full screen on phones).
+- **Arrival** at the new city's counter of the same kind; by car he keeps driving the same car.
+- New: `data/travel.json`, `src/features/travel/`, `src/core/trip.js`, `src/ui/travelScene/`,
+  `src/ui/travel.css`; `streamer.drain()`; event `vehicle:arrive`; 29 strings (en + bn).
+- Tests: new `tools/travel-check.js` passed (15 checks, photos of every counter and trip);
+  `tools/city-check.js`, `tools/smoke-test.js`, `tools/airport-check.js` passed.
+
+Known issues
+- Shoumik City and White Mountain City are not built yet: only testers with `?debug=1` can visit them,
+  and they are a copy of Breaking City for now.
+- Leaving a city reloads the page: one short black fade, then the trip screen.
+- Owned vehicles park at the new city's default garage (homes stay in their own city).

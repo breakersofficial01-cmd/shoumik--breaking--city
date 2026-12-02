@@ -45,5 +45,6 @@
   "airport": true,
   "interiors": true,
   "villa": true,
-  "effects": true
+  "effects": true,
+  "travel": true
 }

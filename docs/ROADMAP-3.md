@@ -76,7 +76,7 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   overlay, save migration (current city, unlocked cities, per-city state), `world.cityId`
   available to features. Breaking City looks and plays exactly the same. Test tool
   `tools/city-check.js`.
-- [ ] **C2 — Travel system.** Travel counters at the airport, railway station, Sadarghat
+- [x] **C2 — Travel system.** (done 2026-12-02, see CHANGELOG; counters at the airport, Kamalapur, Sadarghat, Gulshan Heliport roof and a toll plaza on the Northern Highway) Travel counters at the airport, railway station, Sadarghat
   (ship), rooftop helipads, and a **toll plaza** on the highway out of the city. Destination
   menu with lock/unlock in Taka. No travel with wanted stars. The **travel scenes** (plane,
   helicopter, train, ship, car) keep going until the next city is loaded. Arrival points.

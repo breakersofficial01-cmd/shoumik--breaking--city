@@ -1462,6 +1462,26 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
 - Test: `node tools/city-check.js --three <local three@0.170.0>` (save v5 → v6, a test city2 with
   its own world.json served by the tool, home parked and restored, locked city refused).
 
+## 12z. Travel between cities (Roadmap 3, C2)
+- Feature `src/features/travel/` (after `airport` in features/index.js): `anchors.js` resolves each
+  counter of `data/travel.json → counters` from another feature's handle (`game.airport.ticket`,
+  `game.railway.rides[].stations[].platform()`, `game.ferry.ghats[].feet[0]`,
+  `game.helicopters.towers[].liftRoof/roofY/deck`, `world.terrain.field.highways[].pts`) plus an
+  offset [sideways, forward]. Unresolved counters are retried every second (the airport one on
+  `airport:built`). `tollPlaza.js` = code-built plaza + booth colliders; `menu.js` = overlay.
+- Leaving: `startTrip()` (`src/core/trip.js`) writes `save.data.travel`, calls
+  `switchCityState`, flushes, blocks further writes and reloads without `?city=`.
+- Arriving (`src/main.js` 2d / 4b): `currentTrip()` → `TravelScene` (`src/ui/travelScene/`: own
+  WebGL renderer over the loading screen; `crafts.js` models, `scenery.js` endless biome chunks) →
+  `game.init` (the travel feature's `init` teleports Shoumik / emits `vehicle:arrive` BEFORE
+  `buildAround`, so the city is built around the arrival point) → `waitForCity()` (drains the
+  streamer's after-start queue, `streamer.drain()`) → tap → `endTrip()` → `game.start()`.
+  `?autostart=1` continues without the tap.
+- New events: `city:unlocked { id, price }`, `vehicle:arrive { type, color, x, z, heading }`
+  (vehicles feature: creates the car, `boarding.enterNow`).
+- Test: `node tools/travel-check.js --three <dir> [--out <dir>]` (counters, menu, unlock, wanted
+  block, plane and car trips, train/ship/heli trip screens + arrivals, photos).
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

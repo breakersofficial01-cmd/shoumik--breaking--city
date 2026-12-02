@@ -615,6 +615,22 @@ and **White Mountain City** (`city3`, হোয়াইট মাউন্ট�
 - Test link: `?debug=1&autostart=1&city=<id>` opens any city with the test player; players can
   only use `?city=` for a city they unlocked.
 
+### Travel between cities (Roadmap 3, C2)
+- **Counters** (green ring, map icon "Other cities"): airport (✈️ next to the flight ring),
+  Kamalapur station platform (🚆), Sadarghat bank (🚢), Gulshan Heliport roof (🚁, take the lift up)
+  and a **toll plaza** on the Northern Highway (🚗). On foot: stand in the ring → E. By car: stop
+  under the toll plaza → the menu opens (rickshaws and bicycles may not use it).
+- **Menu**: one row per other city. Locked → "Unlock ৳…" (paid once, with Taka from classes and
+  exams). Unlocked → "Go — fare". Cities not built yet show "Coming soon" (with `?debug=1` they can be
+  visited as a test copy of Breaking City). No trips with wanted stars, from jail or during a ride.
+- **The trip**: the screen fades, the page reloads into the new city and a travel scene plays
+  (plane over clouds, fields, river and desert; helicopter lower down; train through the fields;
+  ship on the sea with islands; car: waits at a toll plaza with the barrier down until the city is
+  loaded, then drives on). It lasts at least `minSeconds` and keeps going until the new city and
+  its after-start files are loaded (`maxWaitSeconds` = 75 s at most), then "Tap to continue".
+- **Arriving**: at the new city's counter of the same kind; by car he drives a copy of his car just
+  past that city's toll plaza. Settings: `data/travel.json` (a city may have its own copy).
+
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson
   (`bio-bone-cartilage-01`, 3 Bangla questions). Google Sheet adapter is written and tested
