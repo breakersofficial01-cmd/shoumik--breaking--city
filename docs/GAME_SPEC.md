@@ -587,7 +587,7 @@ heaviest), about 9,700 collision boxes, whole-city layout generated in ~25 ms, a
 in ~3 ms on a desktop CPU. Real-phone numbers still need to be measured by the owner.
 
 ## 9. Save
-`localStorage["breakingCity.save"]`, version 5: cash, player position, outfit, settings (quality,
+`localStorage["breakingCity.save"]`, version 6: cash, player position, outfit, settings (quality,
 `qualityAuto` + `resolutionScale` (Session 8, automatic quality), language, blood, sound, volumes, control size, control layout, radio station), `clock` (time of
 day), `rewards` (unlocked reward codes), `playSeconds`, `flags.ageOk` (17+ accepted), owned vehicles (`owned.vehicles` = list of `{ type, color }`), owned homes /
 weapons / outfits, `health`, `home` (spawn point), `garage`, Lesson Check results per lesson
@@ -596,6 +596,24 @@ weapons / outfits, `health`, `home` (spawn point), `garage`, Lesson Check result
 after a reload), `jail` (`{ owed, paid }` while in jail), `stats` (kills, policeKilled,
 carsDestroyed, longestChase, busted, wasted, shotsFired) and flags. Migrations in
 `src/core/save.js`. Unreadable saves are backed up to `breakingCity.save.broken`.
+Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, `cities`
+(the parked `player` / `home` / `garage` of the cities Shoumik is not in) and `travel` (C2).
+
+## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
+The game has room for **three cities**, one loaded at a time (`data/cities.json`):
+**Breaking City** (`breaking`, today's Dhaka, always open), **City 2** (`city2`, New York look) and
+**City 3** (`city3`, London look). City 2 and City 3 are not built yet (`ready: false`) and the
+owner names them later (only the data changes).
+- A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in
+  its `files` / `content`; see `data/cities/README.md`). Rules, prices, lessons and quizzes are shared.
+- Money, weapons, outfits, vehicles owned and lesson progress travel with Shoumik. His home,
+  garage and position belong to the city they are in.
+- Prices (Taka; Products tab of the Google Sheet, or `data/economy.json`):
+  unlock City 2 ৳15,000 (`city2`, kind `city`), City 3 ৳25,000 (`city3`); one trip:
+  plane ৳1,200 (`cityPlane`), train ৳300 (`cityTrain`), ship ৳250 (`cityShip`),
+  helicopter ৳3,000 (`cityHeli`), car toll ৳100 (`cityToll`) (kind `fare`). Travel itself comes in C2.
+- Test link: `?debug=1&autostart=1&city=<id>` opens any city with the test player; players can
+  only use `?city=` for a city they unlocked.
 
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson

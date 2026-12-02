@@ -72,7 +72,7 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
 
 ## Sessions
 
-- [ ] **C1 — City as data + save.** `data/cities.json`, `data/cities/breaking/`, the config
+- [x] **C1 — City as data + save.** (done 2026-12-02, see CHANGELOG; prices added to the Products tab) `data/cities.json`, `data/cities/breaking/`, the config
   overlay, save migration (current city, unlocked cities, per-city state), `world.cityId`
   available to features. Breaking City looks and plays exactly the same. Test tool
   `tools/city-check.js`.
@@ -107,6 +107,6 @@ Order can change if the owner asks. C1 → C2 must come first, and C3 must come 
 
 ## Open questions for the owner (answer any time)
 - Final names for City 2 and City 3 (and Bangla spellings).
-- Unlock prices. Suggested start: City 2 ৳15,000 and City 3 ৳25,000, with a plane ticket
-  ৳1,200 (as today), train ৳300, ship ৳250, helicopter charter ৳3,000, and a ৳100 car toll.
-  Tune these once we know how fast players earn.
+- Prices: approved 2026-12-02 as suggested (City 2 ৳15,000, City 3 ৳25,000; plane ৳1,200,
+  train ৳300, ship ৳250, helicopter ৳3,000, car toll ৳100). The owner changes them in the
+  Products tab of the Google Sheet (kind `city` / `fare`).

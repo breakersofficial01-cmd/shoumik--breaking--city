@@ -1,0 +1,8 @@
+product_id,kind,name_en,name_bn,price,image_url,model_url,description,active,notes
+city2,city,Unlock City 2 (New York look),সিটি ২ আনলক (নিউ ইয়র্ক লুক),15000,,,One-time unlock: lets Shoumik travel to City 2,TRUE,Roadmap 3 — rename when the city gets its name
+city3,city,Unlock City 3 (London look),সিটি ৩ আনলক (লন্ডন লুক),25000,,,One-time unlock: lets Shoumik travel to City 3,TRUE,Roadmap 3 — rename when the city gets its name
+cityPlane,fare,Flight to another city,অন্য শহরে ফ্লাইট,1200,,,One flight between two cities,TRUE,Roadmap 3
+cityTrain,fare,Intercity train ticket,আন্তঃনগর ট্রেন টিকিট,300,,,One train trip between two cities,TRUE,Roadmap 3
+cityShip,fare,Ship ticket to another city,অন্য শহরে জাহাজের টিকিট,250,,,One ship trip between two cities,TRUE,Roadmap 3
+cityHeli,fare,Helicopter charter to another city,অন্য শহরে হেলিকপ্টার ভাড়া,3000,,,One helicopter trip between two cities,TRUE,Roadmap 3
+cityToll,fare,Highway toll,হাইওয়ে টোল,100,,,Toll at the toll plaza when driving to another city,TRUE,Roadmap 3

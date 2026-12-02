@@ -1444,6 +1444,24 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   rain looks + counts; FPS and triangles; photos of the sky, wet roads at night, headlights, birds).
   Debug line `fx:` with `?debug=1`; `BC.effects.report()`.
 
+## 12y. Cities (Roadmap 3, C1)
+- `data/cities.json` lists the cities; `src/core/city.js` decides which one boots
+  (`resolveStartCity`: the save's `city`, or `?city=<id>` — any city with `?autostart=1`, else
+  only unlocked ones) and parks / restores the city-bound save fields `CITY_KEYS`
+  (`player`, `home`, `garage`) in `save.data.cities[<id>]` (`switchCityState`). Features keep
+  reading `save.data.home` etc. as before and need no city code. A new city-bound field = add
+  it to `CITY_KEYS`.
+- Boot (`src/main.js` step 2c): after the save is loaded, `config.applyCity(id)` replaces the
+  data files in the city's `files` list with `data/cities/<id>/<name>.json`;
+  `content.setCity(id, city.content)` does the same for content types (e.g. `places`). If a city
+  replaces `streaming` / `assets`, the streamer is made again from its lists.
+- `game.cityId`, `game.city` (the entry), `world.cityId`, `config.cityId`.
+- Prices: `cityUnlockPrice(game, id)` (Products kind `city` → `economy.cityUnlock`); trip fares
+  through `fareFor(game, 'cityPlane' | 'cityTrain' | 'cityShip' | 'cityHeli' | 'cityToll')`.
+  Rows added to the live Products tab on 2026-12-02 (copy in `tools/sheets/products-roadmap3-c1.csv`).
+- Test: `node tools/city-check.js --three <local three@0.170.0>` (save v5 → v6, a test city2 with
+  its own world.json served by the tool, home parked and restored, locked city refused).
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

@@ -1832,3 +1832,24 @@ Known issues
   road vehicles before). The rowing nouka joins rickshaws and bicycles in `noRadio`.
 - `assets.define(id, entry)` in the asset registry: songs listed in `radio.json` are registered there.
 - Existing saves: station numbers shift by one (old station 0 → Breaking FM). Harmless.
+
+## 2026-12-02 — Roadmap 3, C1: cities as data + save
+First step towards three cities (`docs/ROADMAP-3.md`). Breaking City looks and plays exactly as before.
+- New `data/cities.json`: Breaking City (`breaking`), City 2 (`city2`, New York look) and City 3
+  (`city3`, London look; both `ready: false` until built in C5 / C6). Names are data only.
+- A city can replace any shared data file with its own copy in `data/cities/<id>/`
+  (`config.applyCity`, `content.setCity`; how-to in `data/cities/README.md`).
+- New `src/core/city.js`: picks the city at boot, parks a city's home / garage / position when
+  Shoumik leaves it and brings them back when he returns; unlock check and unlock price.
+- Save version 6 (`city`, `unlockedCities`, `cities`, `travel`). Old saves move to Breaking City
+  with everything kept.
+- Prices for travel (owner-approved, changeable in the **Products tab of the Google Sheet**, rows
+  added today): unlock City 2 ৳15,000, City 3 ৳25,000; trips: plane ৳1,200, train ৳300, ship ৳250,
+  helicopter ৳3,000, car toll ৳100. Defaults also in `data/economy.json` (`cityUnlock`, `fares`).
+  Product kind `city` added to the Products validator.
+- Test link `?debug=1&autostart=1&city=<id>`; players can only open unlocked cities this way.
+- Tests: new `tools/city-check.js` passed (14 checks), `tools/smoke-test.js` passed.
+
+Known issues
+- No visible change yet: travel (C2) and the new cities (C5 / C6) come later.
+- Games released before today skip the new `city` product rows in the sheet with a warning (harmless).

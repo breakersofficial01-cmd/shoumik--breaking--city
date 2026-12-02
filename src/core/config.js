@@ -27,6 +27,7 @@ const FILES = [
   'effects', // Roadmap 2 G4
   'villa',
   'testing',
+  'cities', // Roadmap 3
 ];
 
 const store = new Map();
@@ -57,6 +58,31 @@ export const config = {
       if (!store.has(name)) store.set(name, await fetchJson(`data/${name}.json`));
     }));
   },
+
+  /**
+   * Roadmap 3: lay one city's own data files over the shared ones (data/cities/README.md).
+   * Call after loadAll(). For every name in the city's `files` list, data/cities/<id>/<name>.json
+   * replaces data/<name>.json. A missing city file is logged and the shared file is kept.
+   * @returns {string[]} names of the files that were replaced
+   */
+  async applyCity(cityId) {
+    const city = (store.get('cities')?.cities || []).find((c) => c.id === cityId);
+    const replaced = [];
+    await Promise.all((city?.files || []).map(async (name) => {
+      try {
+        store.set(name, await fetchJson(`data/cities/${cityId}/${name}.json`));
+        replaced.push(name);
+      } catch (err) {
+        log.warn(`city ${cityId}: ${name}.json not loaded, using the shared file`, err.message);
+      }
+    }));
+    this.cityId = cityId;
+    log.info(`city ${cityId}: ${replaced.length ? 'own ' + replaced.join(', ') : 'shared data files'}`);
+    return replaced;
+  },
+
+  /** Id of the city whose data is loaded (set by applyCity). */
+  cityId: null,
 
   /** Get a loaded data file by name (without .json). */
   get(name) {

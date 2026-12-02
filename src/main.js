@@ -16,6 +16,7 @@ import { Streamer } from './core/streamer.js';
 import { registerServiceWorker } from './core/pwa.js';
 import { account } from './core/account.js';
 import { showSignIn } from './ui/signIn.js';
+import { resolveStartCity, cityEntry } from './core/city.js';
 
 /** Phones: go fullscreen + landscape when the player taps Start (best effort). */
 async function enterFullscreen() {
@@ -106,6 +107,18 @@ async function boot() {
   await settingsLoaded;
   content.configureSheet(sheetCfg);
 
+  // 2c) Roadmap 3: which city to build. Its own data files replace the shared ones.
+  // ?city=<id> switches city (players: unlocked cities only; test tools with ?autostart=1: any).
+  const citiesCfg = config.get('cities');
+  const cityId = resolveStartCity(citiesCfg, save.data, { requested: debug.flag('city'), allowLocked: debug.flag('autostart') === '1' });
+  const cityFiles = await config.applyCity(cityId);
+  content.setCity(cityId, cityEntry(citiesCfg, cityId)?.content || []);
+  if (cityFiles.includes('streaming') || cityFiles.includes('assets')) {
+    // The boot prefetch above used the shared lists; start again with this city's.
+    assets.configure(config.get('assets'));
+    streamer = new Streamer(assets, config.get('streaming'));
+  }
+
   // 3) Content (lessons) through the Content Service.
   loading.set(0.2, 'loading.content');
   await content.loadAll();
@@ -114,6 +127,8 @@ async function boot() {
   loading.set(0.25, 'loading.city');
   const game = new Game(document.getElementById('game'));
   game.account = account; // Session 9: who is playing (HUD name, profile card, sign out)
+  game.cityId = cityId;   // Roadmap 3: the city being played (data/cities.json)
+  game.city = cityEntry(citiesCfg, cityId);
   game.streamer = streamer; // Roadmap 2 G1: gradual loading after the start (features/streaming)
   await game.init((f) => loading.set(0.25 + f * 0.75));
   save.startAutosave(gameCfg.autosaveSeconds);
