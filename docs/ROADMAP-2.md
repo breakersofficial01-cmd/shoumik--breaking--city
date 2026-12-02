@@ -98,5 +98,6 @@ Rules for every session from now on:
 - [x] **G3 — Ground + water look.** (done 2026-12-02, see CHANGELOG; decals painted in code, park plants
   Kenney Nature Kit CC0, lake walkways on the water side of the lake roads) Road wear, puddles, kerb paint, better lake/river water,
   lake-side walkways; grass and flowers in parks (instanced).
-- [ ] **G4 — Effects.** Better sky clouds, rain splashes, neon reflections on wet roads,
+- [x] **G4 — Effects.** (done 2026-12-02, see CHANGELOG; all made in code — no download, first play
+  unchanged; Medium/High only) Better sky clouds, rain splashes, neon reflections on wet roads,
   headlights at night, birds.

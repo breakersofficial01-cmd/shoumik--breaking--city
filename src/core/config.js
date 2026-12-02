@@ -24,6 +24,7 @@ const FILES = [
   'interiors', // Roadmap 2 S11
   'kitBuildings', // Roadmap 2 G2
   'ground', // Roadmap 2 G3
+  'effects', // Roadmap 2 G4
   'villa',
   'testing',
 ];

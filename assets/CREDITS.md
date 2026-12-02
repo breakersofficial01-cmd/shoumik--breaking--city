@@ -113,3 +113,10 @@ City buildings per district (Roadmap 2 G2): packed by `tools/building-kit/pack-b
 body / plaster walls (tinted per district in the game) / glass, walls and roof measured with rays), then
 meshopt-compressed (4.6 → 1.3 MB, streamed per district, not in the first play). Rooftop AC units, dish
 antennas, solar panels and water tanks are built in code (`src/world/kitBuildings/roofs.js`). No logos.
+
+## Effects (Roadmap 2 G4, 2026-12-02)
+Moving clouds, rain splashes, wet-road reflections (neon signs, street lamps, car lights), vehicle
+headlights / tail lights / road beams and the bird flocks are all made in code
+(`src/features/effects/`; the streak, beam and glow pictures are painted on a canvas at start).
+No third-party files were used and nothing is downloaded, so there is nothing to credit and the
+first play does not grow.

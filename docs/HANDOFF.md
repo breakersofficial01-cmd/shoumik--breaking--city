@@ -1403,6 +1403,45 @@ car faces backwards in `tools/vehicle-shots.js --only gallery`.
   (`model.vehicle.*` streams at boot) → type in `data/vehicles.json` (+ traffic / parked mix,
   `economy.json → prices.vehicles`, a shop's stock).
 
+## 12x. Effects (Roadmap 2, G4)
+Feature `src/features/effects/` (registered after `weather`; needs `game.weather`, `game.clock`,
+`world.cityShading.windows`). Settings `data/effects.json`; per quality `data/quality.json → skyClouds`
+(noise layers), `rainSplashes` (count), `wetReflections` (count), `carLights` (metres), `carSpotLights`
+(0/1), `birds` (flocks). Low = all 0 → `build()` makes nothing, no mesh is added (Low unchanged).
+`quality:changed` rebuilds; `interior:changed` hides everything indoors. No files: the streak / beam / pool
+pictures are painted on canvases (`textures.js`), so nothing goes in `data/streaming.json`.
+- `index.js` — builds the parts, `step(dt)` gives each `ctx = { hour, dark (= cityShading.windows, 0 day ..
+  1 night), rain, wet, indoors }`. Part order matters: carLights before reflections. Shares `game.effects =
+  { parts, step, report() }`; tools call `BC.effects.step(dt)` while the game is paused.
+- `clouds.js` — half sphere around the camera (onBeforeRender follows whatever camera renders it, so the
+  sky reflection / other cameras are fine), `renderOrder -9` right after the sky dome (-10), **opaque pass with
+  CustomBlending + depthTest off** (so the city always draws over it). Value noise repeating every 289 cells;
+  the wind offset is wrapped on the CPU (no precision loss on phones). Colour keys by hour; rain → cover,
+  opacity, grey. Not in the environment map (only the sky dome is).
+- `splashes.js` — InstancedMesh of flat squares, ring drawn in the shader from `aPhase`; when a splash's
+  cycle wraps the CPU moves it to a random spot within `radius` of the camera (`world.heightAt`), hidden
+  (scale 0) on water (`world.waterAt`) or inside a building (`collision.isBlocked`).
+- `reflections.js` — InstancedMesh of flat squares with the `streak` picture (additive, fogged). Every
+  `refreshSeconds` it picks the nearest sources: lamp bulbs (`world.street.heads`) and shop signs
+  (`chunk.node.userData.signSpots`, recorded by `SignAtlas.face` → `gb.signSpots` and kept by `chunks.js`);
+  every frame it adds up to a third of its budget of car lamps (`carLights.sources`) and lays each streak
+  from under the light towards the camera (length = height × `lengthPerMetre`), on the ground under the
+  streak's middle. Brightness = `weather.wet` × darkness (night, or `rain × rainDark`).
+- `carLights.js` — per frame the nearest driven vehicles (`fleet.vehicles`, `driver` set, `state 'ok'`,
+  `mesh.visible`) within `carLights` m: flares (InstancedMesh, billboard ShaderMaterial, colour from
+  `instanceColor`, ×3 to bloom, pushed 0.35 m towards the camera so the body does not hide them), beams
+  and tail pools (InstancedMesh, MeshBasic additive). Lamp layout `styles[type] || styles[T.style] ||
+  default`. Brake = `input.throttle < -0.1` while moving forward. `carSpotLights` SpotLights exist always on
+  that quality (intensity 0 when off: shaders compile once) and follow `driver === 'player'`.
+- `birds.js` — InstancedMesh of a 3-triangle bird; flapping in `onBeforeCompile` (`aWing` 1 at the tips,
+  instance `aPhase`, glide = step on a slow sine). Flocks circle a point near the player; beyond
+  `maxDistance` a flock moves to a new point behind the camera. `presence()` = day hours × no rain;
+  at dawn/dusk only part of the birds show (scale 0 for the rest).
+- Check: `node tools/effects-check.js --three <dir> --out <folder> [--qualities low,medium,high]
+  [--photos medium] [--only size,look,perf,photos]` (Low has no effect meshes; per quality day / night /
+  rain looks + counts; FPS and triangles; photos of the sky, wet roads at night, headlights, birds).
+  Debug line `fx:` with `?debug=1`; `BC.effects.report()`.
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

@@ -170,6 +170,7 @@ export class ChunkManager {
     if (!facades.isEmpty) node.add(new THREE.Mesh(facades.build(), shared.facadeMaterial));
     if (!signGb.isEmpty) node.add(new THREE.Mesh(signGb.build(), shared.signAtlas.material)); // Bangla shop signs
     node.userData.simple = simple;
+    node.userData.signSpots = signGb.signSpots || null; // G4: wet-road reflections of the shop signs
     node.userData.nearBuilt = near;
     if (near && kit) {
       for (const m of kit.build(kitList, roofList, quality)) node.add(m);
