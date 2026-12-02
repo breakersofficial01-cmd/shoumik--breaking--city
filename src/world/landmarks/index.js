@@ -246,6 +246,13 @@ export class Landmarks {
     log.info(`landmarks: ${this.sites.length} places, ${this.viaducts.length} viaducts, ${this.units.length} mesh groups, ~${Math.round(tris / 1000)}k triangles`);
   }
 
+  /** Height of a railway's ballast bed at (x, z), or -Infinity off the track (part of world.terrainAt). */
+  railBedAt(x, z) {
+    let h = -Infinity;
+    for (const rl of this.railways) h = Math.max(h, rl.bedAt(x, z));
+    return h;
+  }
+
   /** Is (x, z) within `r` metres of a railway track? (no countryside trees on the line) */
   nearRailway(x, z, r) {
     for (const rl of this.railways) {

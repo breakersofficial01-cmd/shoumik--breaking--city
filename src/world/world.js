@@ -128,7 +128,7 @@ export class World {
     this.skyBoxes = [];
     this.buildColliders();
     this.terrain?.init(this.collision);
-    this.landmarks.groundAt = (x, z) => this.terrainAt(x, z); // Roadmap 2 S6: railways follow the land
+    this.landmarks.groundAt = (x, z) => (this.terrain ? this.terrain.heightAt(x, z) : 0); // Roadmap 2 S6: railways follow the land
     await this.landmarks.build(this.shared, this.root, this.collision);
     if (this.terrain?.props) this.terrain.props.clearAt = (x, z) => this.landmarks.nearRailway(x, z, 7);
     const rampMesh = this.ramps.buildMesh();
@@ -174,6 +174,7 @@ export class World {
       for (const t of c.trees) col.add(t.x - tree.colliderSize / 2, t.z - tree.colliderSize / 2, t.x + tree.colliderSize / 2, t.z + tree.colliderSize / 2, COLLIDE.SOLID);
       count += c.buildings.length + c.poles.length + c.trees.length;
     }
+    count += this.addWaterWallColliders(col);
     count += this.street ? this.street.addColliders(col, COLLIDE.SOLID) : 0;
     if (this.terrain) {
       log.info(`collision: ${count} boxes (+ the countryside edges)`);
@@ -186,6 +187,35 @@ export class World {
     col.add(L.minX - far, L.minZ - far, L.minX + 0.4, L.maxZ + far, COLLIDE.SOLID);
     col.add(L.maxX - 0.4, L.minZ - far, L.maxX + far, L.maxZ + far, COLLIDE.SOLID);
     log.info(`collision: ${count + 4} boxes`);
+  }
+
+  /**
+   * 2026-12-02 fix: the low wall along a road next to water (bridges, lakeside roads, the river
+   * embankment — drawn by groundMesher.js → edgeWall, railThickness inside the road edge) is solid.
+   * Before, only the water beyond it was, so cars drove and parked half inside the wall.
+   * Sides where a lake walkway replaces the wall are left out (the walkway has its own boxes).
+   */
+  addWaterWallColliders(col) {
+    const L = this.layout, t = this.cfg.edges.railThickness;
+    let n = 0;
+    for (const p of L.pieces) {
+      if (p.kind > KIND.ROAD_NS) continue; // roads and crossings only
+      const x0 = p.x, z0 = p.z, x1 = p.x + p.w, z1 = p.z + p.d;
+      for (const [di, dj, side, mine, box] of [
+        [0, -1, 'S', 'N', [x0, z0, x1, z0 + t]],
+        [0, 1, 'N', 'S', [x0, z1 - t, x1, z1]],
+        [-1, 0, 'E', 'W', [x0, z0, x0 + t, z1]],
+        [1, 0, 'W', 'E', [x1 - t, z0, x1, z1]],
+      ]) {
+        if (L.openEdges?.has(`${p.i},${p.j},${mine}`)) continue;
+        const nb = L.piece(p.i + di, p.j + dj);
+        const riverSide = !nb && dj === 1 && L.river?.side === 'south';
+        if (!(nb?.kind === KIND.WATER && !nb.walkSides?.has(side)) && !riverSide) continue;
+        col.add(box[0], box[1], box[2], box[3], COLLIDE.SOLID);
+        n++;
+      }
+    }
+    return n;
   }
 
   /** Roadmap 2 S9: the view distance right now (quality × the flying boost). */
@@ -222,13 +252,18 @@ export class World {
 
   /** Ground height: road 0, sidewalk/park = kerb height, plus any stunt ramp (+ G3 lake walkways). */
   heightAt(x, z) {
-    return this.layout.heightAt(x, z) + this.ramps.heightAt(x, z) + (this.terrain ? this.terrain.heightAt(x, z) : 0)
+    return this.layout.heightAt(x, z) + this.ramps.heightAt(x, z) + this.terrainAt(x, z)
       + (this.groundLook?.walkActive ? this.groundLook.walkHeight(x, z) : 0); // G3: lake walkways
   }
 
-  /** Height of the countryside only (0 in the city) — vehicles follow it without smoothing. */
+  /**
+   * Height of the countryside only (0 in the city) — vehicles follow it without smoothing.
+   * 2026-12-02: includes the railway's raised ballast bed, so cars drive over the track, not through it.
+   */
   terrainAt(x, z) {
-    return this.terrain ? this.terrain.heightAt(x, z) : 0;
+    const land = this.terrain ? this.terrain.heightAt(x, z) : 0;
+    const rails = this.landmarks?.railways?.length ? this.landmarks.railBedAt(x, z) : -Infinity;
+    return rails > land ? rails : land;
   }
 
   districtAt(x, z) {

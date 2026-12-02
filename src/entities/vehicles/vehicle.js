@@ -84,12 +84,16 @@ export class Vehicle {
 
   get healthShare() { return clamp(this.health / this.T.health, 0, 1); }
 
-  /** Body lean / dive and mesh placement. `slope` = ground slope under it (ramps). */
-  syncVisual(dt, P, slope) {
+  /**
+   * Body lean / dive and mesh placement. `slope` = ground slope under it along its length (ramps,
+   * hills); `sideSlope` = across it (left side higher = positive; 2026-12-02, hills + railway).
+   */
+  syncVisual(dt, P, slope, sideSlope = 0) {
     const T = this.T;
     const two = T.wheel.layout === '2';
     const side = this.yawRate * this.forwardSpeed; // sideways push in a turn
-    const rollWant = two ? clamp(-side * P.twoWheelLean, -P.maxLean, P.maxLean) : clamp(side * P.bodyRoll, -0.09, 0.09);
+    let rollWant = two ? clamp(-side * P.twoWheelLean, -P.maxLean, P.maxLean) : clamp(side * P.bodyRoll, -0.09, 0.09);
+    if (!two && !this.airborne) rollWant += Math.atan(sideSlope); // positive roll lifts the left side
     let pitchWant = -Math.atan(slope);
     if (this.airborne) pitchWant = clamp(-Math.atan2(this.vy, Math.max(4, this.speed)) * 0.7, -0.5, 0.5);
     else pitchWant += clamp(-(this.forwardSpeed - (this.prevForward ?? 0)) / Math.max(dt, 1e-3) * P.bodyPitch, -0.06, 0.06);

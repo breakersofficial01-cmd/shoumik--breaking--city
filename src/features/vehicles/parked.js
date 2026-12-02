@@ -9,6 +9,26 @@
 
 import { hashInts, Rng } from '../../core/rng.js';
 import { buildLook } from '../../entities/people/looks.js';
+import { KIND } from '../../world/layout.js';
+
+/**
+ * The lane a parked vehicle stands in, at the kerb of segment (c, r, d) (also used for the garage).
+ * 2026-12-02 fix: the distance from the road's middle depends on the vehicle's width, so its side
+ * stays `kerbGap` inside the road edge (it used to be a fixed 6.35 m, so wide vehicles stood on the
+ * kerb). Next to water (a bridge or a lakeside road) the low wall stands inside the road edge, so
+ * the side stays `bridgeGap` away instead (a parked car used to stand half inside the bridge wall).
+ * @param {(len:number)=>number} along  metres along the segment where it stands (from its length)
+ */
+export function kerbSegment(world, c, r, d, T, P, along) {
+  const half = world.layout.W / 2, w2 = T.size[1] / 2;
+  const off = Math.min(P.kerbOffset, half - P.kerbGap - w2);
+  const seg = world.roads.segment(c, r, d, off);
+  // What is just beyond the road edge at that spot: water (or the river, outside the grid)?
+  const u = along(seg.len), side = half + 0.6 - off;
+  const beside = world.layout.pieceAt(seg.ax + seg.fx * u + seg.lx * side, seg.az + seg.fz * u + seg.lz * side);
+  if (beside && beside.kind !== KIND.WATER) return seg;
+  return world.roads.segment(c, r, d, Math.min(P.kerbOffset, half - P.bridgeGap - w2));
+}
 
 export class Parked {
   constructor(game, fleet, cfg, places) {
@@ -25,9 +45,7 @@ export class Parked {
 
   /** Where a vehicle of this type stands on segment (c, r, d), `t` (0..1) along it. */
   spot(c, r, d, t, type) {
-    const T = this.cfg.types[type];
-    const P = this.P;
-    const seg = this.roads.segment(c, r, d, T.size[1] > P.wideAboveWidth ? P.wideKerbOffset : P.kerbOffset);
+    const seg = kerbSegment(this.game.world, c, r, d, this.cfg.types[type], this.P, (len) => len * t);
     return { x: seg.ax + seg.fx * seg.len * t, z: seg.az + seg.fz * seg.len * t, heading: seg.heading };
   }
 

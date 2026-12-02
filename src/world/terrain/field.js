@@ -234,20 +234,44 @@ export class TerrainField {
       if (wm > 0.5) cls = 'mountains';
     }
 
-    // Highways: flatten a corridor to the smooth mountain height.
-    let road = 0;
+    // Highways: flatten a corridor. 2026-12-02 fix: the drawn road is level ACROSS its width
+    // (both edges at the centre line's height), so the ground must be too — it used to follow the
+    // hillside / beach slope under the outer lanes, and cars there sank into the road. The corridor
+    // is flattened to the height of the nearest centre-line point, AFTER every other shaping step
+    // (ponds, pads, beach, river), see roadLevel() below.
+    let road = 0, roadK = 1, rcx = 0, rcz = 0;
+    const q = this._q || (this._q = { t: 0 });
     for (const s of this.segs) {
       if (x < s.x0 || x > s.x1 || z < s.z0 || z > s.z1) continue;
-      const d = segDistance(x, z, s.ax, s.az, s.bx, s.bz);
+      const d = segDistance(x, z, s.ax, s.az, s.bx, s.bz, q);
       if (d >= this.roadReach) continue;
       const k = smoothstep(this.roadHalf + this.cfg.highways.shoulder, this.roadReach, d);
-      h = lerp(ms, h, k);
+      if (k < roadK) { roadK = k; rcx = s.ax + (s.bx - s.ax) * q.t; rcz = s.az + (s.bz - s.az) * q.t; }
       road = Math.max(road, 1 - smoothstep(this.roadHalf, this.roadHalf + this.cfg.highways.shoulder, d));
       mix3(col, col, this.dry, (1 - k) * 0.7);
       field *= k;
     }
     if (road > 0.2) cls = null;
 
+    const st = this._st || (this._st = { col: null, field: 0, cls: null });
+    st.col = col; st.field = field; st.cls = cls;
+    h = this.afterRoads(x, z, h, ms, st);
+    if (roadK < 1) h = lerp(this.roadLevel(rcx, rcz), h, roadK);
+    o.h = h; o.field = st.field; o.cls = st.cls;
+    return o;
+  }
+
+  /** Height of a highway's centre line at (x, z): the smooth mountain height + ponds / pads / beach / river. */
+  roadLevel(x, z) {
+    const st = this._rst || (this._rst = { col: [0, 0, 0], field: 0, cls: null });
+    const ms = this.mountainSmooth(x, z);
+    return this.afterRoads(x, z, ms, ms, st);
+  }
+
+  /** Shaping after the roads: ponds, pads, beach + sea, river. Updates st.col / field / cls; returns h. */
+  afterRoads(x, z, h, ms, st) {
+    const col = st.col;
+    let field = st.field, cls = st.cls;
     // Ponds: a bowl under the water level with a muddy rim.
     for (const p of this.ponds) {
       const d = Math.hypot(x - p.x, z - p.z);
@@ -305,8 +329,8 @@ export class TerrainField {
       }
     }
 
-    o.h = h; o.field = field; o.cls = cls;
-    return o;
+    st.field = field; st.cls = cls;
+    return h;
   }
 
   // ---------------------------------------------------------------- gameplay height

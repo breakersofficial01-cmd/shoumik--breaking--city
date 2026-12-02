@@ -30,7 +30,7 @@ import { dirByName } from '../../world/roads.js';
 import { acquireFleet } from '../../entities/vehicles/fleet.js';
 import { Boarding } from './boarding.js';
 import { Rides } from './rides.js';
-import { Parked } from './parked.js';
+import { Parked, kerbSegment } from './parked.js';
 import { Horn } from './horn.js';
 
 let game = null;
@@ -65,8 +65,9 @@ function spawnOwned(entry, index) {
   const roads = game.world.roads;
   const d = dirByName(g.dir);
   if (!roads.hasRoad(g.col, g.row, d)) return null;
-  const seg = roads.segment(g.col, g.row, d, T.size[1] > cfg.parked.wideAboveWidth ? cfg.parked.wideKerbOffset : cfg.parked.kerbOffset);
-  const u = Math.min(seg.len - 6, g.firstAt + index * g.spacing);
+  const at = (len) => Math.min(len - 6, g.firstAt + index * g.spacing);
+  const seg = kerbSegment(game.world, g.col, g.row, d, T, cfg.parked, at);
+  const u = at(seg.len);
   const v = fleet.create(entry.type, { x: seg.ax + seg.fx * u, z: seg.az + seg.fz * u, heading: seg.heading, color: entry.color });
   if (!v) return null;
   v.tags.owned = true;

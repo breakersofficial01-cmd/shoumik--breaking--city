@@ -205,7 +205,7 @@ export class Fleet {
       const dist = Math.hypot(v.x - focus.x, v.z - focus.z);
       const near = dist < view;
       v.mesh.visible = near;
-      let slope = 0;
+      let slope = 0, side = 0;
       if (world.ramps && (v.lastRamp > 0 || v.airborne)) {
         const fx = Math.sin(v.heading), fz = Math.cos(v.heading), hb = v.T.wheel.base / 2;
         slope = (world.ramps.heightAt(v.x + fx * hb, v.z + fz * hb) - world.ramps.heightAt(v.x - fx * hb, v.z - fz * hb)) / (hb * 2);
@@ -213,8 +213,12 @@ export class Fleet {
         // Roadmap 2 S3: tilt with the hills and the bridge ramps outside the city.
         const fx = Math.sin(v.heading), fz = Math.cos(v.heading), hb = v.T.wheel.base / 2;
         slope = (world.terrainAt(v.x + fx * hb, v.z + fz * hb) - world.terrainAt(v.x - fx * hb, v.z - fz * hb)) / (hb * 2);
+        // 2026-12-02: lean sideways with the land too (hillsides, crossing the railway at an angle),
+        // so one side of the car no longer digs into the slope. Left = (fz, -fx).
+        const ht = Math.max(0.4, v.T.wheel.track / 2);
+        side = (world.terrainAt(v.x + fz * ht, v.z - fx * ht) - world.terrainAt(v.x - fz * ht, v.z + fx * ht)) / (ht * 2);
       }
-      v.syncVisual(dt, P, slope);
+      v.syncVisual(dt, P, slope, side);
       if (v.rider) { this.placeRider(v); v.rider.visible = near; v.rider.far = dist > lod; }
       if (!near) continue;
       for (const wh of v.wheels) {

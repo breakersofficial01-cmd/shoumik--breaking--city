@@ -149,5 +149,35 @@ export function buildRailway(layout, line, C, makeBuilders, sign, groundAt) {
   }
   const bounds = { x0: Infinity, z0: Infinity, x1: -Infinity, z1: -Infinity };
   for (const p of path.pts) { bounds.x0 = Math.min(bounds.x0, p.x); bounds.x1 = Math.max(bounds.x1, p.x); bounds.z0 = Math.min(bounds.z0, p.z); bounds.z1 = Math.max(bounds.z1, p.z); }
-  return { id: line.id, kind: 'railway', line, path, sections, stations, bounds, heightAt: railTop };
+  return { id: line.id, kind: 'railway', line, path, sections, stations, bounds, heightAt: railTop, bedAt: bedHeight(path, railTop, R) };
+}
+
+/**
+ * 2026-12-02 fix: the track is part of the ground for cars and people. Returns the height of the
+ * ballast bed at (x, z) — the sleeper tops between its edges, then down its side slopes — or
+ * -Infinity when (x, z) is not on the track. Before, cars drove at field height and sank into the
+ * raised bed (only the roof showed above the rails).
+ */
+function bedHeight(path, railTop, R) {
+  const w = R.bedWidth / 2, wb = w + R.bed * 1.6, drop = R.bed + 0.3;
+  const segs = [];
+  for (let i = 1; i < path.pts.length; i++) {
+    const a = path.pts[i - 1], b = path.pts[i];
+    segs.push({ a, b, s0: path.dist[i - 1], len: path.dist[i] - path.dist[i - 1],
+      x0: Math.min(a.x, b.x) - wb, x1: Math.max(a.x, b.x) + wb, z0: Math.min(a.z, b.z) - wb, z1: Math.max(a.z, b.z) + wb });
+  }
+  return (x, z) => {
+    let best = -Infinity;
+    for (const g of segs) {
+      if (x < g.x0 || x > g.x1 || z < g.z0 || z > g.z1) continue;
+      const dx = g.b.x - g.a.x, dz = g.b.z - g.a.z;
+      const t = Math.max(0, Math.min(1, ((x - g.a.x) * dx + (z - g.a.z) * dz) / (dx * dx + dz * dz || 1)));
+      const d = Math.hypot(g.a.x + dx * t - x, g.a.z + dz * t - z);
+      if (d >= wb) continue;
+      const top = railTop(g.s0 + g.len * t) - R.railHeight; // sleeper tops (the rails are thin)
+      const y = d <= w ? top : top - (R.sleeper + drop) * ((d - w) / (wb - w));
+      if (y > best) best = y;
+    }
+    return best;
+  };
 }
