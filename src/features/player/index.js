@@ -51,7 +51,10 @@ const state = {
   heading: 0,          // radians; 0 faces +z (south), turning towards +x (east)
   speed: 0,            // ground speed, m/s
   grounded: true,
-  deck: null,          // Roadmap 2 S9: raised floor he stands on { x0, z0, x1, z1, y, exit: { x, z } } (helipad roof)
+  deck: null,          // Roadmap 2 S9: raised floor he stands on { x0, z0, x1, z1, y, exit: { x, z }, solids? } (helipad roof;
+                       // S11: a room of the interiors feature — solids = [{ x0, z0, x1, z1 }] furniture he bumps into)
+  indoor: null,        // Roadmap 2 S11: { id, door: { x, z } } while inside a building (set by the interiors feature):
+                       // he is safe there (no damage), cannot punch or shoot; police wait at `door`.
   mode: 'onFoot',      // 'vehicle' while entering / driving / riding (the vehicles feature places him)
   vehicle: null,       // the vehicle he is in, or null
   model: null,         // THREE.Group
@@ -89,7 +92,7 @@ function setArmour(value) {
 
 /** Lose health (armour takes its share first). Reaching 0 = he dies once. */
 function hurt(amount, by = null, x = null, z = null) {
-  if (state.dead || !(amount > 0)) return;
+  if (state.dead || !(amount > 0) || state.indoor) return; // S11: nothing reaches him inside a building
   const share = game.config.get('combat').player.armourShare;
   const soak = Math.min(state.armour.value, amount * share);
   if (soak > 0) setArmour(state.armour.value - soak);
@@ -111,6 +114,18 @@ function spawnPoint() {
   // Stand on the sidewalk corner next to the crossing, not in the middle of the road.
   const off = L.W / 2 + 1.6;
   return { x: c.x + off, z: c.z + off, heading: s.heading };
+}
+
+/** Roadmap 2 S11: push a circle out of a rectangle (furniture in a room deck). */
+function pushOut(pos, s, r) {
+  const cx = Math.max(s.x0, Math.min(s.x1, pos.x)), cz = Math.max(s.z0, Math.min(s.z1, pos.z));
+  const dx = pos.x - cx, dz = pos.z - cz, d = Math.hypot(dx, dz);
+  if (d >= r) return;
+  if (d > 1e-6) { pos.x = cx + (dx / d) * r; pos.z = cz + (dz / d) * r; return; }
+  // Centre inside the box: leave by the nearest side.
+  const out = [[pos.x - s.x0 + r, -1, 0], [s.x1 - pos.x + r, 1, 0], [pos.z - s.z0 + r, 0, -1], [s.z1 - pos.z + r, 0, 1]].sort((a, b) => a[0] - b[0])[0];
+  pos.x += out[1] * out[0];
+  pos.z += out[2] * out[0];
 }
 
 /** Ground under him: the deck he stands on (helipad roof, Roadmap 2 S9) or the world's ground. */
@@ -290,6 +305,7 @@ export default {
       // Roadmap 2 S9: on a raised deck (helipad roof) the street walls do not apply; stay on it.
       pos.x = Math.max(deck.x0 + cfg.radius, Math.min(deck.x1 - cfg.radius, pos.x));
       pos.z = Math.max(deck.z0 + cfg.radius, Math.min(deck.z1 - cfg.radius, pos.z));
+      if (deck.solids) for (const s of deck.solids) pushOut(pos, s, cfg.radius); // S11: room furniture
     } else {
       world.collision.resolveCircle(pos, cfg.radius);
       if (world.collision.resolveDynamic(pos, cfg.radius, state)) world.collision.resolveCircle(pos, cfg.radius);

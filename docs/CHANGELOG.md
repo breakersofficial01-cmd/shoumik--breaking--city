@@ -1521,3 +1521,60 @@ Known issues
 - The passenger cabin stays level while the airliner banks (only the outside model tilts).
 - The hangars look open but are solid (planes cannot taxi inside).
 - Real-phone FPS while flying a plane still has to be measured by the owner.
+
+## 2026-12-02 — Roadmap 2 S11: walk into buildings (Claude Opus 5.5)
+Airport check first (owner could not see it after S10): the live site was published from the S10 merge
+(GitHub Pages build of `bf2c48b`, success) and `tools/airport-check.js --only area` passes on it — the
+airport is built when Shoumik comes near and is on the map (✈️). It lies north-east OUTSIDE the old
+city edge, so the full map (which opens on Shoumik) has to be zoomed out / dragged up-right to see it.
+Small fix: the full map's legend showed "•" instead of ✈️ for the Airports group.
+
+- **Doors you walk into** (`src/features/interiors/`, `data/interiors.json`): a glowing door frame on
+  the building wall (pulsing panel, awning, arrow, floating name sign). Walk into it or press ঢোকো / E
+  → short fade → the room; walk back out of the door (or E) → fade → on the street in front of it.
+  Bangla-first prompts ("… — ভেতরে যেতে হেঁটে ঢোকো বা ‘ঢোকো’ চাপো").
+- **Homes he owns**: bed (sleep = full health + save + spawn point), wardrobe (outfit panel), sofa, TV,
+  fan, rug, and a garage door (roller shutter) → out on the street next to his parked vehicles.
+- **Shops + restaurants**: Back-lane Arms, Motijheel Arms (gun racks, shopkeeper), Clothes Shop, Gulshan
+  Fashion House (clothes rails, mirror, cashier, shoppers), Kacchi Ghar, Karwan Bazar Hotel (tables with
+  diners, counter, menu board). Their rings outside are switched off; the shop panel opens at the
+  counter inside.
+- **Breaking School / Breaking Biology classrooms**: desks, a whiteboard in the brand colours, the
+  institute's name board (no logos), a teacher (adult), fans. Sitting at a desk opens Class Mode —
+  quiz rules unchanged (Bangla, Bangla digits, money only for right answers, YouTube only external).
+  The entrance rings are switched off.
+- **Police HQ**: lobby, front desk, officers, waiting chairs, holding cell bars. BUSTED → he is taken
+  to the front desk and pays the bail there (or studies in jail as before); then he is free inside and
+  walks out. Walking into Police HQ with stars = busted.
+- **Apartments**: Lake View Apartments, Bokul Apartments, Shapla Residency — stairwell (steps, letter
+  boxes, guard) → stairs → one flat (living room, dining table, kitchen, bed, a resident) → back down.
+- **Police rule**: police wait at the door. Inside nobody can see, shoot, punch or arrest him and his
+  stars do not fade (they are waiting outside); he cannot punch or shoot inside either.
+- **Performance / size**: rooms are built in code only within 45 m of a door (dropped beyond 120 m);
+  furniture = Kenney Furniture Kit (CC0, 41 models, meshopt 0.9 → 0.2 MB) downloaded after the start on
+  Medium/High, code-built boxes on Low or if missing. Rooms sit under the street and while inside the
+  camera draws only the room, Shoumik, the people and the lights: ~300 → ~130 draw calls. Low shows
+  fewer people inside.
+- Code: new feature `interiors` (index, room, doors, people, wardrobe); player deck `solids` + the new
+  `game.player.indoor` safe flag; chase camera `room` clamp; shops / entrances switch their rings off on
+  `interior:doors`; jail `bail:due` / `bail:atDesk` / `bail:paid`; police wait at the door; map groups
+  Police HQ + Apartments. New data `data/interiors.json`, asset `model.furniture.kit`, strings
+  `interior.*`. `tools/class-check.js` and `tools/crime-check.js` follow the new door / desk flow.
+- Tests (headless): `tools/interior-check.js` passes on Medium and Low (12 doors + the owned home, no
+  room built at the start, 6 rings off; walk in / out with the W key; wardrobe, bed = full health +
+  spawn point, garage → next to the owned car; three counters open the shop panel; classroom desk →
+  Class Mode, Bangla timer, সঠিক!, ৳450 for right answers, no iframe; busted → Police HQ desk → bail
+  ৳2,000 → free in the lobby → out; walking into HQ with a star = busted; no damage + no star fading
+  inside; apartment stairwell → flat → back → out; no console errors). Headless FPS (software GL,
+  compare only): Medium 9.4–11.6 inside rooms; Low 36–53. Also passing: `tools/smoke-test.js`,
+  `tools/hotel-check.js`, `tools/airport-check.js --only area,flight`, `tools/class-check.js`,
+  `tools/crime-check.js`; `tools/camera-check.js` no console errors, worst frame 27 % dark pixels
+  (S10: 26 %).
+
+Known issues
+- Rooms are reached through a fade (the building outside is not hollow); the room is the same size
+  whatever the building looks like.
+- Police never come inside (they wait at the door); a long stay keeps the stars.
+- Only six shops are enterable; other shops keep their rings. The restaurants use the counter (the S4
+  waiter + table service is only in the hotels).
+- Real-phone FPS inside rooms still has to be measured by the owner (`?debug=1`).

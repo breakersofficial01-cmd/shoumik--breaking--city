@@ -875,6 +875,50 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Helicopters** can land anywhere on the airport apron (and on the painted helipad); all airport and
   town buildings, the fence and the windsock are solid for helicopters and planes.
 
+## 10p. Walking into buildings (Roadmap 2, Session 11)
+- **Doors**: a glowing door frame with a pulsing coloured panel, an awning, an arrow on the ground and
+  a floating name sign (icon + name, Bangla font) stands on the building wall. Walk into it, or stand
+  near it and press ঢোকো / E (prompt "{নাম} — ভেতরে যেতে হেঁটে ঢোকো বা ‘ঢোকো’ চাপো") → short fade → the
+  room. Leaving: walk back out of the door (or E next to it) → fade → on the street in front of the door.
+- **Which buildings** (`data/interiors.json → doors`): every **home he owns** (🏠), the weapon shops
+  Back-lane Arms + Motijheel Arms, the clothes shops Clothes Shop + Gulshan Fashion House, the
+  restaurants Kacchi Ghar + Karwan Bazar Hotel (their rings outside are gone: the shop panel opens at
+  the **counter inside**), **Breaking School** + **Breaking Biology** (classrooms; the entrance rings are
+  gone), **Police HQ** (🚓 on the map) and three apartment buildings (🏢 on the map): Lake View
+  Apartments (Dhanmondi), Bokul Apartments, Shapla Residency. The three hotels keep their S4 inside.
+- **Home**: bed (sleep = full health + game saved + this home is the spawn point, like the old home
+  ring), wardrobe (a panel with every outfit he can wear; buy more in a clothes shop), TV corner, sofa,
+  rug, ceiling fan, and a **garage door** (roller shutter) → straight out to the street next to his
+  parked vehicles.
+- **Shops / restaurant**: weapon shop (counter, gun racks on the wall — no brands, the shopkeeper),
+  clothes shop (rails of colourful clothes, mirror, armchair, cashier, two shoppers), restaurant
+  (tables with diners, counter with hot plates, a cashier, "আজকের মেনু" board). The counter opens the
+  normal shop panel (same prices, Products tab, earn offer).
+- **Classrooms**: desks in rows, a whiteboard framed in the brand colour (Breaking School pink + cyan,
+  Breaking Biology green + yellow), the institute's name board in Bangla + English (no logos, no
+  crests), a bookcase, fans, a teacher (adult) at the board; no students. **Sit at any desk** (E) →
+  Class Mode opens (Lesson Check / Quiz Class, unchanged: Bangla, Bangla digits, money only from right
+  answers, YouTube only opens outside the game). Closing Class Mode = he stands up.
+- **Police HQ**: lobby with a long front desk (two screens), officers (1 on Low, 4 on Medium/High),
+  waiting chairs, notice board, holding cell bars, "পুলিশ সদর দপ্তর · সামনের ডেস্ক" board.
+  **BUSTED** (anywhere) → banner → fade → he stands at the Police HQ front desk and the bail screen
+  opens there (enough cash: pay; not enough: jail questions as before). After paying he is free inside
+  the lobby and walks out himself. Walking into Police HQ with wanted stars = busted at once.
+- **Apartments**: a stairwell (steps, letter boxes, the building guard on a stool) → "সিঁড়ি" spot →
+  one flat upstairs (living room with sofa + TV, dining table, kitchen, a bed, a resident) → its door
+  leads back down to the stairwell.
+- **Police rule (S11 choice)**: the police **wait at the door**. Inside a building nobody can see,
+  shoot, punch or arrest him, and his stars **do not fade**; officers gather at the door — walking out
+  with stars means meeting them. Inside he is safe (no damage) and cannot punch or shoot.
+- **People inside** are adults only (pedestrian archetypes / police officers); no sexual, religious or
+  political content. Low keeps the essential ones (shopkeeper, cashier, teacher, desk officer, guard)
+  and half of the others.
+- **Small first play**: rooms are built in code only when Shoumik comes within 45 m of a door and
+  dropped beyond 120 m; the furniture models (Kenney Furniture Kit, CC0, 0.2 MB) download after the
+  start (Medium/High); Low and a missing file use code-built furniture. Rooms are under the street, so
+  while inside the camera draws only the room, Shoumik, the people and the lights (the city is not
+  drawn: about 300 → 130 draw calls).
+
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
   landscape, fullscreen, purple/sunset "BC" icon. Settings → অ্যাপ → install button when the

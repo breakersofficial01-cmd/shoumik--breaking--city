@@ -12,10 +12,16 @@
 //   (./preview.js); items the player cannot pay show "need ৳X more" → earn:offer (classes and
 //   quizzes, the earn feature); running out of bullets → the way to the nearest weapon shop.
 //
+// Roadmap 2 S11: shops / homes that got a door you walk into (interiors feature) hide their ring:
+//   interior:doors { shops, homes } → those rings are switched off and shops:placed { spots } tells the
+//   interiors feature where they were (it puts the door on the nearest wall); the counter inside opens
+//   the same panel (shop:open), the bed inside sends home:sleep { id }.
+//
 // Events  listens input:action, shop:open { id } (tools/console), home:owned, language:changed,
-//                 weapon:empty { id } (weapons: no bullets left)
+//                 weapon:empty { id } (weapons: no bullets left), interior:doors, home:sleep { id }
 //         sends   prompt:show / prompt:hide, map:blips { id, points }, player:heal, home:slept,
 //                 earn:offer { reason, need, price, item, target }, route:set { x, z, label },
+//                 shops:placed { spots: [{ id, kind, homeId, x, z, name, icon }] } (S11),
 //                 and the purchase events listed in catalog.js
 
 import { t, pickName, formatMoney } from '../../ui/i18n.js';
@@ -38,6 +44,20 @@ let offs = [];
 let time = 0;
 let preview = null;
 let ammoOfferAt = -1e9;   // performance.now() of the last out-of-bullets offer
+let indoor = null;        // Roadmap 2 S11: { shops: Set, homes } rings replaced by doors (interior:doors)
+
+/** S11: mark the rings that became doors and tell the interiors feature where they are. */
+function sendIndoor(list = spots) {
+  if (!indoor) return;
+  const out = [];
+  for (const s of list) {
+    if (!(s.homeId ? indoor.homes : indoor.shops.has(s.id))) continue;
+    s.indoor = true;
+    s.marker.group.visible = false;
+    out.push({ id: s.id, kind: s.kind, homeId: s.homeId || null, x: s.x, z: s.z, name: s.name, icon: s.icon });
+  }
+  if (out.length) game.events.emit('shops:placed', { spots: out });
+}
 
 function placeSpot(def, kind, extra) {
   // Roadmap 2 S10: a shop outside the city stands on a terrain pad (pad id + at [x, z] metres).
@@ -53,7 +73,8 @@ function placeSpot(def, kind, extra) {
 function addHomeSpot(id) {
   if (spots.some((s) => s.homeId === id)) return;
   const h = cfg.homes[id];
-  if (h) placeSpot(h, 'home', { id: `home-${id}`, homeId: id });
+  const spot = h ? placeSpot(h, 'home', { id: `home-${id}`, homeId: id }) : null;
+  if (spot) sendIndoor([spot]);
 }
 
 function sendBlips() {
@@ -211,6 +232,8 @@ export default {
       g.events.on('content:loaded', ({ type }) => { if (type === 'products') preview.refresh(catalog, cfg.kinds[inside?.kind] || {}); }),
       g.events.on('language:changed', () => spots.forEach((s) => s.marker.redraw())),
       g.events.on('game:ready', sendBlips),
+      g.events.on('interior:doors', ({ shops = [], homes = false }) => { indoor = { shops: new Set(shops), homes }; sendIndoor(); }),
+      g.events.on('home:sleep', ({ id }) => { const s = spots.find((x) => x.homeId === id); if (s) sleepAt(s); }),
     ];
     sendBlips();
     log.info(`shops: ${spots.length} shops / homes placed`);
@@ -228,6 +251,7 @@ export default {
     const mc = cfg.marker;
     let here = null;
     for (const s of spots) {
+      if (s.indoor) continue; // S11: a door replaced this ring
       const d = Math.hypot(s.x - p.x, s.z - p.z);
       s.marker.group.visible = d < mc.visibleDistance;
       if (!s.marker.group.visible) continue;

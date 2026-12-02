@@ -42,5 +42,6 @@
   "physicsFx": true,
   "helicopters": true,
   "planes": true,
-  "airport": true
+  "airport": true,
+  "interiors": true
 }

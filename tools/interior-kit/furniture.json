@@ -1,0 +1,210 @@
+{
+ "_comment": "Roadmap 2 S11: the CC0 furniture in assets/interiors/furniture.glb (Kenney Furniture Kit 2.0, 'Models/GLTF format', kenney.nl/assets/furniture-kit, downloaded 2026-12-02). Packed with tools/food-kit/pack-food.js --recipes tools/interior-kit/furniture.json --name furniture --out assets/interiors/furniture.glb (material colours baked into vertex colours, one child mesh per model named 'name'). size = metres along the widest side. data/interiors.json \u2192 pieces[].model names the child mesh; every piece also has a code-built fallback box (Low quality or the file missing).",
+ "models": [
+  {
+   "name": "bedDouble",
+   "src": "kenney/bedDouble",
+   "size": 2.1
+  },
+  {
+   "name": "bedSingle",
+   "src": "kenney/bedSingle",
+   "size": 2.0
+  },
+  {
+   "name": "nightstand",
+   "src": "kenney/cabinetBedDrawerTable",
+   "size": 0.5
+  },
+  {
+   "name": "wardrobe",
+   "src": "kenney/bookcaseClosedDoors",
+   "size": 1.0
+  },
+  {
+   "name": "bookcase",
+   "src": "kenney/bookcaseOpen",
+   "size": 1.0
+  },
+  {
+   "name": "bookcaseWide",
+   "src": "kenney/bookcaseClosedWide",
+   "size": 1.8
+  },
+  {
+   "name": "desk",
+   "src": "kenney/desk",
+   "size": 1.3
+  },
+  {
+   "name": "deskChair",
+   "src": "kenney/chairDesk",
+   "size": 0.6
+  },
+  {
+   "name": "chair",
+   "src": "kenney/chair",
+   "size": 0.5
+  },
+  {
+   "name": "chairCushion",
+   "src": "kenney/chairCushion",
+   "size": 0.5
+  },
+  {
+   "name": "sofa",
+   "src": "kenney/loungeSofa",
+   "size": 2.0
+  },
+  {
+   "name": "armchair",
+   "src": "kenney/loungeChair",
+   "size": 0.9
+  },
+  {
+   "name": "coffeeTable",
+   "src": "kenney/tableCoffee",
+   "size": 1.1
+  },
+  {
+   "name": "tv",
+   "src": "kenney/televisionModern",
+   "size": 1.1
+  },
+  {
+   "name": "tvCabinet",
+   "src": "kenney/cabinetTelevision",
+   "size": 1.6
+  },
+  {
+   "name": "fridge",
+   "src": "kenney/kitchenFridge",
+   "size": 0.75
+  },
+  {
+   "name": "stove",
+   "src": "kenney/kitchenStove",
+   "size": 0.75
+  },
+  {
+   "name": "kitchenCabinet",
+   "src": "kenney/kitchenCabinet",
+   "size": 0.75
+  },
+  {
+   "name": "kitchenSink",
+   "src": "kenney/kitchenSink",
+   "size": 0.75
+  },
+  {
+   "name": "cabinetUpper",
+   "src": "kenney/kitchenCabinetUpper",
+   "size": 0.75
+  },
+  {
+   "name": "plant",
+   "src": "kenney/pottedPlant",
+   "size": 0.6
+  },
+  {
+   "name": "plantSmall",
+   "src": "kenney/plantSmall1",
+   "size": 0.3
+  },
+  {
+   "name": "floorLamp",
+   "src": "kenney/lampRoundFloor",
+   "size": 0.45
+  },
+  {
+   "name": "tableLamp",
+   "src": "kenney/lampSquareTable",
+   "size": 0.28
+  },
+  {
+   "name": "rug",
+   "src": "kenney/rugRectangle",
+   "size": 2.6
+  },
+  {
+   "name": "rugRound",
+   "src": "kenney/rugRound",
+   "size": 2.0
+  },
+  {
+   "name": "table",
+   "src": "kenney/table",
+   "size": 1.4
+  },
+  {
+   "name": "tableRound",
+   "src": "kenney/tableRound",
+   "size": 1.1
+  },
+  {
+   "name": "tableCloth",
+   "src": "kenney/tableCloth",
+   "size": 1.4
+  },
+  {
+   "name": "stool",
+   "src": "kenney/stoolBar",
+   "size": 0.42
+  },
+  {
+   "name": "sideTable",
+   "src": "kenney/sideTable",
+   "size": 0.5
+  },
+  {
+   "name": "coatRack",
+   "src": "kenney/coatRackStanding",
+   "size": 0.5
+  },
+  {
+   "name": "screen",
+   "src": "kenney/computerScreen",
+   "size": 0.55
+  },
+  {
+   "name": "laptop",
+   "src": "kenney/laptop",
+   "size": 0.38
+  },
+  {
+   "name": "bin",
+   "src": "kenney/trashcan",
+   "size": 0.35
+  },
+  {
+   "name": "fan",
+   "src": "kenney/ceilingFan",
+   "size": 1.3
+  },
+  {
+   "name": "speaker",
+   "src": "kenney/speaker",
+   "size": 0.26
+  },
+  {
+   "name": "books",
+   "src": "kenney/books",
+   "size": 0.3
+  },
+  {
+   "name": "box",
+   "src": "kenney/cardboardBoxClosed",
+   "size": 0.6
+  },
+  {
+   "name": "washer",
+   "src": "kenney/washer",
+   "size": 0.7
+  },
+  {
+   "name": "radio",
+   "src": "kenney/radio",
+   "size": 0.35
+  }
+ ]
+}

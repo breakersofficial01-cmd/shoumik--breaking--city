@@ -29,3 +29,6 @@
 .hotel-menu .menu-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .hotel-menu .menu-order { flex: 1 1 auto; }
 .hotel-menu .menu-order:disabled { opacity: 0.45; }
+
+/* Roadmap 2 S11: the wardrobe panel (interiors feature) — a colour dot per outfit. */
+.wardrobe-swatch { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; vertical-align: -0.1em; border: 2px solid rgba(255,255,255,0.7); }

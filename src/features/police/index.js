@@ -55,6 +55,7 @@ const level = () => (stars > 0 ? cfg.levels[Math.min(stars, cfg.levels.length) -
 const scaled = (n) => (n > 0 ? Math.max(1, Math.round(n * (game.quality.police ?? 1))) : 0);
 const playerPos = () => {
   const p = game.player;
+  if (p.indoor) return p.indoor.door; // Roadmap 2 S11: inside a building — the police wait at its door
   return p.mode !== 'onFoot' && p.vehicle ? p.vehicle : p.position;
 };
 
@@ -130,7 +131,7 @@ function staff(dt) {
 /** Police shot at him from (x, y, z): hit or miss, tracer, damage. */
 function shootFrom(x, y, z, accuracy, damage) {
   const p = game.player;
-  if (!p || p.dead) return;
+  if (!p || p.dead || p.indoor) return;
   game.events.emit('police:fired', { x, z, rifle: damage >= cfg.officer.swatDamage }); // Session 7: the sound feature plays the shot
   const t = playerPos();
   const ty = (p.mode === 'onFoot' ? p.position.y : t.y || p.position.y) + 1.2;
@@ -256,7 +257,7 @@ function checkSight() {
 function checkBust(dt) {
   const p = game.player;
   const O = cfg.officer;
-  if (stars === 0 || p.dead || p.frozen) { bust = 0; return; }
+  if (stars === 0 || p.dead || p.frozen || p.indoor) { bust = 0; return; } // S11: no arrest through a wall
   let holding = false;
   for (const o of officers) {
     if (o.state !== 'chase') continue;
