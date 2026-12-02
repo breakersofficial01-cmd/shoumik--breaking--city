@@ -391,3 +391,8 @@
 - Rain drops running down the camera in heavy rain; puddle splashes when a car drives through.
 - Crows landing on wires and roofs (connect the bird flocks with the S5 crows); pigeons at Shapla Chattar.
 - A real-phone FPS check of the effects at night in the rain (Medium) by the owner (`?debug=1`).
+
+## From the 2026-12-02 vehicle ground fix
+- `tools/vehicle-shots.js` fails 4–5 steps (ramp jump, drift, rickshaw pedalling, explosion, sometimes
+  "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
+  itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
