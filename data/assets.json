@@ -388,6 +388,10 @@
       "type": "model",
       "url": "assets/nature/outskirts.glb"
     },
+    "model.nature.parks": {
+      "type": "model",
+      "url": "assets/nature/parks.glb"
+    },
     "model.vehicle.kenneyPickup": {
       "type": "model",
       "url": "assets/vehicles/kenney-pickup.glb"

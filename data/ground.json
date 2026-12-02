@@ -1,0 +1,151 @@
+{
+  "_comment": "Ground + water look (Roadmap 2 G3). Road wear (cracks, patches, oil stains, manhole covers), puddles after rain, black-and-yellow painted kerbs, lake-side walkways with railings, grass + flowers in parks, lilies on the lakes and richer lake/river water. Which of these run on which quality: data/quality.json → groundWear, parkPlants, parkDistance, waterLook (Low: all off, the ground looks as before). Code: src/world/groundLook/. Every position comes from hashes of the piece (never the city's random numbers), so the city itself never changes.",
+  "decals": {
+    "_comment": "One small picture painted in code (no download) with 8 tiles: crackLine, crackWeb, patch, oil, puddle, kerb, pavers, manhole. y = how far above the road the decals float (stops flicker).",
+    "tilePixels": 128,
+    "y": 0.012
+  },
+  "wear": {
+    "_comment": "Per road piece (one block-long road or a crossing): how many of each mark, [min, max]. size = [min, max] metres. districts = more (old-dhaka) or less (gulshan) wear: every count is multiplied. tint = colour multiplier range of a mark (darker / lighter asphalt).",
+    "cracks": {
+      "count": [1, 4],
+      "size": [2.2, 5.5]
+    },
+    "webs": {
+      "count": [0, 2],
+      "size": [2.5, 4.5]
+    },
+    "patches": {
+      "count": [1, 3],
+      "size": [2.0, 4.5]
+    },
+    "oil": {
+      "count": [1, 4],
+      "size": [0.9, 2.0],
+      "atJunctions": 3
+    },
+    "manholes": {
+      "chance": 0.55,
+      "size": 0.9
+    },
+    "tint": [0.82, 1.0],
+    "districts": {
+      "old-dhaka": 1.7,
+      "motijheel-central": 1.25,
+      "shahbag-campus": 1.1,
+      "dhanmondi-hatirjheel": 0.9,
+      "sher-e-bangla-nagar": 0.7,
+      "gulshan-banani": 0.55
+    }
+  },
+  "puddles": {
+    "_comment": "Puddles show while the roads are wet (rain) and dry up with them. gutter = puddles along the kerbs of each road piece, middle = in the lanes, sidewalk = per block. fadeIn = wetness (0..1) at which they are fully there. color = the water's own colour (the sky reflection comes on top); roughness 0 = mirror.",
+    "gutter": [2, 5],
+    "middle": [0, 2],
+    "sidewalk": [0, 2],
+    "size": [1.2, 3.6],
+    "fadeIn": 0.35,
+    "opacity": 0.92,
+    "color": "#3a3f44",
+    "roughness": 0.03,
+    "envIntensity": 1.6
+  },
+  "kerbPaint": {
+    "_comment": "Black-and-yellow kerbs. Every kerb is painted for cornerLength metres from each street corner; a whole block side is painted with the chance fullShare (districts multiplies it). stripe = metres per yellow or black band. top = width of the painted band on top of the kerb.",
+    "cornerLength": 10,
+    "fullShare": 0.35,
+    "stripe": 0.5,
+    "top": 0.14,
+    "districts": {
+      "motijheel-central": 1.6,
+      "shahbag-campus": 1.3,
+      "gulshan-banani": 1.2,
+      "old-dhaka": 0.6
+    }
+  },
+  "walkways": {
+    "_comment": "Lake-side walkways (Medium/High): a brick-paved promenade 'width' metres wide along every bank of these lakes, on the water side of the lake road (the lakes are bordered by roads), raised to kerb height with a steel railing on its water edge. It replaces the old low wall at the road edge. On Low the strip stays water (solid) and the old wall stays. Boats keep off it; bridges keep their own edges. tile = metres per paver picture. railing: posts every postSpacing m, rails at these heights above the walkway, colours (capColor = the top rail).",
+    "lakes": ["dhanmondi-lake", "hatirjheel", "gulshan-lake"],
+    "width": 2.5,
+    "tile": 2.5,
+    "railing": {
+      "postSpacing": 2.2,
+      "post": 0.07,
+      "rail": 0.05,
+      "rails": [0.62, 1.02],
+      "color": "#2f6b4a",
+      "capColor": "#e9e4d8"
+    }
+  },
+  "parks": {
+    "_comment": "Grass tufts, small shrubs and flower beds in the parks (Chandrima Udyan, Suhrawardy Udyan, Ramna, Banani Lake Park...) and on lawns, drawn instanced (one draw call per kind per chunk). Models: model.nature.parks (Kenney Nature Kit, CC0, assets/nature/parks.glb, streamed after the start). density = tufts per square metre at quality parkPlants 1 (Medium uses less, see data/quality.json). shrubs / scattered = per square metre. beds = flower beds per 1000 m² of park, flowersPerBed [min, max], bedRadius [min, max] m. clear = metres kept free around trees, poles, walls and anything solid. lawns = also on the grass plots of blocks (not landmark plots). kinds: height [min, max] m, weight = how often.",
+    "models": "model.nature.parks",
+    "density": 0.09,
+    "shrubs": 0.012,
+    "scattered": 0.012,
+    "beds": 0.9,
+    "flowersPerBed": [14, 26],
+    "bedRadius": [1.4, 2.6],
+    "clear": 0.45,
+    "lawns": true,
+    "kinds": {
+      "tuft": {
+        "height": [0.22, 0.42],
+        "weight": 3
+      },
+      "tuftTall": {
+        "height": [0.3, 0.55],
+        "weight": 0.2
+      },
+      "shrub": {
+        "height": [0.45, 0.8]
+      },
+      "flowerYellow": {
+        "height": [0.3, 0.45],
+        "weight": 3
+      },
+      "flowerRed": {
+        "height": [0.3, 0.45],
+        "weight": 2
+      },
+      "flowerPurple": {
+        "height": [0.28, 0.4],
+        "weight": 1
+      },
+      "flowerWhite": {
+        "height": [0.28, 0.42],
+        "weight": 2
+      }
+    }
+  },
+  "lilies": {
+    "_comment": "Water lilies near the banks of these lakes / ponds (decoration only — boats pass through). clusters per 100 m of bank, padsPerCluster [min, max], size = metres across a pad, out = [min, max] metres from the bank (beyond the walkway), flowerShare = share with a pink flower. thickness = how tall a pad is drawn (metres).",
+    "lakes": ["dhanmondi-lake", "gulshan-lake", "ramna-park", "banani-lake-park", "dhanmondi-pukur"],
+    "clusters": 1.4,
+    "padsPerCluster": [4, 10],
+    "size": [0.7, 1.3],
+    "out": [0.8, 5],
+    "flowerShare": 0.3,
+    "thickness": 0.05
+  },
+  "water": {
+    "_comment": "Lake and river colours (all qualities; key = area id of data/districts.json, the river = its id). On Medium/High (quality.waterLook) the water also gets moving waves that break up the sky reflection, sun sparkles, a river current and more ripples in the rain. waves: [direction x, direction z, wavelength m, strength] (four of them), speed = how fast they move, riverFlow m/s, riverWaves = stronger waves on the river, rainRipples = extra wave strength in full rain, mapStrength = how much of the old ripple picture stays.",
+    "colors": {
+      "dhanmondi-lake": "#2f7a7c",
+      "hatirjheel": "#2a6474",
+      "gulshan-lake": "#367466",
+      "buriganga": "#5e5a42"
+    },
+    "rich": {
+      "roughness": 0.08,
+      "envIntensity": 1.25,
+      "waveStrength": 0.15,
+      "waves": [[0.8, 0.6, 7.0, 1.0], [-0.5, 0.86, 3.3, 0.6], [0.2, -0.98, 1.7, 0.35], [-0.95, -0.3, 0.9, 0.2]],
+      "speed": 1.0,
+      "riverFlow": 0.9,
+      "riverWaves": 1.15,
+      "rainRipples": 0.6,
+      "mapStrength": 0.3
+    }
+  }
+}

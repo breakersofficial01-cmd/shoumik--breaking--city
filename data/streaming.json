@@ -232,6 +232,24 @@
       "assets": [
         "model.food.kit"
       ]
+    },
+    {
+      "_comment": "Roadmap 2 G3: park grass, flowers and lake lilies (28 KB, Medium/High). The radius covers the whole city, so it loads soon after the start; src/world/groundLook/ plants them when it arrives (plain grass until then and on Low).",
+      "id": "parks",
+      "at": [
+        7,
+        8
+      ],
+      "radius": 5000,
+      "assets": [
+        {
+          "id": "model.nature.parks",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
     }
   ],
   "idleFps": 24,

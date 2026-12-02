@@ -71,6 +71,7 @@ time. Quick map of this file:
   network OFF; renders privacy/credits in both languages and the Settings → App row; checks the
   automatic quality (`?autoquality=1`) and the "graphics paused" screen after a lost WebGL context.
   Run it after touching `sw.js`, `src/core/pwa.js`, `data/pwa.json`, the pages or the boot.
+- Ground + water (Roadmap 2 G3): `node tools/ground-check.js --three <dir> --out <folder>` (see §12v).
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -1334,6 +1335,38 @@ industrial}.glb` (`model.city.kenney*`), streamed by `data/streaming.json → ar
 - Check: `node tools/building-check.js --three <dir> --out <folder> [--qualities low,medium,high]
   [--photos medium]` (sizes, streaming, photos per district day/night/street, FPS, triangles, doors on walls).
   Debug: `BC.world.kit.report()`, debug line `kit`.
+
+## 12v. Ground + water look (Roadmap 2, G3)
+Settings `data/ground.json`; per quality `data/quality.json → groundWear, parkPlants, parkDistance, waterLook`
+(Low: all off). Code `src/world/groundLook/` (index, atlas, wear, parks, water). `world.groundLook`.
+- **Decal picture** `texture.groundDecals` (atlas.js, painted in code, 4 × 2 tiles: crack, web, patch, oil,
+  puddle, kerb, pavers, manhole; `decalUV(tile)`). Swap in a real picture with the same layout via
+  `data/assets.json`.
+- **Plan per piece** (wear.js → `planPiece`, cached `p.groundMarks`, own `hashInts(seed,i,j,8101)` Rng —
+  the city never changes): road pieces get wear + gutter/lane puddles, blocks sidewalk puddles + kerb paint
+  (corners always, whole side by `fullShare` × district), lake pieces their walkway pavers, kerb paint and
+  railing line. Chunks (`chunks.js → buildChunk`) call `groundLook.buildChunk(pieces, quality, near)`:
+  one `ground-decals` mesh (Lambert, transparent, polygonOffset, `cityShading.patchGround` + `addWetGround`
+  → wet sheen/darkening), one `ground-puddles` mesh (Standard, sky reflections; opacity = `game.weather.wet`
+  in `groundLook.update`), one `lake-railings` mesh (prop material).
+- **Lake walkways** (`planWalkways`, at world start): lakes in `walkways.lakes` get strips `width` m inside
+  each lake piece along banks that are not bridges → `p.walkStrips`, `p.walkSides`. Collision: world
+  `buildColliders` → `groundLook.addWaterColliders` (rest of the lake solid, each strip its own box);
+  `setQuality → setWalkways(groundWear)` makes strips walkable (flags 0) or solid. `world.heightAt` adds
+  `walkHeight` (kerb), `waterAt` (waterMap.js) treats a strip as land (boats, docks). groundMesher draws the
+  strip slab + faces and skips the old road-edge wall when `opts.walkway` (`groundLook.edgeOptions`).
+- **Plants** (parks.js → `planPlants`, cached `p.groundPlants`): PARK pieces (not the pond rim), lawn patches
+  of non-landmark blocks, lilies on `lilies.lakes` (beyond the walkway). Nothing where `collision.isBlocked`.
+  `plantMeshes` = one InstancedMesh per kind per chunk; item kept when its hash `h < quality.parkPlants`.
+  Only in *near* chunks (`wantNear` also counts `parkPlants`/`parkDistance`), marked `userData.nearGround`,
+  hidden beyond `parkDistance` (`chunks.groundDetail`). Models `model.nature.parks` (`assets/nature/parks.glb`,
+  `tools/park-kit/parks.json`, packed with `tools/street-kit/pack-props.js`) arrive with the stream group
+  `parks` (radius covers the city) → `loadPlants` → `chunks.refreshNear`.
+- **Water** (`water.js`): per-area colours (`water.colors`), vertex attribute `waterKind` (0 lake, 1 river,
+  2 sea); `setLook(quality.waterLook)` swaps to `makeRichWater` (groundLook/water.js: four moving waves +
+  rain ripples bend the normal, river/sea flow, fade with distance). The water mesh never casts shadows.
+- Check: `node tools/ground-check.js --three <dir> --out <folder> [--qualities low,medium,high]
+  [--photos medium] [--only size,look,perf,photos]`. Debug: `BC.world.groundLook.report()`.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

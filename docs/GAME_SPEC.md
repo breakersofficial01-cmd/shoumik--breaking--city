@@ -969,6 +969,27 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   away the cheap code walls show again. At most `kitChunkTriangles` kit triangles per city chunk (Medium
   24k, High 50k). Low: none of this.
 
+## 10r. Ground + water look (Roadmap 2, G3)
+- **Road wear** (Medium/High): cracks, crack webs, darker asphalt patches, oil stains in the lanes and at
+  junctions, round manhole covers — more in Old Dhaka and Motijheel, fewer in Gulshan (`data/ground.json →
+  wear`). All painted in code (no download).
+- **Puddles**: along the kerbs, in the lanes and on sidewalks; they appear when the roads get wet in the
+  rain, mirror the sky and dry up with the roads.
+- **Painted kerbs**: black-and-yellow kerb paint on the face and top of the kerb near every street corner,
+  whole block sides in busy districts.
+- **Lake walkways** (Dhanmondi Lake, Hatirjheel, Gulshan Lake): a 2.5 m brick-paved promenade along every
+  bank, on the water side of the lake road, at kerb height, with a green steel railing and a white top rail.
+  Shoumik can walk on it; boats keep off it. It replaces the old low wall at the road edge. Bridges keep
+  their own edges. On Low the strip stays water with the old wall.
+- **Water**: each lake has its own colour (Dhanmondi teal, Hatirjheel deeper blue-green, Gulshan green;
+  the Buriganga muddy olive). On Medium/High the water moves: small waves break up the sky reflection,
+  the sun sparkles, the river and the sea flow, and rain adds ripples. Far water is calmer (no shimmer).
+- **Parks** (Medium/High): grass tufts, small shrubs and flower beds (marigold yellow, red, purple,
+  orange-white) in Chandrima Udyan, Suhrawardy Udyan, Ramna, Banani Lake Park, Dhanmondi Pond and on
+  block lawns; water lilies (some with pink flowers) near the lake banks. Instanced; Medium plants 40 %,
+  High all; shown within 70 m (Medium) / 110 m (High). Models (28 KB) stream after the start.
+- Low: none of this (the ground looks as before; only the lake colours changed).
+
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
   landscape, fullscreen, purple/sunset "BC" icon. Settings → অ্যাপ → install button when the

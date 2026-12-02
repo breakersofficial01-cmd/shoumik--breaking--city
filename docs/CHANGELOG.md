@@ -1671,3 +1671,40 @@ Known issues
   beyond 120 m (Medium).
 - Kit models are stretched to fit the plots, so some windows look taller or wider than normal.
 - Shops with S11 doors stand free on their landmark / junction spots as before (no change).
+
+## 2026-12-02 — Roadmap 2 G3: ground + water look (Claude)
+- **Road wear** (Medium/High): cracks, crack webs, darker asphalt patches, oil stains in the lanes and at
+  junctions, manhole covers — more in Old Dhaka / Motijheel, fewer in Gulshan. Painted in code (decal
+  picture `texture.groundDecals`, nothing to download).
+- **Puddles** along the kerbs, in the lanes and on sidewalks: they appear as the roads get wet in the rain,
+  mirror the sky, and dry up with the roads.
+- **Black-and-yellow kerbs** near every street corner (face + top of the kerb), whole sides in busy districts.
+- **Lake walkways** (Dhanmondi Lake, Hatirjheel, Gulshan Lake): 2.5 m brick-paved promenades along the banks,
+  on the water side of the lake roads, at kerb height, with a green steel railing and white top rail;
+  walkable; boats keep off them; they replace the old low wall at the road edge. Low: unchanged.
+- **Better water**: own colour per lake and a muddy Buriganga (all qualities); on Medium/High moving waves
+  break up the sky reflection, the sun sparkles, the river and sea flow, rain adds ripples; calmer far away.
+- **Parks** (Medium/High): instanced grass tufts, shrubs and flower beds in the parks and on block lawns,
+  water lilies near the lake banks. Kenney Nature Kit (CC0), `assets/nature/parks.glb` (76 → 28 KB meshopt),
+  streamed after the start (`data/streaming.json` group `parks`); plain grass until it arrives and on Low.
+- Settings `data/ground.json`; quality keys `groundWear`, `parkPlants` (Medium 0.4, High 1), `parkDistance`
+  (Medium 70 m, High 110 m), `waterLook`. Code `src/world/groundLook/` (index, atlas, wear, parks, water);
+  chunks / groundMesher / water / waterMap / world / cityShading hooks. First play (Medium) 7.4 MB.
+- New tool `tools/ground-check.js` (size, look, per-quality FPS + triangles, photos day / night / rain).
+- Tests (headless, software GL — compare only): `tools/ground-check.js` passes on Low / Medium / High
+  (Low: no new meshes, plain water; Medium/High: marks, railings, rich water, plants stream by themselves,
+  lilies, puddles hidden when dry and shown in the rain, no console errors). Triangles in view: Low
+  102–156k (unchanged); Medium 406–680k (decals 18–45k, railings ≤ 5.5k, park plants ≤ 88k);
+  High 565k–1.14M (park plants ≤ 220k).
+  Also passing: `tools/smoke-test.js`, `tools/boat-check.js` (all 23 incl. the lake ghats), `tools/street-look-check.js`,
+  `tools/building-check.js` (doors unchanged); `tools/poster-check.js` every poster kind shows and opens (its two
+  old failures — LED rotation with one LED poster, the S11 walk-in school door — fail the same on main before G3);
+  `tools/camera-check.js` no console errors,
+  worst frame 27 % dark pixels (same as G2). `node tools/make-preload.js` run.
+
+Known issues
+- The Buriganga has no walkway (Sadarghat pontoon and ghats are in the way) — see NEXT.md.
+- Nobody walks on the lake walkways yet (pedestrians only use block sidewalks).
+- If the quality is changed from Low to Medium in-game, boats moored before the change may sit under the
+  new walkway edge until they are moved.
+- Real-phone FPS in the parks (Medium) must be checked by the owner (`?debug=1`).
