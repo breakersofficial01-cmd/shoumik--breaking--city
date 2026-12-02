@@ -1561,3 +1561,51 @@ Known issues
   playable ones, lists can still contain a few — YouTube's player then shows its own message.
 - On phones the first video may start muted or wait for a tap on YouTube's play button (browser rule).
 - Upstairs is outside only (no stairs yet); the garage door / wardrobe from Roadmap S11 are not done.
+
+## 2026-12-02 — Realistic people and cars (owner's Mixamo characters + Sketchfab cars)
+The owner downloaded 10 Mixamo characters and 2 realistic Sketchfab cars (Google Drive folder
+"3d human for breaking city"); they are now in the game on Medium / High.
+
+People
+- **10 Mixamo characters** (`assets/people/mixamo/`, 1.8 MB together): Remy (casual), The Boss
+  (shopkeeper), Brute (labourer), worker in a hi-vis vest, SWAT officer, soldier, wrestler, Arissa,
+  Kachujin, Medea. Each ~7,500 triangles with one 512 px texture (was 7k–55k triangles, 4K textures).
+- They are drawn **instead of the painted Kenney body** for some archetypes
+  (`realBodies: { share, ids }` in `data/pedestrians.json`, `police.json`, `army.json`): shirt-pant /
+  office men and students → Remy / The Boss (35 %), hawkers and lungi men → worker / Brute (25 %),
+  Gen-Z boys → Remy / wrestler (35 %), Gen-Z girls → Arissa / Kachujin / Medea (45 %), SWAT police →
+  SWAT (100 %), soldiers → soldier (70 %). Saree, kameez, hijab, panjabi, rickshaw pullers and hotel
+  staff keep the Dhaka-clothes body.
+- They play **Shoumik's own Mixamo clips** (walk, run, sit, dance, fall, punch, aim, shoot, drive…),
+  so no extra animation files. Ragdolls (Jolt extras) work on them too.
+- New `src/entities/people/real/mixamoBodies.js`; `realPeople.js` now has two body kinds per slot.
+  Settings: `data/people.json → mixamo` (`enabled:false` = old crowd only).
+- New tool `tools/people-kit/pack-mixamo.js` (+ `mixamo-page.js`): FBX → one skinned mesh + atlas,
+  props removed, bones re-oriented to Shoumik's rest frames so his clips fit, height 1.75 m. Then
+  `gltf-transform simplify / resize / webp` and `tools/compress-models.js` (see HANDOFF §11).
+
+Cars
+- **Classic sedan** (`classic`, ৳70,000, Oldsmobile Cutlass '71 by Barbo, CC BY) and **Retro sports
+  car** (`retro_sports`, ৳180,000, 1975 911 Turbo by Lionsharp Studios, CC BY): real textures (grille,
+  chrome, lights), recoloured per car, badges / plates / stickers removed, no brand names in the game.
+  153 KB and 248 KB. In traffic (default, Gulshan-Banani, Dhanmondi), parked, and sold at the Gulshan
+  car showroom.
+- `realModels.js`: models with `"textured": true` keep their texture (one atlas = still one draw call
+  per car); `vehicle.js` uses the model's own material. New tool `tools/car-kit/pack-textured.js`
+  (+ `textured-page.js`, recipe `textured.json`).
+- Credits added (credits page + `assets/CREDITS.md`), as CC BY requires.
+
+Tests
+- `tools/people-check.js` has a new `mixamo` section (one of each character walking / sitting /
+  dancing / lying down): all pass, no console errors. Smoke test passes. The vehicle gallery shows both
+  new cars. Ragdoll and wreck physics checks pass.
+
+Known issues
+- Already failing before this session (same result without these changes): `vehicle-shots.js`
+  drive / drift / ramp / ride / explosion steps, `people-check.js` gallery counts and "medium:
+  pedestrians walk around". The physics-check wreck test sometimes fails when a passing CNG pushes
+  the exploding car down (random traffic).
+- The 911 shape is recognisable; Porsche is known to defend its car shapes. Badges and the name are
+  removed, but if the owner wants zero risk, set its traffic / shop weights to 0 (see NEXT.md).
+- Fantasy outfits (Arissa, Kachujin, Medea, the wrestler) walk the streets as Gen-Z; set their share
+  lower in `data/pedestrians.json` if they look out of place.

@@ -27,6 +27,8 @@
       "sedan": 40000,
       "suv": 65000,
       "sports": 150000,
+      "classic": 70000,
+      "retro_sports": 180000,
       "hatchback": 25000,
       "pickup": 45000,
       "microbus": 55000,

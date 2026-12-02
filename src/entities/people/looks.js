@@ -142,5 +142,6 @@ export function buildLook(arch, palettes, rng) {
   if (has('vest')) add(BONE.SPINE, 'torso', hexToLinear('#0b0c0e'), mat(0, 0.0, 0, tw * 1.1, 0.42, td * 1.18));
 
   desc.key = JSON.stringify(desc); // same desc = same painted texture
-  return { parts, dims, scale, desc };
+  // bodies: which Mixamo characters may draw this person in 3D (real/mixamoBodies.js), or null
+  return { parts, dims, scale, desc, bodies: arch.realBodies || null };
 }

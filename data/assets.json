@@ -400,6 +400,8 @@
       "type": "model",
       "url": "assets/vehicles/kenney-jeep.glb"
     },
+    "model.vehicle.classicSedan": { "type": "model", "url": "assets/vehicles/classic-sedan.glb" },
+    "model.vehicle.retroSports": { "type": "model", "url": "assets/vehicles/retro-sports.glb" },
     "model.people": {
       "type": "model",
       "url": "assets/people/people.glb"
@@ -407,6 +409,16 @@
     "image.people.skins": {
       "type": "image",
       "url": "assets/people/skins.png"
-    }
+    },
+    "model.people.mixamo.remy": { "type": "model", "url": "assets/people/mixamo/remy.glb" },
+    "model.people.mixamo.boss": { "type": "model", "url": "assets/people/mixamo/boss.glb" },
+    "model.people.mixamo.brute": { "type": "model", "url": "assets/people/mixamo/brute.glb" },
+    "model.people.mixamo.worker": { "type": "model", "url": "assets/people/mixamo/worker.glb" },
+    "model.people.mixamo.swat": { "type": "model", "url": "assets/people/mixamo/swat.glb" },
+    "model.people.mixamo.soldier": { "type": "model", "url": "assets/people/mixamo/soldier.glb" },
+    "model.people.mixamo.wrestler": { "type": "model", "url": "assets/people/mixamo/wrestler.glb" },
+    "model.people.mixamo.arissa": { "type": "model", "url": "assets/people/mixamo/arissa.glb" },
+    "model.people.mixamo.kachujin": { "type": "model", "url": "assets/people/mixamo/kachujin.glb" },
+    "model.people.mixamo.medea": { "type": "model", "url": "assets/people/mixamo/medea.glb" }
   }
 }

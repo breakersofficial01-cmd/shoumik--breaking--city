@@ -1,0 +1,23 @@
+{
+  "_comment": "Recipe for tools/car-kit/pack-textured.js (2026-12-02): realistic Sketchfab cars (CC-BY, see assets/CREDITS.md) → assets/vehicles/<id>.glb with ONE textured body. Parts are matched by mesh name or material name (case-insensitive substring). drop = removed (brand badges, number plates, clear-coat shells, interior clutter); wheels = become the 'Wheel' mesh (the game reads its wheel positions and draws its own spinning wheels); paint = parts the game recolours per vehicle (white in the atlas, tinted by vertex colour); flat = parts drawn with one fixed colour (hex) instead of their texture. atlas = texture size in pixels. tris = triangle target after simplification.",
+  "cars": {
+    "classic-sedan": {
+      "src": "oldsmobile.glb",
+      "drop": ["badge", "plate", "license", "ground", "dome", "screws"],
+      "wheels": ["M_Wheel"],
+      "paint": ["M_Paint"],
+      "flat": { "M_Glass": "#1d2a36" },
+      "atlas": 1024,
+      "tris": 16000
+    },
+    "retro-sports": {
+      "src": "porsche930.glb",
+      "drop": ["material_0", "930_stickers", "plate", "coat", "930_lights_refraction", "930_wunderbaum"],
+      "wheels": ["930_rim", "930_tire"],
+      "paint": ["paint"],
+      "flat": { "glass": "#1d2a36", "black": "#0e0e10" },
+      "atlas": 1024,
+      "tris": 16000
+    }
+  }
+}

@@ -76,7 +76,9 @@
         "suv",
         "truck",
         "luxury",
-        "sports"
+        "sports",
+        "classic",
+        "retro_sports"
       ]
     },
     {

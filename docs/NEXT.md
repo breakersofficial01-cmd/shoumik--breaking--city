@@ -332,3 +332,15 @@
 - If the TV gets popular: a tiny cache server (Cloudflare Worker) in front of the YouTube API so one
   search serves every player, and ask Google for a bigger quota (free form).
 - Volume / play-pause on the remote via the YouTube IFrame Player API.
+
+## Ideas from the realistic people + cars session (2026-12-02)
+- Bangladeshi-looking Mixamo bodies: AI-made (Rodin / Meshy) people in lungi, saree, salwar-kameez,
+  panjabi → rigged on Mixamo → `tools/people-kit/pack-mixamo.js`. Today's 10 characters are Western /
+  fantasy looks; the Dhaka-clothes Kenney body still draws saree / hijab / rickshaw pullers.
+- Mixamo bodies for hotel waiters: a tray-carry pose on the Mixamo skeleton (now they stay Kenney).
+- More realistic cars (owner sends more): Toyota Axio / Premio / Noah / Hiace shapes, a Dhaka bus, a
+  CNG — same `tools/car-kit/pack-textured.js` recipe. Then the old Quaternius sedan/taxi could go.
+- If the owner wants zero brand risk: set `retro_sports` weights to 0 in `data/traffic.json`,
+  `data/vehicles.json → parked.mix` and remove it from the Gulshan showroom stock.
+- Textured cars keep the game's simple wheels; a real wheel mesh per model would look better close up.
+- Clip speed calibration per Mixamo body (feet can slide a little on very short / tall bodies).

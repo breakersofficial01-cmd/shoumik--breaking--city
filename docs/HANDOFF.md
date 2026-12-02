@@ -1228,6 +1228,41 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
   (uploads playlist = UC→UU). Add the owner's playlists as rows `{ type: "playlist", playlistId }`.
 - Sign atlas (`signs.js`) now grows in height (was a fixed square that overflowed with 9 big signs).
 
+## 12u. Realistic Mixamo people and textured cars (2026-12-02)
+**People.** `src/entities/people/real/mixamoBodies.js` loads `model.people.mixamo.<id>` (ids in
+`data/people.json → mixamo.ids`, files `assets/people/mixamo/<id>.glb`, streamed after the start on
+Medium/High) and Shoumik's clips (`model.player.glb`). `prepare()` strips the `mixamorig` prefix from
+bone names (→ `Hips`, `LeftHand`… like the Kenney body, so ragdolls / hands / tests work), swaps in a
+Lambert material, and fits each clip in `mixamo.clipMap` (game name → Shoumik clip) with the body's
+`userData.hipsScale`. `RealPeople` slots have `kind` ('kenney' or an id) and `clips`; `kindFor(p)`
+decides once per person (`p.realBody`) from `p.look.bodies` (= the archetype's `realBodies`);
+carriers (hotel trays) stay Kenney. `freeSlot()` reuses a free slot of the same kind or drops an idle
+one of another kind.
+- **Add a Mixamo character**: owner downloads FBX (T-pose, With Skin) →
+  `node tools/people-kit/pack-mixamo.js --three <three> --fbx <dir> --out <work> --mode export --tex 1024`
+  (`--mode info` first: triangles / textures) → per file
+  `gltf-transform simplify <in> <a> --ratio <7500/tris> --error 0.01`, `resize --width 512 --height 512`,
+  `webp --quality 85` → copy to `assets/people/mixamo/<id>.glb` → `node tools/compress-models.js
+  --cli <gltf-transform> --only mixamo` → id in `data/people.json → mixamo.ids` + `data/assets.json`
+  (`model.people.mixamo.<id>`) → add it to some archetype's `realBodies.ids`. Check with
+  `node tools/people-check.js --three <three> --only mixamo`.
+- Why the pack tool re-orients bones: Shoumik's rest pose is NOT a clean T-pose, so each bone gets
+  Shoumik's rest rotation turned (shortest arc) to point at the body's own next joint; joints and mesh
+  stay put. Without it the arms stay out sideways. FBXLoader can nest duplicate `Hips` copies: the
+  tool rebuilds the bone tree by name and prunes props hanging off bones (`DROP` regex).
+**Cars.** A type's `model.textured: true` (data/vehicles.json) makes `realModels.buildTextured()`
+keep the model's UVs and atlas: meshes `Body` (texture × vertex colour), `Paint` (vehicle paint
+colour), `Wheel` (positions → wheel layout, game wheels drawn). The entry carries `material`
+(one per model file); `vehicle.js` uses `model.material || lib.material`. `noseAt: "-z"` if the
+car faces backwards in `tools/vehicle-shots.js --only gallery`.
+- **Add a textured car** (CC0 / CC BY only, never ShareAlike / NonCommercial / Editorial; record
+  author + link in `assets/CREDITS.md` AND `data/pages.json → credits`): add a recipe to
+  `tools/car-kit/textured.json` (drop badges / plates / clear-coat shells; wheels; paint; flat
+  colours — find names with `gltf-transform inspect`) → `node tools/car-kit/pack-textured.js --three
+  <three> --src <downloads> --cli <gltf-transform> --only <id>` → asset id in `data/assets.json`
+  (`model.vehicle.*` streams at boot) → type in `data/vehicles.json` (+ traffic / parked mix,
+  `economy.json → prices.vehicles`, a shop's stock).
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

@@ -43,5 +43,17 @@
     "panjabiHem": 0.55,
     "legPull": 0.55
   },
-  "colours": { "vest": "#16181c", "gun": "#151515", "basket": "#b08a4f", "chain": "#d4af37" }
+  "colours": { "vest": "#16181c", "gun": "#151515", "basket": "#b08a4f", "chain": "#d4af37" },
+  "mixamo": {
+    "_comment": "Owner's Mixamo characters (2026-12-02, assets/people/mixamo/, tools/people-kit/pack-mixamo.js) drawn instead of the painted Kenney body for archetypes that list realBodies {share, ids} (data/pedestrians.json, police.json, army.json). They play Shoumik's own clips: clipMap = game clip name -> clip in assets/shoumik/shoumik.glb. clips = idle/walk/run clip names and the natural speed of those clips on a 1.75 m body (m/s, so feet do not slide). heightScale = body height (packed at 1.75 m) x person's height factor. enabled:false = Kenney bodies only. ids = files assets/people/mixamo/<id>.glb (asset ids model.people.mixamo.<id>).",
+    "enabled": true,
+    "ids": ["remy", "boss", "brute", "worker", "swat", "soldier", "wrestler", "arissa", "kachujin", "medea"],
+    "heightScale": 1.0,
+    "clips": { "idle": "idle", "walk": "walk", "run": "run", "walkSpeed": 1.56, "runSpeed": 5.5, "runFrom": 3.0 },
+    "clipMap": {
+      "idle": "idle", "walk": "walk", "run": "run", "sit": "sitIdle", "dance": "dance", "dance2": "dance2",
+      "fall": "fallOver", "hit": "hit", "punch": "punch", "aim": "pistolAim", "shoot": "shoot", "drive": "drive",
+      "shout": "dismiss", "clap": "victory", "cower": "hit"
+    }
+  }
 }
