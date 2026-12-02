@@ -1,0 +1,11 @@
+Start Roadmap 3 session C5 — "Shoumik City (City 2, New York look)". Follow CLAUDE.md and docs/HANDOFF.md, and read docs/ROADMAP-3.md, docs/GAME_SPEC.md and the end of docs/CHANGELOG.md first (C1–C4 are done; HANDOFF §12y and §12z explain cities as data and travel).
+
+Goal: build City 2, Shoumik City, as its own city in data/cities/city2/ (it is about the size of the first Breaking City, 14×16 blocks).
+- The New York feel, with no real names, logos or brands: long straight avenues, tall glass and brick skyscrapers, water towers on roofs, a big central park, yellow taxis (no branding), an elevated train and subway entrances, a harbour with a large statue landmark (original, code-built), steam from street vents, night neon. English signboards; the UI stays Bangla by default.
+- A Breaking School and a Breaking Biology Institution with enterable classrooms (Class Mode in Bangla, as everywhere), and posters for Breaking City / Breaking School / Breaking Biology (data/posters.json gains a `cities` filter).
+- Its airport, railway station, port, rooftop helipads and a toll plaza on its highway, as arrival points for the travel system of C2 (data/cities.json → arrival points), so the player can travel there and back.
+- City data overrides the shared files (data/cities/city2/*.json: world grid + seed, districts, landmarks, places, terrain, signboards, posterSlots, airport, hotels, heroBuildings, kitBuildings, streaming, graphics mood). Breaking City must not change (tools/grow-check.js with a baseline from main).
+- Performance: City 2 files download only the first time the player travels there (during the travel scene); first play stays under ~15 MB; 30+ fps on a mid-range Android.
+- Tests: tools/smoke-test.js, tools/city-check.js, tools/travel-check.js, tools/grow-check.js (Breaking City unchanged), tools/c4-check.js, plus a new check for City 2. Take screenshots of City 2 and look at them. No console errors.
+- The cloud sandbox cannot reach the three.js CDN: npm i three@0.170.0 into the scratchpad and pass --three <that folder>/node_modules/three to the tools.
+- Finish as CLAUDE.md says: update CHANGELOG, GAME_SPEC, HANDOFF, tick C5 in ROADMAP-3, commit, push, then make a pull request into main and merge it when all tests pass, and tell me how to test on my phone in 5 steps, known issues, and what comes next (C6).

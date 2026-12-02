@@ -15,5 +15,11 @@
   },
   "policeEvery": 0.5,
   "routeArriveMetres": 14,
-  "institutes": ["breaking-school", "breaking-biology"]
+  "institutes": ["breaking-school", "breaking-biology"],
+  "_placePins": "Roadmap 3 C4: places shown as pins by landmark type (data/places.json → landmark.type): group = legend group (map.group.<group> in data/strings.json), icon, color. Places with `institute` are pinned as schools automatically. groupIcons = legend icon per group.",
+  "placePins": {
+    "hangoutPlaza": { "group": "hangouts", "icon": "🎉", "color": "#ff7ad9" },
+    "mosque": { "group": "sights", "icon": "🏛️", "color": "#7fd6c2" }
+  },
+  "groupIcons": { "hangouts": "🎉", "sights": "🏛️" }
 }

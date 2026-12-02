@@ -98,6 +98,32 @@ function tower(k, C, sign, site) {
     k.frustum(x0 + 6, z0 + 6, x1 - 6, z1 - 6, top + 1.2, top + 7, 5, C.trim, { top: C.roof });
     k.box(x0 + 5.9, top + 1.2, z0 + 5.9, x1 - 5.9, top + 1.6, z1 - 5.9, C.neonA, { glow: true, faces: 'nsew' });
     k.prism(0, (z0 + z1) / 2, top + 7, top + 16, 0.35, 0.05, 6, C.trim);
+  } else if (C.style === 'live' || C.style === 'lounge') {
+    // Roadmap 3 C4: low venues. live = live-music restaurant (big glowing music notes, a rooftop
+    // terrace with string lights); lounge = dark night lounge with purple neon bands.
+    k.box(x0, H, z0, x1, top, z1, C.wall, { tile: C.style === 'live' ? FACADE.OFFICE : FACADE.GLASS, floors, top: C.roof, bay: 4 });
+    for (let f = 1; f <= floors; f++) k.box(x0 - 0.06, H + f * FLOOR_H - 0.2, z0 - 0.06, x1 + 0.06, H + f * FLOOR_H, z1 + 0.06, f % 2 ? C.neonA : C.neonB, { glow: true, faces: 'nsew' });
+    k.box(x0 - 0.3, top, z0 - 0.3, x1 + 0.3, top + 1.1, z1 + 0.3, C.trim, { flat: true, faces: 'nsewt' });
+    if (C.style === 'live') {
+      // Two big music notes on the front, either side of the name.
+      for (const s of [-1, 1]) {
+        const nx = s * 16, y = H + 1.2;
+        k.disc(nx - 3, z1, nx + 3, z1, 2.2, y + 0.9, 0.9, C.note, { glow: true, segments: 10, depth: 0.08 });
+        k.box(nx - 0.05, y + 0.9, z1, nx + 0.25, y + 4.4, z1 + 0.1, C.note, { glow: true, faces: 's' });
+        k.box(nx - 0.05, y + 3.6, z1, nx + 1.7, y + 4.4, z1 + 0.1, C.note, { glow: true, faces: 's' });
+      }
+      // Rooftop string lights between four posts.
+      const posts = [[x0 + 2, z0 + 2], [x1 - 2, z0 + 2], [x1 - 2, z1 - 2], [x0 + 2, z1 - 2]];
+      for (const [x, z] of posts) k.prism(x, z, top + 1.1, top + 4.2, 0.1, 0.08, 4, C.trim);
+      for (let p = 0; p < 4; p++) {
+        const [ax, az] = posts[p], [bx, bz] = posts[(p + 1) % 4];
+        for (let t = 0.05; t < 1; t += 0.1) k.box(ax + (bx - ax) * t - 0.15, top + 3.4 - Math.sin(t * Math.PI) * 0.8, az + (bz - az) * t - 0.15, ax + (bx - ax) * t + 0.15, top + 3.7 - Math.sin(t * Math.PI) * 0.8, az + (bz - az) * t + 0.15, C.lamp, { glow: true, faces: 'nsewtb' });
+      }
+    } else {
+      // Vertical neon strips on the corners and a glowing roof rim.
+      for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) k.box(x - 0.3, H, z - 0.3, x + 0.3, top + 1.1, z + 0.3, C.neonA, { glow: true });
+      k.box(x0 - 0.35, top + 1.1, z0 - 0.35, x1 + 0.35, top + 1.4, z1 + 0.35, C.neonB, { glow: true, faces: 'nsew' });
+    }
   } else {
     // Heritage: red brick block with white arches on every floor and domed corner kiosks.
     k.box(x0, H, z0, x1, top, z1, C.wall, { flat: true, top: C.roof });
@@ -125,13 +151,13 @@ function tower(k, C, sign, site) {
     const w = 26, sh = w * uv.aspect, z = HOTEL_SHELL.z1;
     k.box(-w / 2 - 0.4, 5.25, z, w / 2 + 0.4, 5.25 + sh + 0.5, z + 0.4, C.signBack, { flat: true, faces: 'sewtb' });
     k.sign(uv, -w / 2, z + 0.4, w / 2, z + 0.4, 5.5, 5.5 + sh);
-    const wt = 30, ht = wt * uv.aspect;
+    const wt = C.style === 'live' || C.style === 'lounge' ? 18 : 30, ht = wt * uv.aspect;
     k.sign(uv, -wt / 2, z1, wt / 2, z1, top - ht - 1.5, top - 1.5, 0.15);
     k.sign(uv, wt / 2, z0, -wt / 2, z0, top - ht - 1.5, top - 1.5, 0.15);
   }
 }
 
-/** Builder used for breakingHotel, shoumikCulinary and bengaliHeritage (data/landmarks.json). */
+/** Builder used for breakingHotel, shoumikCulinary, bengaliHeritage and (Roadmap 3 C4) liveKitchen, musicCafe, nightLounge (data/landmarks.json). */
 export function hotel(k, { C, sign, site }) {
   podium(k, C);
   canopy(k, C);

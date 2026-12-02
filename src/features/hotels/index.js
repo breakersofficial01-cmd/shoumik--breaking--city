@@ -8,6 +8,8 @@
 //   - sit at a free table (or a bar stool) → the waiter walks over → menu card (./menu.js) →
 //     pay → he brings the dishes on a tray → eat → health (./order.js, 3D food: ./dishes.js)
 //   - the bar's dance floor: press ঢোকো / E to dance (plain party dancing, adults only)
+//   - Roadmap 3 C4: live-music restaurants (hotel.stage): a band plays a song made in code
+//     (data/audio.json → band.songs) on a stage, with a dance floor in front of it
 // Numbers: data/hotels.json. Menu: data/menu.json. Prices: data/economy.json → prices.food /
 // prices.drink, overridden by the Products tab of the Google Sheet (kind food / drink).
 //
@@ -17,7 +19,7 @@
 //                 hotel:ate { hotel, items }, prompt:show / prompt:hide { id: 'hotel' },
 //                 toast:show, map:blips { id: 'hotels' }, player:teleport / freeze / action /
 //                 heal, shop:purchased { shop, kind, item, price }, earn:offer (menu: not enough Taka)
-// Debug: BC.hotels (list, seat(hotelId), state()).
+// Debug: BC.hotels (list, seat(hotelId), state(), bands = band music levels).
 
 import * as THREE from 'three';
 import { log, debugLine } from '../../core/debug.js';
@@ -37,6 +39,7 @@ let game = null;
 let cfg = null;
 let crowd = null;
 let boombox = null;
+const bands = new Map(); // Roadmap 3 C4: song id → Boombox playing that band song
 let root = null;
 let hotels = [];          // runtime per hotel (below)
 let mats = null;
@@ -63,6 +66,20 @@ function selfLit(mat, amount) {
 
 const local = (rt, x, z) => { const s = rt.site, c = Math.cos(s.angle), n = Math.sin(s.angle), dx = x - s.cx, dz = z - s.cz; return { x: dx * c - dz * n, z: dx * n + dz * c }; };
 const world = (rt, x, z) => { const s = rt.site, c = Math.cos(s.angle), n = Math.sin(s.angle); return { x: s.cx + x * c + z * n, z: s.cz - x * n + z * c }; };
+/** Roadmap 3 C4: the Boombox playing this restaurant's band song (null without a stage). */
+function bandOf(rt) {
+  const st = rt.hotel.stage;
+  if (!st) return null;
+  let box = bands.get(st.song);
+  if (!box) {
+    box = new Boombox(game.audio, game.config.get('audio').band?.songs?.[st.song] || null);
+    Object.assign(box, { want: 0, wantBpm: st.bpm });
+    box.set(0, st.bpm);
+    bands.set(st.song, box);
+  }
+  return box;
+}
+
 const hotelName = (rt) => pickName(rt.place?.name || rt.placeDef?.name) || rt.hotel.id;
 
 function prompt(key) {
@@ -278,12 +295,16 @@ export default {
       makeDoors(rt);
       hotels.push(rt);
     });
-    g.events.emit('map:blips', {
+    for (const rt of hotels) bandOf(rt); // band players made now, like the boombox (sound starts on the first tap)
+    // Map pins; sent again on game:ready because the minimap feature starts after this one.
+    const sendBlips = () => g.events.emit('map:blips', {
       id: 'hotels',
       points: hotels.map((rt) => { const p = world(rt, 0, S.z1 + 8); return { id: rt.hotel.id, x: p.x, z: p.z, color: '#ffd35a', icon: rt.hotel.icon, label: rt.placeDef.name, group: 'hotels', big: true, routeable: true }; }),
     });
+    sendBlips();
 
     offs = [
+      g.events.on('game:ready', sendBlips),
       g.events.on('stream:loaded', ({ group }) => { const rt = hotels.find((h) => h.stream === group); if (rt) buildInside(rt); }),
       g.events.on('input:action', onAction),
       g.events.on('input:jump', () => { if (seat && !game.paused) standUp(true); }),
@@ -294,13 +315,14 @@ export default {
       g.events.on('danger:raised', ({ x, z, radius = 16 }) => {
         for (const rt of hotels) if (rt.awake && Math.hypot(rt.site.cx - x, rt.site.cz - z) < radius + 40) rt.people.scare(4);
       }),
-      g.events.on('game:paused', ({ paused }) => boombox.setPaused(paused)),
+      g.events.on('game:paused', ({ paused }) => { boombox.setPaused(paused); for (const b of bands.values()) b.setPaused(paused); }),
     ];
     g.hotels = {
       list: hotels,
       get inside() { return inside; },
       get seat() { return seat; },
       get meal() { return meal; },
+      get bands() { return [...bands.entries()].map(([song, b]) => ({ song, level: b.level, bpm: b.bpm })); }, // C4
       card,
       build: (id) => buildInside(hotels.find((h) => h.hotel.id === id)),
       doorOf: (id) => { const rt = hotels.find((h) => h.hotel.id === id); return rt && world(rt, 0, S.z1 + 3); },
@@ -328,7 +350,7 @@ export default {
       if (!rt.built) continue;
       // People only while he is near.
       const wake = d < cfg.diners.wakeDistance;
-      if (wake && !rt.awake) { rt.people.wake(root, dishes, mats, () => boombox.beat()); rt.awake = true; }
+      if (wake && !rt.awake) { const box = bandOf(rt) || boombox; rt.people.wake(root, dishes, mats, () => box.beat()); rt.awake = true; }
       else if (!wake && rt.awake && d > cfg.diners.wakeDistance + 15) { if (seat?.rt === rt) standUp(false); rt.people.sleep(); rt.awake = false; }
       if (rt.awake) { rt.people.update(dt, d > game.quality.pedLodDistance); rt.people.tick(dt); }
       // Inside?
@@ -337,14 +359,18 @@ export default {
       if (rt.place?.dance && rt.awake) {
         const D = rt.place.dance, c = world(rt, (D.x0 + D.x1) / 2, (D.z0 + D.z1) / 2);
         const hd = Math.hypot(c.x - p.x, c.z - p.z);
-        const hear = cfg.barCounter.hearDistance * (now === rt ? 1 : 0.35);
-        if (hd < hear) { music = Math.max(music, (1 - hd / hear) ** 2); bpm = cfg.barCounter.bpm; }
+        const band = bandOf(rt);
+        const hear = (band ? cfg.stage.hearDistance : cfg.barCounter.hearDistance) * (now === rt ? 1 : 0.35);
+        if (band) { if (hd < hear) band.want = Math.max(band.want, (1 - hd / hear) ** 2); band.wantBpm = rt.hotel.stage.bpm; }
+        else if (hd < hear) { music = Math.max(music, (1 - hd / hear) ** 2); bpm = cfg.barCounter.bpm; }
       }
     }
     if (now !== inside) setInside(now);
     // Keep the indoor camera (a teleport, e.g. sitting down, resets the chase camera to 'onFoot').
     if (inside && pl.mode === 'onFoot' && game.cameraRig.mode !== cfg.camera) game.cameraRig.setTarget(pl, 'indoor');
-    boombox.set(game.save.data.settings.sound === false ? 0 : cfg.barCounter.musicVolume * music, bpm);
+    const mute = game.save.data.settings.sound === false;
+    boombox.set(mute ? 0 : cfg.barCounter.musicVolume * music, bpm);
+    for (const box of bands.values()) { box.set(mute ? 0 : cfg.stage.musicVolume * box.want, box.wantBpm); box.want = 0; }
     meal?.update(dt);
 
     // The one-line hint.
@@ -368,6 +394,8 @@ export default {
     for (const rt of hotels) { if (rt.awake) rt.people.sleep(); game.world.collision.setFlags(rt.doorBox, 0); }
     hotels = [];
     boombox?.dispose();
+    for (const b of bands.values()) b.dispose();
+    bands.clear();
     card?.dispose();
     dishes?.dispose();
     fadeEl?.remove();

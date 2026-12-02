@@ -10,11 +10,15 @@
 const STEP_KICK = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0];
 const STEP_SNARE = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 const STEP_BASS = [0, 0, 3, 0, 0, 0, 5, 0, 0, 0, 3, 0, 7, 0, 5, 0]; // semitones above the root, 0 = rest (step 0 plays the root)
+// Roadmap 3 C4: a `song` (data/audio.json → band.songs.<id>) replaces these patterns and adds a
+// lead melody: { kick, snare, bass (16 steps each, like above), lead (any length, semitones above
+// leadRoot, null = rest), root (bass Hz), leadRoot (Hz), leadType (oscillator), leadGain, hat }.
 
 export class Boombox {
   /** @param {import('./audio.js').AudioManager} audio  game.audio */
-  constructor(audio) {
+  constructor(audio, song = null) {
     this.audio = audio;
+    this.song = song;
     this.ctx = null;
     this.level = 0;
     this.bpm = 112;
@@ -99,10 +103,15 @@ export class Boombox {
       const t = this.nextTime;
       const i = this.step % 16;
       if (this.level > 0.004) {
-        if (STEP_KICK[i]) this.tone('sine', 150, 42, t, 0.22, 0.9);
-        if (STEP_SNARE[i]) this.hiss(t, 0.14, 0.45, 1800);
-        if (i % 2 === 0) this.hiss(t, 0.04, i % 4 === 2 ? 0.22 : 0.1, 7000);
-        if (i === 0 || STEP_BASS[i]) this.tone('square', 55 * 2 ** (STEP_BASS[i] / 12), 55 * 2 ** (STEP_BASS[i] / 12), t, stepLen * 1.8, 0.16);
+        const S = this.song;
+        const kick = S?.kick || STEP_KICK, snare = S?.snare || STEP_SNARE, bass = S?.bass || STEP_BASS, root = S?.root || 55;
+        if (kick[i]) this.tone('sine', 150, 42, t, 0.22, 0.9);
+        if (snare[i]) this.hiss(t, 0.14, 0.45, 1800);
+        if (i % 2 === 0 && S?.hat !== false) this.hiss(t, 0.04, i % 4 === 2 ? 0.22 : 0.1, 7000);
+        if (i === 0 || bass[i]) this.tone('square', root * 2 ** (bass[i] / 12), root * 2 ** (bass[i] / 12), t, stepLen * 1.8, 0.16);
+        const lead = S?.lead;
+        const n = lead ? lead[this.step % lead.length] : null;
+        if (n != null) { const f = (S.leadRoot || 440) * 2 ** (n / 12); this.tone(S.leadType || 'triangle', f, f, t, stepLen * (S.leadLength || 1.6), S.leadGain ?? 0.12); }
       }
       this.step++;
       this.nextTime += stepLen;

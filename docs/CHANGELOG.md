@@ -1927,3 +1927,47 @@ Known issues
   city-check (save v7), travel-check, airport-check, boat-check, ride-check and heli-check PASSED.
   army-check: all pass on their own; "low: residents" (1 of 2 trucks on Low) fails the same way on
   the old version — not caused by C3, noted in NEXT.md.
+
+## 2026-12-02 — Roadmap 3, C4: Breaking City grows (things to do)
+The ten empty plots of the new districts got their places (`data/places.json`, all on the map,
+in the hired rickshaw / CNG menu and the GPS, with poster slots nearby):
+- **Live-music restaurants**: **Uttara Live Kitchen** (pop) and **Banasree Music Café** (folk). Built
+  with the hotel feature (style `live`: low two-floor building, big glowing music notes, rooftop
+  string lights). Inside: waiter, menu, 3D food, eating heals — plus a **stage** with a code-built
+  band of four (singer, guitar, keys, drums; new poses `sing / guitar / keys / drums`), instruments,
+  a light truss and a dance floor with dancers (ঢোকো / E = dance). The band music is made in code
+  (`data/audio.json → band.songs`, the boombox now plays songs with a melody); loud inside, quiet outside.
+- **Baridhara Night Lounge**: purple-neon lounge (style `lounge`) with tables, a bar (mocktails and
+  soft drinks only) and a dance floor with dancers, like Breaking Hotel's bar.
+- **Hangout plazas**: **Mirpur 10 Hangout** and **Baridhara Lakeside Hangout** — colourful paving,
+  neon gateway with the name, small stage with speakers and lights, graffiti wall (shapes only),
+  food stalls, benches, string lights, and 10 Gen-Z dancers each (`data/hotspots.json`).
+- **Class buildings**: **Breaking Biology Uttara Campus**, **Breaking School Banasree Campus** and
+  **Breaking Coaching Centre Jatrabari** (a smaller campus building in gold and green). Door →
+  classroom → sit at a desk → Class Mode for the place's institute (`data/places.json → institute`):
+  the same lessons, money rules and Quiz Class, all in Bangla.
+- **Mosques (scenery only)**: **Mirpur Mosque** and **Jatrabari Mosque** — white prayer hall with
+  pointed arches, green dome, two minarets, walled courtyard with a pool. No inside, no text or
+  symbols on the building, no sounds, nothing to press.
+- `data/districts.json → reservedPlots.list` is now empty (the format stays for future plots).
+- Fixes: data/places.json and data/hotspots.json now accept negative rows (the grown north side;
+  the validator used to skip them); the load-shedding blackout rectangles use `layout.jx / jz`
+  (they were 6 rows off since C3).
+- **Full map**: the new campuses and the coaching centre get 🎓 pins, hangouts 🎉 and mosques 🏛️
+  ("Sights") with their names (`data/mapView.json → placePins`). Fix: hotels and the new venues
+  were never pinned on the map (the hotels feature sent its pins before the minimap started); they
+  are sent again on `game:ready` now.
+- Code: `src/world/landmarks/community.js` (mosque, hangout plaza), hotel styles `live` / `lounge`
+  (`landmarks/hotels.js`), stage + band (`features/hotels/interior.js`, `staff.js`, `index.js`),
+  band songs in `src/audio/boombox.js`, `institute` in `features/classes`, debug `BC.hotspots`,
+  `BC.hotels.bands`. New test `tools/c4-check.js`; `tools/grow-check.js` counts the built places and
+  expects the shift only for a baseline from a smaller grid (a C3 baseline: nothing may move).
+- Tests (headless, three@0.170.0 local): c4-check PASSED (88 checks + map legend: every place
+  built, named in English and Bangla, ride stand, GPS route, poster slots nearby; mosques without
+  doors or sounds; hangouts with 10 dancers; the three class buildings open Class Mode for the right
+  institute; band of four, music loud inside, dancing; lounge bar), hotel-check PASSED (the three new
+  venues + Breaking Hotel: sit, order, pay, eat), grow-check PASSED against main (C3: all 3,273
+  first-city buildings and every old place, poster slot, bus stop and station unchanged),
+  smoke-test PASSED (FPS 22 before / 22 after, 792k triangles), class-check PASSED (it expected save
+  v5; now any version from 5), world-check PASSED. No console errors. C4 adds ~50 KB of code and
+  data and no new model or sound files.

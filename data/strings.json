@@ -461,6 +461,8 @@
     "map.group.healthpack": { "en": "Health packs", "bn": "হেলথ প্যাক" },
     "map.group.police": { "en": "Police", "bn": "পুলিশ" },
     "map.group.outskirts": { "en": "Countryside", "bn": "শহরের বাইরে" },
+    "map.group.hangouts": { "en": "Hangout spots", "bn": "আড্ডার জায়গা" },
+    "map.group.sights": { "en": "Sights", "bn": "দর্শনীয় স্থান" },
     "health.packTaken": { "en": "Health pack: +{n}% health", "bn": "হেলথ প্যাক: +{n}% স্বাস্থ্য" },
     "villa.welcome": { "en": "Home sweet home — Shoumik Villa", "bn": "নিজের বাড়ি — শৌমিক ভিলা" },
     "villa.safe": { "en": "Safe at home — the police lost you!", "bn": "নিরাপদে বাড়িতে — পুলিশ তোমাকে হারিয়ে ফেলেছে!" },

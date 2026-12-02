@@ -24,6 +24,12 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 Money only comes from answering lesson questions. YouTube links open outside the game.
 
 ## 2. What you can do today (after Roadmap 2 · Session 10, 2026-12-01)
+- **Roadmap 3 C4 — things to do in the new districts (2026-12-02):** two live-music restaurants
+  with a band on stage (Uttara Live Kitchen, Banasree Music Café), the Baridhara Night Lounge (bar +
+  dance floor, mocktails only), two hangout plazas with dancers (Mirpur 10, Baridhara Lakeside), a
+  second Breaking Biology campus (Uttara), a second Breaking School campus (Banasree), a coaching
+  centre (Jatrabari) where Lesson Check / Quiz Class open, and two mosques as scenery (Mirpur,
+  Jatrabari). Section 10t.
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
@@ -216,9 +222,23 @@ row 15
 | Rampura / Banasree (C3) | busy family blocks along a canal, Banasree Park | 2×2 | 4–11 |
 | Jatrabari (C3) | gateway to the south-east: bus terminal, markets, trucks, low dusty buildings | 3×2 | 2–7 |
 
-**Empty plots for C4** (`data/districts.json → reservedPlots`): ten blocks in the new districts
-(two each) are kept free — sidewalk, poles and trees around, nothing inside — for the hangout
-spots, live restaurants, bars, mosques and class buildings of session C4.
+**New places (Roadmap 3 C4)** — the ten plots C3 kept free are built (two per new district, all
+`ride: true`, on the map, GPS works, poster slots nearby; section 10t):
+
+| Block [col, row] | Place | What |
+|---|---|---|
+| [3, −5] Mirpur | Mirpur 10 Hangout (মিরপুর ১০ আড্ডা) | hangout plaza, 10 dancers |
+| [5, −2] Mirpur | Mirpur Mosque (মিরপুর মসজিদ) | mosque, scenery only |
+| [9, −5] Uttara | Breaking Biology Uttara Campus | second Breaking Biology campus (classroom → Class Mode) |
+| [12, −2] Uttara | Uttara Live Kitchen | live-music restaurant (band, pop) |
+| [17, −5] Baridhara | Baridhara Night Lounge | night lounge: bar + dance floor (mocktails only) |
+| [18, 0] Baridhara | Baridhara Lakeside Hangout | hangout plaza, 10 dancers |
+| [15, 3] Banasree | Breaking School Banasree Campus | second Breaking School campus |
+| [18, 7] Banasree | Banasree Music Café | live-music restaurant (band, folk) |
+| [17, 10] Jatrabari | Jatrabari Mosque (যাত্রাবাড়ী মসজিদ) | mosque, scenery only |
+| [14, 14] Jatrabari | Breaking Coaching Centre Jatrabari | coaching centre (Breaking School lessons) |
+
+`data/districts.json → reservedPlots.list` is empty now; new empty plots can be added the same way.
 
 Building walls and streets use the look of the Downtown City MegaKit (CC0): real kit windows,
 brick, trim, doors and asphalt baked into the facade and ground textures
@@ -790,6 +810,35 @@ weapons (`data/economy.json → wasted`).
   mocktails / soft drinks (bar card: drinks + snacks); Shoumik's Culinary = a mix. Products sheet
   rows (kind food / drink, columns price, heal, active) override the data.
 - No alcohol anywhere (mocktails only); all NPCs are adults; dancing is plain party dancing.
+
+## 10t. Things to do in the grown city (Roadmap 3, C4)
+- **Live-music restaurants** — Uttara Live Kitchen and Banasree Music Café: built like the hotels
+  (same hotel feature, style `live`: a low two-floor building with big glowing music notes and a
+  rooftop with string lights). Inside: tables, waiter, menu, 3D food, eating heals — plus a **stage**
+  against the right wall (`data/hotels.json → stage`) where a code-built band of four plays (singer,
+  guitar, keys, drums; poses `sing / guitar / keys / drums`), a dance floor with dancers in front of
+  it (ঢোকো / E = dance). The music is made in code (`data/audio.json → band.songs`: pop, folk; no
+  files, royalty-free), loud inside, quiet outside.
+- **Night lounge** — Baridhara Night Lounge (style `lounge`, purple neon): tables + a bar (9 stools,
+  mocktails / soft drinks only) + a dance floor with dancers and boombox music, like Breaking Hotel.
+- **Hangout plazas** — Mirpur 10 Hangout, Baridhara Lakeside Hangout: colourful paving, a neon
+  gateway with the name, a small stage with speakers and a light truss, a graffiti wall (shapes, no
+  words), food stalls, benches, string lights; 10 Gen-Z dancers (`data/hotspots.json`) in the middle
+  — stand with them and press ঢোকো / E to dance. All adults, plain party dancing.
+- **Mosques** — Mirpur Mosque, Jatrabari Mosque: white prayer hall with pointed arches, a green
+  dome, two minarets, a walled courtyard with a pool. **Scenery only**: no inside, no text or
+  symbols on the building, no sounds, nothing to press, no crimes or police scenes inside, never
+  damaged (ROADMAP-3 rule). Only the place name stands on a small board by the gate.
+- **Class buildings** — Breaking Biology Uttara Campus, Breaking School Banasree Campus (the campus
+  building) and Breaking Coaching Centre Jatrabari (the same building, smaller, gold and green).
+  A door leads into a classroom; sitting at a desk opens Class Mode for the place's institute
+  (`data/places.json → institute`): the same lessons, Lesson Check money rules (once per lesson
+  per player) and Quiz Class as the main campus — all in Bangla.
+- New-district places are on the full map (campuses and the coaching centre 🎓, the restaurants
+  and the lounge under Hotels, hangouts 🎉, mosques 🏛️ under Sights; `data/mapView.json →
+  placePins`), in the hired rickshaw / CNG menu and the GPS; the land around them has poster slots
+  (`data/posterSlots.json → countNew`). A coaching centre / campus shows the lessons of its
+  institute: Breaking School has no lessons in `data/lessons.json` yet, so its rooms say so.
 
 ## 10h. Riding buses, the MRT and trains (Roadmap 2, Session 6)
 - **Bus**: stand at a bus-stop shelter (`world.roads.busStops`, 162 stops, named after the nearest
