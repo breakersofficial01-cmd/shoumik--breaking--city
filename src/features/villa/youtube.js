@@ -1,17 +1,22 @@
-// Small YouTube Data API v3 client for the villa TV (owner-approved 2026-12-01).
+// Small YouTube Data API v3 client for the villa TV (owner-approved 2026-12-01, see CLAUDE.md).
 //
 // Everything is read-only, uses the owner's browser key from data/villa.json → tv.apiKey
 // (restricted in Google Cloud to the game's website) and returns plain video cards:
-//     { id, title, channel, thumb, published }
-// Costs (shared daily quota for ALL players, 10,000 units): search = 100, every list = 1.
-// So: lists are cached for tv.cacheHours.list hours, searches for tv.cacheHours.search hours,
-// and one phone may start at most tv.searchesPerDay new (uncached) searches per day.
-// Errors come back as thrown Error objects with .code = 'quota' | 'offline' | 'key' | 'empty' | 'http'.
-//
-// A pasted YouTube link or an 11-character video id never calls the API (see parseVideoId).
+//     { id, title, channel, thumb, published, short }
+// Owner 2026-12-02: players can NOT search YouTube. They only browse the lists in tv.rows:
+//   uploads        a channel's newest videos                         (1 unit)
+//   shorts         a channel's Shorts (its "UUSH…" Shorts playlist)  (1 unit)
+//   playlist       one playlist                                      (1 unit)
+//   popular        YouTube's trending videos in tv.regionCode        (1 unit)
+//   popularShorts  popular Shorts in Bangladesh, CHOSEN BY THE GAME: a fixed search
+//                  (row.query, short videos, safe search strict, last row.days days, most viewed)
+//                                                                   (100 units)
+// Costs come from ONE shared daily quota for all players (10,000 units), so every list is cached
+// on the phone (tv.cacheHours.list) and the Popular Shorts list for tv.cacheHours.popularShorts
+// hours (one page only, never "more"), and it is only fetched when its tab is opened.
+// Errors come back as thrown Error objects with .code = 'quota' | 'offline' | 'key' | 'http'.
 
 const CACHE_KEY = 'bc.tv.cache.v1';
-const COUNT_KEY = 'bc.tv.searches.v1';
 const MAX_CACHE = 60;
 
 /** localStorage can throw (private mode, blocked storage): every access goes through these. */
@@ -22,16 +27,6 @@ function writeJson(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked: no cache */ }
 }
 
-/** A YouTube URL (watch, youtu.be, shorts, embed, live) or a bare 11-character id → id, else null. */
-export function parseVideoId(text) {
-  const s = String(text || '').trim();
-  // A bare id: 11 characters with a digit, '-' or '_' (so an 11-letter word like "photography"
-  // is still searched for) and both small and capital letters or a digit.
-  if (/^[\w-]{11}$/.test(s) && /[0-9_-]/.test(s) && /[a-z]/.test(s) && /[A-Z0-9]/.test(s)) return s;
-  const m = s.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/i);
-  return m ? m[1] : null;
-}
-
 /** Turn HTML entities from the API (&amp; &#39; …) into plain text. */
 function plain(s) {
   const el = document.createElement('textarea');
@@ -39,7 +34,7 @@ function plain(s) {
   return el.value;
 }
 
-function card(id, sn) {
+function card(id, sn, short = false) {
   if (!id || !sn) return null;
   const th = sn.thumbnails || {};
   return {
@@ -48,6 +43,7 @@ function card(id, sn) {
     channel: plain(sn.videoOwnerChannelTitle || sn.channelTitle || ''),
     thumb: (th.medium || th.high || th.default || {}).url || `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
     published: sn.publishedAt || '',
+    short,
   };
 }
 
@@ -59,19 +55,6 @@ export class YouTubeClient {
   }
 
   get hasKey() { return !!this.cfg.apiKey; }
-
-  /** How many new searches this phone may still start today. */
-  searchesLeft() {
-    const today = new Date().toISOString().slice(0, 10);
-    const c = readJson(COUNT_KEY, {});
-    return c.day === today ? Math.max(0, this.cfg.searchesPerDay - (c.n || 0)) : this.cfg.searchesPerDay;
-  }
-
-  countSearch() {
-    const today = new Date().toISOString().slice(0, 10);
-    const c = readJson(COUNT_KEY, {});
-    writeJson(COUNT_KEY, { day: today, n: (c.day === today ? c.n || 0 : 0) + 1 });
-  }
 
   fromCache(key, hours) {
     const hit = this.cache[key];
@@ -111,47 +94,46 @@ export class YouTubeClient {
    */
   async row(row, pageToken = '') {
     const key = `row:${row.id}:${pageToken}`;
-    const hit = this.fromCache(key, this.cfg.cacheHours.list);
+    const hours = row.type === 'popularShorts' ? this.cfg.cacheHours.popularShorts : this.cfg.cacheHours.list;
+    const hit = this.fromCache(key, hours);
     if (hit) return hit;
     let out;
-    if (row.type === 'popular') {
+    if (row.type === 'popularShorts') {
+      // The game's own fixed search (players cannot type one): popular short videos in Bangladesh.
+      const p = {
+        part: 'snippet', type: 'video', videoDuration: 'short', videoEmbeddable: 'true',
+        q: row.query || '#shorts', order: 'viewCount', regionCode: this.cfg.regionCode,
+        safeSearch: 'strict', maxResults: 50,
+        publishedAfter: new Date(Date.now() - (row.days || 7) * 86400e3).toISOString(),
+      };
+      if (row.language) p.relevanceLanguage = row.language;
+      const d = await this.call('search', p);
+      out = { items: (d.items || []).map((v) => card(v.id?.videoId, v.snippet, true)).filter(Boolean), next: null };
+    } else if (row.type === 'popular') {
       const p = { part: 'snippet,status', chart: 'mostPopular', regionCode: this.cfg.regionCode, maxResults: this.cfg.maxResults };
       if (row.categoryId) p.videoCategoryId = row.categoryId;
       if (pageToken) p.pageToken = pageToken;
       const d = await this.call('videos', p);
       out = { items: (d.items || []).filter((v) => v.status?.embeddable !== false).map((v) => card(v.id, v.snippet)).filter(Boolean), next: d.nextPageToken || null };
     } else {
-      // A channel's uploads are a playlist whose id is the channel id with UC → UU.
-      const playlistId = row.type === 'uploads' ? String(row.channelId || '').replace(/^UC/, 'UU') : row.playlistId;
+      // A channel's uploads are a playlist whose id is the channel id with UC → UU; its Shorts
+      // are the playlist UC → UUSH (YouTube's own Shorts list of the channel).
+      const ch = String(row.channelId || '');
+      const playlistId = row.type === 'uploads' ? ch.replace(/^UC/, 'UU') : row.type === 'shorts' ? ch.replace(/^UC/, 'UUSH') : row.playlistId;
+      const short = row.type === 'shorts';
       const p = { part: 'snippet,status', playlistId, maxResults: Math.min(50, this.cfg.maxResults) };
       if (pageToken) p.pageToken = pageToken;
-      const d = await this.call('playlistItems', p);
+      let d;
+      try { d = await this.call('playlistItems', p); } catch (err) {
+        if (short && err.code === 'http') d = { items: [] }; // a channel without Shorts has no Shorts playlist (404)
+        else throw err;
+      }
       out = {
         items: (d.items || []).filter((v) => v.status?.privacyStatus !== 'private' && v.snippet?.title !== 'Deleted video')
-          .map((v) => card(v.snippet?.resourceId?.videoId, v.snippet)).filter(Boolean),
+          .map((v) => card(v.snippet?.resourceId?.videoId, v.snippet, short)).filter(Boolean),
         next: d.nextPageToken || null,
       };
     }
-    this.toCache(key, out);
-    return out;
-  }
-
-  /** Search all of YouTube (embeddable videos only). Cached; limited per phone per day. */
-  async search(query, pageToken = '') {
-    const q = String(query || '').trim().slice(0, 120);
-    if (!q) throw Object.assign(new Error('empty'), { code: 'empty' });
-    const key = `search:${q.toLowerCase()}:${pageToken}`;
-    const hit = this.fromCache(key, this.cfg.cacheHours.search);
-    if (hit) return hit;
-    if (this.searchesLeft() <= 0) throw Object.assign(new Error('daily limit'), { code: 'quota' });
-    const p = {
-      part: 'snippet', type: 'video', videoEmbeddable: 'true', q, maxResults: this.cfg.maxResults,
-      regionCode: this.cfg.regionCode, safeSearch: this.cfg.safeSearch,
-    };
-    if (pageToken) p.pageToken = pageToken;
-    this.countSearch();
-    const d = await this.call('search', p);
-    const out = { items: (d.items || []).map((v) => card(v.id?.videoId, v.snippet)).filter(Boolean), next: d.nextPageToken || null };
     this.toCache(key, out);
     return out;
   }

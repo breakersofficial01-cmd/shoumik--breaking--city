@@ -28,17 +28,18 @@
  "safeHouse": { "_comment": "Owner 2026-12-01: walking into the villa clears ALL wanted stars (police and army stop chasing).", "clearWanted": true },
  "logoPlate": { "_comment": "Breaking School logo plate on the boundary wall left of the gate (local metres).", "x": -7.2, "y": 1.15, "width": 3.6, "image": "image.brand.horizontalAmber", "background": "#121417" },
  "tv": {
-  "_comment": "The in-game YouTube TV (owner-approved 2026-12-01, see CLAUDE.md → YouTube rule). Search + lists use the YouTube Data API v3 with the owner's browser key (restricted to the GitHub Pages site in Google Cloud). Daily free quota = 10,000 units for ALL players together: a search costs 100 units, every list below (channel uploads, playlists, trending, categories) costs 1. So searches are cached on the phone (cacheHours) and the home screen only uses the cheap lists. The video itself plays in YouTube's own player (youtube-nocookie.com), never pays Taka.",
+  "_comment": "The in-game YouTube TV (owner-approved 2026-12-01, see CLAUDE.md → YouTube rule). Owner 2026-12-02: players CANNOT search; they only browse the tabs in rows (uploads, Shorts, Popular Shorts, trending). Lists use the YouTube Data API v3 with the owner's browser key (restricted to the GitHub Pages site in Google Cloud). Daily free quota = 10,000 units for ALL players together: every list costs 1 unit; the Popular Shorts tab is the game's own fixed search and costs 100, so it is cached on each phone for cacheHours.popularShorts hours and only fetched when the tab is opened (about 100 players a day can open it before the quota is used up). The video itself plays in YouTube's own player (youtube-nocookie.com) and never pays Taka.",
   "apiKey": "AIzaSyAGRMv7PgxHAgZLkgqoH0lnAk2qcb8bxaI",
   "apiBase": "https://www.googleapis.com/youtube/v3",
   "regionCode": "BD",
-  "safeSearch": "moderate",
   "maxResults": 24,
-  "cacheHours": { "search": 24, "list": 3 },
-  "searchesPerDay": 40,
+  "cacheHours": { "list": 3, "popularShorts": 24 },
   "rows": [
-   { "_comment": "Home screen tabs, in order. type: uploads (a channel's newest videos, by channelId) | playlist (playlistId) | popular (YouTube's trending in regionCode, optional categoryId). Add the owner's playlists here: { \"id\": \"pl-1\", \"type\": \"playlist\", \"playlistId\": \"PL…\", \"name\": { \"en\": \"…\", \"bn\": \"…\" } }.", "id": "breaking-school", "type": "uploads", "channelId": "UCILQlqjO8kLwSV-n_QiG-uQ", "name": { "en": "Breaking School", "bn": "ব্রেকিং স্কুল" } },
+   { "_comment": "Home screen tabs, in order. type: uploads (a channel's newest videos, by channelId) | shorts (a channel's Shorts, by channelId) | playlist (playlistId) | popular (YouTube's trending in regionCode, optional categoryId) | popularShorts (popular Shorts in regionCode chosen by the game — players cannot search: query, days = Shorts from the last N days, language = preferred language, safe search strict; costs 100 units, cached a day per phone). note = a small line next to the TV name on that tab. Add the owner's playlists here: { \"id\": \"pl-1\", \"type\": \"playlist\", \"playlistId\": \"PL…\", \"name\": { \"en\": \"…\", \"bn\": \"…\" } }.", "id": "breaking-school", "type": "uploads", "channelId": "UCILQlqjO8kLwSV-n_QiG-uQ", "name": { "en": "Breaking School", "bn": "ব্রেকিং স্কুল" } },
    { "id": "breaking-biology", "type": "uploads", "channelId": "UCgP3f1m1yArq_47D9tNnOlA", "name": { "en": "Breaking Biology", "bn": "ব্রেকিং বায়োলজি" } },
+   { "id": "bs-shorts", "type": "shorts", "channelId": "UCILQlqjO8kLwSV-n_QiG-uQ", "name": { "en": "Breaking School Shorts", "bn": "ব্রেকিং স্কুল শর্টস" } },
+   { "id": "bb-shorts", "type": "shorts", "channelId": "UCgP3f1m1yArq_47D9tNnOlA", "name": { "en": "Breaking Biology Shorts", "bn": "ব্রেকিং বায়োলজি শর্টস" } },
+   { "id": "popular-shorts", "type": "popularShorts", "query": "#shorts", "days": 7, "language": "bn", "name": { "en": "Popular Shorts", "bn": "জনপ্রিয় শর্টস" }, "note": { "en": "Popular in Bangladesh this week", "bn": "এই সপ্তাহে বাংলাদেশে জনপ্রিয়" } },
    { "id": "trending", "type": "popular", "name": { "en": "Trending", "bn": "ট্রেন্ডিং" } },
    { "id": "music", "type": "popular", "categoryId": "10", "name": { "en": "Music", "bn": "গান" } },
    { "id": "sports", "type": "popular", "categoryId": "17", "name": { "en": "Sports", "bn": "খেলা" } },
@@ -46,7 +47,6 @@
    { "id": "comedy", "type": "popular", "categoryId": "23", "name": { "en": "Comedy", "bn": "কমেডি" } },
    { "id": "entertainment", "type": "popular", "categoryId": "24", "name": { "en": "Entertainment", "bn": "বিনোদন" } }
   ],
-  "suggestions": ["Breaking School", "HSC Biology", "Bangla natok", "Cricket highlights", "Bangla song", "Science documentary"],
   "player": {
    "_comment": "YouTube's own embedded player. nocookie host = no tracking cookies until the video plays. rel=0 = related videos from the same channel only.",
    "host": "https://www.youtube-nocookie.com",

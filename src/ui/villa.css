@@ -36,22 +36,14 @@
 .villa-tv .tv-ui { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1.6cqw 2cqw; gap: 1cqw; font-size: clamp(10px, 2.15cqw, 20px); }
 .villa-tv .tv-top { display: flex; align-items: center; gap: 2cqw; }
 .villa-tv .tv-brand { flex: none; font-weight: 800; color: #ffb21e; letter-spacing: 0.02em; }
-.villa-tv .tv-search { flex: 1 1 auto; display: flex; gap: 0.8cqw; min-width: 0; }
-.villa-tv .tv-search input {
-  flex: 1 1 auto; min-width: 0; padding: 0.7cqw 1.4cqw; border-radius: 999px; border: 2px solid #ffb21e;
-  background: #fff; color: #111; font: inherit; font-size: 1em; -webkit-user-select: text; user-select: text;
-}
-.villa-tv .tv-search button, .villa-tv .tv-chip, .villa-tv .tv-tab, .villa-tv .tv-more {
+.villa-tv .tv-tab, .villa-tv .tv-more {
   font: inherit; color: inherit; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.08);
   border-radius: 999px; padding: 0.5cqw 1.4cqw; white-space: nowrap; cursor: pointer;
 }
-.villa-tv .tv-search button { background: #ffb21e; border-color: #ffb21e; color: #111; }
-.villa-tv .tv-tabs, .villa-tv .tv-suggest { display: flex; gap: 0.8cqw; overflow-x: auto; flex: none; scrollbar-width: none; }
-.villa-tv .tv-tabs::-webkit-scrollbar, .villa-tv .tv-suggest::-webkit-scrollbar { display: none; }
+.villa-tv .tv-tabs { display: flex; gap: 0.8cqw; overflow-x: auto; flex: none; scrollbar-width: none; }
+.villa-tv .tv-tabs::-webkit-scrollbar { display: none; }
 .villa-tv .tv-tab { font-weight: 700; }
 .villa-tv .tv-tab.on { background: #ffb21e; border-color: #ffb21e; color: #111; }
-.villa-tv .tv-chip { font-size: 0.85em; opacity: 0.85; }
-.villa-tv .tv-heading { flex: none; font-weight: 700; opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .villa-tv .tv-body { flex: 1 1 auto; overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .villa-tv .tv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4cqw; }
 .villa-tv .tv-card {
@@ -68,6 +60,16 @@
 .villa-tv .tv-more { display: block; margin: 1.6cqw auto 0.6cqw; }
 .villa-tv .tv-msg { padding: 6cqw 4cqw; text-align: center; opacity: 0.9; line-height: 1.5; }
 .villa-tv .tv-msg small { opacity: 0.7; }
+/* Owner 2026-12-02: Shorts tabs (tall cards) and ▲ / ▼ to flip between Shorts while one plays. No search box. */
+.villa-tv .tv-note { font-size: 0.8em; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.villa-tv .tv-grid.shorts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.villa-tv .tv-grid.shorts .tv-card img { aspect-ratio: 9 / 16; }
+.villa-tv .tv-flip { position: absolute; right: 1.6cqw; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1.6cqw; z-index: 2; }
+.villa-tv .tv-flip button {
+  width: 6cqw; height: 6cqw; min-width: 40px; min-height: 40px; border-radius: 50%; border: 2px solid #ffb21e;
+  background: rgba(0, 0, 0, 0.6); color: #ffb21e; font-size: clamp(14px, 2.6cqw, 26px); cursor: pointer;
+}
+.villa-tv .tv-flip button:disabled { opacity: 0.3; cursor: default; }
 .villa-tv .tv-player { position: absolute; inset: 0; background: #000; }
 .villa-tv .tv-player iframe { width: 100%; height: 100%; border: 0; display: block; }
 .villa-tv .tv-back-btn {
