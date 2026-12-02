@@ -94,9 +94,15 @@ docs/GAME_SPEC.md docs/SESSIONS.md docs/CONTENT_GUIDE.md docs/CHANGELOG.md docs/
   scheduling + tap-to-open links).
 
 ## YouTube rule (never break)
-The game never embeds, autoplays or tracks YouTube and never pays for watching. A lesson's
+The game never autoplays or tracks YouTube and **never pays for watching**. A lesson's
 YouTube link only opens externally (new tab / YouTube app). Money comes from answering the
 lesson's questions correctly (Lesson Check), once per player per lesson.
+**One owner-approved exception (2026-12-01): the TV in Shoumik Villa** (`src/features/villa/`).
+When the player sits down and chooses to watch TV, it may show YouTube inside the game: lists and
+search from the YouTube Data API v3 (the owner's browser key in `data/villa.json → tv.apiKey`,
+restricted to the game's website) and videos in YouTube's own embedded player from
+`youtube-nocookie.com`, started only by the player's tap. Nowhere else embeds YouTube, nothing is
+earned while watching, and the game sends no watching data anywhere.
 
 ## Controls
 Mobile: left joystick (move/steer); right-half drag = camera; buttons Attack/Shoot,

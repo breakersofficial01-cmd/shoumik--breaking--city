@@ -337,3 +337,12 @@
   files only name child meshes — repack with the same names).
 - Shopkeeper greeting lines (Bangla voice / text bubble), a cash register "ka-ching" sound.
 - A mirror in the clothes shop that shows Shoumik (a second render target) — Medium/High only.
+## Shoumik Villa ideas (2026-12-01)
+- Owner's YouTube playlists as TV tabs (`data/villa.json → tv.rows`, type `playlist`) — owner sends them.
+- Stairs + upstairs rooms (balcony with a lake view, roof with the water tank), a garage door for his cars.
+- Wardrobe = change outfit at home; fridge = snack that heals; study desk = open Class Mode from home.
+- "Breaking School live" TV tab when the channel is live (search type=video&eventType=live costs 100 —
+  maybe once an hour from a small cache server).
+- If the TV gets popular: a tiny cache server (Cloudflare Worker) in front of the YouTube API so one
+  search serves every player, and ask Google for a bigger quota (free form).
+- Volume / play-pause on the remote via the YouTube IFrame Player API.

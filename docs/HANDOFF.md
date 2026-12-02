@@ -24,6 +24,7 @@ time. Quick map of this file:
 - **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
 - **S10 airport + Sonali Town (built when near), flyable planes, passenger flights → §12s**
 - **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
+- **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -109,6 +110,11 @@ time. Quick map of this file:
   HQ with a star = busted; stars inside a shop: no damage, no fading; apartment stairwell → flat → back
   → out; FPS per room). Run it after touching `src/features/interiors/`, `data/interiors.json`, the
   player deck, jail / shops / entrances / classes events or the chase camera. ~8 minutes headless.
+- Villa (2026-12-01): `node tools/villa-check.js --three <dir> --out <folder> [--quality medium] [--only outside,enter,rest,tv,sleep]`
+  (photos outside day/night, walk in + stars cleared, sofa heals, TV app over the TV picture, tabs,
+  search, play, cache, pasted link, quota message, full screen, power, bed sleep +8 h / full health /
+  home). All YouTube requests are faked by the tool — it never spends the owner's quota. Run it after
+  touching `src/features/villa/`, `villa.js`, `data/villa.json` or the chase camera's inside view.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
   (bus 2 stops + police stop, MRT with a map-picked station, train, fares, passengers per quality,
   night photos). Run it after touching `src/entities/transit/`, buses, metro, railway, the map or
@@ -1223,6 +1229,24 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
 - Debug: `BC.planes` (list, fields, driving, farView, top(x, z), spawn(type, {x, z, heading}),
   enter(p), exitSpot(), damage(p, hp)), `BC.airport` (fields, ride, passengers, build(id), fly(id),
   skip(), getOff(), ticket(id), report()); debug panel lines `plane` and `airport`.
+## 12t. Shoumik Villa (2026-12-01)
+- Outside = landmark builder `src/world/landmarks/villa.js` (exports `VILLA_SHELL`, `VILLA_YARD`, shared
+  with the feature). Inside = feature `villa` (`src/features/villa/`):
+  `interior.js` (Kit geometry: rooms, furniture, colliders; `INNER`, `PARTITION`), `screens.js` (TV
+  pictures + logo plates as CanvasTextures from `image.brand.*`; `corners(id)` for the DOM overlay),
+  `life.js` (seats, healing, seat bar, sleep), `tvApp.js` (the DOM YouTube app), `youtube.js` (Data API
+  client, localStorage cache + daily search count, `parseVideoId`), `index.js` (inside detection,
+  safe house, door, watch mode).
+- Watch mode: `cameraRig.setInside(eye)` with the eye on the TV axis at the distance where the picture
+  fills `tv.screenFill` of the width; every frame the four picture corners are projected and the app's
+  `.tv-screen` is placed on that rectangle (CSS container units scale the text). While watching, the app
+  root covers the screen so game controls get no touches; `audio.setDuck()` turns game sound down.
+- YouTube: browser key in `data/villa.json → tv.apiKey` (Google Cloud project "breaking city 01",
+  restricted to `https://breakersofficial01-cmd.github.io/*` + YouTube Data API v3 only). Local tests
+  from `localhost` get 403 from the real API (wrong referrer) — use `tools/villa-check.js`, which fakes
+  it. Channel ids: Breaking School `UCILQlqjO8kLwSV-n_QiG-uQ`, Breaking Biology `UCgP3f1m1yArq_47D9tNnOlA`
+  (uploads playlist = UC→UU). Add the owner's playlists as rows `{ type: "playlist", playlistId }`.
+- Sign atlas (`signs.js`) now grows in height (was a fixed square that overflowed with 9 big signs).
 
 ## 12t. Walking into buildings (Roadmap 2, Session 11)
 Settings `data/interiors.json` (rooms, doors, homes, door look, indoor camera, light, police rule,

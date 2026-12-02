@@ -43,5 +43,6 @@
   "helicopters": true,
   "planes": true,
   "airport": true,
-  "interiors": true
+  "interiors": true,
+  "villa": true
 }

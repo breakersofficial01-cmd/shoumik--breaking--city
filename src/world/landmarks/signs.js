@@ -28,15 +28,25 @@ function fitText(ctx, text, weight, size, family, maxWidth) {
 export async function buildSignAtlas(entries, cfg) {
   await fontsReady();
   const size = cfg.atlasSize;
+  // 2026-12-01 fix: the atlas is `size` wide and as TALL as its signs need. It used to be a fixed
+  // square: with 9+ big signs (hotels, sky towers, villa) the big bands ran past the bottom and
+  // every small name board (Curzon Hall, MRT stations…) was drawn off the canvas.
+  const bigCount = entries.filter((e) => e.big).length;
+  const smallCount = entries.length - bigCount;
+  const boardW = Math.floor(size / cfg.board.columns);
+  const boardH = Math.round(boardW * cfg.board.maxAspect);
+  const need = bigCount * Math.round(size * cfg.big.heightShare) + Math.max(1, Math.ceil(smallCount / cfg.board.columns)) * boardH;
+  const height = Math.max(size, need);
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
+  canvas.width = size;
+  canvas.height = height;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = cfg.board.background;
-  ctx.fillRect(0, 0, size, size);
+  ctx.fillRect(0, 0, size, height);
   const uv = new Map();
   const put = (id, x, y, w, h) => {
     // Canvas y runs down, texture v runs up; inset half a pixel so neighbours never bleed in.
-    uv.set(id, { u0: (x + 0.5) / size, u1: (x + w - 0.5) / size, v0: 1 - (y + h - 0.5) / size, v1: 1 - (y + 0.5) / size, aspect: h / w });
+    uv.set(id, { u0: (x + 0.5) / size, u1: (x + w - 0.5) / size, v0: 1 - (y + h - 0.5) / height, v1: 1 - (y + 0.5) / height, aspect: h / w });
   };
   const bn = fontStack('bn'), en = fontStack('en');
   ctx.textAlign = 'center';
@@ -72,7 +82,7 @@ export async function buildSignAtlas(entries, cfg) {
   const cols = cfg.board.columns;
   const rows = Math.max(1, Math.ceil(small.length / cols));
   const w = Math.floor(size / cols);
-  const h = Math.min(Math.floor((size - y) / rows), Math.round(w * cfg.board.maxAspect));
+  const h = Math.min(Math.floor((height - y) / rows), Math.round(w * cfg.board.maxAspect));
   small.forEach((e, i) => {
     const x = (i % cols) * w, top = y + Math.floor(i / cols) * h;
     ctx.fillStyle = cfg.board.background;
