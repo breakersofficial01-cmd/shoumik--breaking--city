@@ -37,6 +37,19 @@ class ContentService {
     this.registerType('products', { localPath: 'data/products.json', validate: validateProducts });
   }
 
+  /**
+   * Roadmap 3: a city's own content files (data/cities.json → content, e.g. ['places']).
+   * Each listed type is read from data/cities/<id>/<type>.json instead of data/<type>.json.
+   * Call before loadAll().
+   */
+  setCity(cityId, types = []) {
+    for (const type of types) {
+      const def = this.types.get(type);
+      if (!def) { log.warn(`city ${cityId}: unknown content type "${type}"`); continue; }
+      def.localPath = `data/cities/${cityId}/${type}.json`;
+    }
+  }
+
   /** Session 9: the shared Google Sheet settings (data/sheet.json). Call before loadAll(). */
   configureSheet(sheetCfg) {
     this.sheet = sheetCfg || null;

@@ -68,6 +68,13 @@ export class Boarding {
     ev.emit('danger:raised', { x: v.x, z: v.z, radius: this.cfg.jackDangerRadius, source: 'player' });
   }
 
+  /** Roadmap 3 C2: sit in the driver's seat at once (arriving in a city by car). */
+  enterNow(v) {
+    this.enter(v, false);
+    this.t = this.cfg.walkSeconds + this.cfg.enterSeconds + 1;
+    this.animStarted = true;
+  }
+
   /** Start getting in. passenger = hired ride (the driver stays). */
   enter(v, passenger = false) {
     const player = this.game.player;

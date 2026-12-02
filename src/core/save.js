@@ -13,7 +13,7 @@
 import { events } from './events.js';
 import { log } from './debug.js';
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 /** MIGRATIONS[n] upgrades a save from version n to n+1. */
 const MIGRATIONS = {
@@ -35,6 +35,9 @@ const MIGRATIONS = {
   // Version 5 (Session 7) added the time of day, unlocked reward codes and the sound /
   // controls settings (filled in from defaults() by load()).
   4: (old) => ({ ...old, clock: null, rewards: {}, playSeconds: old.playSeconds || 0 }),
+  // Version 6 (Roadmap 3 C1) added cities. Everything a player had so far happened in Breaking
+  // City, so their home / garage / position simply stay where they are (src/core/city.js).
+  5: (old) => ({ ...old, city: 'breaking', unlockedCities: ['breaking'], cities: {}, travel: null }),
 };
 
 function defaults({ startCash = 500, starter = null } = {}) {
@@ -73,6 +76,12 @@ function defaults({ startCash = 500, starter = null } = {}) {
     jail: null,                       // { owed, paid } while he studies his way out of jail
     stats: {},                        // kills, policeKilled, carsDestroyed, longestChase, busted, wasted, shotsFired
     flags: {},                        // misc one-off flags (age gate etc.)
+    // Roadmap 3: cities (src/core/city.js). player / home / garage above belong to `city`;
+    // the other cities' copies wait in cities[<id>] = { player, home, garage }.
+    city: null,                       // id from data/cities.json (null = its defaultCity)
+    unlockedCities: [],               // ids of cities paid for (the default city is always open)
+    cities: {},
+    travel: null,                     // C2: { from, to, mode, startedAt } while a trip is under way
   };
 }
 

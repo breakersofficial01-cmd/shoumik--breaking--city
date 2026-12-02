@@ -587,7 +587,7 @@ heaviest), about 9,700 collision boxes, whole-city layout generated in ~25 ms, a
 in ~3 ms on a desktop CPU. Real-phone numbers still need to be measured by the owner.
 
 ## 9. Save
-`localStorage["breakingCity.save"]`, version 5: cash, player position, outfit, settings (quality,
+`localStorage["breakingCity.save"]`, version 6: cash, player position, outfit, settings (quality,
 `qualityAuto` + `resolutionScale` (Session 8, automatic quality), language, blood, sound, volumes, control size, control layout, radio station), `clock` (time of
 day), `rewards` (unlocked reward codes), `playSeconds`, `flags.ageOk` (17+ accepted), owned vehicles (`owned.vehicles` = list of `{ type, color }`), owned homes /
 weapons / outfits, `health`, `home` (spawn point), `garage`, Lesson Check results per lesson
@@ -596,6 +596,40 @@ weapons / outfits, `health`, `home` (spawn point), `garage`, Lesson Check result
 after a reload), `jail` (`{ owed, paid }` while in jail), `stats` (kills, policeKilled,
 carsDestroyed, longestChase, busted, wasted, shotsFired) and flags. Migrations in
 `src/core/save.js`. Unreadable saves are backed up to `breakingCity.save.broken`.
+Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, `cities`
+(the parked `player` / `home` / `garage` of the cities Shoumik is not in) and `travel` (C2).
+
+## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
+The game has room for **three cities**, one loaded at a time (`data/cities.json`):
+**Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, সৌমিক সিটি, New York look)
+and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Both are not built yet
+(`ready: false`). Renaming = change the name in `data/cities.json` only.
+- A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in
+  its `files` / `content`; see `data/cities/README.md`). Rules, prices, lessons and quizzes are shared.
+- Money, weapons, outfits, vehicles owned and lesson progress travel with Shoumik. His home,
+  garage and position belong to the city they are in.
+- Prices (Taka; Products tab of the Google Sheet, or `data/economy.json`):
+  unlock Shoumik City ৳15,000 (`city2`, kind `city`), White Mountain City ৳25,000 (`city3`); one trip:
+  plane ৳1,200 (`cityPlane`), train ৳300 (`cityTrain`), ship ৳250 (`cityShip`),
+  helicopter ৳3,000 (`cityHeli`), car toll ৳100 (`cityToll`) (kind `fare`). Travel itself comes in C2.
+- Test link: `?debug=1&autostart=1&city=<id>` opens any city with the test player; players can
+  only use `?city=` for a city they unlocked.
+
+### Travel between cities (Roadmap 3, C2)
+- **Counters** (green ring, map icon "Other cities"): airport (✈️ next to the flight ring),
+  Kamalapur station platform (🚆), Sadarghat bank (🚢), Gulshan Heliport roof (🚁, take the lift up)
+  and a **toll plaza** on the Northern Highway (🚗). On foot: stand in the ring → E. By car: stop
+  under the toll plaza → the menu opens (rickshaws and bicycles may not use it).
+- **Menu**: one row per other city. Locked → "Unlock ৳…" (paid once, with Taka from classes and
+  exams). Unlocked → "Go — fare". Cities not built yet show "Coming soon" (with `?debug=1` they can be
+  visited as a test copy of Breaking City). No trips with wanted stars, from jail or during a ride.
+- **The trip**: the screen fades, the page reloads into the new city and a travel scene plays
+  (plane over clouds, fields, river and desert; helicopter lower down; train through the fields;
+  ship on the sea with islands; car: waits at a toll plaza with the barrier down until the city is
+  loaded, then drives on). It lasts at least `minSeconds` and keeps going until the new city and
+  its after-start files are loaded (`maxWaitSeconds` = 75 s at most), then "Tap to continue".
+- **Arriving**: at the new city's counter of the same kind; by car he drives a copy of his car just
+  past that city's toll plaza. Settings: `data/travel.json` (a city may have its own copy).
 
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson

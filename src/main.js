@@ -16,6 +16,10 @@ import { Streamer } from './core/streamer.js';
 import { registerServiceWorker } from './core/pwa.js';
 import { account } from './core/account.js';
 import { showSignIn } from './ui/signIn.js';
+import { resolveStartCity, cityEntry } from './core/city.js';
+import { currentTrip, waitForCity, endTrip } from './core/trip.js';
+import { TravelScene } from './ui/travelScene/index.js';
+import { pickName } from './ui/i18n.js';
 
 /** Phones: go fullscreen + landscape when the player taps Start (best effort). */
 async function enterFullscreen() {
@@ -106,19 +110,61 @@ async function boot() {
   await settingsLoaded;
   content.configureSheet(sheetCfg);
 
+  // 2c) Roadmap 3: which city to build. Its own data files replace the shared ones.
+  // ?city=<id> switches city (players: unlocked cities only; test tools with ?autostart=1: any).
+  const citiesCfg = config.get('cities');
+  const cityId = resolveStartCity(citiesCfg, save.data, { requested: debug.flag('city'), allowLocked: debug.flag('autostart') === '1' });
+  const cityFiles = await config.applyCity(cityId);
+  content.setCity(cityId, cityEntry(citiesCfg, cityId)?.content || []);
+  if (cityFiles.includes('streaming') || cityFiles.includes('assets')) {
+    // The boot prefetch above used the shared lists; start again with this city's.
+    assets.configure(config.get('assets'));
+    streamer = new Streamer(assets, config.get('streaming'));
+  }
+
+  // 2d) Roadmap 3 C2: arriving from another city — the trip plays while this city loads.
+  const trip = currentTrip(save, cityId);
+  let tripScene = null;
+  if (trip) {
+    try {
+      tripScene = new TravelScene({ cfg: config.get('travel'), mode: trip.mode, toName: pickName(cityEntry(citiesCfg, cityId)?.name), carColor: trip.vehicle?.color, autoContinue: debug.flag('autostart') === '1' });
+    } catch (err) {
+      log.warn('trip scene could not start; using the loading screen', err);
+    }
+  }
+  const progress = (f, key) => { loading.set(f, key); tripScene?.progress(f * 0.6); };
+
   // 3) Content (lessons) through the Content Service.
-  loading.set(0.2, 'loading.content');
+  progress(0.2, 'loading.content');
   await content.loadAll();
 
   // 4) The 3D world and all features.
-  loading.set(0.25, 'loading.city');
+  progress(0.25, 'loading.city');
   const game = new Game(document.getElementById('game'));
   game.account = account; // Session 9: who is playing (HUD name, profile card, sign out)
+  game.cityId = cityId;   // Roadmap 3: the city being played (data/cities.json)
+  game.city = cityEntry(citiesCfg, cityId);
   game.streamer = streamer; // Roadmap 2 G1: gradual loading after the start (features/streaming)
-  await game.init((f) => loading.set(0.25 + f * 0.75));
+  await game.init((f) => progress(0.25 + f * 0.75));
   save.startAutosave(gameCfg.autosaveSeconds);
   account.startSync(save, game);
   watchOrientation(game);
+
+  // 4b) Roadmap 3 C2: keep travelling until the city is fully loaded, then the player taps
+  // "continue" (the tap also brings back fullscreen, lost by the reload).
+  if (tripScene) {
+    const T = config.get('travel');
+    await waitForCity(streamer, { loadAll: T.loadAllDuringTrip, maxSeconds: T.maxWaitSeconds, onProgress: (f) => tripScene.progress(0.6 + f * 0.4) });
+    tripScene.ready();
+    await tripScene.arrived();
+    endTrip(save);
+    await enterFullscreen();
+    loading.hide();
+    game.start();
+    tripScene.dispose(T.fadeSeconds);
+    registerServiceWorker(config.get('pwa'));
+    return;
+  }
 
   // 5) Ready. Wait for a tap (needed on phones for fullscreen and, later, sound).
   const wait = ui.loading.minMilliseconds - (performance.now() - started);

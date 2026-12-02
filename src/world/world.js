@@ -13,6 +13,7 @@
 //                               river bridge, hills, ponds, highways (terrain/); null when switched off
 //   world.areaAt(x, z)          district (city) or countryside zone — { id, name } for the HUD
 //   world.waterAt(x, z, margin) Roadmap 2 S7: 'lake' | 'river' | 'sea' | null (boats, waterMap.js)
+//   world.cityId                Roadmap 3: id of the city being played (data/cities.json)
 //   world.groundLook            Roadmap 2 G3: road wear, puddles, painted kerbs, lake-side walkways,
 //                               park grass + flowers, lilies (groundLook/); null without data/ground.json
 
@@ -43,6 +44,7 @@ export class World {
   constructor(game) {
     this.game = game;
     this.cfg = game.config.get('world');
+    this.cityId = game.cityId || game.config.cityId || null; // Roadmap 3 (data/cities.json)
     this.root = new THREE.Group();
     this.root.name = 'world';
     game.scene.add(this.root);
