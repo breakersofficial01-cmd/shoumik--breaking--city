@@ -1,0 +1,233 @@
+{
+  "_comment": "Roadmap 3 C2: travel between cities (src/features/travel/ in the game, src/ui/travelScene/ for the trip). A city can have its own copy (data/cities/<id>/travel.json, see data/cities/README.md). counters = where Shoumik can leave from (and arrives when he comes by that mode). Each counter is attached to something the game already builds (anchor.type): airportTicket { field } = next to the passenger-flight ring of data/airport.json; railStation { station } = on a platform of data/landmarks.json → railways; launchGhat { ghat } = on the river bank by a ghat of data/boats.json → ferry; heliRoof { tower } = on the roof of a helipad tower (data/helicopters.json); highway { highway, at } = a toll plaza on a road of data/terrain.json → highways (at = 0..1 along it, from the city end). offset = [metres sideways, metres forward] from the anchor point. mode = plane | train | ship | heli | car. A counter whose anchor is missing is skipped (logged). modes: fare = product id (data/economy.json → fares, or the Products tab), minSeconds = shortest trip even when the next city loads at once, icon, scene = look of the trip. Car: the trip starts at a toll plaza; the barrier opens when the city is loaded (tollWaitSeconds at least), then the car drives on for minSeconds. maxWaitSeconds = the trip ends anyway after this long (slow internet): the rest loads while playing. loadAllDuringTrip = also download the after-start files during the trip. noTravelWhenWanted = no trips with wanted stars. carTypes = road vehicles that may use the toll plaza (rickshaws and bicycles may not).",
+  "ring": {
+    "radius": 1.9,
+    "color": "#5dffb1",
+    "showDistance": 160,
+    "range": 2.4
+  },
+  "noTravelWhenWanted": true,
+  "maxWaitSeconds": 75,
+  "loadAllDuringTrip": true,
+  "fadeSeconds": 0.6,
+  "carTypes": [
+    "cng",
+    "leguna",
+    "motorbike",
+    "sedan",
+    "taxi",
+    "suv",
+    "sports",
+    "classic",
+    "retro_sports",
+    "bus",
+    "police_pickup",
+    "ambulance",
+    "pickup",
+    "microbus",
+    "truck",
+    "luxury",
+    "hatchback",
+    "police_jeep",
+    "army_truck"
+  ],
+  "tollPlaza": {
+    "stopRadius": 9,
+    "stopSpeed": 2.5,
+    "stopSeconds": 0.6,
+    "canopyHeight": 6.2,
+    "canopyDepth": 9,
+    "boothSize": [
+      2.2,
+      3,
+      2.6
+    ],
+    "boothColor": "#e8e4d8",
+    "canopyColor": "#1fa37a",
+    "stripeColor": "#ffd23a",
+    "barrierColor": "#e23b3b",
+    "signColor": "#0b3d2e",
+    "lights": "#fff3c4",
+    "arrivalAhead": 28
+  },
+  "modes": {
+    "plane": {
+      "fare": "cityPlane",
+      "icon": "✈️",
+      "minSeconds": 16,
+      "scene": "plane"
+    },
+    "heli": {
+      "fare": "cityHeli",
+      "icon": "🚁",
+      "minSeconds": 14,
+      "scene": "heli"
+    },
+    "train": {
+      "fare": "cityTrain",
+      "icon": "🚆",
+      "minSeconds": 16,
+      "scene": "train"
+    },
+    "ship": {
+      "fare": "cityShip",
+      "icon": "🚢",
+      "minSeconds": 16,
+      "scene": "ship"
+    },
+    "car": {
+      "fare": "cityToll",
+      "icon": "🚗",
+      "minSeconds": 9,
+      "tollWaitSeconds": 3,
+      "scene": "car"
+    }
+  },
+  "counters": [
+    {
+      "id": "airport",
+      "mode": "plane",
+      "anchor": {
+        "type": "airportTicket",
+        "field": "airport"
+      },
+      "offset": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "kamalapur",
+      "mode": "train",
+      "anchor": {
+        "type": "railStation",
+        "station": "rail-kamalapur"
+      },
+      "offset": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "sadarghat",
+      "mode": "ship",
+      "anchor": {
+        "type": "launchGhat",
+        "ghat": "ghat-sadarghat"
+      },
+      "offset": [
+        9,
+        0
+      ]
+    },
+    {
+      "id": "gulshan-heliport",
+      "mode": "heli",
+      "anchor": {
+        "type": "heliRoof",
+        "tower": "gulshan-heliport"
+      },
+      "offset": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "toll-north",
+      "mode": "car",
+      "anchor": {
+        "type": "highway",
+        "highway": "northern-highway",
+        "at": 0.35
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scene": {
+    "_comment": "The trip (src/ui/travelScene/). speed in m/s per scene, height = camera / craft height in metres. biomes = the land the trip passes, in turn, each 'length' metres (types: fields, desert, river, hills, city). sky = [top, horizon] colours; sun = light colour.",
+    "sky": [
+      "#3f7fd6",
+      "#ffc79a"
+    ],
+    "sun": "#fff0d6",
+    "fog": "#f2c9a8",
+    "speeds": {
+      "plane": 120,
+      "heli": 55,
+      "train": 34,
+      "ship": 16,
+      "car": 30
+    },
+    "heights": {
+      "plane": 160,
+      "heli": 55,
+      "train": 0,
+      "ship": 0,
+      "car": 0
+    },
+    "biomes": [
+      {
+        "type": "fields",
+        "length": 900,
+        "ground": "#6fae3f",
+        "alt": "#8cc152"
+      },
+      {
+        "type": "river",
+        "length": 260,
+        "ground": "#6fae3f",
+        "alt": "#3f8fc9"
+      },
+      {
+        "type": "desert",
+        "length": 900,
+        "ground": "#e0b872",
+        "alt": "#d39e55"
+      },
+      {
+        "type": "hills",
+        "length": 900,
+        "ground": "#5d9a46",
+        "alt": "#7a8f5a"
+      }
+    ],
+    "crafts": {
+      "body": "#f4f4f2",
+      "accent": "#14a3a8",
+      "dark": "#2b2d31",
+      "glass": "#27384a",
+      "train": "#2f7d4f",
+      "trainRoof": "#c9c3b5",
+      "hull": "#b5332e",
+      "lights": "#fff3c4"
+    },
+    "land": {
+      "_comment": "Props per 150 m chunk of land and their colours. road/track/sea = the strip the car / train / ship travels on.",
+      "chunk": 150,
+      "trees": 36,
+      "houses": 6,
+      "dunes": 14,
+      "hills": 5,
+      "clouds": 10,
+      "tree": "#2f6b2a",
+      "trunk": "#6b4a2b",
+      "house": "#e9dcc3",
+      "roof": "#9a3b2b",
+      "dune": "#e8c47e",
+      "hill": "#4f7d3a",
+      "rock": "#8a7a68",
+      "cloud": "#ffffff",
+      "cloudGlow": "#c9cfdb",
+      "water": "#3f8fc9",
+      "sea": "#2a6fa8",
+      "road": "#4a4a4c",
+      "roadLine": "#e8e2c8",
+      "ballast": "#8b8275",
+      "rail": "#5b5f66",
+      "pole": "#6d6d6d"
+    }
+  }
+}

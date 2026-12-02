@@ -101,6 +101,14 @@ export class Streamer {
     while (this.queue.length && this.running < (this.cfg.maxParallel ?? 2)) this.start(this.queue.shift());
   }
 
+  /**
+   * Roadmap 3 C2: during a trip between cities nothing else uses the network, so start the
+   * after-start files right away (up to `max` at once) instead of waiting for idle moments.
+   */
+  drain(max = 4) {
+    while (this.queue.length && this.running < max) this.start(this.queue.shift());
+  }
+
   /** Debug summary. */
   report() {
     const count = (s) => [...this.started.values()].filter((v) => v === s).length;
