@@ -18,10 +18,10 @@
     "fade": 1.5
   },
   "bloom": {
-    "_comment": "Glow around very bright things (neon, signs, the sun). threshold: how bright a pixel must be to glow (lower = more glow). strength: how strong. radius: how far it spreads (0-1).",
-    "threshold": 1.05,
+    "_comment": "Glow around very bright things (neon, signs, the sun). threshold: how bright a pixel must be to glow (lower = more glow). strength: how strong. radius: how far it spreads (0-1). 2026-12-02: threshold 1.15 + wider radius = smooth soft glow instead of hard glare.",
+    "threshold": 1.15,
     "strength": 0.55,
-    "radius": 0.4
+    "radius": 0.5
   },
   "grade": {
     "_comment": "Final colour grading, applied after tone mapping. saturation 1 = unchanged. contrast 1 = unchanged. warmth: + makes the image more orange, - more blue. vignette: darkening at the screen edges (0 = off).",
@@ -40,10 +40,11 @@
     "flagEverySeconds": 0.5
   },
   "neon": {
-    "_comment": "Unlit glowing materials are multiplied by these so they are brighter than white and bloom. glow = neon strips and lights, sign = landmark name boards, marker = entrance rings.",
+    "_comment": "Unlit glowing materials are multiplied by these so they are brighter than white and bloom. glow = neon strips and lights, sign = landmark name boards, marker = entrance rings, soft = BIG lit panels (hotel/school canopy undersides, glass doors, MRT station light walls): kept just under the bloom threshold so they look lit but never wash the screen white (owner 2026-12-02: no glare).",
     "glow": 2.4,
     "sign": 1.35,
-    "marker": 2.2
+    "marker": 1.7,
+    "soft": 0.9
   },
   "water": {
     "_comment": "Lakes and the river reflect the sunset sky. roughness: 0 = mirror, 1 = matte. envIntensity: how strong the sky reflection is.",

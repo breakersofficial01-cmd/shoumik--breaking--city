@@ -1793,3 +1793,28 @@ Known issues
 - Real-phone FPS at night in the rain (Medium: clouds + splashes + streaks + car lights together) must be checked
   by the owner with `?debug=1`; if it is too slow, lower `rainSplashes` / `wetReflections` / `skyClouds` for
   Medium in `data/quality.json`.
+
+## 2026-12-02 — Softer, brighter night lighting (owner request)
+The night was too dark, and the entrances of Breaking Biology, Bengali Heritage (and the other hotels and
+Breaking School) plus the MRT stations glared so much that nothing around them could be seen.
+- **Brighter night**: `data/dayNight.json` night and dusk keys: stronger, lighter blue-lilac sky fill (hemi 1.7,
+  ambient 0.7), moon 0.85–0.9, exposure 1.3, lighter fog. Streets, walls and people are readable at night.
+- **No glare**: neon strength at night 1.3 → 0.95, bloom 0.8 → 0.42; `data/graphics.json → bloom` threshold
+  1.05 → 1.15, radius 0.4 → 0.5 (a soft, wide glow instead of a hard white blow-out); entrance ring
+  (`neon.marker`) 2.2 → 1.7.
+- **New `glow: 'soft'` kind** for big lit panels (`src/world/landmarks/kit.js`, own material in
+  `src/world/landmarks/index.js`, strength `data/graphics.json → neon.soft` = 0.9, under the bloom threshold).
+  Used by: hotel canopy underside + front strip (`hotels.js`: Bengali Heritage, Breaking Hotel, Shoumik
+  Culinary), Breaking School / Biology canopy underside + glass door (`modern.js`), MRT station light walls
+  (`viaduct.js`). Neon edges and name boards still glow.
+- **Street lamps**: bulbs 2.6 → 1.9; ground pools wider, much fainter (0.32 → 0.045), paler colour and a
+  smoother fade (texture now linear, drawn with a polygon offset so the edge does not flicker); real lamp
+  lights 9 → 6 with a gentler fall-off (`data/street.json`).
+- New tool `tools/night-shots.js` (street-level photos at night: a street, Breaking School / Biology, Bengali
+  Heritage, an MRT station in front, underneath and on the platform; `--hour` for other times).
+- Tests: `tools/night-shots.js` (night + 13:00, no console errors), `tools/smoke-test.js` passed (FPS 22 as before).
+
+Known issues
+- Under the MRT line many lamps stand close together, so their pools add up to a light warm tint on the road.
+- The sharp edge you may see on the road at night is a load-shedding district border (lights off there), as before.
+

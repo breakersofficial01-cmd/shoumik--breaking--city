@@ -92,7 +92,7 @@ function station(k, line, st, C, uv) {
   for (const s of [-1, 1]) {
     k.box(s > 0 ? w : -pw, line.deckY + 0.4, -L, s > 0 ? pw : -w, floor + 0.5, L, C.concrete, { flat: true, top: C.platform, faces: 'nsewtb' });
     k.box(s > 0 ? pw - 0.2 : -pw, floor + 0.5, -L, s > 0 ? pw : -pw + 0.2, floor + 2.4, L, C.stationWall, { flat: true });
-    k.box(s > 0 ? pw - 0.12 : -pw - 0.02, floor + 2.4, -L, s > 0 ? pw + 0.02 : -pw + 0.12, floor + 3.6, L, C.stationGlow, { glow: true, faces: 'ew' });
+    k.box(s > 0 ? pw - 0.12 : -pw - 0.02, floor + 2.4, -L, s > 0 ? pw + 0.02 : -pw + 0.12, floor + 3.6, L, C.stationGlow, { glow: 'soft', faces: 'ew' });
     k.columns(s * (pw - 0.3), -L + 1, s * (pw - 0.3), L - 1, 6, floor + 0.5, roofY, 0.16, C.pillar, 4);
     // Legs standing on the sidewalk, and the covered stairway down.
     for (const z of [-L * 0.8, -L * 0.3, L * 0.3, L * 0.8]) {

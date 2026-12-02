@@ -45,8 +45,8 @@ function podium(k, C) {
 function canopy(k, C) {
   const z1 = HOTEL_SHELL.z1;
   k.box(-9, 4.6, z1, 9, 5.1, z1 + 7, C.canopy, { flat: true, faces: 'nsewt' });
-  k.box(-9, 4.45, z1, 9, 4.6, z1 + 7, C.door, { glow: true, faces: 'b' });
-  k.box(-9.05, 4.6, z1 + 6.95, 9.05, 5.1, z1 + 7.05, C.neonB, { glow: true, faces: 's' });
+  k.box(-9, 4.45, z1, 9, 4.6, z1 + 7, C.door, { glow: 'soft', faces: 'b' });
+  k.box(-9.05, 4.6, z1 + 6.95, 9.05, 5.1, z1 + 7.05, C.neonB, { glow: 'soft', faces: 's' }); // soft: no glare at the door
   for (const s of [-1, 1]) k.prism(s * 8.4, z1 + 6.4, 0, 4.6, 0.22, 0.22, 8, C.trim);
   // Red carpet and steps.
   k.ground(-2.4, z1, 2.4, z1 + 9, '#9a1a24', 0.05);

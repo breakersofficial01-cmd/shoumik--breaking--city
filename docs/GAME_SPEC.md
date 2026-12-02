@@ -311,8 +311,13 @@ Sky: our own painted 360° sunset (`data/world.json → sky.painted`, `src/world
 - Every hour has a look key (sky blend, sun/moon colour, sky light, fog, exposure, neon strength,
   lit windows, shop-sign glow, bloom, reflections) — change them in `data/dayNight.json → keys`.
 - **Night**: 40 % of the windows on code-built buildings glow warm (random per window), shops
-  behind open shutters glow, Bangla shop-sign letters glow, neon and markers get brighter, bloom
-  is stronger; 3D kit towers' glass glows softly.
+  behind open shutters glow, Bangla shop-sign letters glow; 3D kit towers' glass glows softly.
+  Since 2026-12-02 (owner: night too dark, glare at landmarks) the night is brighter and soft: a
+  strong blue-lilac sky fill (hemi/ambient), exposure 1.3, neon 0.95 and bloom 0.42, bloom threshold
+  1.15 with a wider radius. Big lit panels (hotel / school canopy undersides, glass doors, MRT station
+  light walls) use the new `glow: 'soft'` kind (`data/graphics.json → neon.soft` 0.9, below the bloom
+  threshold) so they look lit but never wash the screen white. Street-lamp pools are wide, faint and
+  soft-edged (`data/street.json → night`).
 - **Bangla signboards**: 40 shop names (`data/signboards.json`) painted once after the Bangla font
   loads; each shop board in the city shows one (some with a small English line), same every visit.
 - **Monsoon rain** (`data/weather.json`): dry 3–7 min, rain 1.5–3.5 min, 14 s fade. Drops around
