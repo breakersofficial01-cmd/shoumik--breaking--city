@@ -1818,3 +1818,17 @@ Known issues
 - Under the MRT line many lamps stand close together, so their pools add up to a light warm tint on the road.
 - The sharp edge you may see on the road at night is a load-shedding district border (lights off there), as before.
 
+## 2026-12-02 — Car radio plays real songs (owner's radio.js)
+- The owner's `radio.js` was merged into the existing radio feature instead of added as a second
+  radio (two would play at once). Its behaviour is kept: random first song, fade in/out (0.6 s),
+  the same song continues on the next ride, next song when one ends, tap the "now playing" banner to skip.
+- New first station **ব্রেকিং এফএম ৯৯.৯ / Breaking FM 99.9**: plays the songs listed in
+  `data/radio.json → stations[breakingFm].songs` from the new folder `audio/radio/` (see its README).
+  No songs are in the folder yet, so it plays code-made music until the owner adds some.
+- Songs stream through one `<audio>` element routed into the game mixer (`src/features/radio/songs.js`):
+  the Music slider, sound off, pause and TV ducking apply, and phones never decode a whole song into
+  memory (the old track player did). Missing/broken files are skipped; if none plays, code music takes over.
+- The radio now works in **every vehicle**: also boats, helicopters and planes (it only listened to
+  road vehicles before). The rowing nouka joins rickshaws and bicycles in `noRadio`.
+- `assets.define(id, entry)` in the asset registry: songs listed in `radio.json` are registered there.
+- Existing saves: station numbers shift by one (old station 0 → Breaking FM). Harmless.
