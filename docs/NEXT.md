@@ -355,3 +355,16 @@
 - Kenney Industrial extras (chimneys, container yards, water towers) at Sadarghat / Karwan Bazar.
 - A load-shedding cut for kit windows is in; also flicker a few lit windows (like the facades).
 - Per-district roof colours (green roof gardens in Gulshan, rusty tin in Old Dhaka).
+
+## Ground + water ideas (G3, 2026-12-02)
+- A riverside promenade along the Buriganga (needs care around the Sadarghat pontoon and the ghats).
+- Street lamps and benches along the new lake walkways; tea stalls / fuchka carts on them.
+- Pedestrians and joggers walking the lake walkways (pedestrians only use block sidewalks today).
+- Grass that sways in the wind (vertex shader on the park plants) and petals on the ground.
+- Real CC0 decal textures (ambientCG / Poly Haven cracks, asphalt patches) in place of the code-painted
+  `texture.groundDecals` (same 4 × 2 layout, one line in `data/assets.json`).
+- A few puddles that stay for a while in Old Dhaka lanes even when it is dry (broken drains).
+- Shore foam / reeds and water hyacinth on the lake edges; garbage bits on the Buriganga.
+- Lane markings that are worn away in Old Dhaka (a faded copy of the road tile).
+- `tools/poster-check.js` is out of date: it expects the pre-S11 Breaking School entrance note and an LED
+  rotation, but only one LED poster is scheduled (both fail on main too, 2026-12-02).

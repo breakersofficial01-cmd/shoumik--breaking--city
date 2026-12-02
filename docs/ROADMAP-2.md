@@ -95,7 +95,8 @@ Rules for every session from now on:
   Suburban / Industrial, 60 models streamed per district; rooftop details code-built) More 3D kit buildings (Kenney City Kit Commercial /
   Suburban / Industrial, CC0) streamed per district instead of only 4 zones; rooftop details
   (AC units, dish antennas, solar panels).
-- [ ] **G3 — Ground + water look.** Road wear, puddles, kerb paint, better lake/river water,
+- [x] **G3 — Ground + water look.** (done 2026-12-02, see CHANGELOG; decals painted in code, park plants
+  Kenney Nature Kit CC0, lake walkways on the water side of the lake roads) Road wear, puddles, kerb paint, better lake/river water,
   lake-side walkways; grass and flowers in parks (instanced).
 - [ ] **G4 — Effects.** Better sky clouds, rain splashes, neon reflections on wet roads,
   headlights at night, birds.

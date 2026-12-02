@@ -207,6 +207,11 @@ export class CityShading {
     (this.wetExtra ||= []).push({ material, base: material.color.clone() });
   }
 
+  /** Roadmap 2 G3: another ground material (road marks) that darkens in the rain like the ground. */
+  addWetGround(material) {
+    (this.wetGround ||= []).push({ material, base: material.color.clone() });
+  }
+
   /** @param {number} k  0 = no window lit (day) .. 1 = full night */
   setWindows(k) { this.u.bcWindows.value = k; }
 
@@ -229,6 +234,7 @@ export class CityShading {
     this.shared.groundMaterial.color.copy(this.groundBase).multiplyScalar(d);
     this.shared.facadeMaterial.color.copy(this.facadeBase).multiplyScalar(1 - (1 - d) * 0.5);
     for (const w of this.wetExtra || []) w.material.color.copy(w.base).multiplyScalar(1 - (1 - d) * 0.5);
+    for (const w of this.wetGround || []) w.material.color.copy(w.base).multiplyScalar(d);
   }
 
   /** Load-shedding: nothing glows inside this rectangle. @param {{x0,z0,x1,z1}|null} rect */

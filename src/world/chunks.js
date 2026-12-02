@@ -69,16 +69,23 @@ export class ChunkManager {
     const rebuild = this.quality && (
       this.quality.propDensity !== quality.propDensity || this.quality.balconies !== quality.balconies ||
       this.quality.wires !== quality.wires || this.quality.realTrees !== quality.realTrees || this.quality.treeShadows !== quality.treeShadows || this.quality.heroBuildings !== quality.heroBuildings || this.quality.wireStrandScale !== quality.wireStrandScale ||
-      this.quality.kitBuildings !== quality.kitBuildings || this.quality.roofDetails !== quality.roofDetails || this.quality.kitChunkTriangles !== quality.kitChunkTriangles);
+      this.quality.kitBuildings !== quality.kitBuildings || this.quality.roofDetails !== quality.roofDetails || this.quality.kitChunkTriangles !== quality.kitChunkTriangles ||
+      this.quality.groundWear !== quality.groundWear || this.quality.parkPlants !== quality.parkPlants);
     this.quality = quality;
     if (rebuild) this.disposeAll();
   }
 
-  /** Roadmap 2 G2: should this chunk be built with kit buildings / rooftop details now? */
+  /**
+   * Roadmap 2 G2: should this chunk be built with kit buildings / rooftop details now?
+   * G3: also park plants and lake lilies (quality.parkPlants, within quality.parkDistance).
+   */
   wantNear(chunk) {
     const kit = this.shared.kit, q = this.quality;
-    if (!kit || !(kit.active(q) || q.roofDetails)) return false;
-    return chunk.dist <= (q.kitDistance ?? 0) && !(this.boost > 1 && chunk.dist > this.detailDistance);
+    const kitWants = !!kit && (kit.active(q) || q.roofDetails);
+    const plants = !!this.shared.groundLook && q.parkPlants > 0;
+    if (!kitWants && !plants) return false;
+    const reach = Math.max(kitWants ? (q.kitDistance ?? 0) : 0, plants ? (q.parkDistance ?? 0) : 0);
+    return chunk.dist <= reach && !(this.boost > 1 && chunk.dist > this.detailDistance);
   }
 
   /** Roadmap 2 G2: rebuild these chunks near Shoumik (a district's kit models have arrived). */
@@ -118,7 +125,8 @@ export class ChunkManager {
     // Roadmap 2 G2: kit buildings + rooftop details (near chunks only).
     const kit = shared.kit;
     const near = !simple && this.wantNear(chunk);
-    const kitOn = near && kit.active(quality);
+    const kitOn = near && !!kit?.active(quality);
+    const edgeOpts = simple ? null : shared.groundLook?.edgeOptions(quality); // G3: low bank wall + railing
     const farWalls = new GeoBuilder();     // plain walls of the kit buildings (shown when far)
     const kitList = [], roofList = [];
     let kitTris = 0;
@@ -126,7 +134,7 @@ export class ChunkManager {
       for (let i = chunk.i0; i <= chunk.i1; i++) {
         const p = layout.piece(i, j);
         pieces.push(p);
-        meshGroundPiece(ground, layout, p);
+        meshGroundPiece(ground, layout, p, edgeOpts);
         const c = p.content;
         if (!c) continue;
         if (simple) {
@@ -145,7 +153,7 @@ export class ChunkManager {
             kitList.push({ b, c: choice, baseY: p.y });
             if (!choice.entry.flat) dropTanks.push(b); // pitched roof: no tank on the ridge
           } else meshBuilding(facades, b, world.buildings, palette, p.y, quality, signs);
-          if (near && quality.roofDetails) {
+          if (near && kit && quality.roofDetails) {
             const tanks = c.tanks.filter((t) => t.x > b.x0 && t.x < b.x1 && t.z > b.z0 && t.z < b.z1);
             roofList.push({ b, c: choice, baseY: p.y, district: p.district, tanks });
           }
@@ -163,7 +171,7 @@ export class ChunkManager {
     if (!signGb.isEmpty) node.add(new THREE.Mesh(signGb.build(), shared.signAtlas.material)); // Bangla shop signs
     node.userData.simple = simple;
     node.userData.nearBuilt = near;
-    if (near) {
+    if (near && kit) {
       for (const m of kit.build(kitList, roofList, quality)) node.add(m);
       if (!farWalls.isEmpty) {
         const far = new THREE.Mesh(farWalls.build(), shared.facadeMaterial);
@@ -185,6 +193,8 @@ export class ChunkManager {
     for (const mesh of buildProps(lists, world, shared, quality, layout.kerb, districtOf)) node.add(mesh);
     // Roadmap 2 S1: lamps, benches, bins, transformers, scaffolding... (src/world/street/).
     if (shared.street) for (const mesh of shared.street.buildChunk(pieces, quality)) node.add(mesh);
+    // Roadmap 2 G3: road wear, puddles, kerb paint, lake railings; park plants + lilies when near.
+    if (shared.groundLook) for (const mesh of shared.groundLook.buildChunk(pieces, quality, near)) node.add(mesh);
     const lines = buildWires(wires, world, shared, quality, hashInts(layout.seed, chunk.ci, chunk.cj, 9));
     if (lines) node.add(lines);
     node.traverse((o) => { o.matrixAutoUpdate = false; });
@@ -221,6 +231,13 @@ export class ChunkManager {
     }
   }
 
+  /** Roadmap 2 G3: park plants and lilies only within quality.parkDistance (+ hysteresis). */
+  groundDetail(c) {
+    if (!c.node.userData.nearBuilt) return;
+    const near = c.dist <= (this.quality.parkDistance ?? 0) + (this.world.chunk.kitHysteresis ?? 40) / 2;
+    for (const o of c.node.children) if (o.userData.nearGround) o.visible = near;
+  }
+
   /** Real tree models near the player, simple trees further away (Roadmap 2 G1). */
   treeDetail(c) {
     const near = c.dist <= (this.world.props.tree.models?.nearDistance ?? 0);
@@ -246,6 +263,7 @@ export class ChunkManager {
           else {
             this.treeDetail(c);
             this.kitDetail(c);
+            this.groundDetail(c);
             if (!c.node.userData.nearBuilt && this.wantNear(c)) this.queue.push(c); // G2: rebuild near
           }
         } else this.queue.push(c);

@@ -101,14 +101,39 @@ function meshPondPark(gb, layout, p) {
 }
 
 /**
+ * Roadmap 2 G3: lake walkway strips — a slab at kerb height (pavers are laid on it by groundLook),
+ * a kerb face towards the road and an embankment face down into the water on the other sides.
+ */
+function meshWalkStrips(gb, layout, p) {
+  const ed = layout.world.edges;
+  const kerb = layout.kerb;
+  const skirt = hexToLinear(ed.skirtColor), kerbCol = hexToLinear(ed.railColor);
+  const low = layout.world.water.level - ed.skirtDepth;
+  for (const r of p.walkStrips) {
+    gb.tiled(r.x0, r.z0, r.x1, r.z1, kerb, WALK_TINT, GROUND.PLAZA, layout.world.ground.tileMetres);
+    for (const e of edgesOf({ x: r.x0, z: r.z0, w: r.x1 - r.x0, d: r.z1 - r.z0 })) {
+      const bank = e.di === r.nx && e.dj === r.nz; // the side facing the road
+      if (bank) gb.wall(e.ax, e.az, e.bx, e.bz, 0, kerb, shade(kerbCol, 0.75), kerbCol, GROUND.PLAZA);
+      else gb.wall(e.ax, e.az, e.bx, e.bz, low, kerb, shade(skirt, 0.6), skirt, GROUND.PLAZA);
+    }
+  }
+}
+
+/**
  * Add the ground of one piece to the builder.
  * @param {import('./geoBuilder.js').GeoBuilder} gb
  * @param {import('./layout.js').CityLayout} layout
+ * @param {{walkway?:boolean}|null} [opts]  Roadmap 2 G3 (groundLook.edgeOptions): on Medium/High
+ *   the lakes get walkway strips along their banks (p.walkStrips, groundLook/wear.js) and the old
+ *   low wall at the road edge goes (the walkway's railing stands on the water side instead)
  */
-export function meshGroundPiece(gb, layout, p) {
+export function meshGroundPiece(gb, layout, p, opts = null) {
   const world = layout.world;
   const ed = world.edges;
-  if (p.kind === KIND.WATER) return; // the water surface is one shared mesh (water.js)
+  if (p.kind === KIND.WATER) { // the water surface is one shared mesh (water.js)
+    if (opts?.walkway && p.walkStrips) meshWalkStrips(gb, layout, p);
+    return;
+  }
 
   if (p.kind === KIND.BLOCK) meshBlock(gb, layout, p);
   else if (p.kind === KIND.PARK && p.pond) meshPondPark(gb, layout, p);
@@ -131,6 +156,9 @@ export function meshGroundPiece(gb, layout, p) {
     if ((n && n.kind === KIND.WATER) || riverSide) {
       // Embankment wall down into the water + a low railing wall on top.
       gb.wall(e.ax, e.az, e.bx, e.bz, world.water.level - ed.skirtDepth, p.y, shade(skirtCol, 0.6), skirtCol, GROUND.PLAZA);
+      // G3: a lake walkway on the other side replaces the wall (its kerb face is drawn with it).
+      const side = e.dj === 1 ? 'N' : e.dj === -1 ? 'S' : e.di === 1 ? 'W' : 'E'; // n's side facing p
+      if (opts?.walkway && n?.walkSides?.has(side)) continue;
       edgeWall(gb, e, ed.railThickness, p.y, p.y + ed.railHeight, hexToLinear(ed.railColor));
     } else if (!n) {
       edgeWall(gb, e, 0.4, p.y, p.y + ed.boundaryWallHeight, hexToLinear(ed.boundaryWallColor));
