@@ -40,6 +40,18 @@
       "type": "model",
       "url": "assets/city/kit-pieces.glb"
     },
+    "model.city.kenneyCommercial": {
+      "type": "model",
+      "url": "assets/city/kenney-commercial.glb"
+    },
+    "model.city.kenneySuburban": {
+      "type": "model",
+      "url": "assets/city/kenney-suburban.glb"
+    },
+    "model.city.kenneyIndustrial": {
+      "type": "model",
+      "url": "assets/city/kenney-industrial.glb"
+    },
     "image.shoumik.portrait": {
       "type": "image",
       "url": "assets/shoumik/portrait.png"

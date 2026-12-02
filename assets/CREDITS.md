@@ -22,6 +22,7 @@ with real brand logos.
 | `assets/people/people.glb` (the animations of the 3D crowd) | Shoumik's Mixamo clips (walk, run, idle, sit, dance, fall, hit, punch, aim, shoot, drive, dismiss, victory) retargeted onto the Kenney body | Adobe Mixamo (via the owner's Shoumik files) | Mixamo animations are free for games |
 | `assets/food/food.glb` (steak, chicken leg, fried egg, cupcake, lettuce) | Ultimate Food Pack, quaternius.com/packs/ultimatefood.html (OBJ, downloaded 2026-11-21) | Quaternius | CC0 1.0 |
 | `assets/interiors/furniture.glb` (beds, nightstand, wardrobe, bookcases, desk + chairs, sofa, armchair, coffee table, TV + cabinet, kitchen units, fridge, stove, sink, plants, lamps, rugs, tables, bar stool, side table, coat rack, computer screen, laptop, bin, ceiling fan, speaker, books, box, washer, radio) | Furniture Kit 2.0, kenney.nl/assets/furniture-kit (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
+| `assets/city/kenney-commercial.glb` (apartment blocks building-a…n, skyscrapers a…e), `assets/city/kenney-suburban.glb` (houses building-type-a…u; green roofs recoloured brick red), `assets/city/kenney-industrial.glb` (factories and sheds building-a…t) | City Kit (Commercial) 2.1, City Kit (Suburban), City Kit (Industrial) — kenney.nl/assets/city-kit-commercial, -suburban, -industrial (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
 
 Kenney cars: packed by `tools/car-kit/pack-cars.js` (palette colours sorted into Paint / Windows /
 Headlight / Taillight / Trim / Dark / Light materials so the game can repaint them; no logos).
@@ -97,3 +98,9 @@ through `data/assets.json` (see docs/NEXT.md).
 The owner's own Breaking School logos (SVG: horizontal amber / white, wordmark amber / colour, amber
 tile), uploaded by the owner for Shoumik Villa (TV "off" screen, gate plate, living-room frame).
 Owned by Breaking School — not for reuse outside its own products.
+
+City buildings per district (Roadmap 2 G2): packed by `tools/building-kit/pack-buildings.js` (recipes
+`tools/building-kit/buildings.json`; palette texture baked into vertex colours, every model split into
+body / plaster walls (tinted per district in the game) / glass, walls and roof measured with rays), then
+meshopt-compressed (4.6 → 1.3 MB, streamed per district, not in the first play). Rooftop AC units, dish
+antennas, solar panels and water tanks are built in code (`src/world/kitBuildings/roofs.js`). No logos.

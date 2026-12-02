@@ -1,0 +1,27 @@
+{
+  "_comment": "Roadmap 2 G2: which Kenney City Kit models (CC0) go into the streamed building packs, and how (tools/building-kit/pack-buildings.js). packs.<id>.kit = folder name of the Kenney download (the folder holding 'Models/GLB format'); out = GLB written (then meshopt-compress it with tools/compress-models.js). models = file names in 'Models/GLB format' (without .glb); a model may be an object { file, rotY } where rotY (degrees) turns it so its front door faces +z. Colours: the kit's palette texture is baked into vertex colours and every triangle is sorted into body (kept as is), wall (light, unsaturated plaster: tinted per building with the district palette in the game) and glass (blue windows: reflect the sky, lit at night). swap = recolour palette colours (sRGB hex, tol = 0-255 max channel difference) before sorting, e.g. the suburban green roofs become Dhaka-red/grey. probe = heights (in kit units) where the walls are measured (ground floor, so shop and interior doors sit on the real wall) and the roof grid size.",
+  "probe": { "wallY": 0.16, "roofGrid": 7 },
+  "packs": {
+    "commercial": {
+      "kit": "city-kit-commercial",
+      "out": "assets/city/kenney-commercial.glb",
+      "models": ["building-a", "building-b", "building-c", "building-d", "building-e", "building-f", "building-g", "building-h", "building-i", "building-j", "building-k", "building-l", "building-m", "building-n",
+        "building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "building-skyscraper-d", "building-skyscraper-e"]
+    },
+    "suburban": {
+      "kit": "city-kit-suburban",
+      "out": "assets/city/kenney-suburban.glb",
+      "swap": [
+        { "from": "#3fb37a", "tol": 70, "to": "#b5543c", "hue": [120, 175] }
+      ],
+      "models": ["building-type-a", "building-type-b", "building-type-c", "building-type-d", "building-type-e", "building-type-f", "building-type-g", "building-type-h", "building-type-i", "building-type-j",
+        "building-type-k", "building-type-l", "building-type-m", "building-type-n", "building-type-o", "building-type-p", "building-type-q", "building-type-r", "building-type-s", "building-type-t", "building-type-u"]
+    },
+    "industrial": {
+      "kit": "city-kit-industrial",
+      "out": "assets/city/kenney-industrial.glb",
+      "models": ["building-a", "building-b", "building-c", "building-d", "building-e", "building-f", "building-g", "building-h", "building-i", "building-j",
+        "building-k", "building-l", "building-m", "building-n", "building-o", "building-p", "building-q", "building-r", "building-s", "building-t"]
+    }
+  }
+}

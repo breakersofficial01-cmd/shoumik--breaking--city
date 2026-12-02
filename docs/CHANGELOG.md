@@ -1632,3 +1632,42 @@ Known issues
 - Known: YouTube has no official "Shorts" list for search, so Popular Shorts = popular short videos
   tagged #shorts (a few may be normal short clips); about 100 players a day can open Popular Shorts on
   the free quota (ask Google for more quota if the game grows).
+
+## 2026-12-02 — Roadmap 2 G2: city buildings upgrade (Claude)
+- **Real 3D buildings per district**: 60 Kenney City Kit models (Commercial 19, Suburban 21, Industrial 20;
+  CC0, downloaded 2026-12-02) replace part of the code-built buildings near Shoumik, with a different mix
+  in every district (`data/kitBuildings.json`): Gulshan glass towers, Motijheel office blocks + Karwan
+  Bazar factories, Dhanmondi apartment blocks, Shahbag apartments + houses, Sher-e-Bangla blocks + a few
+  houses, Old Dhaka small apartments, sheds and warehouses. Walls take the district colours, windows
+  reflect the sky and some light up at night, walls darken in rain.
+- **Streamed per district**: three packs (`assets/city/kenney-*.glb`, 4.6 → 1.3 MB meshopt), each
+  district loading only what it uses when Shoumik comes near (`data/streaming.json` groups `buildings-*`,
+  Medium/High). Not part of the first play (Medium first play: 7.3 MB). Low and missing files keep the
+  code-built buildings.
+- **Fitted to the old plots**: walls measured at ground-floor height sit on the collision box (S11 doors,
+  camera, footbridges unchanged), the flat roof lands at the old height (tanks, billboards, helipads
+  unchanged). Buildings with wall posters / roof billboards stay code-built.
+- **Rooftop details** (Medium/High): AC units, dish antennas, rows of solar panels, water tanks on stands,
+  on code-built and kit roofs near Shoumik, mixed per district.
+- **Performance**: kit models only within 120 m (Medium) / 200 m (High) and at most 24k / 50k kit
+  triangles per city chunk; further away the code walls show again. New quality keys `kitBuildings`,
+  `kitDistance`, `kitChunkTriangles`, `roofDetails`; `data/world.json → chunk.kitHysteresis`.
+- Code: `src/world/kitBuildings/` (index, pick, roofs); chunks build "near" chunks (`nearBuilt`, `kitDetail`,
+  `refreshNear`); `meshBuilding` modes `shell` / `far`; `cityShading.patchKitGlass` + `addWetMaterial`;
+  posters protect their buildings. Tools: `tools/building-kit/pack-buildings.js` (+ `buildings.json`) and
+  the new check `tools/building-check.js`.
+- Tests (headless, software GL — compare only): `tools/building-check.js` passes on Low / Medium / High
+  (sizes, the start district streams its models by itself, every district has kit buildings + roof details
+  on Medium/High and none on Low, kit roofs at the right height, every model has its wall part, doors
+  unchanged, no console errors). Triangles in view (district centres): Low 132–169k; Medium 347–668k
+  (kit 54–142k, roofs 15–41k); High (after the trim to 200 m / 50k) 829k–1.11M (kit 272–435k). Also passing: `tools/smoke-test.js`,
+  `tools/interior-check.js` (all rooms, doors, bail, no errors), `tools/street-look-check.js`,
+  `tools/camera-check.js` (no console errors, worst frame 27 % dark pixels, same as S11).
+
+Known issues
+- More triangles near Shoumik on Medium (about +150–180k in Motijheel / Old Dhaka): real-phone FPS must be
+  checked by the owner (`?debug=1`); if a phone drops below 30 fps the automatic quality goes to Low.
+- Kit buildings pop in a second or two after a district's pack arrives, and swap back to plain walls
+  beyond 120 m (Medium).
+- Kit models are stretched to fit the plots, so some windows look taller or wider than normal.
+- Shops with S11 doors stand free on their landmark / junction spots as before (no change).

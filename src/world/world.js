@@ -27,6 +27,7 @@ import { Ramps } from './ramps.js';
 import { makePoleGeometry, makeTankGeometry, makeTreeGeometry } from './props.js';
 import { Landmarks, landmarkBlocks } from './landmarks/index.js';
 import { HeroBuildings } from './hero/index.js';
+import { KitBuildings } from './kitBuildings/index.js';
 import { SignAtlas } from './signboards.js';
 import { addNearFade, setNearFade } from './graphics/nearFade.js';
 import { fontsReady } from '../ui/fonts.js';
@@ -124,6 +125,11 @@ export class World {
     // 3D kit buildings (Medium/High): load now, during the loading screen, before chunks are built.
     this.hero = new HeroBuildings(this, config.get('heroBuildings'), this.root);
     if (config.get('quality').levels[this.game.qualityName]?.heroBuildings) await this.loadHero();
+    // Roadmap 2 G2: real kit buildings per district (streamed) + rooftop details (Medium/High).
+    if (config.has('kitBuildings')) {
+      this.kit = new KitBuildings(this, config.get('kitBuildings'));
+      this.shared.kit = this.kit;
+    }
   }
 
   /** Load the kit pieces for the 3D hero buildings (once). Chunks built before are rebuilt. */
@@ -194,6 +200,7 @@ export class World {
     this.chunks.setQuality(quality);
     if (quality.heroBuildings && this.hero && !this.hero.lib) this.loadHero();
     this.hero?.setEnabled(!!quality.heroBuildings);
+    this.kit?.setQuality(quality);
     this.sky.setViewDistance(this.viewDistance, this.game.camera);
     this.terrain?.setQuality(quality);
   }
@@ -231,6 +238,7 @@ export class World {
     const view = this.viewDistance; // Roadmap 2 S9: bigger while flying high
     this.landmarks.update(focus, view);
     this.hero.update(focus, view);
+    this.kit?.update();
     this.street.update(focus, this.quality.viewDistance);
     this.terrain?.update(focus, view, this.game.camera);
     debugLine('chunks', `chunks ${this.chunks.stats.visible}/${this.chunks.stats.built} simple ${this.chunks.stats.simple} queue ${this.chunks.queue.length}${this.viewBoost > 1 ? ` view ${view.toFixed(0)} m` : ''}`);

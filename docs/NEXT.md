@@ -346,3 +346,12 @@
 - If the TV gets popular: a tiny cache server (Cloudflare Worker) in front of the YouTube API so one
   search serves every player, and ask Google for a bigger quota (free form).
 - Volume / play-pause on the remote via the YouTube IFrame Player API.
+
+## City buildings ideas (G2, 2026-12-02)
+- Kenney "low-detail-building" models (in the Commercial pack, ~150 triangles) as a middle distance
+  step between the kit models and the code walls, so kit towers can be seen from further away.
+- Kit models for shops with doors (S11) and poster buildings: a kit wall poster slot measured per model.
+- Wall-mounted AC units and dish antennas on balconies (not only on roofs); clothes drying on roofs.
+- Kenney Industrial extras (chimneys, container yards, water towers) at Sadarghat / Karwan Bazar.
+- A load-shedding cut for kit windows is in; also flicker a few lit windows (like the facades).
+- Per-district roof colours (green roof gardens in Gulshan, rusty tin in Old Dhaka).

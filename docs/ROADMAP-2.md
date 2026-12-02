@@ -91,7 +91,8 @@ Rules for every session from now on:
 - [x] **G1 — Fast start + streaming + real trees.** (done 2026-11-21) Boot prefetch, parallel
   feature loading, preloaded code, all models compressed (18.5 → 9.4 MB), `streaming` feature,
   real tree models with palms (Kenney Nature Kit).
-- [ ] **G2 — City buildings upgrade.** More 3D kit buildings (Kenney City Kit Commercial /
+- [x] **G2 — City buildings upgrade.** (done 2026-12-02, see CHANGELOG; Kenney City Kits Commercial /
+  Suburban / Industrial, 60 models streamed per district; rooftop details code-built) More 3D kit buildings (Kenney City Kit Commercial /
   Suburban / Industrial, CC0) streamed per district instead of only 4 zones; rooftop details
   (AC units, dish antennas, solar panels).
 - [ ] **G3 — Ground + water look.** Road wear, puddles, kerb paint, better lake/river water,
