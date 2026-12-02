@@ -2,9 +2,11 @@
   "_comment": "World-wide numbers: the road grid, building sizes, sky/sun/fog look, water and street props. All sizes are in metres. Districts and lakes are in data/districts.json. Changing 'seed' makes a different (but still fixed) city.",
   "seed": 20261116,
   "grid": {
-    "_comment": "The city is cols x rows big blocks. pitch = one block + one road. Row 0 is the north edge, col 0 the west edge.",
-    "cols": 14,
-    "rows": 16,
+    "_comment": "The city is cols x rows big blocks. pitch = one block + one road. Roadmap 3 C3: the city grew from 14 x 16 to 20 x 22 blocks — 6 columns on the EAST (cols 14..19) and 6 rows on the NORTH (rows -6..-1), so the Buriganga stays at Old Dhaka's south edge. origin = the [col, row] of the north-west block (rows start at -6 now; col 0 is still the west edge, the last row 15 the south edge). anchor = the size of the FIRST city: its centre stays at x = 0, z = 0, so every col/row and every position in metres from before C3 (places, posters, saves, the Google Sheet) is still the same spot. Never change anchor.",
+    "cols": 20,
+    "rows": 22,
+    "origin": { "col": 0, "row": -6 },
+    "anchor": { "cols": 14, "rows": 16 },
     "pitch": 96,
     "roadWidth": 14,
     "sidewalkWidth": 3,
@@ -121,6 +123,21 @@
           "old-dhaka": {
             "palm": 0.3,
             "palmBend": 0.2,
+            "palmDetailed": 0
+          },
+          "uttara": {
+            "palm": 1.5,
+            "palmBend": 0.6,
+            "palmDetailed": 1
+          },
+          "baridhara-badda": {
+            "palm": 2,
+            "palmBend": 0.8,
+            "palmDetailed": 1.5
+          },
+          "jatrabari": {
+            "palm": 0.3,
+            "palmBend": 0.3,
             "palmDetailed": 0
           }
         }

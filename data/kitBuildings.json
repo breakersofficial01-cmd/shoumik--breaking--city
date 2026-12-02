@@ -20,7 +20,12 @@
     "dhanmondi-hatirjheel": { "groups": ["buildings-dhanmondi-west", "buildings-dhanmondi-east"], "share": 0.6, "minFloors": 3, "maxFloors": 14, "sets": { "apartments": 5, "blocks": 2, "towers": 1 } },
     "shahbag-campus": { "groups": ["buildings-shahbag"], "share": 0.55, "minFloors": 2, "maxFloors": 10, "sets": { "apartments": 2, "flatHouses": 2, "houses": 2, "blocks": 1 } },
     "motijheel-central": { "groups": ["buildings-motijheel"], "share": 0.6, "minFloors": 3, "maxFloors": 40, "sets": { "towers": 3, "blocks": 3, "factories": 1, "apartments": 1 } },
-    "old-dhaka": { "groups": ["buildings-old-dhaka-west", "buildings-old-dhaka-east"], "share": 0.5, "minFloors": 1, "maxFloors": 8, "sets": { "apartments": 3, "sheds": 2, "factories": 2, "flatHouses": 1 } }
+    "old-dhaka": { "groups": ["buildings-old-dhaka-west", "buildings-old-dhaka-east"], "share": 0.5, "minFloors": 1, "maxFloors": 8, "sets": { "apartments": 3, "sheds": 2, "factories": 2, "flatHouses": 1 } },
+    "mirpur": { "groups": ["buildings-mirpur"], "share": 0.55, "minFloors": 2, "maxFloors": 12, "sets": { "apartments": 5, "blocks": 2, "flatHouses": 1 } },
+    "uttara": { "groups": ["buildings-uttara"], "share": 0.6, "minFloors": 2, "maxFloors": 20, "sets": { "apartments": 3, "blocks": 2, "houses": 2, "towers": 1 } },
+    "baridhara-badda": { "groups": ["buildings-baridhara"], "share": 0.65, "minFloors": 3, "maxFloors": 40, "sets": { "towers": 4, "blocks": 3, "apartments": 1 } },
+    "rampura-banasree": { "groups": ["buildings-rampura"], "share": 0.55, "minFloors": 3, "maxFloors": 14, "sets": { "apartments": 5, "blocks": 2, "flatHouses": 1 } },
+    "jatrabari": { "groups": ["buildings-jatrabari"], "share": 0.5, "minFloors": 1, "maxFloors": 8, "sets": { "sheds": 3, "factories": 2, "apartments": 2, "flatHouses": 1 } }
   },
   "fit": { "maxStretch": 1.9, "maxSquash": 2.2 },
   "wallBrightness": 1.08,
@@ -43,7 +48,12 @@
       "gulshan-banani": { "ac": 5, "dish": 1, "solar": 3, "tank": 1 },
       "motijheel-central": { "ac": 6, "dish": 2, "solar": 1, "tank": 1 },
       "old-dhaka": { "ac": 2, "dish": 4, "solar": 0, "tank": 3 },
-      "sher-e-bangla-nagar": { "ac": 3, "dish": 1, "solar": 3, "tank": 1 }
+      "sher-e-bangla-nagar": { "ac": 3, "dish": 1, "solar": 3, "tank": 1 },
+      "uttara": { "ac": 3, "dish": 1, "solar": 3, "tank": 2 },
+      "baridhara-badda": { "ac": 5, "dish": 1, "solar": 2, "tank": 1 },
+      "mirpur": { "ac": 2, "dish": 3, "solar": 1, "tank": 3 },
+      "rampura-banasree": { "ac": 3, "dish": 3, "solar": 1, "tank": 2 },
+      "jatrabari": { "ac": 1, "dish": 4, "solar": 0, "tank": 3 }
     },
     "kinds": {
       "ac": { "size": [0.95, 0.7, 0.55], "body": "#d8d8d2", "fan": "#3a3d40" },

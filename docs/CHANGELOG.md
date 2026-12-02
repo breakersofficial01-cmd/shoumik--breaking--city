@@ -1885,3 +1885,45 @@ Known issues
   and they are a copy of Breaking City for now.
 - Leaving a city reloads the page: one short black fade, then the trip screen.
 - Owned vehicles park at the new city's default garage (homes stay in their own city).
+
+## 2026-12-02 — Roadmap 3, C3: Breaking City grows (map)
+- **The city is about twice as big**: 20 × 22 blocks (was 14 × 16), about 1.9 × 2.1 km — corner to
+  corner about 2.9 km, 3–4 minutes by car through the streets. It grew **6 columns east and 6 rows
+  north** (not south, so the Buriganga still runs along Old Dhaka and Sadarghat stays on the river).
+- **Nothing old moved.** `data/world.json → grid.origin` (rows now start at −6) and `grid.anchor` (the
+  first city's size) keep every col/row and every position in metres the same: all 36 places, all
+  3,273 first-city buildings, all 286 old poster slots, 162 bus stops, MRT stations, helipad towers and
+  the Google Sheet's col/row values were checked against the old version (tools/grow-check.js).
+- **Five new districts** (`data/districts.json`), each with its own look, traffic, crowd, parked cars,
+  3D kit buildings (same packs, no new download), kerb paint, trees and roof details:
+  - **Mirpur** (মিরপুর, north-west): dense colourful family flats and shops, Mirpur Stadium Grounds,
+    National Botanical Garden, MRT Line 6 up its middle.
+  - **Uttara** (উত্তরা, north): planned suburb by the airport — wide sectors, white buildings, many
+    trees, Uttara Lake (with a bridge) and Uttara Sector Park.
+  - **Baridhara / Badda** (বারিধারা / বাড্ডা, north-east): glass tech towers, embassy streets, Baridhara Lake.
+  - **Rampura / Banasree** (রামপুরা / বনশ্রী, east): busy family blocks, Rampura Canal, Banasree Park.
+  - **Jatrabari** (যাত্রাবাড়ী, south-east): bus terminal yard, markets, low dusty buildings, many trucks,
+    cows and goats.
+- **Ten empty plots for C4** (two per new district, `data/districts.json → reservedPlots`): sidewalk,
+  poles and trees around, nothing inside — for hangout spots, live restaurants, bars, mosques and
+  class buildings.
+- **The land around moved with the city**: northern fields, Northern Highway, Cantonment, the
+  airport and Airport Road, the lotus pond and the railway's north end 6 rows north; the coast, the
+  sea, Marine Drive, Beach Road, the railway with Kamalapur and Coconut Coast stations, the launch's
+  sea end and the beach boat ghat 6 columns east. The travel counters, the toll plaza, the army base
+  and the airport follow by themselves. The river, bridge, char lands, desert and Sonali Town stay.
+- **MRT Line 6** now starts at **Uttara North** and runs through **Mirpur 10** and **Kazipara** before
+  Bijoy Sarani (7 stations). The elevated expressway runs from the airport road to Jatrabari.
+- **New land gets posters too**: 30 more roof billboards, 12 LED screens, 36 wall posters, plus
+  161 bus-stop and 184 pillar slots (`data/posterSlots.json → countNew`). 60 health packs (was 36).
+- **Old saves**: save version 7. A saved spot in the old countryside (it was never restored) is
+  dropped so nobody starts inside a new block; everything else is kept.
+- Code: `layout.js` (data coordinates may be negative: `col0 / row0`, `jx / jz`, `inAnchor`), chunks,
+  roads, terrain, ramps, viaduct, railway, ferry, docks, parked cars, health packs, poster slots,
+  landmark plots (`reservedPlots`), save migration 6. New test `tools/grow-check.js`.
+- Tests (headless, three@0.170.0 local): smoke-test PASSED (FPS 22 before / 22 after, triangles
+  770k → 792k), grow-check PASSED (all 3,273 first-city buildings identical, every place, old poster
+  slot, bus stop, MRT station and heli tower unchanged; moved things in their new spots), world-check,
+  city-check (save v7), travel-check, airport-check, boat-check, ride-check and heli-check PASSED.
+  army-check: all pass on their own; "low: residents" (1 of 2 trucks on Low) fails the same way on
+  the old version — not caused by C3, noted in NEXT.md.

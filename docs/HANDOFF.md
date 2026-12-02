@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v22, after Roadmap 2 · G2 — city buildings upgrade)
+# Handoff — how Breaking City is built (v23, after Roadmap 3 · C3 — Breaking City grows)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -26,6 +26,7 @@ time. Quick map of this file:
 - **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
+- **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts, C4 plots) → §12z2**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -74,6 +75,12 @@ time. Quick map of this file:
   automatic quality (`?autoquality=1`) and the "graphics paused" screen after a lost WebGL context.
   Run it after touching `sw.js`, `src/core/pwa.js`, `data/pwa.json`, the pages or the boot.
 - Ground + water (Roadmap 2 G3): `node tools/ground-check.js --three <dir> --out <folder>` (see §12v).
+- **Grown city (Roadmap 3 C3)**: `node tools/grow-check.js --three <dir> --out <folder> --baseline <old.json>`
+  compares the position of every place, poster slot, bus stop, station, ghat, heli tower, counter,
+  pad and a fingerprint of the first city's buildings with a snapshot of the old version
+  (`--root <old checkout> --write <old.json>`; make the checkout with `git worktree add <dir> <commit>`),
+  checks the new districts, the MRT extension and old-save migration, and photographs the new
+  districts from the street and from above (see §12z2).
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -1481,6 +1488,58 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   (vehicles feature: creates the car, `boarding.enterNow`).
 - Test: `node tools/travel-check.js --three <dir> [--out <dir>]` (counters, menu, unlock, wanted
   block, plane and car trips, train/ship/heli trip screens + arrivals, photos).
+
+## 12z2. Breaking City grows (Roadmap 3, C3)
+- **Grid units never move.** `data/world.json → grid`: `cols 20, rows 22`, `origin { col 0, row -6 }`
+  (the data coordinate of the north-west block), `anchor { cols 14, rows 16 }` (the first city: its
+  centre stays at x = z = 0, so `layout.ox / oz` = metres of junction (0, 0)'s road edge never change).
+  The city grew 6 cols east and 6 rows NORTH (not south: the Buriganga must stay at Old Dhaka).
+- **CityLayout** (`src/world/layout.js`): `col0 / row0 / col1 / row1` = data ranges (blocks col0 ..
+  col1 − 1, junctions col0 .. col1); `i0 / j0` = first piece index. **Piece indices are data indices**
+  (`p.i = 2 * col + 1`, negative in the north): `layout.piece(2 * c + 1, 2 * r + 1)` keeps working
+  with data col/row everywhere; loops over all pieces go `i0 .. i0 + nI - 1`. Junction metres:
+  `layout.jx(c) / jz(r)` (= `crossingCentre`) — never `minX + c * P` again: `minX / minZ / maxX /
+  maxZ` are the real (grown) edges. `layout.inAnchor(c, r)` = block of the first city;
+  `layout.hasBlock(c, r)`.
+- Changed for this: `chunks.js` (chunk piece ranges start at `i0 / j0`), `roads.js` (junction loops
+  and `nearestJunction` over `col0..col1 / row0..row1`; `key()` + 32 so negative rows stay unique),
+  `terrain/field.js` (`X / Z` = `jx / jz`, bridge route uses `row1`), `ramps.js`, `landmarks/railway.js`,
+  `landmarks/viaduct.js`, `boats/docks.js`, `ferry/index.js` (all `jx / jz`), `vehicles/parked.js`,
+  `healthPacks` (whole grid; count 60), `posters/slots.js` (see below).
+- **Same seed → same old city**: every first-city block keeps its buildings (`hashInts(seed, i, j)`
+  with the same i, j). Only the street furniture of blocks on the OLD edge can differ a little (a
+  wire may now cross to the new block across the road).
+- **Poster slots**: candidates in the first city and in the new land are spread separately, the old
+  ones with the old counts and seeds (identical slots), the new land with `countNew`
+  (`data/posterSlots.json`: billboard 30, LED 12, wall 36). Bus-stop and pillar slots follow the
+  bus stops / pillars (the new land gets its own automatically).
+- **New districts** (`data/districts.json`): `mirpur`, `uttara`, `baridhara-badda`, `rampura-banasree`,
+  `jatrabari`, each with traffic (`traffic.json → mix`), pedestrians (`pedestrians.json → districts`),
+  parked cars (`vehicles.json`), kerb paint / wear (`ground.json`), kit buildings + roof mix
+  (`kitBuildings.json`, streaming groups `buildings-mirpur / -uttara / -baridhara / -rampura /
+  -jatrabari` with the same three packs → no new download), trees (`world.json → props.tree.models`),
+  cows / goats in Jatrabari / Mirpur (`animals.json`). New areas: National Botanical Garden (park),
+  Mirpur Stadium Grounds (plaza), Uttara Lake, Uttara Sector Park (pond), Baridhara Lake, Rampura
+  Canal, Banasree Park (pond), Jatrabari Bus Terminal (plaza).
+- **Empty plots for C4**: `data/districts.json → reservedPlots.list` ({ id, block, ground, for }).
+  `landmarkBlocks(places, cfg, reserved)` (`landmarks/index.js`) makes them landmark plots with
+  `p.reserved = true` (sidewalk + poles, nothing inside; no posters or kit buildings). When C4 builds
+  something on one, give the place a `landmark.block` there (a place wins over a plot) and delete the plot.
+- **Moved with the land** (all junction units): north things −6 rows (terrain zones / bounds, Northern
+  Highway, Cantonment Road, Airport Road, lotus pond, pads `cantonment` + `airport`, the railway's north
+  part + Sobujpur station, streaming areas `northern-fields`, `cantonment`, `airport`), east things +6
+  cols (coast zone, `sea.shoreCol` 25.6, Marine Drive, Beach Road, Fields Link Road redrawn from the
+  new edge, the railway + Kamalapur + Coconut Coast stations, the expressway's east end, the launch
+  path's sea end + `ghat-sea`, the beach boat ghat, streaming `coconut-coast`). Unchanged: the river,
+  bridge, char lands, desert, oasis, Sonali Town (west of the city) and its road. Travel counters,
+  airport, army base, helipads follow their features automatically.
+- **MRT Line 6** now starts at Uttara North [9, −6.7] → along row −4 → down col 4 (stations Uttara
+  North, Mirpur 10, Kazipara + the old four). The expressway runs from row −6.7 to col 20.7.
+- **Save v7** (`src/core/save.js`, migration 6): a saved `player` spot outside the first city (old
+  countryside; the game never restored those) is dropped, so nobody wakes up inside a new block;
+  spots inside keep their exact metres. Homes / garage are city places and did not move.
+- Old-version numbers in data are still right: places, posters, ramps, hotspots, jams, LED
+  junctions, landmarks and the Google Sheet use the same col/row as before.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

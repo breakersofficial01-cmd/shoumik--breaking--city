@@ -31,11 +31,11 @@ const scl = new THREE.Vector3();
 function place() {
   const L = game.world.layout;
   const rng = new Rng(cfg.seed);
-  const cols = game.config.get('world').grid.cols, rows = game.config.get('world').grid.rows;
+  // Junctions over the whole (grown, Roadmap 3 C3) grid in data units.
   const used = new Set();
   let tries = 0;
   while (packs.length < cfg.count && tries++ < cfg.count * 20) {
-    const c = rng.int(0, cols), r = rng.int(0, rows);
+    const c = rng.int(L.col0, L.col1), r = rng.int(L.row0, L.row1);
     const corner = CORNERS[rng.int(0, 3)];
     const key = `${c},${r}`;
     if (used.has(key) || !game.world.roads.isJunction(c, r)) continue;

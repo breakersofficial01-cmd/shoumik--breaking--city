@@ -9,33 +9,22 @@
     },
     {
       "id": "model.player.glb",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.city.kitPieces",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.vehicle.*",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.weapon.pistol1"
     },
     {
       "id": "image.shoumik.face",
-      "qualities": [
-        "low"
-      ]
+      "qualities": ["low"]
     },
     {
       "id": "image.shoumik.portrait"
@@ -48,10 +37,7 @@
     {
       "_comment": "Roadmap 2 S11: furniture for the rooms you can walk into (Medium/High; Low and until it arrives = code-built boxes). The rooms are built only near their doors.",
       "id": "model.furniture.kit",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "_comment": "Roadmap 2 S9: the owner's helicopter models (flyable helicopters + the police helicopter); code-built ones show until they arrive.",
@@ -59,31 +45,19 @@
     },
     {
       "id": "model.people",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "image.people.skins",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.people.mixamo.*",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.train.*",
-      "qualities": [
-        "medium",
-        "high"
-      ]
+      "qualities": ["medium", "high"]
     },
     {
       "id": "model.weapon.*"
@@ -92,62 +66,39 @@
   "areas": [
     {
       "id": "northern-fields",
-      "at": [
-        7,
-        -2
-      ],
+      "at": [7, -8],
       "radius": 600,
-      "assets": [
-        "model.nature.outskirts"
-      ]
+      "assets": ["model.nature.outskirts"]
     },
     {
       "id": "golden-desert",
-      "at": [
-        -4,
-        8
-      ],
+      "at": [-4, 8],
       "radius": 600,
-      "assets": [
-        "model.nature.outskirts"
-      ]
+      "assets": ["model.nature.outskirts"]
     },
     {
       "id": "coconut-coast",
-      "at": [
-        17,
-        6
-      ],
+      "at": [23, 6],
       "radius": 600,
-      "assets": [
-        "model.nature.outskirts"
-      ]
+      "assets": ["model.nature.outskirts"]
     },
     {
       "id": "char-fields",
-      "at": [
-        3,
-        21
-      ],
+      "at": [3, 21],
       "radius": 600,
-      "assets": [
-        "model.nature.outskirts"
-      ]
+      "assets": ["model.nature.outskirts"]
     },
     {
       "_comment": "Roadmap 2 S8: the cantonment (data/army.json) is built in code when Shoumik comes this near; the army truck model is already in the boot list (model.vehicle.*), the tank is code-built.",
       "id": "cantonment",
-      "at": [
-        3,
-        -4
-      ],
+      "at": [3, -10],
       "radius": 560,
       "assets": []
     },
     {
       "_comment": "Roadmap 2 S10: the airport (data/airport.json) is built in code when Shoumik comes this near; the planes are code-built too (no CC0 plane model could be downloaded).",
       "id": "airport",
-      "at": [11.45, -2.8],
+      "at": [11.45, -8.8],
       "radius": 760,
       "assets": []
     },
@@ -163,7 +114,10 @@
       "id": "buildings-sher-e-bangla",
       "at": [3.5, 2.5],
       "radius": 720,
-      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
     },
     {
       "id": "buildings-gulshan",
@@ -187,76 +141,108 @@
       "id": "buildings-shahbag",
       "at": [3.5, 11],
       "radius": 700,
-      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
     },
     {
       "id": "buildings-motijheel",
       "at": [10.5, 11],
       "radius": 700,
-      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }]
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }
+      ]
     },
     {
       "id": "buildings-old-dhaka-west",
       "at": [3.5, 14.5],
       "radius": 640,
-      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
     },
     {
       "id": "buildings-old-dhaka-east",
       "at": [10.5, 14.5],
       "radius": 640,
-      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
+    },
+    {
+      "id": "buildings-mirpur",
+      "at": [3.5, -3],
+      "radius": 700,
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ],
+      "_comment": "Roadmap 3 C3: kit buildings of the five new districts (Mirpur, Uttara, Baridhara / Badda, Rampura / Banasree, Jatrabari) — the same three packs, so the first play size does not change."
+    },
+    {
+      "id": "buildings-uttara",
+      "at": [10.5, -3],
+      "radius": 720,
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
+    },
+    {
+      "id": "buildings-baridhara",
+      "at": [17, -2],
+      "radius": 720,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-rampura",
+      "at": [17, 5.5],
+      "radius": 680,
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
+    },
+    {
+      "id": "buildings-jatrabari",
+      "at": [17, 12.5],
+      "radius": 660,
+      "assets": [
+        { "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] },
+        { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }
+      ]
     },
     {
       "id": "hotel-breaking-hotel",
-      "at": [
-        11,
-        3
-      ],
+      "at": [11, 3],
       "radius": 260,
-      "assets": [
-        "model.food.kit"
-      ]
+      "assets": ["model.food.kit"]
     },
     {
       "id": "hotel-shoumiks-culinary",
-      "at": [
-        11,
-        8
-      ],
+      "at": [11, 8],
       "radius": 260,
-      "assets": [
-        "model.food.kit"
-      ]
+      "assets": ["model.food.kit"]
     },
     {
       "id": "hotel-bengali-heritage",
-      "at": [
-        11,
-        14
-      ],
+      "at": [11, 14],
       "radius": 260,
-      "assets": [
-        "model.food.kit"
-      ]
+      "assets": ["model.food.kit"]
     },
     {
       "_comment": "Roadmap 2 G3: park grass, flowers and lake lilies (28 KB, Medium/High). The radius covers the whole city, so it loads soon after the start; src/world/groundLook/ plants them when it arrives (plain grass until then and on Low).",
       "id": "parks",
-      "at": [
-        7,
-        8
-      ],
+      "at": [10, 5],
       "radius": 5000,
-      "assets": [
-        {
-          "id": "model.nature.parks",
-          "qualities": [
-            "medium",
-            "high"
-          ]
-        }
-      ]
+      "assets": [{ "id": "model.nature.parks", "qualities": ["medium", "high"] }]
     }
   ],
   "idleFps": 24,

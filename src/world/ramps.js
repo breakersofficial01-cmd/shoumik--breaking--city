@@ -16,8 +16,8 @@ export class Ramps {
     this.list = [];
     for (const item of this.cfg.list || []) {
       if (!Array.isArray(item.at)) continue;
-      const x = layout.minX + item.at[0] * layout.P + layout.W / 2;
-      const z = layout.minZ + item.at[1] * layout.P + layout.W / 2;
+      const x = layout.jx(item.at[0]);
+      const z = layout.jz(item.at[1]);
       if (!layout.pieceAt(x, z)) continue;
       const a = ((item.heading || 0) * Math.PI) / 180;
       this.list.push({

@@ -15,7 +15,7 @@ import { Kit } from './kit.js';
 export class ViaductPath {
   /** @param {import('../layout.js').CityLayout} layout  @param {number[][]} junctions [col,row] list */
   constructor(layout, junctions, cornerRadius) {
-    const pts = junctions.map(([c, r]) => ({ x: layout.minX + c * layout.P + layout.W / 2, z: layout.minZ + r * layout.P + layout.W / 2 }));
+    const pts = junctions.map(([c, r]) => ({ x: layout.jx(c), z: layout.jz(r) }));
     this.pts = [pts[0]];
     for (let i = 1; i < pts.length - 1; i++) {
       const a = pts[i - 1], b = pts[i], c = pts[i + 1];
@@ -183,7 +183,7 @@ export function buildViaduct(layout, line, C, makeBuilders, sign) {
   // Stations go into whichever section is nearest.
   const stations = [];
   for (const st of line.stations || []) {
-    const jx = layout.minX + st.at[0] * layout.P + layout.W / 2, jz = layout.minZ + st.at[1] * layout.P + layout.W / 2;
+    const jx = layout.jx(st.at[0]), jz = layout.jz(st.at[1]);
     const s = path.nearest(jx, jz);
     path.at(s, here);
     const sec = sections.reduce((best, c) => (Math.hypot(c.cx - here.x, c.cz - here.z) < Math.hypot(best.cx - here.x, best.cz - here.z) ? c : best), sections[0]);
