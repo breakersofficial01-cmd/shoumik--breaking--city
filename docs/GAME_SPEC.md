@@ -27,7 +27,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
-  Breaking Biology videos, trending, categories, search anything, pasted links. Section 10p.
+  Breaking Biology videos and Shorts, Popular Shorts in Bangladesh, trending, categories (no search). Section 10p.
 - **S10 — airport and planes:** **Breaking City International Airport** (✈️ on the map) stands in
   the fields north-east of the city (Airport Road leads from the Northern Highway to its gate): a
   544 m runway (09 / 27) with markings and edge lights, a taxiway, the apron, a glass terminal with
@@ -896,13 +896,106 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Sleep**: clock +8 h, full health, stars cleared, saved; `save.data.home` = beside the bed, so a
   restart without a usable saved spot starts here (a bought home's "Live here" changes it back).
 - **TV**: camera in front of the TV, the app over the picture (or full screen). Tabs from
-  `data/villa.json → tv.rows` (uploads of a channel, a playlist, trending + YouTube categories), search,
-  suggestion chips, pasted links, YouTube's own player (youtube-nocookie.com). Off = Breaking School logo.
+  `data/villa.json → tv.rows` (uploads of a channel, the channel's **Shorts**, **Popular Shorts** in
+  Bangladesh, a playlist, trending + YouTube categories), YouTube's own player (youtube-nocookie.com).
+  **No search** and no pasted links (owner 2026-12-02). Shorts tabs show tall cards; while a Short plays
+  ▲ / ▼ (or the arrow keys) flip to the previous / next Short. Off = Breaking School logo.
   Game sound ducks to 12 % while watching. No money for watching.
-- **Quota**: search 100 units (cached 24 h, 40 new a day per phone), lists 1 unit (cached 3 h); out of
-  quota → friendly message, tabs + links keep working.
+- **Quota**: lists 1 unit (cached 3 h); Popular Shorts is the game's own fixed search (short videos,
+  last 7 days, Bangladesh, safe search strict) = 100 units, cached 24 h per phone and only loaded when
+  its tab is opened (~100 players a day can open it on the free quota); out of quota → "this tab is
+  resting" message, the other tabs keep working.
 - Settings: `data/villa.json` (seats, TVs, heal, sleep hours, safe house, TV rows / key / limits),
   colours `data/landmarks.json → types.shoumikVilla`, strings `villa.*`, `tv.*`.
+
+## 10p. Walking into buildings (Roadmap 2, Session 11)
+- **Doors**: a glowing door frame with a pulsing coloured panel, an awning, an arrow on the ground and
+  a floating name sign (icon + name, Bangla font) stands on the building wall. Walk into it, or stand
+  near it and press ঢোকো / E (prompt "{নাম} — ভেতরে যেতে হেঁটে ঢোকো বা ‘ঢোকো’ চাপো") → short fade → the
+  room. Leaving: walk back out of the door (or E next to it) → fade → on the street in front of the door.
+- **Which buildings** (`data/interiors.json → doors`): every **home he owns** (🏠), the weapon shops
+  Back-lane Arms + Motijheel Arms, the clothes shops Clothes Shop + Gulshan Fashion House, the
+  restaurants Kacchi Ghar + Karwan Bazar Hotel (their rings outside are gone: the shop panel opens at
+  the **counter inside**), **Breaking School** + **Breaking Biology** (classrooms; the entrance rings are
+  gone), **Police HQ** (🚓 on the map) and three apartment buildings (🏢 on the map): Lake View
+  Apartments (Dhanmondi), Bokul Apartments, Shapla Residency. The three hotels keep their S4 inside.
+- **Home**: bed (sleep = full health + game saved + this home is the spawn point, like the old home
+  ring), wardrobe (a panel with every outfit he can wear; buy more in a clothes shop), TV corner, sofa,
+  rug, ceiling fan, and a **garage door** (roller shutter) → straight out to the street next to his
+  parked vehicles.
+- **Shops / restaurant**: weapon shop (counter, gun racks on the wall — no brands, the shopkeeper),
+  clothes shop (rails of colourful clothes, mirror, armchair, cashier, two shoppers), restaurant
+  (tables with diners, counter with hot plates, a cashier, "আজকের মেনু" board). The counter opens the
+  normal shop panel (same prices, Products tab, earn offer).
+- **Classrooms**: desks in rows, a whiteboard framed in the brand colour (Breaking School pink + cyan,
+  Breaking Biology green + yellow), the institute's name board in Bangla + English (no logos, no
+  crests), a bookcase, fans, a teacher (adult) at the board; no students. **Sit at any desk** (E) →
+  Class Mode opens (Lesson Check / Quiz Class, unchanged: Bangla, Bangla digits, money only from right
+  answers, YouTube only opens outside the game). Closing Class Mode = he stands up.
+- **Police HQ**: lobby with a long front desk (two screens), officers (1 on Low, 4 on Medium/High),
+  waiting chairs, notice board, holding cell bars, "পুলিশ সদর দপ্তর · সামনের ডেস্ক" board.
+  **BUSTED** (anywhere) → banner → fade → he stands at the Police HQ front desk and the bail screen
+  opens there (enough cash: pay; not enough: jail questions as before). After paying he is free inside
+  the lobby and walks out himself. Walking into Police HQ with wanted stars = busted at once.
+- **Apartments**: a stairwell (steps, letter boxes, the building guard on a stool) → "সিঁড়ি" spot →
+  one flat upstairs (living room with sofa + TV, dining table, kitchen, a bed, a resident) → its door
+  leads back down to the stairwell.
+- **Police rule (S11 choice)**: the police **wait at the door**. Inside a building nobody can see,
+  shoot, punch or arrest him, and his stars **do not fade**; officers gather at the door — walking out
+  with stars means meeting them. Inside he is safe (no damage) and cannot punch or shoot.
+- **People inside** are adults only (pedestrian archetypes / police officers); no sexual, religious or
+  political content. Low keeps the essential ones (shopkeeper, cashier, teacher, desk officer, guard)
+  and half of the others.
+- **Small first play**: rooms are built in code only when Shoumik comes within 45 m of a door and
+  dropped beyond 120 m; the furniture models (Kenney Furniture Kit, CC0, 0.2 MB) download after the
+  start (Medium/High); Low and a missing file use code-built furniture. Rooms are under the street, so
+  while inside the camera draws only the room, Shoumik, the people and the lights (the city is not
+  drawn: about 300 → 130 draw calls).
+
+## 10q. City buildings per district (Roadmap 2, G2)
+- **Every district looks different**: near Shoumik, part of the buildings are real 3D models from the
+  Kenney City Kits (CC0) — Commercial (apartment blocks, office blocks, glass towers), Suburban (houses,
+  roofs recoloured Dhaka brick-red) and Industrial (factories, sheds, chimneys). Mix per district
+  (`data/kitBuildings.json`): Gulshan/Banani = glass towers + office blocks; Motijheel = towers, blocks
+  and some factories (Karwan Bazar); Dhanmondi = apartment blocks; Shahbag/Campus = apartments + houses;
+  Sher-e-Bangla Nagar = blocks, apartments, a few houses; Old Dhaka = small apartments, sheds and
+  warehouses. 50–65 % of a district's buildings may become kit buildings; the rest stay code-built, so
+  streets are a mix. Plaster walls take the district's wall colours; windows reflect the sky and a
+  random share is lit at night (dark during load-shedding); walls darken in rain.
+- Each model is fitted to the building's plot and height: walls on the building's collision box (doors,
+  camera, posters unchanged), flat roof at the old roof height (tanks, billboards, helipads unchanged),
+  front door towards the street. Buildings with wall posters / roof billboards stay code-built.
+- **Rooftop details** (Medium/High): AC units, dish antennas, rows of solar panels and water tanks on
+  stands, on code-built and kit roofs near Shoumik; mix per district (Old Dhaka: dishes + tanks,
+  Gulshan / Sher-e-Bangla: solar panels, Motijheel: AC units).
+- **Streaming**: the three packs (1.3 MB together) are not part of the first play; each district
+  downloads what it uses when Shoumik comes within ~650–720 m (`data/streaming.json` groups
+  `buildings-*`), then the nearby city chunks are rebuilt with them. Low quality, a failed download, or a
+  plot no model fits = the code-built building.
+- **Performance**: kit buildings only within `kitDistance` of Shoumik (Medium 120 m, High 200 m); further
+  away the cheap code walls show again. At most `kitChunkTriangles` kit triangles per city chunk (Medium
+  24k, High 50k). Low: none of this.
+
+## 10r. Ground + water look (Roadmap 2, G3)
+- **Road wear** (Medium/High): cracks, crack webs, darker asphalt patches, oil stains in the lanes and at
+  junctions, round manhole covers — more in Old Dhaka and Motijheel, fewer in Gulshan (`data/ground.json →
+  wear`). All painted in code (no download).
+- **Puddles**: along the kerbs, in the lanes and on sidewalks; they appear when the roads get wet in the
+  rain, mirror the sky and dry up with the roads.
+- **Painted kerbs**: black-and-yellow kerb paint on the face and top of the kerb near every street corner,
+  whole block sides in busy districts.
+- **Lake walkways** (Dhanmondi Lake, Hatirjheel, Gulshan Lake): a 2.5 m brick-paved promenade along every
+  bank, on the water side of the lake road, at kerb height, with a green steel railing and a white top rail.
+  Shoumik can walk on it; boats keep off it. It replaces the old low wall at the road edge. Bridges keep
+  their own edges. On Low the strip stays water with the old wall.
+- **Water**: each lake has its own colour (Dhanmondi teal, Hatirjheel deeper blue-green, Gulshan green;
+  the Buriganga muddy olive). On Medium/High the water moves: small waves break up the sky reflection,
+  the sun sparkles, the river and the sea flow, and rain adds ripples. Far water is calmer (no shimmer).
+- **Parks** (Medium/High): grass tufts, small shrubs and flower beds (marigold yellow, red, purple,
+  orange-white) in Chandrima Udyan, Suhrawardy Udyan, Ramna, Banani Lake Park, Dhanmondi Pond and on
+  block lawns; water lilies (some with pink flowers) near the lake banks. Instanced; Medium plants 40 %,
+  High all; shown within 70 m (Medium) / 110 m (High). Models (28 KB) stream after the start.
+- Low: none of this (the ground looks as before; only the lake colours changed).
 
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,

@@ -46,6 +46,14 @@
       "id": "model.boats"
     },
     {
+      "_comment": "Roadmap 2 S11: furniture for the rooms you can walk into (Medium/High; Low and until it arrives = code-built boxes). The rooms are built only near their doors.",
+      "id": "model.furniture.kit",
+      "qualities": [
+        "medium",
+        "high"
+      ]
+    },
+    {
       "_comment": "Roadmap 2 S9: the owner's helicopter models (flyable helicopters + the police helicopter); code-built ones show until they arrive.",
       "id": "model.heli.*"
     },
@@ -151,6 +159,55 @@
       "assets": []
     },
     {
+      "_comment": "Roadmap 2 G2: the 3D kit buildings of one district (data/kitBuildings.json → districts.<id>.groups). Medium/High only; on Low the group loads nothing and the code-built buildings stay.",
+      "id": "buildings-sher-e-bangla",
+      "at": [3.5, 2.5],
+      "radius": 720,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-gulshan",
+      "at": [10.5, 2.5],
+      "radius": 720,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-dhanmondi-west",
+      "at": [3.5, 7],
+      "radius": 660,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-dhanmondi-east",
+      "at": [10.5, 7],
+      "radius": 660,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-shahbag",
+      "at": [3.5, 11],
+      "radius": 700,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-motijheel",
+      "at": [10.5, 11],
+      "radius": 700,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-old-dhaka-west",
+      "at": [3.5, 14.5],
+      "radius": 640,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-old-dhaka-east",
+      "at": [10.5, 14.5],
+      "radius": 640,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
       "id": "hotel-breaking-hotel",
       "at": [
         11,
@@ -181,6 +238,24 @@
       "radius": 260,
       "assets": [
         "model.food.kit"
+      ]
+    },
+    {
+      "_comment": "Roadmap 2 G3: park grass, flowers and lake lilies (28 KB, Medium/High). The radius covers the whole city, so it loads soon after the start; src/world/groundLook/ plants them when it arrives (plain grass until then and on Low).",
+      "id": "parks",
+      "at": [
+        7,
+        8
+      ],
+      "radius": 5000,
+      "assets": [
+        {
+          "id": "model.nature.parks",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
       ]
     }
   ],

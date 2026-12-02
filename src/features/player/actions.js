@@ -94,7 +94,7 @@ export class PlayerActions {
     if (wantsToMove && this.cfg.actions.cancelOnMove.includes(a.current)) a.stop();
 
     // Fists: the attack button throws alternating punches (other weapons: the weapons feature).
-    if (input.pressed.attack && !s.weapon && !s.dead && !s.frozen && s.grounded && !this.locked && a.current !== 'punch' && a.current !== 'hit') {
+    if (input.pressed.attack && !s.weapon && !s.dead && !s.frozen && !s.indoor && s.grounded && !this.locked && a.current !== 'punch' && a.current !== 'hit') {
       this.punchSide = -this.punchSide;
       a.play('punch', { side: this.punchSide, duration: punch.duration, mask: s.speed > 1 ? 'upper' : 'full' });
       this.pendingHit = punch.hitAt;

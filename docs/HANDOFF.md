@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v20, after Roadmap 2 · S10 — airport and planes)
+# Handoff — how Breaking City is built (v22, after Roadmap 2 · G2 — city buildings upgrade)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -23,7 +23,9 @@ time. Quick map of this file:
 - **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
 - **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
 - **S10 airport + Sonali Town (built when near), flyable planes, passenger flights → §12s**
+- **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
+- **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -69,6 +71,7 @@ time. Quick map of this file:
   network OFF; renders privacy/credits in both languages and the Settings → App row; checks the
   automatic quality (`?autoquality=1`) and the "graphics paused" screen after a lost WebGL context.
   Run it after touching `sw.js`, `src/core/pwa.js`, `data/pwa.json`, the pages or the boot.
+- Ground + water (Roadmap 2 G3): `node tools/ground-check.js --three <dir> --out <folder>` (see §12v).
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -101,9 +104,18 @@ time. Quick map of this file:
   landing on the apron). Run it after touching `src/features/airport/`, `src/features/planes/`,
   `src/entities/aircraft/`, chunks / far view, `data/airport.json` / `data/planes.json` or the pads.
   The flight parts are slow headless (~15 minutes for everything); use `--only`.
+- Interiors (Roadmap 2 S11): `node tools/interior-check.js --three <dir> --out <folder> [--quality medium] [--only doors,home,shop,class,police,stars,apartment]`
+  (doors placed + no room built at the start + replaced rings off; buys a home and walks IN with the W
+  key, wardrobe, bed = full health + spawn point, garage door → next to the owned car, walks OUT; the
+  counters of a weapon shop / restaurant / clothes shop open the shop panel; classroom desk → Class Mode
+  → a Lesson Check in Bangla that pays; busted → Police HQ desk → bail → free inside → out; walking into
+  HQ with a star = busted; stars inside a shop: no damage, no fading; apartment stairwell → flat → back
+  → out; FPS per room). Run it after touching `src/features/interiors/`, `data/interiors.json`, the
+  player deck, jail / shops / entrances / classes events or the chase camera. ~8 minutes headless.
 - Villa (2026-12-01): `node tools/villa-check.js --three <dir> --out <folder> [--quality medium] [--only outside,enter,rest,tv,sleep]`
   (photos outside day/night, walk in + stars cleared, sofa heals, TV app over the TV picture, tabs,
-  search, play, cache, pasted link, quota message, full screen, power, bed sleep +8 h / full health /
+  no search box, play, Shorts tabs (UUSH playlist, tall cards, ▲ / ▼), Popular Shorts (strict short
+  search, cached), quota message, full screen, power, bed sleep +8 h / full health /
   home). All YouTube requests are faked by the tool — it never spends the owner's quota. Run it after
   touching `src/features/villa/`, `villa.js`, `data/villa.json` or the chase camera's inside view.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
@@ -370,6 +382,17 @@ posters/     poster pictures + README.md (how to add one)
 | `plane:entered` / `plane:exited` | `{ id, type, stolen? }` (S10) | planes |
 | `plane:crash` / `plane:exploded` | `{ id, speed }` / `{ x, z }` (S10) | planes |
 | `controls:mode` | `{ mode: 'onFoot'\|'driving'\|'flying'\|'plane' }` ('plane' = S10: ▲ / ▼ are throttle + / −) | vehicles, helicopters, planes, Rider → touchControls |
+
+Roadmap 2 S11 (interiors):
+
+| Event | Payload | Sent by |
+|---|---|---|
+| `interior:doors` | `{ shops: [ids], homes: bool, entrances: [ids] }` these rings became doors — switch them off | interiors → shops, entrances |
+| `shops:placed` | `{ spots: [{ id, kind, homeId, x, z, name, icon }] }` where the switched-off rings are (and every new home) | shops → interiors |
+| `home:sleep` | `{ id }` sleep in this home (bed inside) — same as the old home ring | interiors → shops |
+| `bail:due` | `{ stars, bail, handled }` busted: the bail is paid at the Police HQ desk; set `handled = true` to take him there | jail → interiors |
+| `bail:atDesk` / `bail:paid` | – he stands at the front desk (open the bail screen) / bail paid or jail done, free inside | interiors → jail / jail → interiors |
+| `interior:changed` | `{ inside, id }` also sent for S11 rooms (dayNight indoor light, weather no rain) | interiors (and hotels) |
 
 S5 animals only LISTEN (weapon:fired, police:fired, explosion, danger:raised, vehicle:crashed); no new events.
 
@@ -1215,7 +1238,9 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
   `interior.js` (Kit geometry: rooms, furniture, colliders; `INNER`, `PARTITION`), `screens.js` (TV
   pictures + logo plates as CanvasTextures from `image.brand.*`; `corners(id)` for the DOM overlay),
   `life.js` (seats, healing, seat bar, sleep), `tvApp.js` (the DOM YouTube app), `youtube.js` (Data API
-  client, localStorage cache + daily search count, `parseVideoId`), `index.js` (inside detection,
+  client + localStorage cache; row types uploads / shorts (channel UC → UUSH playlist) / playlist /
+  popular / popularShorts (the game's fixed search, 100 units, cached `cacheHours.popularShorts`);
+  players cannot search since 2026-12-02), `index.js` (inside detection,
   safe house, door, watch mode).
 - Watch mode: `cameraRig.setInside(eye)` with the eye on the TV axis at the distance where the picture
   fills `tv.screenFill` of the width; every frame the four picture corners are projected and the app's
@@ -1228,7 +1253,122 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
   (uploads playlist = UC→UU). Add the owner's playlists as rows `{ type: "playlist", playlistId }`.
 - Sign atlas (`signs.js`) now grows in height (was a fixed square that overflowed with 9 big signs).
 
-## 12u. Realistic Mixamo people and textured cars (2026-12-02)
+## 12t. Walking into buildings (Roadmap 2, Session 11)
+Settings `data/interiors.json` (rooms, doors, homes, door look, indoor camera, light, police rule,
+garage exit, signs); furniture `assets/interiors/furniture.glb` (`model.furniture.kit`, streaming
+afterStart Medium/High; recipes `tools/interior-kit/furniture.json`, packed with
+`tools/food-kit/pack-food.js`); strings `interior.*`, `map.group.policehq / apartments`.
+- **Feature `src/features/interiors/`** (after hotels in LOADERS): `index.js` (doors, enter / leave with
+  a fade, spots, prompts, police / bail, camera layers), `room.js` (`buildRoom(def, frame, ctx)` →
+  `{ group, deck, solids, spots, entry, camRoom, toWorld, toLocal }`, `brandRoom` fills BRAND1/2/3),
+  `doors.js` (`findWall`, `cornerSpot`, `makeDoorMarker`), `people.js` (`RoomPeople`: crowd stayers,
+  adults only, `min` + `peopleShare`), `wardrobe.js` (outfit panel).
+- **Where doors stand**: shops / homes come from the shops feature (`interior:doors` → it switches the
+  rings off and answers `shops:placed`); Breaking School / Biology from `world.landmarks.markers`;
+  Police HQ and apartments from a junction corner (`place` + `corner` or `col`/`row`/`corner`).
+  `findWall` casts 4 axis rays (COLLIDE.CAMERA = buildings, not benches) up to `maxWallDistance` and
+  puts the door on the nearest wall with the OUTWARD normal (nx, nz); door.angle = atan2(nx, nz).
+- **Rooms live under the block**: room space z = 0 at the door wall, −d at the back; the frame origin
+  is `inset` m behind the street wall and `depth` m below the ground (`roomGap` deeper per extra room).
+  Nothing on the street is close enough to touch him (punch range, rings, cars). He stands on a
+  **deck** (`player:teleport { deck }` — S9 feature, extended): `deck.solids` = the room's furniture
+  rectangles (the player pushes out of them), `deck.exit` = the outside door spot (the save stores
+  that, so a reload starts on the street). Any teleport without that deck (jail, wasted, debug) =
+  he is outside again (the feature notices and cleans up).
+- **Camera**: mode `interior` (cfg injected), `cameraRig.room` (NEW in chaseCamera: the camera stays
+  inside the room box, the city's 2D walls are ignored, height clamped below the ceiling). While inside
+  the camera uses **layer 5** only: the room group, Shoumik (`shoumik`), the crowd (`crowd`,
+  `real-people`) and the lights get layer 5 (re-applied every 0.5 s for new meshes) — the city is not
+  drawn and its shadows are not rendered; the old mask comes back on leaving.
+- **Safe inside**: `game.player.indoor = { id, door }` (NEW). Player `hurt()` ignores everything,
+  `actions.js` does not punch, weapons do not fire, police `playerPos()` returns the door (officers wait
+  there), police do not shoot / bust while indoor; the feature sends `wanted:hold { on }` (stars do not
+  fade) and `game.transitPrompt = 'interior'` (E is not a car door).
+- **Spots** (`rooms.<id>.spots`, classroom `desks`): `counter` → `shop:open { id }`; `bed` → fade +
+  `home:sleep`; `wardrobe` → Wardrobe panel; `garage` → leave to `garageExit()` (save.data.garage road
+  segment, sidewalk offset, before the first parked car); `desk` → sit (teleport to the chair, freeze,
+  'sit') + `entrance:enter { id, place }` (classes), `class:closed` → stand up; `bail` → `bail:atDesk`
+  when due, else a toast; `link` → another room of the same building (`to` = index); a room with
+  `exitTo` = its door leads to that room instead of the street.
+- **Bail flow**: jail `toDesk(stars)` emits `bail:due`; interiors (Police HQ door exists) sets `handled`,
+  fades him to the desk spot and sends `bail:atDesk` → jail opens the normal bail screen; `release()`
+  then does NOT teleport (he is free in the lobby) and sends `bail:paid`; the HQ door says "pay first"
+  until then. Without the feature the bail screen opens at once (old behaviour).
+- **Add a room**: a new entry in `rooms` (size, height, colors, pieces, spots, people), then a door in
+  `doors` (`rooms: [id, …]`, `kind` for the colour, and `shop` / `entrance` / `place` / `col,row,corner`).
+  A new furniture model: add it to `tools/interior-kit/furniture.json`, repack, compress, then use its
+  `name` in `pieces[].model` (always give an `fb` fallback box).
+- Debug: `BC.interiors` (doors, inside, sitting, busy, enter(id), leave(), use(kind), spot(kind),
+  build(id), report()); debug panel line `interior`.
+
+## 12u. City buildings upgrade (Roadmap 2, G2)
+Settings `data/kitBuildings.json` (packs, model sets, per-district mix + share + floors, fit limits, glass,
+roof details); per quality `data/quality.json → kitBuildings, kitDistance, kitChunkTriangles, roofDetails`
+(Low: all off); `data/world.json → chunk.kitHysteresis`. Models `assets/city/kenney-{commercial,suburban,
+industrial}.glb` (`model.city.kenney*`), streamed by `data/streaming.json → areas` groups `buildings-*`
+(Medium/High only; NOT in boot). Code `src/world/kitBuildings/` (index.js, pick.js, roofs.js).
+- **Packing** (`tools/building-kit/pack-buildings.js --three <dir> --kits <Kenney downloads> [--shot <dir>]`,
+  recipes `tools/building-kit/buildings.json`, then `tools/compress-models.js`): palette → vertex colours,
+  each model split into `<name>` (body), `<name>__wall` (light plaster, tinted with the building's district
+  wall colour in game) and `<name>__glass`. Rays measure the WALL box at ground-floor height (`probe.wallY`)
+  and the flat roof (`roofY`, `flat`, free roof `spots`) → GLB extras. The model is centred on that wall box.
+- **Choosing** (`pick.js → choose`): only READY districts (their stream group arrived → `loadDistrict`),
+  never `b.hero` / `b.construction` / protected buildings; `share` by hash, floors range, a weighted set,
+  then the best-fitting models (stretch/squash limits in `fit`; pitched roofs only ≤ 3 floors). The model
+  turns so its door faces the street side (`frontOf`) and is scaled so its wall box = the footprint and its
+  flat roof = `b.h` → walls on the collision box (S11 doors, camera, posters) and roof tanks still fit.
+  Cached as `b.kitChoice`. All hashes, no Rng: the city never changes.
+- **Chunks** (`chunks.js`): chunks within `kitDistance` are built *near* (`userData.nearBuilt`): kit
+  buildings get `meshBuilding(..., 'shell')` (signboards only) + one merged `kit-buildings` mesh (Lambert,
+  vertex colours) + `kit-glass` (Standard, sky reflections, `lit` attribute → `cityShading.patchKitGlass`
+  lights random panes at night) + `roof-details`; their plain walls go to `kit-far-walls`
+  (`meshBuilding(..., 'far')`, no boards). `kitDetail()` shows the models near and the far walls beyond
+  `kitDistance + kitHysteresis`. Far-built chunks are rebuilt near when Shoumik comes close; `refreshNear()`
+  rebuilds near chunks when a district becomes ready. Budget per chunk: `kitChunkTriangles`.
+- **Roof details** (`roofs.js`): code-built AC, dish, solar row, tank; per roof a hash-placed set (district
+  mix), clear of the stair room (`b.stairRoom`, set by buildingMesher) and the black tanks; kit roofs use the
+  measured free spots. One merged mesh per chunk with the prop material.
+- **Posters**: `features/posters` calls `world.kit.protect(x, z)` for wall posters and roof billboards, so
+  those buildings stay code-built (a kit wall could hide a poster).
+- Rain darkens kit walls (`cityShading.addWetMaterial`). Quality switch Low → Medium loads the districts
+  already streamed (`kit.setQuality`).
+- Check: `node tools/building-check.js --three <dir> --out <folder> [--qualities low,medium,high]
+  [--photos medium]` (sizes, streaming, photos per district day/night/street, FPS, triangles, doors on walls).
+  Debug: `BC.world.kit.report()`, debug line `kit`.
+
+## 12v. Ground + water look (Roadmap 2, G3)
+Settings `data/ground.json`; per quality `data/quality.json → groundWear, parkPlants, parkDistance, waterLook`
+(Low: all off). Code `src/world/groundLook/` (index, atlas, wear, parks, water). `world.groundLook`.
+- **Decal picture** `texture.groundDecals` (atlas.js, painted in code, 4 × 2 tiles: crack, web, patch, oil,
+  puddle, kerb, pavers, manhole; `decalUV(tile)`). Swap in a real picture with the same layout via
+  `data/assets.json`.
+- **Plan per piece** (wear.js → `planPiece`, cached `p.groundMarks`, own `hashInts(seed,i,j,8101)` Rng —
+  the city never changes): road pieces get wear + gutter/lane puddles, blocks sidewalk puddles + kerb paint
+  (corners always, whole side by `fullShare` × district), lake pieces their walkway pavers, kerb paint and
+  railing line. Chunks (`chunks.js → buildChunk`) call `groundLook.buildChunk(pieces, quality, near)`:
+  one `ground-decals` mesh (Lambert, transparent, polygonOffset, `cityShading.patchGround` + `addWetGround`
+  → wet sheen/darkening), one `ground-puddles` mesh (Standard, sky reflections; opacity = `game.weather.wet`
+  in `groundLook.update`), one `lake-railings` mesh (prop material).
+- **Lake walkways** (`planWalkways`, at world start): lakes in `walkways.lakes` get strips `width` m inside
+  each lake piece along banks that are not bridges → `p.walkStrips`, `p.walkSides`. Collision: world
+  `buildColliders` → `groundLook.addWaterColliders` (rest of the lake solid, each strip its own box);
+  `setQuality → setWalkways(groundWear)` makes strips walkable (flags 0) or solid. `world.heightAt` adds
+  `walkHeight` (kerb), `waterAt` (waterMap.js) treats a strip as land (boats, docks). groundMesher draws the
+  strip slab + faces and skips the old road-edge wall when `opts.walkway` (`groundLook.edgeOptions`).
+- **Plants** (parks.js → `planPlants`, cached `p.groundPlants`): PARK pieces (not the pond rim), lawn patches
+  of non-landmark blocks, lilies on `lilies.lakes` (beyond the walkway). Nothing where `collision.isBlocked`.
+  `plantMeshes` = one InstancedMesh per kind per chunk; item kept when its hash `h < quality.parkPlants`.
+  Only in *near* chunks (`wantNear` also counts `parkPlants`/`parkDistance`), marked `userData.nearGround`,
+  hidden beyond `parkDistance` (`chunks.groundDetail`). Models `model.nature.parks` (`assets/nature/parks.glb`,
+  `tools/park-kit/parks.json`, packed with `tools/street-kit/pack-props.js`) arrive with the stream group
+  `parks` (radius covers the city) → `loadPlants` → `chunks.refreshNear`.
+- **Water** (`water.js`): per-area colours (`water.colors`), vertex attribute `waterKind` (0 lake, 1 river,
+  2 sea); `setLook(quality.waterLook)` swaps to `makeRichWater` (groundLook/water.js: four moving waves +
+  rain ripples bend the normal, river/sea flow, fade with distance). The water mesh never casts shadows.
+- Check: `node tools/ground-check.js --three <dir> --out <folder> [--qualities low,medium,high]
+  [--photos medium] [--only size,look,perf,photos]`. Debug: `BC.world.groundLook.report()`.
+
+## 12w. Realistic Mixamo people and textured cars (2026-12-02)
 **People.** `src/entities/people/real/mixamoBodies.js` loads `model.people.mixamo.<id>` (ids in
 `data/people.json → mixamo.ids`, files `assets/people/mixamo/<id>.glb`, streamed after the start on
 Medium/High) and Shoumik's clips (`model.player.glb`). `prepare()` strips the `mixamorig` prefix from

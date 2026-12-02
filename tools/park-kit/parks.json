@@ -1,0 +1,14 @@
+{
+  "_comment": "Park grass, flowers and lake lilies (Roadmap 2 G3) from the Kenney Nature Kit 2.1 (CC0), packed into assets/nature/parks.glb by: node tools/street-kit/pack-props.js --three <dir> --recipes tools/park-kit/parks.json --kit \"<Nature Kit>/Models/GLTF format\" --out assets/nature/parks.glb, then node tools/compress-models.js. Every model is packed 1 m tall and stands at (0,0,0); the game scales each one (data/ground.json → parks, lilies). colors = new colour per kit material (Dhaka park greens, marigold / rose / jasmine-like flower colours).",
+  "props": [
+    { "name": "tuft", "file": "grass_leafs", "height": 1, "colors": { "grass": "#4f8f2e" } },
+    { "name": "tuftTall", "file": "grass_leafsLarge", "height": 1, "colors": { "grass": "#5a9a34" } },
+    { "name": "shrub", "file": "plant_bushSmall", "height": 1, "colors": { "grass": "#3d7a28" } },
+    { "name": "flowerYellow", "file": "flower_yellowA", "height": 1, "colors": { "grass": "#4a8a2c", "colorYellow": "#ffb21e" } },
+    { "name": "flowerRed", "file": "flower_redA", "height": 1, "colors": { "grass": "#4a8a2c", "colorRed": "#e8323c" } },
+    { "name": "flowerPurple", "file": "flower_purpleA", "height": 1, "colors": { "grass": "#4a8a2c", "colorPurple": "#b45ee0" } },
+    { "name": "flowerWhite", "file": "flower_redC", "height": 1, "colors": { "grass": "#4a8a2c", "colorRed": "#ff7a3a", "colorWhite": "#fff6e8" } },
+    { "name": "lily", "file": "lily_large", "height": 1, "colors": { "leafsGreen": "#3f8a3a", "leafsDark": "#2f6e30", "colorRed": "#ff8ab0" } },
+    { "name": "lilySmall", "file": "lily_small", "height": 1, "colors": { "leafsGreen": "#3f8a3a", "leafsDark": "#2f6e30" } }
+  ]
+}

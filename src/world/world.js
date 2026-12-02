@@ -13,6 +13,8 @@
 //                               river bridge, hills, ponds, highways (terrain/); null when switched off
 //   world.areaAt(x, z)          district (city) or countryside zone — { id, name } for the HUD
 //   world.waterAt(x, z, margin) Roadmap 2 S7: 'lake' | 'river' | 'sea' | null (boats, waterMap.js)
+//   world.groundLook            Roadmap 2 G3: road wear, puddles, painted kerbs, lake-side walkways,
+//                               park grass + flowers, lilies (groundLook/); null without data/ground.json
 
 import * as THREE from 'three';
 import { log, debugLine } from '../core/debug.js';
@@ -27,12 +29,14 @@ import { Ramps } from './ramps.js';
 import { makePoleGeometry, makeTankGeometry, makeTreeGeometry } from './props.js';
 import { Landmarks, landmarkBlocks } from './landmarks/index.js';
 import { HeroBuildings } from './hero/index.js';
+import { KitBuildings } from './kitBuildings/index.js';
 import { SignAtlas } from './signboards.js';
 import { addNearFade, setNearFade } from './graphics/nearFade.js';
 import { fontsReady } from '../ui/fonts.js';
 import { CityShading } from './cityShading.js';
 import { StreetDressing } from './street/index.js';
 import { Terrain } from './terrain/index.js';
+import { GroundLook } from './groundLook/index.js';
 
 export class World {
   /** @param {object} game  the Game (scene, camera, config, assets) */
@@ -105,8 +109,16 @@ export class World {
     await this.street.init({ ramps: this.ramps, landmarks: this.landmarks, roads: this.roads });
     this.shared.street = this.street;
 
+    // Roadmap 2 G3: road wear, puddles, kerb paint, walkways, park plants (Medium/High).
+    const groundCfg = config.has('ground') ? config.get('ground') : null;
+    if (groundCfg) {
+      this.groundLook = new GroundLook(this, groundCfg);
+      await this.groundLook.init();
+      this.shared.groundLook = this.groundLook;
+    }
+
     this.sky = new Sky(this.cfg, glow, scene, this.game.renderer);
-    this.water = new Water(this.layout, water, this.root, config.get('graphics'), this.terrain?.waterShapes());
+    this.water = new Water(this.layout, water, this.root, config.get('graphics'), this.terrain?.waterShapes(), groundCfg?.water);
     // Roadmap 2 S7: open water for boats (lakes, river, sea) — waterMap.js.
     this.waterAt = makeWaterAt(this);
     this.chunks = new ChunkManager(this.layout, this.shared, this.root);
@@ -124,6 +136,11 @@ export class World {
     // 3D kit buildings (Medium/High): load now, during the loading screen, before chunks are built.
     this.hero = new HeroBuildings(this, config.get('heroBuildings'), this.root);
     if (config.get('quality').levels[this.game.qualityName]?.heroBuildings) await this.loadHero();
+    // Roadmap 2 G2: real kit buildings per district (streamed) + rooftop details (Medium/High).
+    if (config.has('kitBuildings')) {
+      this.kit = new KitBuildings(this, config.get('kitBuildings'));
+      this.shared.kit = this.kit;
+    }
   }
 
   /** Load the kit pieces for the 3D hero buildings (once). Chunks built before are rebuilt. */
@@ -143,7 +160,9 @@ export class World {
     const { pole, tree } = this.cfg.props;
     let count = 0;
     for (const p of L.pieces) {
-      if (p.kind === KIND.WATER) {
+      if (p.kind === KIND.WATER && p.walkStrips && this.groundLook) {
+        count += this.groundLook.addWaterColliders(col, p); // G3: lake walkways get their own boxes
+      } else if (p.kind === KIND.WATER) {
         col.add(p.x, p.z, p.x + p.w, p.z + p.d, COLLIDE.SOLID); // can't walk into the lake
         count++;
       }
@@ -194,13 +213,17 @@ export class World {
     this.chunks.setQuality(quality);
     if (quality.heroBuildings && this.hero && !this.hero.lib) this.loadHero();
     this.hero?.setEnabled(!!quality.heroBuildings);
+    this.kit?.setQuality(quality);
+    this.water.setLook(!!quality.waterLook); // G3: waves + sparkles on Medium/High
+    this.groundLook?.setQuality(quality);
     this.sky.setViewDistance(this.viewDistance, this.game.camera);
     this.terrain?.setQuality(quality);
   }
 
-  /** Ground height: road 0, sidewalk/park = kerb height, plus any stunt ramp. */
+  /** Ground height: road 0, sidewalk/park = kerb height, plus any stunt ramp (+ G3 lake walkways). */
   heightAt(x, z) {
-    return this.layout.heightAt(x, z) + this.ramps.heightAt(x, z) + (this.terrain ? this.terrain.heightAt(x, z) : 0);
+    return this.layout.heightAt(x, z) + this.ramps.heightAt(x, z) + (this.terrain ? this.terrain.heightAt(x, z) : 0)
+      + (this.groundLook?.walkActive ? this.groundLook.walkHeight(x, z) : 0); // G3: lake walkways
   }
 
   /** Height of the countryside only (0 in the city) — vehicles follow it without smoothing. */
@@ -226,11 +249,13 @@ export class World {
   /** @param {{x:number, z:number}} focus  where the player is */
   update(dt, focus) {
     this.chunks.update(focus.x, focus.z);
-    this.water.update(dt);
+    this.water.update(dt, this.game.weather?.rain ?? 0);
+    this.groundLook?.update();
     this.sky.update(this.game.camera);
     const view = this.viewDistance; // Roadmap 2 S9: bigger while flying high
     this.landmarks.update(focus, view);
     this.hero.update(focus, view);
+    this.kit?.update();
     this.street.update(focus, this.quality.viewDistance);
     this.terrain?.update(focus, view, this.game.camera);
     debugLine('chunks', `chunks ${this.chunks.stats.visible}/${this.chunks.stats.built} simple ${this.chunks.stats.simple} queue ${this.chunks.queue.length}${this.viewBoost > 1 ? ` view ${view.toFixed(0)} m` : ''}`);

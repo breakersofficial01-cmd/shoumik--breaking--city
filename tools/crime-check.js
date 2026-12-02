@@ -224,7 +224,9 @@ const BN = /[০-৯]/;
       const BC = window.BC;
       const pl = BC.content.get('places').find((p) => p.id === 'police-hq');
       const c = BC.world.layout.crossingCentre(pl.col, pl.row);
-      return Math.hypot(BC.player.position.x - c.x, BC.player.position.z - c.z);
+      // Roadmap 2 S11: the bail is paid at the front desk INSIDE Police HQ (he walks out himself).
+      const at = BC.player.indoor?.id === 'police-hq' ? BC.player.indoor.door : BC.player.position;
+      return Math.hypot(at.x - c.x, at.z - c.z);
     });
     check(hq < 20, `walked out at Police HQ (${hq.toFixed(1)} m)`);
     check(await page.evaluate(() => !window.BC.player.frozen && !window.BC.paused), 'free to move again');

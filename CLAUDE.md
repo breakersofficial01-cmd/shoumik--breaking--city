@@ -98,10 +98,12 @@ The game never autoplays or tracks YouTube and **never pays for watching**. A le
 YouTube link only opens externally (new tab / YouTube app). Money comes from answering the
 lesson's questions correctly (Lesson Check), once per player per lesson.
 **One owner-approved exception (2026-12-01): the TV in Shoumik Villa** (`src/features/villa/`).
-When the player sits down and chooses to watch TV, it may show YouTube inside the game: lists and
-search from the YouTube Data API v3 (the owner's browser key in `data/villa.json → tv.apiKey`,
-restricted to the game's website) and videos in YouTube's own embedded player from
-`youtube-nocookie.com`, started only by the player's tap. Nowhere else embeds YouTube, nothing is
+When the player sits down and chooses to watch TV, it may show YouTube inside the game: lists
+from the YouTube Data API v3 (the owner's browser key in `data/villa.json → tv.apiKey`,
+restricted to the game's website) and videos (incl. YouTube Shorts) in YouTube's own embedded
+player from `youtube-nocookie.com`, started only by the player's tap. **Players cannot search
+YouTube** (owner 2026-12-02): they only browse the tabs the game offers (our channels' videos and
+Shorts, a "Popular Shorts" list the game picks with safe search strict, trending). Nowhere else embeds YouTube, nothing is
 earned while watching, and the game sends no watching data anywhere.
 
 ## Controls

@@ -1,0 +1,55 @@
+{
+  "_comment": "Roadmap 2 G2 — real 3D kit buildings per district (Kenney City Kit Commercial / Suburban / Industrial, CC0, packed by tools/building-kit/pack-buildings.js). They are STREAMED: each district's packs are in data/streaming.json → areas (groups 'buildings-<...>'), and when a group has loaded, the buildings of that district near Shoumik are rebuilt with kit models; until then (and always on Low, data/quality.json → kitBuildings false) the code-built buildings stay. packs = pack id → asset id (data/assets.json). sets = named lists of models from one pack (the model names inside the GLB). districts.<id>: groups = the streaming groups that bring its packs; share = 0..1 of its buildings that may become kit buildings (the rest stay code-built, so every street is a mix); minFloors / maxFloors = which buildings qualify; sets = { set name: weight } (several sets = a mix; a set is used only for buildings it fits). fit: a model is stretched onto the footprint; maxStretch = how much taller / shorter than its natural shape a model may be drawn (1.9 = up to 1.9 times as tall or as short, compared with its width), maxSquash = how much wider in one direction than the other; models that do not fit leave the building code-built. glass = window look (colours picked per building; litShare = share of windows lit at night, strength = how bright). wallBrightness scales the district wall colour used to tint the plaster walls. The near distance and the triangle budget per chunk are per quality level (data/quality.json → kitDistance, kitChunkTriangles). roof = rooftop details on Medium/High (data/quality.json → roofDetails), on code-built AND kit buildings: per 100 m² of roof 'perArea' items (max 'max' per roof, 'kitMax' on kit roofs that already have their own boxes), margin = metres kept free along the roof edge, spacing = metres between items; kinds mixed by district ('default' when a district has none); sizes in metres; colours sRGB.",
+  "packs": {
+    "commercial": "model.city.kenneyCommercial",
+    "suburban": "model.city.kenneySuburban",
+    "industrial": "model.city.kenneyIndustrial"
+  },
+  "sets": {
+    "apartments": { "pack": "commercial", "models": ["building-a", "building-c", "building-d", "building-f", "building-g", "building-h", "building-i", "building-l"] },
+    "blocks": { "pack": "commercial", "models": ["building-e", "building-j", "building-k", "building-n", "building-b", "building-m"] },
+    "towers": { "pack": "commercial", "models": ["building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "building-skyscraper-d", "building-skyscraper-e"] },
+    "houses": { "pack": "suburban", "models": ["building-type-a", "building-type-b", "building-type-c", "building-type-d", "building-type-e", "building-type-f", "building-type-g", "building-type-j", "building-type-k", "building-type-n", "building-type-o", "building-type-r", "building-type-s", "building-type-t", "building-type-u"] },
+    "flatHouses": { "pack": "suburban", "models": ["building-type-l", "building-type-p", "building-type-q"] },
+    "factories": { "pack": "industrial", "models": ["building-a", "building-b", "building-d", "building-e", "building-f", "building-g", "building-j", "building-l", "building-o", "building-p", "building-r", "building-t"] },
+    "sheds": { "pack": "industrial", "models": ["building-c", "building-h", "building-i", "building-k", "building-m", "building-n", "building-q", "building-s"] }
+  },
+  "districts": {
+    "sher-e-bangla-nagar": { "groups": ["buildings-sher-e-bangla"], "share": 0.55, "minFloors": 2, "maxFloors": 14, "sets": { "apartments": 3, "blocks": 3, "flatHouses": 1, "houses": 1 } },
+    "gulshan-banani": { "groups": ["buildings-gulshan"], "share": 0.65, "minFloors": 3, "maxFloors": 40, "sets": { "towers": 4, "blocks": 2, "apartments": 1 } },
+    "dhanmondi-hatirjheel": { "groups": ["buildings-dhanmondi-west", "buildings-dhanmondi-east"], "share": 0.6, "minFloors": 3, "maxFloors": 14, "sets": { "apartments": 5, "blocks": 2, "towers": 1 } },
+    "shahbag-campus": { "groups": ["buildings-shahbag"], "share": 0.55, "minFloors": 2, "maxFloors": 10, "sets": { "apartments": 2, "flatHouses": 2, "houses": 2, "blocks": 1 } },
+    "motijheel-central": { "groups": ["buildings-motijheel"], "share": 0.6, "minFloors": 3, "maxFloors": 40, "sets": { "towers": 3, "blocks": 3, "factories": 1, "apartments": 1 } },
+    "old-dhaka": { "groups": ["buildings-old-dhaka-west", "buildings-old-dhaka-east"], "share": 0.5, "minFloors": 1, "maxFloors": 8, "sets": { "apartments": 3, "sheds": 2, "factories": 2, "flatHouses": 1 } }
+  },
+  "fit": { "maxStretch": 1.9, "maxSquash": 2.2 },
+  "wallBrightness": 1.08,
+  "glass": {
+    "colors": ["#8fb8d8", "#9cc4de", "#7aa6c8", "#a8c8d8", "#86b0c0"],
+    "roughness": 0.18,
+    "metalness": 0.25,
+    "envMapIntensity": 1.6,
+    "litShare": 0.45,
+    "strength": 1.3
+  },
+  "roof": {
+    "perArea": 0.7,
+    "max": 4,
+    "kitMax": 2,
+    "margin": 0.9,
+    "spacing": 1.9,
+    "mix": {
+      "default": { "ac": 4, "dish": 2, "solar": 1, "tank": 1 },
+      "gulshan-banani": { "ac": 5, "dish": 1, "solar": 3, "tank": 1 },
+      "motijheel-central": { "ac": 6, "dish": 2, "solar": 1, "tank": 1 },
+      "old-dhaka": { "ac": 2, "dish": 4, "solar": 0, "tank": 3 },
+      "sher-e-bangla-nagar": { "ac": 3, "dish": 1, "solar": 3, "tank": 1 }
+    },
+    "kinds": {
+      "ac": { "size": [0.95, 0.7, 0.55], "body": "#d8d8d2", "fan": "#3a3d40" },
+      "dish": { "radius": 0.45, "pole": 0.9, "body": "#e6e6e0", "poleColor": "#7a7d80" },
+      "solar": { "size": [1.05, 1.7], "tilt": 24, "legs": 0.55, "panel": "#24365a", "frame": "#b9bec4", "rows": [1, 3] },
+      "tank": { "radius": 0.55, "height": 1.15, "legs": 0.7, "colors": ["#2a2a2c", "#2f5d9e", "#3c3f44"] }
+    }
+  }
+}

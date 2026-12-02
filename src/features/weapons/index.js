@@ -273,7 +273,7 @@ export default {
     } else if (lockTarget) { lockTarget = null; hud.showLock(null); }
 
     const wants = w.auto ? input.held.attack : input.pressed.attack;
-    if (!wants || cooldown > 0 || w.type === 'fists' || !p.grounded) return;
+    if (!wants || cooldown > 0 || w.type === 'fists' || !p.grounded || p.indoor) return; // S11: no fighting inside buildings
     cooldown = w.fireEvery;
     if (gun) fireGun(w);
     else if (w.type === 'melee') swing(w);

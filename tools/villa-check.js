@@ -5,8 +5,10 @@
 //            stars outside → walking in clears them (owner: all stars)
 //   rest     hurt him, sit on the sofa (E) → health goes up; the seat bar shows
 //   tv       Watch TV → camera in front of the TV, the YouTube app sits over the TV picture;
-//            tabs (channel uploads, trending), search, play a video (YouTube's player iframe),
-//            Back, a pasted link plays without any API call, full screen, the quota message, Power
+//            tabs (channel uploads, trending), NO search box (owner 2026-12-02), play a video
+//            (YouTube's player iframe), Back, full screen, Shorts tabs (the channel's UUSH playlist,
+//            tall cards, ▲ / ▼ flip), Popular Shorts (the game's own strict short search, cached on the
+//            phone), the quota message, Power
 //            (YouTube is NOT contacted: every googleapis / ytimg / youtube request is answered here)
 //   sleep    bed → Sleep → clock +8 h, full health, home = the villa, game saved; TV logo photo
 // and fails on any console error.
@@ -46,7 +48,7 @@ const COLORS = ['#c0392b', '#1e6f9f', '#27ae60', '#8e44ad', '#e67e22', '#16a085'
 const fakeVideos = (prefix, n) => Array.from({ length: n }, (_, i) => ({
   id: `${prefix}${String(i).padStart(2, '0')}`.padEnd(11, 'x').slice(0, 11),
   title: `${prefix} video number ${i + 1} — a long title that wraps onto two lines`,
-  channel: prefix === 'bsch' ? 'Breaking School' : prefix === 'trnd' ? 'Trending Channel' : 'Search Channel',
+  channel: prefix === 'bsch' ? 'Breaking School' : prefix === 'trnd' ? 'Trending Channel' : prefix === 'shrt' ? 'Shorts Channel' : 'Popular Shorts Channel',
 }));
 const snippet = (v) => ({ title: v.title, channelTitle: v.channel, videoOwnerChannelTitle: v.channel, publishedAt: '2026-11-30T10:00:00Z', thumbnails: { medium: { url: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg` } } });
 const api = { calls: [], quota: false };
@@ -56,14 +58,15 @@ async function fakeYouTube(page) {
     const u = new URL(route.request().url());
     const kind = u.pathname.split('/').pop();
     api.calls.push(`${kind}:${u.searchParams.get('q') || u.searchParams.get('playlistId') || u.searchParams.get('videoCategoryId') || 'trending'}`);
+    if (kind === 'search') api.lastSearch = Object.fromEntries(u.searchParams);
     if (!u.searchParams.get('key')) return route.fulfill({ status: 403, body: '{}' });
     if (kind === 'search' && api.quota) {
       return route.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ error: { code: 403, message: 'quota', errors: [{ reason: 'quotaExceeded' }] } }) });
     }
     let body;
-    if (kind === 'playlistItems') body = { items: fakeVideos('bsch', 12).map((v) => ({ snippet: { ...snippet(v), resourceId: { videoId: v.id } }, status: { privacyStatus: 'public' } })), nextPageToken: 'P2' };
+    if (kind === 'playlistItems') body = { items: fakeVideos(/^UUSH/.test(u.searchParams.get('playlistId')) ? 'shrt' : 'bsch', 12).map((v) => ({ snippet: { ...snippet(v), resourceId: { videoId: v.id } }, status: { privacyStatus: 'public' } })), nextPageToken: 'P2' };
     else if (kind === 'videos') body = { items: fakeVideos('trnd', 8).map((v) => ({ id: v.id, snippet: snippet(v), status: { embeddable: true } })) };
-    else if (kind === 'search') body = { items: fakeVideos('srch', 8).map((v) => ({ id: { videoId: v.id }, snippet: snippet(v) })) };
+    else if (kind === 'search') body = { items: fakeVideos('popl', 8).map((v) => ({ id: { videoId: v.id }, snippet: snippet(v) })) };
     else body = { items: [] };
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
@@ -184,15 +187,11 @@ async function fakeYouTube(page) {
     await shot('tv-home');
     await page.click('.villa-tv .tv-tab[data-row="trending"]');
     check(await wait(() => [...document.querySelectorAll('.villa-tv .tv-channel')].some((e) => /Trending/.test(e.textContent)), null, 10000), 'Trending tab shows trending videos');
-    const before = api.calls.length;
-    await page.fill('.villa-tv .tv-search input', 'biology class');
-    await page.press('.villa-tv .tv-search input', 'Enter');
-    check(await wait(() => [...document.querySelectorAll('.villa-tv .tv-channel')].some((e) => /Search/.test(e.textContent)), null, 10000), 'search shows results');
-    check(api.calls.slice(before).some((c) => c === 'search:biology class'), 'search asked YouTube once');
-    await shot('tv-search');
+    check(!(await page.$('.villa-tv input, .villa-tv .tv-search, .villa-tv .tv-chip')), 'no search box and no search chips (players cannot search)');
     await page.click('.villa-tv .tv-card[data-i="0"]');
-    check(await wait(() => /\/embed\/srch00xxxxx/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), 'tapping a card plays it in the YouTube player');
+    check(await wait(() => /\/embed\/trnd00xxxxx/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), 'tapping a card plays it in the YouTube player');
     check(await page.evaluate(() => document.querySelector('.villa-tv .tv-player iframe').src.startsWith('https://www.youtube-nocookie.com/embed/')), 'player uses youtube-nocookie.com');
+    check(!(await page.$('.villa-tv .tv-flip')), 'a normal video has no Shorts ▲ / ▼');
     await sleep(1200);
     await shot('tv-playing');
     await page.click('.villa-tv .tv-remote button[data-act="full"]');
@@ -203,23 +202,41 @@ async function fakeYouTube(page) {
     await page.click('.villa-tv .tv-remote button[data-act="full"]');
     await page.click('.villa-tv .tv-remote button[data-act="back"]');
     check(await wait(() => !document.querySelector('.villa-tv .tv-player iframe') && document.querySelectorAll('.villa-tv .tv-card').length > 0, null, 5000), 'Back stops the video and shows the list again');
-    // Cached search: the same words again do not ask YouTube.
-    const n0 = api.calls.length;
-    await page.fill('.villa-tv .tv-search input', 'biology class');
-    await page.press('.villa-tv .tv-search input', 'Enter');
-    await sleep(800);
-    check(api.calls.length === n0, 'the same search again comes from the phone cache (no quota used)');
-    // A pasted link plays straight away.
-    await page.fill('.villa-tv .tv-search input', 'https://youtu.be/n9wUkCiCyD8');
-    await page.press('.villa-tv .tv-search input', 'Enter');
-    check(await wait(() => /\/embed\/n9wUkCiCyD8/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), 'a pasted YouTube link plays');
-    check(api.calls.length === n0, 'a pasted link uses no quota');
+    // Shorts of our channel: YouTube's Shorts playlist of the channel (UC → UUSH), tall cards.
+    await page.click('.villa-tv .tv-tab[data-row="bs-shorts"]');
+    check(await wait(() => document.querySelectorAll('.villa-tv .tv-grid.shorts .tv-card').length >= 6, null, 10000), 'Breaking School Shorts tab shows tall Shorts cards');
+    check(api.calls.some((c) => c === 'playlistItems:UUSHILQlqjO8kLwSV-n_QiG-uQ'), "Shorts asked for with the channel's Shorts playlist (1 unit)");
+    await shot('tv-shorts');
+    await page.click('.villa-tv .tv-card[data-i="0"]');
+    check(await wait(() => /\/embed\/shrt00xxxxx/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), 'a Short plays');
+    await page.click('.villa-tv .tv-flip button[data-act="next"]');
+    check(await wait(() => /\/embed\/shrt01xxxxx/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), '▼ = the next Short');
+    await page.keyboard.press('ArrowUp');
+    check(await wait(() => /\/embed\/shrt00xxxxx/.test(document.querySelector('.villa-tv .tv-player iframe')?.src || ''), null, 5000), '↑ key = the previous Short');
+    await shot('tv-short-playing');
     await page.click('.villa-tv .tv-remote button[data-act="back"]');
-    // Quota used up → friendly message.
+    check(await wait(() => !document.querySelector('.villa-tv .tv-player iframe') && document.querySelectorAll('.villa-tv .tv-grid.shorts .tv-card').length > 0, null, 5000), 'one Back from a Short = the Shorts list');
+    // Popular Shorts in Bangladesh: the game's own fixed search (strict, short videos), cached.
+    const s0 = api.calls.length;
+    await page.click('.villa-tv .tv-tab[data-row="popular-shorts"]');
+    check(await wait(() => [...document.querySelectorAll('.villa-tv .tv-channel')].some((e) => /Popular Shorts/.test(e.textContent)), null, 10000), 'Popular Shorts tab lists Shorts');
+    const ls = api.lastSearch || {};
+    check(ls.videoDuration === 'short' && ls.safeSearch === 'strict' && ls.regionCode === 'BD' && ls.q === '#shorts', `Popular Shorts = short videos, safe search strict, Bangladesh (${ls.videoDuration}, ${ls.safeSearch}, ${ls.regionCode})`);
+    check(api.calls.slice(s0).filter((c) => c.startsWith('search:')).length === 1, 'Popular Shorts asked YouTube once');
+    check(!(await page.$('.villa-tv .tv-more')), 'Popular Shorts has no "more" button (one page, saves quota)');
+    await shot('tv-popular-shorts');
+    await page.click('.villa-tv .tv-tab[data-row="trending"]');
+    await sleep(500);
+    const n0 = api.calls.length;
+    await page.click('.villa-tv .tv-tab[data-row="popular-shorts"]');
+    await sleep(800);
+    check(api.calls.length === n0, 'Popular Shorts again comes from the phone cache (no quota used)');
+    // Quota used up → friendly message (cache cleared so the tab really asks YouTube).
     api.quota = true;
-    await page.fill('.villa-tv .tv-search input', 'cricket highlights today');
-    await page.press('.villa-tv .tv-search input', 'Enter');
-    check(await wait(() => /resting|বিশ্রামে/.test(document.querySelector('.villa-tv .tv-msg')?.textContent || ''), null, 8000), 'quota used up → "search is resting" message');
+    await page.evaluate(() => { localStorage.removeItem('bc.tv.cache.v1'); window.BC.villa.tv.yt.cache = {}; });
+    await page.click('.villa-tv .tv-tab[data-row="trending"]');
+    await page.click('.villa-tv .tv-tab[data-row="popular-shorts"]');
+    check(await wait(() => /resting|বিশ্রামে/.test(document.querySelector('.villa-tv .tv-msg')?.textContent || ''), null, 8000), 'quota used up → "this tab is resting" message');
     api.quota = false;
     await shot('tv-quota');
     await page.click('.villa-tv .tv-remote button[data-act="power"]');

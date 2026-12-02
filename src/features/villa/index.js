@@ -6,8 +6,9 @@
 //     the police / army stop chasing him (ALL wanted stars cleared, owner 2026-12-01)
 //   - sit on the sofa or the bed → health comes back; sleep in the bed (./life.js)
 //   - watch TV (./tvApp.js): the camera moves in front of the TV and a YouTube app sits exactly
-//     over the 3D picture — browse Breaking School / Breaking Biology uploads, trending, search
-//     anything, play it in YouTube's own player. Off = the Breaking School logo (./screens.js).
+//     over the 3D picture — browse Breaking School / Breaking Biology uploads and Shorts, Popular
+//     Shorts, trending (no search: owner 2026-12-02), play it in YouTube's own player. Off = the
+//     Breaking School logo (./screens.js).
 // Numbers: data/villa.json.
 //
 // Events  listens input:action, input:jump, wanted:changed, player:died, player:busted,

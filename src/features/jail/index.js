@@ -11,6 +11,10 @@
 // After the penalty (bail paid / jail finished) he is FREE (Update 9b): police:standDown sends every
 // unit away and wanted:amnesty { bail.freeSeconds } stops new stars for a while (e.g. a car he set
 // on fire that explodes later).
+// Roadmap 2 S11: after the banner the jail asks bail:due { stars, bail, handled }; the interiors feature
+// takes him into the Police HQ lobby, to the front desk (handled = true) and sends bail:atDesk → the
+// bail screen opens there. After paying (or the jail questions) he is free INSIDE the lobby and walks
+// out himself (bail:paid). Without the interiors feature the bail screen opens at once, as before.
 // WASTED (player:died, health 0 = dead) — Update 9b: a NEW SESSION starts: he stands up again at the
 // game's start point (data/player.json → spawn) with full health; only wasted.fee Taka (৳500) is
 // taken; everything else (vehicles, weapons, homes, clothes, lessons) stays. Police stand down.
@@ -39,6 +43,8 @@ let earned = 0;           // bail earned this round
 let timer = null;
 let deadline = 0;
 let afterClose = null;    // what to do when the overlay closes
+let atDesk = false;       // Roadmap 2 S11: he is at the Police HQ front desk (interiors feature)
+let deskStars = 0;
 
 const B = () => game.config.get('economy').bail;
 const lang = () => game.config.get('ui').questionLanguage || 'bn';
@@ -81,6 +87,15 @@ function onBusted({ stars = 1 }) {
   game.events.emit('wanted:clear', {});
   showBanner('busted');
   pending = { kind: 'busted', t: game.config.get('combat').player.bustedSeconds, stars };
+}
+
+/** S11: the bail is paid at the Police HQ front desk when the interiors feature can take him there. */
+function toDesk(stars) {
+  const e = { stars, bail: B().perStar * stars, handled: false };
+  deskStars = stars;
+  game.events.emit('bail:due', e);
+  if (e.handled) atDesk = true;
+  else openBail(stars);
 }
 
 function openBail(stars) {
@@ -200,10 +215,13 @@ function release() {
   game.save.data.jail = null;
   if (j) game.events.emit('jail:released', { paid: j.paid });
   setFree();
+  const desk = atDesk;
+  atDesk = false;
   afterClose = () => {
     setFree(); // again on leaving the screen: something may have burned out while he read it
     game.events.emit('toast:show', { key: 'jail.freeNow' });
-    game.events.emit('player:teleport', placeSpot(B().releasePlace));
+    if (desk) game.events.emit('bail:paid', {}); // S11: free inside the Police HQ lobby — he walks out
+    else game.events.emit('player:teleport', placeSpot(B().releasePlace));
     game.events.emit('player:freeze', { on: false });
     game.events.emit('player:action', { name: 'cower', on: false });
   };
@@ -284,6 +302,7 @@ export default {
     offs = [
       g.events.on('player:busted', onBusted),
       g.events.on('player:died', onDied),
+      g.events.on('bail:atDesk', () => { if (atDesk && !ov.isOpen) openBail(deskStars); }),
       // Closed the game while in jail: back in the cell on the next start.
       g.events.on('game:started', () => {
         if (!g.save.data.jail) return;
@@ -303,7 +322,7 @@ export default {
     const p = pending;
     pending = null;
     banner.hidden = true;
-    if (p.kind === 'busted') openBail(p.stars);
+    if (p.kind === 'busted') toDesk(p.stars);
     else newSession();
   },
 

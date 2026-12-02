@@ -10,7 +10,7 @@
 //          as assets/shoumik/shoumik.glb, so Shoumik's clips play on it with no retargeting),
 //          metres, soles at y = 0, facing +z. No animation clips (the game reuses Shoumik's).
 // The in-page work is tools/people-kit/mixamo-page.js. Then simplify + compress: see
-// docs/HANDOFF.md §12u.
+// docs/HANDOFF.md §12w.
 
 const http = require('http');
 const fs = require('fs');

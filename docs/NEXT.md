@@ -323,6 +323,20 @@
 - Planes cannot be parked inside the hangars yet (the hangars are solid boxes with open-looking
   doors); a hangar floor collider with walls would let him taxi in.
 
+
+## Ideas after Roadmap 2 S11 (walk into buildings, 2026-12-02)
+- More doors: every weapon / clothes shop and restaurant (only data: a line in `data/interiors.json →
+  doors` per shop), the car showroom (cars on display), clinics (a nurse heals him at the counter), the
+  airport terminal (check-in hall, café, gate lounge), the hotels' upper floors.
+- Different home rooms per home: a small mess room for Old Dhaka, a big two-room flat for Dhanmondi,
+  a house with a rooftop for Gulshan (rooms already support several rooms + links).
+- Police that come INSIDE at 4–5 stars (SWAT through the door after N seconds) instead of only waiting.
+- Sit on the sofa / watch TV (a short animation), cook in the flat kitchen (heals a little).
+- Restaurants: sit at a table and the S4 waiter brings the food (reuse `hotels/order.js`).
+- Real Quaternius "Ultimate Home Interior" furniture when Google Drive allows the download (the room
+  files only name child meshes — repack with the same names).
+- Shopkeeper greeting lines (Bangla voice / text bubble), a cash register "ka-ching" sound.
+- A mirror in the clothes shop that shows Shoumik (a second render target) — Medium/High only.
 ## Shoumik Villa ideas (2026-12-01)
 - Owner's YouTube playlists as TV tabs (`data/villa.json → tv.rows`, type `playlist`) — owner sends them.
 - Stairs + upstairs rooms (balcony with a lake view, roof with the water tank), a garage door for his cars.
@@ -332,6 +346,28 @@
 - If the TV gets popular: a tiny cache server (Cloudflare Worker) in front of the YouTube API so one
   search serves every player, and ask Google for a bigger quota (free form).
 - Volume / play-pause on the remote via the YouTube IFrame Player API.
+
+## City buildings ideas (G2, 2026-12-02)
+- Kenney "low-detail-building" models (in the Commercial pack, ~150 triangles) as a middle distance
+  step between the kit models and the code walls, so kit towers can be seen from further away.
+- Kit models for shops with doors (S11) and poster buildings: a kit wall poster slot measured per model.
+- Wall-mounted AC units and dish antennas on balconies (not only on roofs); clothes drying on roofs.
+- Kenney Industrial extras (chimneys, container yards, water towers) at Sadarghat / Karwan Bazar.
+- A load-shedding cut for kit windows is in; also flicker a few lit windows (like the facades).
+- Per-district roof colours (green roof gardens in Gulshan, rusty tin in Old Dhaka).
+
+## Ground + water ideas (G3, 2026-12-02)
+- A riverside promenade along the Buriganga (needs care around the Sadarghat pontoon and the ghats).
+- Street lamps and benches along the new lake walkways; tea stalls / fuchka carts on them.
+- Pedestrians and joggers walking the lake walkways (pedestrians only use block sidewalks today).
+- Grass that sways in the wind (vertex shader on the park plants) and petals on the ground.
+- Real CC0 decal textures (ambientCG / Poly Haven cracks, asphalt patches) in place of the code-painted
+  `texture.groundDecals` (same 4 × 2 layout, one line in `data/assets.json`).
+- A few puddles that stay for a while in Old Dhaka lanes even when it is dry (broken drains).
+- Shore foam / reeds and water hyacinth on the lake edges; garbage bits on the Buriganga.
+- Lane markings that are worn away in Old Dhaka (a faded copy of the road tile).
+- `tools/poster-check.js` is out of date: it expects the pre-S11 Breaking School entrance note and an LED
+  rotation, but only one LED poster is scheduled (both fail on main too, 2026-12-02).
 
 ## Ideas from the realistic people + cars session (2026-12-02)
 - Bangladeshi-looking Mixamo bodies: AI-made (Rodin / Meshy) people in lungi, saree, salwar-kameez,

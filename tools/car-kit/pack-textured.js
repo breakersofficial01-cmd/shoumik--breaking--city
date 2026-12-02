@@ -7,7 +7,7 @@
 // Steps per car: the page (textured-page.js) merges the parts into Body / Paint / Wheel meshes with
 // one texture atlas → gltf-transform simplify (recipe tris) → WebP atlas → meshopt compression → assets/vehicles/.
 // Then register it in data/assets.json and give a type in data/vehicles.json a model block with
-// "textured": true (src/entities/vehicles/realModels.js keeps the texture; see docs/HANDOFF.md §12u).
+// "textured": true (src/entities/vehicles/realModels.js keeps the texture; see docs/HANDOFF.md §12w).
 
 const http = require('http');
 const fs = require('fs');

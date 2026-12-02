@@ -20,6 +20,10 @@
       "type": "model",
       "url": "assets/food/food.glb"
     },
+    "model.furniture.kit": {
+      "type": "model",
+      "url": "assets/interiors/furniture.glb"
+    },
     "model.heli.utility": {
       "type": "model",
       "url": "assets/helicopters/utility.glb"
@@ -35,6 +39,18 @@
     "model.city.kitPieces": {
       "type": "model",
       "url": "assets/city/kit-pieces.glb"
+    },
+    "model.city.kenneyCommercial": {
+      "type": "model",
+      "url": "assets/city/kenney-commercial.glb"
+    },
+    "model.city.kenneySuburban": {
+      "type": "model",
+      "url": "assets/city/kenney-suburban.glb"
+    },
+    "model.city.kenneyIndustrial": {
+      "type": "model",
+      "url": "assets/city/kenney-industrial.glb"
     },
     "image.shoumik.portrait": {
       "type": "image",
@@ -371,6 +387,10 @@
     "model.nature.outskirts": {
       "type": "model",
       "url": "assets/nature/outskirts.glb"
+    },
+    "model.nature.parks": {
+      "type": "model",
+      "url": "assets/nature/parks.glb"
     },
     "model.vehicle.kenneyPickup": {
       "type": "model",

@@ -1521,6 +1521,7 @@ Known issues
 - The passenger cabin stays level while the airliner banks (only the outside model tilts).
 - The hangars look open but are solid (planes cannot taxi inside).
 - Real-phone FPS while flying a plane still has to be measured by the owner.
+
 ## 2026-12-01 — Shoumik Villa: his own house, rest, sleep and a YouTube TV (owner request)
 - **Shoumik Villa** (শৌমিক ভিলা): a new landmark on block 2,7 in Dhanmondi, between the two arms of
   Dhanmondi Lake (`data/places.json` id `shoumik-villa`, type `shoumikVilla`,
@@ -1562,6 +1563,152 @@ Known issues
 - On phones the first video may start muted or wait for a tap on YouTube's play button (browser rule).
 - Upstairs is outside only (no stairs yet); the garage door / wardrobe from Roadmap S11 are not done.
 
+## 2026-12-02 — Roadmap 2 S11: walk into buildings (Claude Opus 5.5)
+Airport check first (owner could not see it after S10): the live site was published from the S10 merge
+(GitHub Pages build of `bf2c48b`, success) and `tools/airport-check.js --only area` passes on it — the
+airport is built when Shoumik comes near and is on the map (✈️). It lies north-east OUTSIDE the old
+city edge, so the full map (which opens on Shoumik) has to be zoomed out / dragged up-right to see it.
+Small fix: the full map's legend showed "•" instead of ✈️ for the Airports group.
+
+- **Doors you walk into** (`src/features/interiors/`, `data/interiors.json`): a glowing door frame on
+  the building wall (pulsing panel, awning, arrow, floating name sign). Walk into it or press ঢোকো / E
+  → short fade → the room; walk back out of the door (or E) → fade → on the street in front of it.
+  Bangla-first prompts ("… — ভেতরে যেতে হেঁটে ঢোকো বা ‘ঢোকো’ চাপো").
+- **Homes he owns**: bed (sleep = full health + save + spawn point), wardrobe (outfit panel), sofa, TV,
+  fan, rug, and a garage door (roller shutter) → out on the street next to his parked vehicles.
+- **Shops + restaurants**: Back-lane Arms, Motijheel Arms (gun racks, shopkeeper), Clothes Shop, Gulshan
+  Fashion House (clothes rails, mirror, cashier, shoppers), Kacchi Ghar, Karwan Bazar Hotel (tables with
+  diners, counter, menu board). Their rings outside are switched off; the shop panel opens at the
+  counter inside.
+- **Breaking School / Breaking Biology classrooms**: desks, a whiteboard in the brand colours, the
+  institute's name board (no logos), a teacher (adult), fans. Sitting at a desk opens Class Mode —
+  quiz rules unchanged (Bangla, Bangla digits, money only for right answers, YouTube only external).
+  The entrance rings are switched off.
+- **Police HQ**: lobby, front desk, officers, waiting chairs, holding cell bars. BUSTED → he is taken
+  to the front desk and pays the bail there (or studies in jail as before); then he is free inside and
+  walks out. Walking into Police HQ with stars = busted.
+- **Apartments**: Lake View Apartments, Bokul Apartments, Shapla Residency — stairwell (steps, letter
+  boxes, guard) → stairs → one flat (living room, dining table, kitchen, bed, a resident) → back down.
+- **Police rule**: police wait at the door. Inside nobody can see, shoot, punch or arrest him and his
+  stars do not fade (they are waiting outside); he cannot punch or shoot inside either.
+- **Performance / size**: rooms are built in code only within 45 m of a door (dropped beyond 120 m);
+  furniture = Kenney Furniture Kit (CC0, 41 models, meshopt 0.9 → 0.2 MB) downloaded after the start on
+  Medium/High, code-built boxes on Low or if missing. Rooms sit under the street and while inside the
+  camera draws only the room, Shoumik, the people and the lights: ~300 → ~130 draw calls. Low shows
+  fewer people inside.
+- Code: new feature `interiors` (index, room, doors, people, wardrobe); player deck `solids` + the new
+  `game.player.indoor` safe flag; chase camera `room` clamp; shops / entrances switch their rings off on
+  `interior:doors`; jail `bail:due` / `bail:atDesk` / `bail:paid`; police wait at the door; map groups
+  Police HQ + Apartments. New data `data/interiors.json`, asset `model.furniture.kit`, strings
+  `interior.*`. `tools/class-check.js` and `tools/crime-check.js` follow the new door / desk flow.
+- Tests (headless): `tools/interior-check.js` passes on Medium and Low (12 doors + the owned home, no
+  room built at the start, 6 rings off; walk in / out with the W key; wardrobe, bed = full health +
+  spawn point, garage → next to the owned car; three counters open the shop panel; classroom desk →
+  Class Mode, Bangla timer, সঠিক!, ৳450 for right answers, no iframe; busted → Police HQ desk → bail
+  ৳2,000 → free in the lobby → out; walking into HQ with a star = busted; no damage + no star fading
+  inside; apartment stairwell → flat → back → out; no console errors). Headless FPS (software GL,
+  compare only): Medium 9.4–11.6 inside rooms; Low 36–53. Also passing: `tools/smoke-test.js`,
+  `tools/hotel-check.js`, `tools/airport-check.js --only area,flight`, `tools/class-check.js`,
+  `tools/crime-check.js`; `tools/camera-check.js` no console errors, worst frame 27 % dark pixels
+  (S10: 26 %).
+
+Known issues
+- Rooms are reached through a fade (the building outside is not hollow); the room is the same size
+  whatever the building looks like.
+- Police never come inside (they wait at the door); a long stay keeps the stars.
+- Only six shops are enterable; other shops keep their rings. The restaurants use the counter (the S4
+  waiter + table service is only in the hotels).
+- Real-phone FPS inside rooms still has to be measured by the owner (`?debug=1`).
+
+## 2026-12-02 — Villa TV: YouTube Shorts, no search (owner request)
+- The villa TV no longer has a search box, suggestion chips or pasted links — players only browse the
+  tabs the game offers.
+- New tabs: **Breaking School Shorts** and **Breaking Biology Shorts** (each channel's own Shorts list,
+  1 quota unit) and **Popular Shorts** ("এই সপ্তাহে বাংলাদেশে জনপ্রিয়": short videos from the last 7
+  days in Bangladesh, most viewed, safe search strict, picked by the game — 100 units, cached a day per
+  phone, loaded only when the tab is opened, one page). The uploads, trending and category tabs stay.
+- Shorts show as tall cards; while a Short plays, ▲ / ▼ (or the arrow keys) flip to the previous / next.
+- CLAUDE.md YouTube exception updated (no player search). `tools/villa-check.js` checks the new TV.
+- Known: YouTube has no official "Shorts" list for search, so Popular Shorts = popular short videos
+  tagged #shorts (a few may be normal short clips); about 100 players a day can open Popular Shorts on
+  the free quota (ask Google for more quota if the game grows).
+
+## 2026-12-02 — Roadmap 2 G2: city buildings upgrade (Claude)
+- **Real 3D buildings per district**: 60 Kenney City Kit models (Commercial 19, Suburban 21, Industrial 20;
+  CC0, downloaded 2026-12-02) replace part of the code-built buildings near Shoumik, with a different mix
+  in every district (`data/kitBuildings.json`): Gulshan glass towers, Motijheel office blocks + Karwan
+  Bazar factories, Dhanmondi apartment blocks, Shahbag apartments + houses, Sher-e-Bangla blocks + a few
+  houses, Old Dhaka small apartments, sheds and warehouses. Walls take the district colours, windows
+  reflect the sky and some light up at night, walls darken in rain.
+- **Streamed per district**: three packs (`assets/city/kenney-*.glb`, 4.6 → 1.3 MB meshopt), each
+  district loading only what it uses when Shoumik comes near (`data/streaming.json` groups `buildings-*`,
+  Medium/High). Not part of the first play (Medium first play: 7.3 MB). Low and missing files keep the
+  code-built buildings.
+- **Fitted to the old plots**: walls measured at ground-floor height sit on the collision box (S11 doors,
+  camera, footbridges unchanged), the flat roof lands at the old height (tanks, billboards, helipads
+  unchanged). Buildings with wall posters / roof billboards stay code-built.
+- **Rooftop details** (Medium/High): AC units, dish antennas, rows of solar panels, water tanks on stands,
+  on code-built and kit roofs near Shoumik, mixed per district.
+- **Performance**: kit models only within 120 m (Medium) / 200 m (High) and at most 24k / 50k kit
+  triangles per city chunk; further away the code walls show again. New quality keys `kitBuildings`,
+  `kitDistance`, `kitChunkTriangles`, `roofDetails`; `data/world.json → chunk.kitHysteresis`.
+- Code: `src/world/kitBuildings/` (index, pick, roofs); chunks build "near" chunks (`nearBuilt`, `kitDetail`,
+  `refreshNear`); `meshBuilding` modes `shell` / `far`; `cityShading.patchKitGlass` + `addWetMaterial`;
+  posters protect their buildings. Tools: `tools/building-kit/pack-buildings.js` (+ `buildings.json`) and
+  the new check `tools/building-check.js`.
+- Tests (headless, software GL — compare only): `tools/building-check.js` passes on Low / Medium / High
+  (sizes, the start district streams its models by itself, every district has kit buildings + roof details
+  on Medium/High and none on Low, kit roofs at the right height, every model has its wall part, doors
+  unchanged, no console errors). Triangles in view (district centres): Low 132–169k; Medium 347–668k
+  (kit 54–142k, roofs 15–41k); High (after the trim to 200 m / 50k) 829k–1.11M (kit 272–435k). Also passing: `tools/smoke-test.js`,
+  `tools/interior-check.js` (all rooms, doors, bail, no errors), `tools/street-look-check.js`,
+  `tools/camera-check.js` (no console errors, worst frame 27 % dark pixels, same as S11).
+
+Known issues
+- More triangles near Shoumik on Medium (about +150–180k in Motijheel / Old Dhaka): real-phone FPS must be
+  checked by the owner (`?debug=1`); if a phone drops below 30 fps the automatic quality goes to Low.
+- Kit buildings pop in a second or two after a district's pack arrives, and swap back to plain walls
+  beyond 120 m (Medium).
+- Kit models are stretched to fit the plots, so some windows look taller or wider than normal.
+- Shops with S11 doors stand free on their landmark / junction spots as before (no change).
+
+## 2026-12-02 — Roadmap 2 G3: ground + water look (Claude)
+- **Road wear** (Medium/High): cracks, crack webs, darker asphalt patches, oil stains in the lanes and at
+  junctions, manhole covers — more in Old Dhaka / Motijheel, fewer in Gulshan. Painted in code (decal
+  picture `texture.groundDecals`, nothing to download).
+- **Puddles** along the kerbs, in the lanes and on sidewalks: they appear as the roads get wet in the rain,
+  mirror the sky, and dry up with the roads.
+- **Black-and-yellow kerbs** near every street corner (face + top of the kerb), whole sides in busy districts.
+- **Lake walkways** (Dhanmondi Lake, Hatirjheel, Gulshan Lake): 2.5 m brick-paved promenades along the banks,
+  on the water side of the lake roads, at kerb height, with a green steel railing and white top rail;
+  walkable; boats keep off them; they replace the old low wall at the road edge. Low: unchanged.
+- **Better water**: own colour per lake and a muddy Buriganga (all qualities); on Medium/High moving waves
+  break up the sky reflection, the sun sparkles, the river and sea flow, rain adds ripples; calmer far away.
+- **Parks** (Medium/High): instanced grass tufts, shrubs and flower beds in the parks and on block lawns,
+  water lilies near the lake banks. Kenney Nature Kit (CC0), `assets/nature/parks.glb` (76 → 28 KB meshopt),
+  streamed after the start (`data/streaming.json` group `parks`); plain grass until it arrives and on Low.
+- Settings `data/ground.json`; quality keys `groundWear`, `parkPlants` (Medium 0.4, High 1), `parkDistance`
+  (Medium 70 m, High 110 m), `waterLook`. Code `src/world/groundLook/` (index, atlas, wear, parks, water);
+  chunks / groundMesher / water / waterMap / world / cityShading hooks. First play (Medium) 7.4 MB.
+- New tool `tools/ground-check.js` (size, look, per-quality FPS + triangles, photos day / night / rain).
+- Tests (headless, software GL — compare only): `tools/ground-check.js` passes on Low / Medium / High
+  (Low: no new meshes, plain water; Medium/High: marks, railings, rich water, plants stream by themselves,
+  lilies, puddles hidden when dry and shown in the rain, no console errors). Triangles in view: Low
+  102–156k (unchanged); Medium 406–680k (decals 18–45k, railings ≤ 5.5k, park plants ≤ 88k);
+  High 565k–1.14M (park plants ≤ 220k).
+  Also passing: `tools/smoke-test.js`, `tools/boat-check.js` (all 23 incl. the lake ghats), `tools/street-look-check.js`,
+  `tools/building-check.js` (doors unchanged); `tools/poster-check.js` every poster kind shows and opens (its two
+  old failures — LED rotation with one LED poster, the S11 walk-in school door — fail the same on main before G3);
+  `tools/camera-check.js` no console errors,
+  worst frame 27 % dark pixels (same as G2). `node tools/make-preload.js` run.
+
+Known issues
+- The Buriganga has no walkway (Sadarghat pontoon and ghats are in the way) — see NEXT.md.
+- Nobody walks on the lake walkways yet (pedestrians only use block sidewalks).
+- If the quality is changed from Low to Medium in-game, boats moored before the change may sit under the
+  new walkway edge until they are moved.
+- Real-phone FPS in the parks (Medium) must be checked by the owner (`?debug=1`).
+
 ## 2026-12-02 — Realistic people and cars (owner's Mixamo characters + Sketchfab cars)
 The owner downloaded 10 Mixamo characters and 2 realistic Sketchfab cars (Google Drive folder
 "3d human for breaking city"); they are now in the game on Medium / High.
@@ -1582,7 +1729,7 @@ People
   Settings: `data/people.json → mixamo` (`enabled:false` = old crowd only).
 - New tool `tools/people-kit/pack-mixamo.js` (+ `mixamo-page.js`): FBX → one skinned mesh + atlas,
   props removed, bones re-oriented to Shoumik's rest frames so his clips fit, height 1.75 m. Then
-  `gltf-transform simplify / resize / webp` and `tools/compress-models.js` (see HANDOFF §11).
+  `gltf-transform simplify / resize / webp` and `tools/compress-models.js` (see HANDOFF §12w).
 
 Cars
 - **Classic sedan** (`classic`, ৳70,000, Oldsmobile Cutlass '71 by Barbo, CC BY) and **Retro sports

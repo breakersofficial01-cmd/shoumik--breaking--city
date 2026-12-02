@@ -24,7 +24,8 @@ export function makeWaterAt(world) {
   const kindAt = (x, z) => {
     if (b && (x < b.x0 || x > b.x1 || z < b.z0 || z > b.z1)) return null;
     const p = L.pieceAt(x, z);
-    if (p) return p.kind === KIND.WATER ? 'lake' : null;
+    // Roadmap 2 G3: a lake walkway (Medium/High) is land.
+    if (p) return p.kind === KIND.WATER && !world.groundLook?.inWalkway(x, z) ? 'lake' : null;
     if (!f) return null;
     // Under the Buriganga Bridge: field.heightAt gives the deck there, but the river flows on.
     const B = f.bridge;

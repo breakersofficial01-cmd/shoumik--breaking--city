@@ -21,6 +21,9 @@ const FILES = [
   'army', 'physics',
   'helicopters',
   'planes', 'airport', // Roadmap 2 S10
+  'interiors', // Roadmap 2 S11
+  'kitBuildings', // Roadmap 2 G2
+  'ground', // Roadmap 2 G3
   'villa',
   'testing',
 ];

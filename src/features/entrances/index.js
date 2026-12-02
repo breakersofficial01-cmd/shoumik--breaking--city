@@ -3,6 +3,8 @@
 // Stand in it and press ঢোকো / E:
 //   - sends  entrance:enter { id, place }  — Class Mode (Session 5, feature "classes") opens on it
 //   - until that feature exists a short "classes open soon" note is shown.
+// Roadmap 2 S11: interior:doors { entrances } — those rings are switched off: a door leads into a
+// classroom instead and sitting at a desk there sends the same entrance:enter.
 // Look: data/landmarks.json → marker.
 
 import * as THREE from 'three';
@@ -60,6 +62,9 @@ export default {
         g.events.emit('entrance:enter', { id: inside.id, place: inside.place });
         if (!game.features?.get('classes')) showNote(t('entrance.soon'));
       }),
+      g.events.on('interior:doors', ({ entrances = [] }) => {
+        for (const m of markers) if (entrances.includes(m.id)) { m.indoor = true; m.group.visible = false; }
+      }),
     ];
   },
 
@@ -69,6 +74,7 @@ export default {
     time += dt;
     let here = null;
     for (const m of markers) {
+      if (m.indoor) continue; // S11: a classroom door replaced this ring
       const d = Math.hypot(m.x - p.x, m.z - p.z);
       m.group.visible = d < cfg.visibleDistance;
       if (!m.group.visible) continue;

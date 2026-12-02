@@ -12,9 +12,10 @@
     "zebraLength": 3.2
   },
   "chunk": {
-    "_comment": "A chunk = cells x cells grid cells drawn as one group. Chunks far from the player are hidden/unloaded.",
+    "_comment": "A chunk = cells x cells grid cells drawn as one group. Chunks far from the player are hidden/unloaded. kitHysteresis (Roadmap 2 G2) = extra metres beyond quality.kitDistance before a chunk swaps its 3D kit buildings back to plain walls (stops flicker at the edge).",
     "cells": 2,
-    "unloadMargin": 140
+    "unloadMargin": 140,
+    "kitHysteresis": 40
   },
   "buildings": {
     "floorHeight": 3.1,

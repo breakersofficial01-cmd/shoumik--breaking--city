@@ -21,6 +21,9 @@ with real brand logos.
 | `assets/boats/boats.glb` (speedboat = boat-speed-a, green speedboat = boat-speed-j, yacht = boat-sail-a, country boat = boat-row-large, river launch = ship-ocean-liner-small; palette baked into vertex colours) | Watercraft Kit 2.1, kenney.nl/assets/watercraft-kit (downloaded 2026-11-26) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/people/people.glb` (the animations of the 3D crowd) | Shoumik's Mixamo clips (walk, run, idle, sit, dance, fall, hit, punch, aim, shoot, drive, dismiss, victory) retargeted onto the Kenney body | Adobe Mixamo (via the owner's Shoumik files) | Mixamo animations are free for games |
 | `assets/food/food.glb` (steak, chicken leg, fried egg, cupcake, lettuce) | Ultimate Food Pack, quaternius.com/packs/ultimatefood.html (OBJ, downloaded 2026-11-21) | Quaternius | CC0 1.0 |
+| `assets/interiors/furniture.glb` (beds, nightstand, wardrobe, bookcases, desk + chairs, sofa, armchair, coffee table, TV + cabinet, kitchen units, fridge, stove, sink, plants, lamps, rugs, tables, bar stool, side table, coat rack, computer screen, laptop, bin, ceiling fan, speaker, books, box, washer, radio) | Furniture Kit 2.0, kenney.nl/assets/furniture-kit (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
+| `assets/city/kenney-commercial.glb` (apartment blocks building-a…n, skyscrapers a…e), `assets/city/kenney-suburban.glb` (houses building-type-a…u; green roofs recoloured brick red), `assets/city/kenney-industrial.glb` (factories and sheds building-a…t) | City Kit (Commercial) 2.1, City Kit (Suburban), City Kit (Industrial) — kenney.nl/assets/city-kit-commercial, -suburban, -industrial (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
+| `assets/nature/parks.glb` (park grass tufts, small shrub, yellow / red / purple / orange-white flowers, water lilies; recoloured) | Nature Kit 2.1, kenney.nl/assets/nature-kit (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/people/mixamo/*.glb` (remy, boss, brute, worker = Mixamo "Ch17", swat = "Ch15", soldier = "Ch49", wrestler = "Ch43", arissa, kachujin, medea; merged to one mesh + one 512 px WebP atlas, ~7.5k triangles each, props like the axe / cigar / weapons removed) | Mixamo characters downloaded by the owner (2026-12-02, FBX, T-pose), packed by `tools/people-kit/pack-mixamo.js` | Adobe Mixamo | Mixamo characters and animations are free for games (Adobe terms) |
 | `assets/vehicles/classic-sedan.glb` (game type `classic`, "Classic sedan") | "Oldsmobile Cutlass Supreme Sedan '71", sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab (downloaded by the owner 2026-12-02) | Barbo (sketchfab.com/barbo-autos) | CC BY 4.0 — changed: simplified 70k → 16k triangles, badges / plate / screws removed, textures combined into one atlas (`tools/car-kit/pack-textured.js`) |
 | `assets/vehicles/retro-sports.glb` (game type `retro_sports`, "Retro sports car" — no brand name in the game) | "FREE 1975 Porsche 911 (930) Turbo", sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e (downloaded by the owner 2026-12-02) | Lionsharp Studios (sketchfab.com/lionsharp) | CC BY 4.0 — changed: simplified 241k → 23k triangles, stickers / plates / clear-coat shell / air freshener removed, textures combined into one atlas |
@@ -36,7 +39,18 @@ uniforms. No real Bangladesh Army insignia, crests, flags or logos. The Quaterni
 (CC0, quaternius.com/packs/animatedtanks.html) was tried on 2026-11-26 but Google Drive answered
 "Quota exceeded" — see docs/NEXT.md for how to swap it in later.
 
+Rooms you walk into (Roadmap 2 S11): packed by `tools/food-kit/pack-food.js --recipes
+tools/interior-kit/furniture.json --name furniture --out assets/interiors/furniture.glb` (material colours
+baked into vertex colours, one child mesh per model), then meshopt-compressed (0.9 → 0.2 MB). Walls,
+counters, clothes rails, gun-rack silhouettes, cell bars, stairs, whiteboards and the name boards are
+built in code (no brands, no real logos or crests).
+
 All GLBs are meshopt-compressed by `tools/compress-models.js` (same models, smaller files).
+
+Ground + water look (Roadmap 2 G3, 2026-12-02): park plants and lilies packed by `tools/street-kit/pack-props.js
+--recipes tools/park-kit/parks.json` (meshopt 76 → 28 KB). Road cracks, crack webs, patches, oil stains,
+manhole covers, puddles, black-and-yellow kerb paint and the brick pavers are painted in code
+(`src/world/groundLook/atlas.js`, no download); the lake railings and the water waves are code-built too.
 
 Street props and trees: packed by `tools/street-kit/pack-props.js` (palette texture baked into vertex colours,
 lamps recoloured grey, scaled to metres). Benches, dustbins, transformers, bamboo scaffolding,
@@ -93,3 +107,9 @@ through `data/assets.json` (see docs/NEXT.md).
 The owner's own Breaking School logos (SVG: horizontal amber / white, wordmark amber / colour, amber
 tile), uploaded by the owner for Shoumik Villa (TV "off" screen, gate plate, living-room frame).
 Owned by Breaking School — not for reuse outside its own products.
+
+City buildings per district (Roadmap 2 G2): packed by `tools/building-kit/pack-buildings.js` (recipes
+`tools/building-kit/buildings.json`; palette texture baked into vertex colours, every model split into
+body / plaster walls (tinted per district in the game) / glass, walls and roof measured with rays), then
+meshopt-compressed (4.6 → 1.3 MB, streamed per district, not in the first play). Rooftop AC units, dish
+antennas, solar panels and water tanks are built in code (`src/world/kitBuildings/roofs.js`). No logos.
