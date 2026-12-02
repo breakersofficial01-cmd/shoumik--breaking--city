@@ -12,7 +12,7 @@
     },
     {
       "id": "city2",
-      "name": { "en": "Shoumik City", "bn": "শৌমিক সিটি" },
+      "name": { "en": "Shoumik City", "bn": "সৌমিক সিটি" },
       "look": "newyork",
       "ready": false,
       "files": [],

@@ -601,7 +601,7 @@ Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, 
 
 ## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
 The game has room for **three cities**, one loaded at a time (`data/cities.json`):
-**Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, শৌমিক সিটি, New York look)
+**Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, সৌমিক সিটি, New York look)
 and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Both are not built yet
 (`ready: false`). Renaming = change the name in `data/cities.json` only.
 - A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in

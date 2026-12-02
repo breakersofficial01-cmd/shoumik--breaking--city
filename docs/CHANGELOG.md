@@ -1855,6 +1855,6 @@ Known issues
 - Games released before today skip the new `city` product rows in the sheet with a warning (harmless).
 
 ## 2026-12-02 — City names
-- The owner named the new cities: City 2 = **Shoumik City** (শৌমিক সিটি, New York look),
+- The owner named the new cities: City 2 = **Shoumik City** (সৌমিক সিটি, New York look),
   City 3 = **White Mountain City** (হোয়াইট মাউন্টেন সিটি, London look). Changed in
   `data/cities.json` and the unlock rows of the Products tab. Ids (`city2`, `city3`) stay the same.
