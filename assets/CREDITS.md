@@ -79,6 +79,13 @@ text could not be read from the session (CGTrader blocks automated readers): the
 it on the two pages. The helipad towers (`src/world/landmarks/heliTower.js`) and the fallback
 helicopters (`src/features/helicopters/model.js`) are built in code.
 
+Airport and planes (Roadmap 2 S10, 2026-12-01): **no downloaded files**. The airport, Sonali Town, the
+Sparrow / Falcon / Trainer planes and the airliner are all built in code
+(`src/features/airport/`, `src/entities/aircraft/planeModels.js`): plain colours and stripes, no real
+airport, airline, army or police logos. Kenney and Quaternius have no aeroplane pack and Poly Pizza
+refused the session's downloads (403), so no CC0 plane model was used; a GLB can be added later
+through `data/assets.json` (see docs/NEXT.md).
+
 ## Breaking School logos (`assets/brand/`, 2026-12-01)
 The owner's own Breaking School logos (SVG: horizontal amber / white, wordmark amber / colour, amber
 tile), uploaded by the owner for Shoumik Villa (TV "off" screen, gate plate, living-room frame).

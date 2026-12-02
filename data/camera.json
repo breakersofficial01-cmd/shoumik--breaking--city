@@ -41,6 +41,20 @@
     "wallPadding": 0.5,
     "maxPull": 1.8
   },
+  "plane": {
+    "_comment": "Roadmap 2 S10: plane chase view (× types.<id>.camera of data/planes.json). The planes feature also pulls it back while flying high (data/planes.json → farView).",
+    "distance": 13,
+    "minDistance": 5,
+    "targetHeight": 1.8,
+    "pitch": 0.2,
+    "pitchMin": -0.2,
+    "pitchMax": 1.1,
+    "followSpeed": 4.5,
+    "followDelay": 0.25,
+    "positionSmooth": 9,
+    "wallPadding": 0.5,
+    "maxPull": 1.6
+  },
   "shake": {
     "_comment": "Camera shake (2026-12-01, e.g. when Shoumik's car hits someone): offset = metres, roll = radians at full shake; decay = how fast it dies away per second; frequency = how fast it wobbles. Strength comes from the caller (0..1).",
     "offset": 0.22,

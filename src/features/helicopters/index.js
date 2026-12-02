@@ -26,9 +26,9 @@ import { acquireRider } from '../../entities/transit/rider.js';
 import { Helicopter } from './heli.js';
 import { buildHeliModel, disposeHeliModel } from './model.js';
 import { loadHeliGlb } from '../../entities/helicopters/glbHeli.js';
-import { makeTop } from './obstacles.js';
+import { makeTop } from '../../entities/aircraft/obstacles.js';
 import { planTowers, buildRings, liftAt } from './towers.js';
-import { FarView } from './farView.js';
+import { FarView } from '../../entities/aircraft/farView.js';
 import * as THREE from 'three';
 
 let game = null;

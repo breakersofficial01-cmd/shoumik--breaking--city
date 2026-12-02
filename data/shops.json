@@ -13,6 +13,7 @@
   "kinds": {
     "boats": {"color": "#36c6ff", "icon": "🚤", "minimap": "#36c6ff"},
     "helicopters": {"color": "#ffd23a", "icon": "🚁", "minimap": "#ffd23a"},
+    "planes": {"color": "#7fd0ff", "icon": "✈️", "minimap": "#7fd0ff"},
     "vehicles": {
       "color": "#4be3ff",
       "icon": "🚗",
@@ -54,6 +55,7 @@
   },
   "shops": [
     {"id": "heli-shop", "kind": "helicopters", "name": {"en": "Banani Sky Helicopters", "bn": "বনানী স্কাই হেলিকপ্টার"}, "col": 9, "row": 2, "corner": "NE", "stock": ["skybird", "rescue", "executive"]},
+    {"_comment": "Roadmap 2 S10: a shop outside the city: pad = a data/terrain.json pad id, at = [x, z] metres from the pad centre (x east, z south).", "id": "plane-shop", "kind": "planes", "name": {"en": "Breaking Air Planes", "bn": "ব্রেকিং এয়ার প্লেন"}, "pad": "airport", "at": [-88, 4], "stock": ["sparrow", "falcon"]},
     {"id": "boat-shop", "kind": "boats", "name": {"en": "Hatirjheel Boat Club", "bn": "হাতিরঝিল বোট ক্লাব"}, "col": 10, "row": 6, "corner": "SE", "stock": ["speedboat", "speedboatGreen", "yacht"]},
     {
       "id": "car-showroom",

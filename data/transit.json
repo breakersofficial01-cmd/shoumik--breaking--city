@@ -7,7 +7,7 @@
     "eyeBack": 0.9,
     "lookYaw": 1.6,
     "lookPitch": 0.6,
-    "outsideScale": { "bus": 1.75, "metro": 1.4, "train": 2.0, "launch": 3.4 }
+    "outsideScale": { "bus": 1.75, "metro": 1.4, "train": 2.0, "launch": 3.4, "plane": 4.2 }
   },
   "ride": {
     "_comment": "fadeSeconds = the black fade when getting on/off a train or skipping. skipBefore = after ⏩ the vehicle is put this far before its next stop. holdSeconds = how long a train waits for Shoumik at a station while he stands on its platform.",
@@ -17,7 +17,7 @@
   },
   "passengers": {
     "_comment": "Other people riding (all adults, everyday Dhaka clothes). count = people per bus / train car on each quality (seated first, then standing); units = how many vehicles/cars near Shoumik get passengers at once (the one he rides always does) — only while he rides or waits at that stop / station. nearDistance = only vehicles closer than this get passengers. standShare = share that stand in the aisle. offPerStop / onPerStop = [min, max] people getting off / on at each stop. walkSpeed = walking to and from the door; walkOut = metres they walk away after getting off. archetypes = who rides (names from data/pedestrians.json, weights).",
-    "count": { "low": { "bus": 5, "car": 4, "launch": 6 }, "medium": { "bus": 8, "car": 7, "launch": 10 }, "high": { "bus": 11, "car": 10, "launch": 14 } },
+    "count": { "low": { "bus": 5, "car": 4, "launch": 6, "plane": 6 }, "medium": { "bus": 8, "car": 7, "launch": 10, "plane": 12 }, "high": { "bus": 11, "car": 10, "launch": 14, "plane": 18 } },
     "units": { "low": 1, "medium": 2, "high": 3 },
     "nearDistance": 70,
     "standShare": 0.25,
@@ -28,6 +28,14 @@
     "archetypes": { "shirt_pant_man": 4, "office_man": 2, "office_woman": 2, "saree_woman": 2, "kameez_woman": 2, "hijab_woman": 2, "panjabi_man": 2, "lungi_man": 1, "student_boy": 2, "student_girl": 2, "genz_oversized": 1, "genz_jacket": 1, "genz_tee_girl": 1 }
   },
   "cabins": {
+    "plane": {
+      "_comment": "Roadmap 2 S10: the airliner cabin (passenger flights between the airport and Sonali Town).",
+      "length": 20.0, "width": 3.2, "floor": 2.0, "height": 2.2, "window": [0.9, 1.5],
+      "seats": { "kind": "rows", "pitch": 0.86, "back": 0.6, "front": 2.6, "seatWidth": 0.48, "aisle": 0.55, "height": 0.46 },
+      "standing": [],
+      "doors": [[1, 8.6], [1, -8.6]],
+      "colors": { "floor": "#3c4f6e", "wall": "#e9e6df", "ceiling": "#f4f2ec", "seat": "#2a6fb0", "seatBack": "#c8463c", "pole": "#c9c9c9", "light": "#fff6e0" }
+    },
     "_comment": "Insides of the vehicles (seen from the inside view). Local metres: length along the vehicle, width across, floor = cabin floor above the ground, height = floor to ceiling, window = [from, to] above the floor (open band you look through). seats: rows = 2+2 forward-facing seats with an aisle (pitch = row spacing, back/front = free metres at the back / front), benches = long benches along both walls facing the middle (gaps = [from, to] door spaces along the car). standing = [across, along] spots in the aisle. doors = [side, along] (side +1 = left wall, -1 = right; along = metres from the middle, + = front). driver = [across, along] of the driver's seat (bus). Colours as hex.",
     "bus": {
       "length": 9.0, "width": 2.35, "floor": 0.95, "height": 2.0, "window": [0.85, 1.65],

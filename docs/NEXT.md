@@ -303,6 +303,26 @@
 - Simple far chunks could use one merged "impostor" box per block for even cheaper far views on
   Low phones; real phone FPS while flying still has to be measured by the owner.
 
+## Ideas after Roadmap 2 S10 (airport and planes, 2026-12-01)
+- Real CC0 plane models when the owner finds some (Poly Pizza blocks automated downloads): the hook
+  is ready — add the GLB to `data/assets.json`, set `data/planes.json → types.<id>.model` (nose +z,
+  wheels on y = 0, a child named `prop`), compress it. Same for the airliner.
+- Engine sounds: a propeller drone (pitch with the throttle) and a jet whine for the airliner
+  (`src/audio/synth.js` loops), the stall horn, tyre chirp on touchdown.
+- Landing help: a glide-slope indicator (two coloured lights next to the runway — PAPI) and a
+  "line up" arrow on the HUD; a camera button for a cockpit view.
+- Retractable gear on the Falcon (wheels fold up above 40 m); flaps for slower landings.
+- Moving airport life: baggage carts, a fuel truck and a follow-me car driving on the apron,
+  airliners that land and take off on their own every few minutes, people walking into the terminal.
+- An enterable terminal (S11): check-in hall, a café, a gate lounge where the passengers wait.
+- More flights: a third stop on the Coconut Coast beach, or the char lands south of the river.
+- Police / army reaction to a plane: at 5 stars the police helicopter follows a plane too, but a
+  plane is faster — maybe the army sends a jet (no weapons fired at civilians, only escort).
+- The passenger cabin stays level while the plane banks; tilting the cabin with the plane needs
+  the Rider to use a full rotation (a small change in `cabin.js → placeCabinMesh`).
+- Planes cannot be parked inside the hangars yet (the hangars are solid boxes with open-looking
+  doors); a hangar floor collider with walls would let him taxi in.
+
 ## Shoumik Villa ideas (2026-12-01)
 - Owner's YouTube playlists as TV tabs (`data/villa.json → tv.rows`, type `playlist`) — owner sends them.
 - Stairs + upstairs rooms (balcony with a lake view, roof with the water tank), a garage door for his cars.

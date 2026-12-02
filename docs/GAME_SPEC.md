@@ -23,11 +23,20 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 
 Money only comes from answering lesson questions. YouTube links open outside the game.
 
-## 2. What you can do today (after Roadmap 2 · Session 9, 2026-12-01)
+## 2. What you can do today (after Roadmap 2 · Session 10, 2026-12-01)
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
-  Breaking Biology videos, trending, categories, search anything, pasted links. Section 10o.
+  Breaking Biology videos, trending, categories, search anything, pasted links. Section 10p.
+- **S10 — airport and planes:** **Breaking City International Airport** (✈️ on the map) stands in
+  the fields north-east of the city (Airport Road leads from the Northern Highway to its gate): a
+  544 m runway (09 / 27) with markings and edge lights, a taxiway, the apron, a glass terminal with
+  its name board, a control tower, three hangars, a windsock, a fence with a gate. Planes wait by
+  the hangars — taking one is a crime (2 stars) — or buy your own at **Breaking Air Planes** by the
+  hangars (Sparrow ৳5,50,000, Falcon ৳9,50,000). Arcade flying: ▲ / ▼ = throttle, stick = nose up /
+  down + bank, take off from the runway, land gently, stall when too slow. **Passenger flight**:
+  the ring in front of the terminal → ticket ৳১,২০০ → sit in the airliner with other passengers →
+  a loop over the city → **Sonali Town airstrip** in the north-west desert (and back). Section 10o.
 - **S9 — helicopters:** four glass **sky towers** (24 floors, 84 m) with two glowing **H helipads**
   on the roof — **Banani Sky Tower**, **Gulshan Heliport Tower** (next to Breaking Hotel),
   **Hatirjheel Sky Tower** (next to Shoumik's Culinary) and **Motijheel Trade Tower** (🚁 on the
@@ -464,6 +473,18 @@ In a helicopter (Roadmap 2 S9):
 | Get out (landed on the ground or a helipad) | নামো | E |
 | Lift up to / down from a helipad (yellow ring) | ঢোকো | E |
 
+In a plane (Roadmap 2 S10):
+
+| Action | Phone | Computer |
+|---|---|---|
+| Throttle up (go faster) | ▲ গতি + | Shift |
+| Throttle down (slower; at 0 = brake on the ground) | ▼ গতি − | Ctrl |
+| Nose up (pull back: take off, climb) | left joystick DOWN | S |
+| Nose down (dive, land) | left joystick UP | W |
+| Bank + turn (steer on the ground) | left joystick left / right | A / D |
+| Wheel brake | ▼ at zero throttle | Space |
+| Get out (stopped on the ground) | নামো | E |
+
 Phones must be in landscape; in portrait a "rotate your phone" screen shows and the game
 pauses.
 
@@ -815,7 +836,49 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - Settings: `data/helicopters.json`, `data/landmarks.json → types.heliTower`, `data/camera.json →
   flying`; prices `data/economy.json → prices.helicopters`.
 
-## 10o. Shoumik Villa — home, rest, sleep, YouTube TV (2026-12-01)
+## 10o. Airport, planes and passenger flights (Roadmap 2, Session 10)
+- **Breaking City International Airport** (`data/airport.json → airport`, pad `airport` in
+  `data/terrain.json`, junctions col 8.3–14.6, row −4.9 to −0.7: between the city's north-east edge and
+  the railway). Built in code only when Shoumik comes within ~760 m (streaming area `airport`), so the
+  first play stays small. Runway 09/27 (544 × 30 m: piano keys, numbers, centreline, touchdown bars,
+  edge lights every 30 m, green threshold / red end lights, approach light bars — all glow brighter at
+  night), a taxiway with three links and blue edge lights, the apron (stand lines, a painted helipad,
+  floodlight masts), three vaulted hangars with open doors, the glass terminal (canopy, neon roof line,
+  "ব্রেকিং সিটি আন্তর্জাতিক বিমানবন্দর / BREAKING CITY INTERNATIONAL AIRPORT" on the roof and the canopy),
+  the control tower, forecourt, car park, road, a windsock, a fence with the gate on the west side
+  (name board). No real airport or airline logos. On the map (✈️, group "Airports"; GPS works).
+- **Sonali Town airstrip** (`data/airport.json → town`, pad `town`, col −7.6 to −2.4, row −5 to −2.6:
+  the Golden Sand Desert at the foot of the hills): a 464 m strip with lights, an apron, the airstrip
+  shed with its name board, a street of colourful houses and shops, a blue water tank, a windsock.
+  Sonali Town Road comes from the city's north-west corner. Also built only when near.
+- **Planes** (code-built, no logos; a CC0 GLB can replace them later — none could be downloaded):
+  Sparrow (white high-wing light plane, ~220 km/h), Falcon (blue sport plane, ~330 km/h), Trainer
+  (yellow, the residents' third plane). Residents wait in front of the hangars (and one on the Sonali
+  Town apron) — taking one = crime `stealPlane` (2 stars). Bought ones (shop **Breaking Air Planes**
+  by the hangars, Products tab kind `planes`) wait on the owned spot by the hangars (or on the Sonali
+  Town apron when that is nearer); any number can be owned.
+- **Flying** (arcade, `data/planes.json`): throttle up and roll down the runway; past take-off speed
+  pull back to lift off; the nose sets the climb, banking turns, the nose levels by itself (low over the
+  ground with the throttle back it settles into a gentle sink: let go to land); below the
+  stall speed the plane sinks and the nose drops (HUD: "⚠ স্টল"). Touch down gently on the runway or
+  flat ground (a hard sink or a steep bank costs health), throttle off + brake, then get out. Hitting
+  buildings, hangars, the fence or a hill = crash damage; at 0 it burns and explodes. Spinning
+  propeller (blur disc at speed), wheels, navigation lights, beacon. HUD: name, km/h, height, throttle,
+  health. Shoumik is hidden inside the small cockpit.
+- **Far view**: like the helicopters, flying high pulls the camera back and grows the view (Low ×1.5,
+  Medium ×1.8, High ×2.1); far chunks are simple, and while high only the nearest 55 / 65 / 75 % of the
+  normal view gets full detail (planes are fast: less rebuilding); the chunks the plane flies into are
+  built first (3 s ahead).
+- **Passenger flight** (`data/airport.json → flights`): the blue ring in front of the terminal (or the
+  Sonali Town shed) → E → fare ৳১,২০০ (`data/economy.json → fares.plane`, Products kind `fare`, id
+  `plane`) → sitting in the airliner (white, teal tail, no logo) with other passengers (6 / 12 / 18 by
+  quality) → taxi, take-off, a sightseeing loop over Breaking City at 170 m, approach, landing, taxi
+  to the gate → E / নামো = get off in front of the terminal. Ride HUD Bangla first ("পরের স্টপ:
+  সোনালি টাউন এয়ারস্ট্রিপ"), inside / outside view (🎥 / C), ⏩ = straight to the gate. Wanted stars
+  do not fade on board.
+- **Helicopters** can land anywhere on the airport apron (and on the painted helipad); all airport and
+  town buildings, the fence and the windsock are solid for helicopters and planes.
+## 10p. Shoumik Villa — home, rest, sleep, YouTube TV (2026-12-01)
 - **Where**: block 2,7 in Dhanmondi between the two arms of Dhanmondi Lake (place `shoumik-villa`,
   landmark type `shoumikVilla`, gate facing north). Free — it is always his.
 - **Outside**: two-storey cream house, balcony, water tank, dish, lit windows, garden (lamps, flowers,

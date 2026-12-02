@@ -1451,6 +1451,76 @@ Known issues
 - Why: editing `save_json` in the sheet loses to any open game, which uploads its own save
   every 60 seconds.
 
+## 2026-12-01 — Roadmap 2 S10: airport and planes
+An airport outside the city, small planes to steal, buy and fly, and a passenger flight to a far
+desert town.
+
+- **Breaking City International Airport** (new terrain pad `airport` in the fields north-east of the
+  city, between the city edge and the railway; ✈️ on the map, GPS works). **Airport Road** comes from
+  the Northern Highway to the gate. Built in code only when Shoumik comes within ~760 m (streaming area
+  `airport`, no downloads), so the first play stays as small as before. Runway 09 / 27 (544 × 30 m:
+  piano keys, painted numbers, centreline, touchdown bars, edge lights, green threshold / red end lights,
+  approach light bars — glowing brighter at night), a taxiway with three links and blue edge lights, the
+  apron with stand lines, a painted helipad and floodlight masts, three hangars (vaulted roofs, open
+  doors), a glass **terminal** with a canopy, a neon roof line and the name board ("ব্রেকিং সিটি
+  আন্তর্জাতিক বিমানবন্দর / BREAKING CITY INTERNATIONAL AIRPORT") on both sides, the **control tower**,
+  forecourt, car park, road with lamps, a **windsock**, a **fence** with the gate (pillars + name board).
+  Two parked airliners at the terminal. No real airport or airline logos.
+- **Sonali Town airstrip** (pad `town`, the Golden Sand Desert at the foot of the north-west hills;
+  **Sonali Town Road** from the city's north-west corner): a 464 m strip with lights, an apron, the
+  airstrip shed with its name board, a street of colourful houses and shops, a water tank, a windsock.
+  Also built only when near. The S3 lotus pond moved west to make room for the airport.
+- **Planes you can fly** (`src/features/planes/`, all numbers in `data/planes.json`): **Sparrow**
+  (high-wing light plane, ~220 km/h), **Falcon** (sport plane, ~330 km/h), **Trainer** (the residents'
+  third plane). Code-built (no CC0 plane could be downloaded): spinning propeller with a blur disc,
+  wheels, nav lights, beacon, banking turns. Planes wait in front of the hangars (and one at Sonali
+  Town) — taking one = crime `stealPlane` (2 stars). **Breaking Air Planes** shop by the hangars (Sparrow
+  ৳5,50,000, Falcon ৳9,50,000; Products kind `planes`, rows in `tools/sheets/products-roadmap2-s10.csv`):
+  a bought plane waits on the owned spot by the hangars (`save.data.owned.planes`).
+- **Arcade flying**: phone ▲ / ▼ = throttle + / −, joystick down / up = nose up / down, left / right =
+  bank + turn (nose wheel on the ground); PC Shift / Ctrl = throttle, S / W = nose up / down, A / D =
+  turn, Space = brake, E = get in / out (out only when stopped on the ground). Speed up on the runway,
+  pull back after take-off speed; the nose levels by itself; too slow in the air = **stall** (it sinks,
+  the nose drops, HUD "⚠ স্টল"). **Landing assist**: low over the ground with the throttle back, let go
+  of the stick and the plane settles into a gentle sink and touches down softly. A gentle touchdown is free, a hard one or a steep bank costs health;
+  hitting buildings, hangars, the fence or a hill = crash damage, at 0 it burns and explodes. HUD: name,
+  km/h, height, throttle, health.
+- **Far view for planes**: the S9 far-city view (camera pull, Low ×1.5 / Medium ×1.8 / High ×2.1 view)
+  plus two things for fast planes: while high only the nearest 55 / 65 / 75 % of the normal view is
+  built in full detail (the rest stays simple), and the chunks the plane flies into (3 s ahead) are
+  built first (`chunks.detail`, `chunks.lead`).
+- **Passenger flight**: the blue ring in front of the terminal → E → ticket ৳১,২০০ (`fares.plane`) →
+  seated in the airliner with 6 / 12 / 18 other passengers (Low / Medium / High) → taxi, take-off, a
+  loop over Breaking City at 170 m, approach, landing, taxi to the gate → E / নামো = off in front of
+  Sonali Town's shed; the same back. Bangla-first ride HUD (shared with the bus / MRT / launch), inside
+  / outside view, ⏩ to the gate.
+- Helicopters can land on the airport apron (painted helipad); airport and town buildings, the fence
+  and the windsock are solid for helicopters and planes (new `world.skyBoxes`). The black-flicker near
+  fade, the car-hit ragdolls, the police helicopter and the army rules are untouched.
+- New: `data/airport.json`, `data/planes.json`, `src/features/airport/`, `src/features/planes/`,
+  `src/entities/aircraft/` (frame, plane models; helicopters' obstacles.js and farView.js moved here),
+  `tools/airport-check.js`. Changed: terrain pads / roads / pond, streaming areas, economy, shops (+ a
+  shop on a pad), transit (plane cabin), camera (`plane`), controls (throttle labels), strings,
+  chunks / world (detail + lead), touch controls (`plane` mode), validators (kind `planes`), map groups.
+- Tests (headless): `tools/airport-check.js` (Medium) — all checks pass: not built at the start, built
+  when near (55 colliders + sky boxes), on the map, GPS route; 3 resident planes, the plane shop; stealing
+  = 2 stars; take-off at ~100 km/h after pulling back, climb to 142 m, far view 300 → 521 m (camera pull
+  1.56, full detail on the nearest 67 %, chunks 129 m ahead first), bank 0.8 rad and a 90° turn; stall at
+  68 km/h with the HUD warning; soft landing on the runway (no damage), brake, get out; crash into the
+  terminal (44 m/s, did not go through); buying a Sparrow (৳5,50,000) → it waits by the hangars;
+  passenger flight: fare ৳1,200, 12 passengers, Bangla HUD, taxi, take-off, ⏩, Sonali Town built on
+  arrival, off at the town, a plane waits there, the flight back, off at the terminal; a helicopter lands
+  on the apron. No console errors. Headless FPS (software GL, compare only): Medium — airport on foot 6.3,
+  plane on the runway 6.3, flying high 7.8, passenger flight 7.4; Low — runway 17.5, flying high 22.9
+  (flying high is not slower than the ground). Also passing: `tools/heli-check.js` (all 32 checks),
+  `tools/smoke-test.js`, `tools/camera-check.js` (worst frame 26 % dark pixels, as after the flicker fix).
+
+Known issues
+- Planes and the airliner are code-built (no CC0 plane could be downloaded); the GLB hook is ready.
+- No engine / propeller / jet sounds yet.
+- The passenger cabin stays level while the airliner banks (only the outside model tilts).
+- The hangars look open but are solid (planes cannot taxi inside).
+- Real-phone FPS while flying a plane still has to be measured by the owner.
 ## 2026-12-01 — Shoumik Villa: his own house, rest, sleep and a YouTube TV (owner request)
 - **Shoumik Villa** (শৌমিক ভিলা): a new landmark on block 2,7 in Dhanmondi, between the two arms of
   Dhanmondi Lake (`data/places.json` id `shoumik-villa`, type `shoumikVilla`,

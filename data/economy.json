@@ -7,7 +7,7 @@
     "rickshaw": 20,
     "cng": 100
   },
-  "fares": { "_comment": "Roadmap 2 S6: fare in Taka for one ride on a bus, the MRT or a train (src/entities/transit/fares.js). The Products tab of the Google Sheet can override them (kind fare, product_id bus / metro / train).", "bus": 20, "metro": 40, "train": 60, "launch": 50 },
+  "fares": { "_comment": "Roadmap 2 S6: fare in Taka for one ride on a bus, the MRT or a train (src/entities/transit/fares.js). The Products tab of the Google Sheet can override them (kind fare, product_id bus / metro / train).", "bus": 20, "metro": 40, "train": 60, "launch": 50, "plane": 1200 },
   "quizClass": {
     "_comment": "Quiz Class (free practice in Class Mode). rewardPerCorrect per right answer; streakBonus is paid every time the streak reaches a multiple of streakLength; firstOfDayBonus once per calendar day (phone's date) for finishing a round; questionsPerRound (fewer if the institute has fewer questions); dailyCap = most Taka one player can earn from Quiz Class per day (0 = no limit).",
     "rewardPerCorrect": 50,
@@ -34,7 +34,7 @@
       "truck": 80000
     },
     "boats": {"speedboat": 60000, "speedboatGreen": 75000, "yacht": 250000},
-    "helicopters": {"skybird": 300000, "rescue": 420000, "executive": 700000}, "homes": {
+    "helicopters": {"skybird": 300000, "rescue": 420000, "executive": 700000}, "planes": {"sparrow": 550000, "falcon": 950000}, "homes": {
       "old-dhaka-mess": 12000,
       "dhanmondi-flat": 60000,
       "gulshan-house": 200000
@@ -154,7 +154,7 @@
     }
   },
   "wanted": {
-    "_comment": "Wanted stars. Every crime adds heat points; the number of stars = how many starAt values the heat has passed. When no police officer, car or helicopter has seen Shoumik for fadeSeconds, one star fades (heat drops to the level of one star less). witnessRange = police inside this distance count as seeing him even behind a wall. Crime ids are sent by the game as crime:committed { type }. Roadmap 2 S8: trespassArmy (entering the cantonment without a pass) = 1 star, attackArmy (hurting a soldier or an army vehicle) = straight to 5 stars. Roadmap 2 S9: stealHelicopter (taking a resident's helicopter from a helipad) = 2 stars.",
+    "_comment": "Wanted stars. Every crime adds heat points; the number of stars = how many starAt values the heat has passed. When no police officer, car or helicopter has seen Shoumik for fadeSeconds, one star fades (heat drops to the level of one star less). witnessRange = police inside this distance count as seeing him even behind a wall. Crime ids are sent by the game as crime:committed { type }. Roadmap 2 S8: trespassArmy (entering the cantonment without a pass) = 1 star, attackArmy (hurting a soldier or an army vehicle) = straight to 5 stars. Roadmap 2 S9: stealHelicopter (taking a resident's helicopter from a helipad) = 2 stars. Roadmap 2 S10: stealPlane (taking a plane parked at the airport hangars that is not his) = 2 stars.",
     "starAt": [
       30,
       120,
@@ -179,6 +179,7 @@
       "destroyPolice": 150,
       "stealPolice": 90,
       "stealHelicopter": 120,
+      "stealPlane": 120,
       "trespassArmy": 30,
       "attackArmy": 1000
     }
