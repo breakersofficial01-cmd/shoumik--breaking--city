@@ -2,21 +2,23 @@
 // EXACTLY over the 3D TV picture while Shoumik watches (the feature passes the TV's on-screen
 // rectangle every frame), so it feels like watching TV inside the game.
 //
-//   home     tabs = data/villa.json → tv.rows (Breaking School / Breaking Biology uploads, the
-//            owner's playlists, trending + categories) and a grid of video cards
-//   search   any YouTube search (or a pasted link → plays at once), suggestion chips
-//   player   YouTube's own embedded player (youtube-nocookie.com) filling the TV picture
+//   home     tabs = data/villa.json → tv.rows (Breaking School / Breaking Biology uploads and
+//            Shorts, Popular Shorts in Bangladesh, the owner's playlists, trending + categories)
+//            and a grid of video cards (tall cards for Shorts)
+//   player   YouTube's own embedded player (youtube-nocookie.com) filling the TV picture;
+//            on a Shorts tab ▲ / ▼ (or the arrow keys) flip to the previous / next Short
+// Owner 2026-12-02: NO search — players only browse the tabs the game offers.
 //   remote   a bar under the TV: Power (stop watching), Home, Back, Full screen
 //
 // It never pays Taka and never tracks anything; the video plays in YouTube's player.
 // DOM only; styles in src/ui/villa.css. Strings: data/strings.json → tv.*.
 
 import { t, pickName } from '../../ui/i18n.js';
-import { YouTubeClient, parseVideoId } from './youtube.js';
+import { YouTubeClient } from './youtube.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const ERR_KEY = { quota: 'tv.err.quota', offline: 'tv.err.offline', key: 'tv.err.key', empty: 'tv.err.empty' };
+const ERR_KEY = { quota: 'tv.err.quota', offline: 'tv.err.offline', key: 'tv.err.key' };
 
 export class TvApp {
   /**
@@ -28,9 +30,9 @@ export class TvApp {
     this.cfg = cfg;
     this.hooks = hooks;
     this.yt = new YouTubeClient(cfg);
-    this.view = 'home';         // 'home' | 'search' | 'player'
+    this.view = 'home';         // 'home' | 'player'
     this.rowId = cfg.rows[0]?.id || null;
-    this.query = '';
+    this.index = -1;            // position of the playing video in this.items (Shorts: ▲ / ▼)
     this.items = [];
     this.next = null;
     this.loading = false;
@@ -52,12 +54,12 @@ export class TvApp {
     this.root = root;
     this.ref = Object.fromEntries([...root.querySelectorAll('[data-ref]')].map((el) => [el.dataset.ref, el]));
     root.addEventListener('click', (e) => this.onClick(e));
-    root.addEventListener('submit', (e) => { e.preventDefault(); this.submitSearch(); });
     // Keep game controls (drag-to-look, buttons under the TV) from seeing touches on the TV.
     for (const type of ['pointerdown', 'touchstart', 'mousedown', 'wheel']) root.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
     this.onKey = (e) => {
-      if (this.root.hidden || e.target?.closest?.('input')) return;
+      if (this.root.hidden) return;
       if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); this.back(); }
+      else if (this.playing?.short && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); this.flip(e.key === 'ArrowDown' ? 1 : -1); }
     };
     window.addEventListener('keydown', this.onKey);
     game.ui.appendChild(root);
@@ -93,7 +95,7 @@ export class TvApp {
   // ---- views
 
   go(view) {
-    if (this.view !== view || view === 'player') this.history.push({ view: this.view, rowId: this.rowId, query: this.query });
+    if (this.view !== view || view === 'player') this.history.push({ view: this.view, rowId: this.rowId });
     this.view = view;
   }
 
@@ -105,27 +107,33 @@ export class TvApp {
     this.load(() => this.yt.row(this.cfg.rows.find((r) => r.id === this.rowId)));
   }
 
-  showSearch(query) {
-    this.stopVideo();
-    const id = parseVideoId(query);
-    if (id) return this.play({ id, title: query, channel: '' });
-    if (this.view !== 'search') this.go('search');
-    this.query = query;
-    this.load(() => this.yt.search(query));
-  }
-
   play(item) {
-    this.go('player');
+    if (this.view !== 'player') this.go('player');
+    this.view = 'player';
     this.playing = item;
+    this.index = this.items.indexOf(item);
     const box = this.ref.player;
     box.hidden = false;
     box.innerHTML = `<iframe src="${esc(this.yt.embedUrl(item.id))}" title="${esc(item.title)}"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <button type="button" class="tv-back-btn" data-act="back">◀ ${esc(t('tv.back'))}</button>`;
+      <button type="button" class="tv-back-btn" data-act="back">◀ ${esc(t('tv.back'))}</button>
+      ${item.short ? `<div class="tv-flip">
+        <button type="button" data-act="prev" aria-label="${esc(t('tv.prevShort'))}" ${this.index > 0 ? '' : 'disabled'}>▲</button>
+        <button type="button" data-act="next" aria-label="${esc(t('tv.nextShort'))}" ${this.index >= 0 && this.index < this.items.length - 1 ? '' : 'disabled'}>▼</button>
+      </div>` : ''}`;
     this.ref.ui.hidden = true;
     this.game.events.emit('tv:playing', { id: item.id, on: true });
     this.renderRemote();
+  }
+
+  /** Shorts: the previous (-1) / next (+1) Short of the list, like swiping. */
+  flip(dir) {
+    const i = this.index + dir;
+    if (!this.playing?.short || i < 0 || i >= this.items.length) return;
+    const item = this.items[i];
+    this.stopVideo();
+    this.play(item); // still the 'player' view: no new step for Back
   }
 
   stopVideo() {
@@ -142,9 +150,9 @@ export class TvApp {
     if (!prev) { this.hooks.onPower(); return; }
     this.stopVideo();
     this.view = prev.view;
+    const same = prev.rowId === this.rowId && this.items.length;
     this.rowId = prev.rowId;
-    this.query = prev.query;
-    if (prev.view === 'search' && prev.query) this.load(() => this.yt.search(prev.query));
+    if (same) this.render(); // back from a video: the list is still here (no new request)
     else this.load(() => this.yt.row(this.cfg.rows.find((r) => r.id === this.rowId)));
   }
 
@@ -171,15 +179,7 @@ export class TvApp {
   loadMore() {
     if (!this.next || this.loading) return;
     const token = this.next;
-    if (this.view === 'search') this.load(() => this.yt.search(this.query, token), true);
-    else this.load(() => this.yt.row(this.cfg.rows.find((r) => r.id === this.rowId), token), true);
-  }
-
-  submitSearch() {
-    const input = this.root.querySelector('.tv-search input');
-    const q = input?.value.trim();
-    input?.blur();
-    if (q) this.showSearch(q);
+    this.load(() => this.yt.row(this.cfg.rows.find((r) => r.id === this.rowId), token), true);
   }
 
   // ---- drawing
@@ -189,13 +189,14 @@ export class TvApp {
     const tabs = this.cfg.rows.map((r) => `<button type="button" class="tv-tab${this.view === 'home' && r.id === this.rowId ? ' on' : ''}" data-row="${esc(r.id)}">${esc(pickName(r.name))}</button>`).join('');
     let body;
     if (this.error) {
-      body = `<div class="tv-msg">${esc(t(ERR_KEY[this.error] || 'tv.err.other'))}<br><small>${esc(t('tv.pasteHint'))}</small></div>`;
+      body = `<div class="tv-msg">${esc(t(ERR_KEY[this.error] || 'tv.err.other'))}</div>`;
     } else if (!this.items.length && this.loading) {
       body = `<div class="tv-msg">${esc(t('tv.loading'))}</div>`;
     } else if (!this.items.length) {
       body = `<div class="tv-msg">${esc(t('tv.nothing'))}</div>`;
     } else {
-      body = `<div class="tv-grid">${this.items.map((v, i) => `
+      const shorts = this.items[0]?.short;
+      body = `<div class="tv-grid${shorts ? ' shorts' : ''}">${this.items.map((v, i) => `
         <button type="button" class="tv-card" data-i="${i}">
           <img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">
           <span class="tv-title">${esc(v.title)}</span>
@@ -203,18 +204,13 @@ export class TvApp {
         </button>`).join('')}</div>
         ${this.next ? `<button type="button" class="tv-more" data-act="more">${esc(t(this.loading ? 'tv.loading' : 'tv.more'))}</button>` : ''}`;
     }
-    const head = this.view === 'search'
-      ? `<div class="tv-heading">🔎 ${esc(this.query)}</div>`
-      : `<div class="tv-suggest">${this.cfg.suggestions.map((s) => `<button type="button" class="tv-chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+    const row = this.cfg.rows.find((r) => r.id === this.rowId);
     this.ref.ui.innerHTML = `
       <div class="tv-top">
         <span class="tv-brand">▶ ${esc(t('tv.brand'))}</span>
-        <form class="tv-search" autocomplete="off"><input type="search" enterkeyhint="search" maxlength="200"
-          placeholder="${esc(t('tv.searchPlaceholder'))}" value="${esc(this.view === 'search' ? this.query : '')}">
-          <button type="submit" aria-label="${esc(t('tv.search'))}">🔎</button></form>
+        ${row?.note ? `<span class="tv-note">${esc(pickName(row.note))}</span>` : ''}
       </div>
       <div class="tv-tabs">${tabs}</div>
-      ${head}
       <div class="tv-body">${body}</div>`;
     this.renderRemote();
   }
@@ -229,10 +225,10 @@ export class TvApp {
     if (!el) return;
     const act = el.dataset.act;
     if (el.dataset.row) return this.showHome(el.dataset.row);
-    if (el.dataset.q) return this.showSearch(el.dataset.q);
     if (el.dataset.i != null) { const v = this.items[+el.dataset.i]; if (v) this.play(v); return; }
     if (act === 'more') return this.loadMore();
     if (act === 'back') return this.back();
+    if (act === 'next' || act === 'prev') return this.flip(act === 'next' ? 1 : -1);
     if (act === 'home') { this.history = []; return this.showHome(this.rowId); }
     if (act === 'power') return this.hooks.onPower();
     if (act === 'full') {

@@ -27,7 +27,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
-  Breaking Biology videos, trending, categories, search anything, pasted links. Section 10p.
+  Breaking Biology videos and Shorts, Popular Shorts in Bangladesh, trending, categories (no search). Section 10p.
 - **S10 — airport and planes:** **Breaking City International Airport** (✈️ on the map) stands in
   the fields north-east of the city (Airport Road leads from the Northern Highway to its gate): a
   544 m runway (09 / 27) with markings and edge lights, a taxiway, the apron, a glass terminal with
@@ -889,11 +889,15 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Sleep**: clock +8 h, full health, stars cleared, saved; `save.data.home` = beside the bed, so a
   restart without a usable saved spot starts here (a bought home's "Live here" changes it back).
 - **TV**: camera in front of the TV, the app over the picture (or full screen). Tabs from
-  `data/villa.json → tv.rows` (uploads of a channel, a playlist, trending + YouTube categories), search,
-  suggestion chips, pasted links, YouTube's own player (youtube-nocookie.com). Off = Breaking School logo.
+  `data/villa.json → tv.rows` (uploads of a channel, the channel's **Shorts**, **Popular Shorts** in
+  Bangladesh, a playlist, trending + YouTube categories), YouTube's own player (youtube-nocookie.com).
+  **No search** and no pasted links (owner 2026-12-02). Shorts tabs show tall cards; while a Short plays
+  ▲ / ▼ (or the arrow keys) flip to the previous / next Short. Off = Breaking School logo.
   Game sound ducks to 12 % while watching. No money for watching.
-- **Quota**: search 100 units (cached 24 h, 40 new a day per phone), lists 1 unit (cached 3 h); out of
-  quota → friendly message, tabs + links keep working.
+- **Quota**: lists 1 unit (cached 3 h); Popular Shorts is the game's own fixed search (short videos,
+  last 7 days, Bangladesh, safe search strict) = 100 units, cached 24 h per phone and only loaded when
+  its tab is opened (~100 players a day can open it on the free quota); out of quota → "this tab is
+  resting" message, the other tabs keep working.
 - Settings: `data/villa.json` (seats, TVs, heal, sleep hours, safe house, TV rows / key / limits),
   colours `data/landmarks.json → types.shoumikVilla`, strings `villa.*`, `tv.*`.
 

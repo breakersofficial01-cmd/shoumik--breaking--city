@@ -112,7 +112,8 @@ time. Quick map of this file:
   player deck, jail / shops / entrances / classes events or the chase camera. ~8 minutes headless.
 - Villa (2026-12-01): `node tools/villa-check.js --three <dir> --out <folder> [--quality medium] [--only outside,enter,rest,tv,sleep]`
   (photos outside day/night, walk in + stars cleared, sofa heals, TV app over the TV picture, tabs,
-  search, play, cache, pasted link, quota message, full screen, power, bed sleep +8 h / full health /
+  no search box, play, Shorts tabs (UUSH playlist, tall cards, ▲ / ▼), Popular Shorts (strict short
+  search, cached), quota message, full screen, power, bed sleep +8 h / full health /
   home). All YouTube requests are faked by the tool — it never spends the owner's quota. Run it after
   touching `src/features/villa/`, `villa.js`, `data/villa.json` or the chase camera's inside view.
 - Riding (Roadmap 2 S6): `node tools/ride-check.js --three <dir> --out <folder> [--only bus,metro,train,counts,night]`
@@ -1235,7 +1236,9 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
   `interior.js` (Kit geometry: rooms, furniture, colliders; `INNER`, `PARTITION`), `screens.js` (TV
   pictures + logo plates as CanvasTextures from `image.brand.*`; `corners(id)` for the DOM overlay),
   `life.js` (seats, healing, seat bar, sleep), `tvApp.js` (the DOM YouTube app), `youtube.js` (Data API
-  client, localStorage cache + daily search count, `parseVideoId`), `index.js` (inside detection,
+  client + localStorage cache; row types uploads / shorts (channel UC → UUSH playlist) / playlist /
+  popular / popularShorts (the game's fixed search, 100 units, cached `cacheHours.popularShorts`);
+  players cannot search since 2026-12-02), `index.js` (inside detection,
   safe house, door, watch mode).
 - Watch mode: `cameraRig.setInside(eye)` with the eye on the TV axis at the distance where the picture
   fills `tv.screenFill` of the width; every frame the four picture corners are projected and the app's

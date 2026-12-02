@@ -1619,3 +1619,16 @@ Known issues
 - Only six shops are enterable; other shops keep their rings. The restaurants use the counter (the S4
   waiter + table service is only in the hotels).
 - Real-phone FPS inside rooms still has to be measured by the owner (`?debug=1`).
+
+## 2026-12-02 — Villa TV: YouTube Shorts, no search (owner request)
+- The villa TV no longer has a search box, suggestion chips or pasted links — players only browse the
+  tabs the game offers.
+- New tabs: **Breaking School Shorts** and **Breaking Biology Shorts** (each channel's own Shorts list,
+  1 quota unit) and **Popular Shorts** ("এই সপ্তাহে বাংলাদেশে জনপ্রিয়": short videos from the last 7
+  days in Bangladesh, most viewed, safe search strict, picked by the game — 100 units, cached a day per
+  phone, loaded only when the tab is opened, one page). The uploads, trending and category tabs stay.
+- Shorts show as tall cards; while a Short plays, ▲ / ▼ (or the arrow keys) flip to the previous / next.
+- CLAUDE.md YouTube exception updated (no player search). `tools/villa-check.js` checks the new TV.
+- Known: YouTube has no official "Shorts" list for search, so Popular Shorts = popular short videos
+  tagged #shorts (a few may be normal short clips); about 100 players a day can open Popular Shorts on
+  the free quota (ask Google for more quota if the game grows).
