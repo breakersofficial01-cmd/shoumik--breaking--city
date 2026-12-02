@@ -166,8 +166,8 @@ export class Landmarks {
     group.name = `landmark-${id}`;
     let radius = 30;
     const b = kits[0].b;
-    for (const [key, material] of [['lit', this.materials.lit], ['glow', this.materials.glow], ['sign', this.materials.sign]]) {
-      if (b[key].isEmpty) continue;
+    for (const [key, material] of [['lit', this.materials.lit], ['glow', this.materials.glow], ['soft', this.materials.soft], ['sign', this.materials.sign]]) {
+      if (!b[key] || b[key].isEmpty) continue;
       const mesh = new THREE.Mesh(b[key].build(), material);
       const s = mesh.geometry.boundingSphere;
       radius = Math.max(radius, Math.hypot(s.center.x - cx, s.center.z - cz) + s.radius);
@@ -202,11 +202,12 @@ export class Landmarks {
     this.materials = {
       lit: shared.facadeMaterial,
       glow: markGlow(new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow'),
+      soft: markGlow(new THREE.MeshBasicMaterial({ vertexColors: true }), 'soft'), // graphics.json → neon.soft
       sign: markGlow(new THREE.MeshBasicMaterial({ map: atlas.texture }), 'sign'),
     };
     const sign = (id) => atlas.uv.get(id) || null;
     this.signUv = sign; // Roadmap 2 S4: the hotels feature puts the name board inside the lobby too
-    const makeBuilders = () => ({ lit: new GeoBuilder(), glow: new GeoBuilder(), sign: new GeoBuilder() });
+    const makeBuilders = () => ({ lit: new GeoBuilder(), glow: new GeoBuilder(), soft: new GeoBuilder(), sign: new GeoBuilder() });
     const waterLevel = this.worldCfg.water.level;
     let tris = 0;
 

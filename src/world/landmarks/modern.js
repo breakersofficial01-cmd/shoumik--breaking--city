@@ -27,9 +27,10 @@ export function breakingCampus(k, { C, sign, site }) {
   k.box(x0 - 0.3, h, z0 - 0.3, x1 + 0.3, h + 0.6, z1 + 0.3, C.neonA, { glow: true, faces: 'nsew' });
   // Podium and entrance: canopy, glass doors, lit steps.
   k.box(-14, 0, z1, 14, 7, z1 + 5, C.podium, { flat: true, top: C.roof });
-  k.box(-15, 7, z1, 15, 7.5, z1 + 8, C.neonB, { glow: true, faces: 'nsewb' });
+  k.box(-15, 7, z1, 15, 7.5, z1 + 8, C.neonB, { glow: true, faces: 'nsew' }); // neon edge
+  k.box(-15, 7, z1, 15, 7.5, z1 + 8, C.neonB, { glow: 'soft', faces: 'b' }); // underside: soft, no glare
   k.box(-15, 7.5, z1, 15, 7.7, z1 + 8, C.roof, { flat: true, faces: 't' });
-  k.box(-5, 0.3, z1 + 5, 5, 5.6, z1 + 5.1, C.door, { glow: true, faces: 's' });
+  k.box(-5, 0.3, z1 + 5, 5, 5.6, z1 + 5.1, C.door, { glow: 'soft', faces: 's' });
   for (const x of [-5, 0, 5]) k.box(x - 0.1, 0.3, z1 + 5.1, x + 0.1, 5.6, z1 + 5.16, C.podium, { flat: true, faces: 'sew' });
   for (const s of [-1, 1]) k.prism(s * 13.5, z1 + 7.2, 0, 7, 0.35, 0.35, 6, C.podium);
   k.steps(-8, 8, z1 + 7.4, z1 + 5.1, 0.3, 2, C.step);

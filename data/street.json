@@ -10,22 +10,22 @@
     "parkMargin": 6
   },
   "night": {
-    "_comment": "How lamps look at night. bulb = colour of the glowing bulb; bulbDay = its colour by day (off); bulbBoost = how bright (above 1 = blooms). pool = colour of the light pool on the ground; poolRadius = its size; poolStrength = how bright (0-1); poolSoftness = [distance from the centre 0-1, brightness 0-1] steps of the soft circle. Both fade in with the lit windows (data/dayNight.json → keys.windows). Load-shedding switches them off in the dark district.",
+    "_comment": "How lamps look at night. bulb = colour of the glowing bulb; bulbDay = its colour by day (off); bulbBoost = how bright (above 1 = blooms). pool = colour of the light pool on the ground; poolRadius = its size; poolStrength = how bright (0-1); poolSoftness = [distance from the centre 0-1, brightness 0-1] steps of the soft circle. Both fade in with the lit windows (data/dayNight.json → keys.windows). Load-shedding switches them off in the dark district. 2026-12-02 (owner: no harsh light): wide, faint, soft-edged pools in a pale warm colour.",
     "bulb": "#ffd9a0",
     "bulbDay": "#8a8f99",
-    "bulbBoost": 2.6,
-    "pool": "#ffb46a",
-    "poolRadius": 5.5,
-    "poolStrength": 0.32,
-    "poolSoftness": [[0, 1], [0.3, 0.6], [0.65, 0.18], [1, 0]],
+    "bulbBoost": 1.9,
+    "pool": "#ffd29a",
+    "poolRadius": 6.5,
+    "poolStrength": 0.045,
+    "poolSoftness": [[0, 1], [0.2, 0.8], [0.45, 0.45], [0.7, 0.16], [0.88, 0.04], [1, 0]],
     "poolLift": 0.03
   },
   "realLights": {
     "_comment": "A few REAL lights (they light up cars, people and walls) at the street lamps nearest to the player, only at night. How many depends on the quality (data/quality.json → streetLights; 0 on Low). intensity/distance/decay = three.js point light settings. updateSeconds = how often the nearest lamps are picked again.",
     "color": "#ffc98a",
-    "intensity": 9,
-    "distance": 20,
-    "decay": 1.6,
+    "intensity": 6,
+    "distance": 24,
+    "decay": 1.3,
     "updateSeconds": 0.5
   },
   "benches": {

@@ -6,6 +6,7 @@
 // The kit writes into three GeoBuilders:
 //     lit    normal sun-lit walls (facade atlas + vertex colours)      — default
 //     glow   unlit colours: neon, LED strips, lamps, lit windows         — pass { glow: true }
+//     soft   big lit panels that should not bloom (canopies, doors)      — pass { glow: 'soft' }
 //     sign   unlit quads showing a name board from the sign atlas        — kit.sign()
 // It also collects colliders (kit.solid) and walkable platforms (kit.platform).
 //
@@ -23,7 +24,7 @@ const TAU = Math.PI * 2;
 
 export class Kit {
   /**
-   * @param {{lit:object, glow:object, sign:object}} builders  GeoBuilders
+   * @param {{lit:object, glow:object, sign:object, soft?:object}} builders  GeoBuilders
    * @param {{cx:number, cz:number, y:number, angle:number}} site  where and which way
    */
   constructor(builders, site) {
@@ -50,7 +51,9 @@ export class Kit {
    * With a tile, a/b are the bottom-left/right corners and c/d the top-right/left ones.
    */
   quad(a, b, c, d, hex, o = {}) {
-    const gb = o.glow ? this.b.glow : this.b.lit;
+    // glow: 'soft' = big evenly lit panels (canopy undersides, doors, station light walls):
+    // bright but below the bloom threshold, so they never wash the screen white at night.
+    const gb = o.glow === 'soft' ? (this.b.soft || this.b.glow) : o.glow ? this.b.glow : this.b.lit;
     let pts = [this.P(a), this.P(b), this.P(c), this.P(d)];
     let uv = null;
     if (o.tile != null) {

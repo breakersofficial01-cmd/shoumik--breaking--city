@@ -48,6 +48,8 @@ time. Quick map of this file:
   type and tests driving, the ramp jump, drifting, carjacking, a hired ride, an explosion and a
   minute of traffic (`--only gallery,drive,jack,ride,boom,traffic`). Run it after touching
   anything in `src/entities/vehicles/`, `src/world/roads.js` or the two features.
+- Night light: `node tools/night-shots.js --three <dir> --out <folder> [--hour 22] [--only metro]` street-level
+  photos at night (glare check at Breaking Biology, Bengali Heritage, MRT station).
 - Landmarks: `node tools/landmark-shots.js --three <dir> --out <folder> [--only tsc,sadarghat]`
   photographs every landmark, MRT station, viaduct, lake and a billboard/LED screen.
 - Posters + gameplay: `node tools/poster-check.js --three <dir> --out <folder>` stands Shoumik

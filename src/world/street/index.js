@@ -78,7 +78,9 @@ function makePoolTexture(stops) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  // Linear (not sRGB): the soft-circle steps in data/street.json are used as they are, so the
+  // pool fades out gently instead of ending in a hard orange edge (2026-12-02).
+  tex.colorSpace = THREE.NoColorSpace;
   return tex;
 }
 
@@ -148,6 +150,8 @@ export class StreetDressing {
       pool: new THREE.MeshLambertMaterial({
         color: 0x000000, emissive: N.pool, emissiveMap: glowTex, emissiveIntensity: 0,
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        // Drawn just in front of the road so the soft edge never flickers into a hard, noisy line.
+        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
       }),
     };
     this.materials.pool.visible = false;
