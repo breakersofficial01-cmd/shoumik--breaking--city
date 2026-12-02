@@ -1921,3 +1921,9 @@ Known issues
 - Code: `layout.js` (data coordinates may be negative: `col0 / row0`, `jx / jz`, `inAnchor`), chunks,
   roads, terrain, ramps, viaduct, railway, ferry, docks, parked cars, health packs, poster slots,
   landmark plots (`reservedPlots`), save migration 6. New test `tools/grow-check.js`.
+- Tests (headless, three@0.170.0 local): smoke-test PASSED (FPS 22 before / 22 after, triangles
+  770k → 792k), grow-check PASSED (all 3,273 first-city buildings identical, every place, old poster
+  slot, bus stop, MRT station and heli tower unchanged; moved things in their new spots), world-check,
+  city-check (save v7), travel-check, airport-check, boat-check, ride-check and heli-check PASSED.
+  army-check: all pass on their own; "low: residents" (1 of 2 trucks on Low) fails the same way on
+  the old version — not caused by C3, noted in NEXT.md.

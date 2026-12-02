@@ -401,3 +401,4 @@
   `uttara.density` or lower `lot.min` in data/districts.json.
 - A second bus route type that runs the long way across the grown city (Mirpur → Jatrabari).
 - Make some of the C4 empty plots into construction sites until C4 fills them.
+- army-check "low: residents match" fails before and after C3 (Low quality spawns 1 of 2 army trucks); check data/army.json low counts vs the base's truck spots.
