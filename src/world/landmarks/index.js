@@ -52,9 +52,16 @@ export const BUILDERS = {
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };
 
-/** For the layout: which blocks are landmark plots. Map "col,row" → { id, ground }. */
-export function landmarkBlocks(places, cfg) {
+/**
+ * For the layout: which blocks are landmark plots. Map "col,row" → { id, ground, reserved }.
+ * Roadmap 3 C3: `reserved` = data/districts.json → reservedPlots.list, empty blocks kept for C4
+ * (a landmark of a place wins when both name the same block).
+ */
+export function landmarkBlocks(places, cfg, reserved = []) {
   const map = new Map();
+  for (const r of reserved) {
+    if (Array.isArray(r.block)) map.set(`${r.block[0]},${r.block[1]}`, { id: r.id, ground: r.ground || 'lot', reserved: true });
+  }
   for (const p of places) {
     const lm = p.landmark;
     if (!lm || !Array.isArray(lm.block) || !BUILDERS[lm.type]) continue;

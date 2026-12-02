@@ -39,7 +39,7 @@ let kitState = 'wait';
 /** A ghat: pontoon on the bank side of the launch, gangway to the bank, the foot on land. */
 function ghatInfo(path, gh, waterY, bankZ) {
   const L = game.world.layout;
-  const jx = L.minX + gh.at[0] * L.P + L.W / 2, jz = L.minZ + gh.at[1] * L.P + L.W / 2;
+  const jx = L.jx(gh.at[0]), jz = L.jz(gh.at[1]);
   const s = path.nearest(jx, jz);
   const here = path.at(s, {});
   const P = F.pontoon, T = F.launch;

@@ -35,8 +35,8 @@ export class Parked {
     const L = this.game.world.layout;
     const R = this.roads;
     const P = this.P;
-    for (let c = 0; c <= L.cols; c++) {
-      for (let r = 0; r <= L.rows; r++) {
+    for (let c = L.col0; c <= L.col1; c++) {   // data units (Roadmap 3 C3: rows start at -6)
+      for (let r = L.row0; r <= L.row1; r++) {
         for (let d = 0; d < 4; d++) {
           if (!R.hasRoad(c, r, d)) continue;
           const h = hashInts(L.seed, c, r, d, 31);

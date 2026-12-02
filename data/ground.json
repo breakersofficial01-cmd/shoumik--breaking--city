@@ -35,7 +35,12 @@
       "shahbag-campus": 1.1,
       "dhanmondi-hatirjheel": 0.9,
       "sher-e-bangla-nagar": 0.7,
-      "gulshan-banani": 0.55
+      "gulshan-banani": 0.55,
+      "jatrabari": 1.6,
+      "mirpur": 1.2,
+      "rampura-banasree": 1.0,
+      "baridhara-badda": 0.6,
+      "uttara": 0.6
     }
   },
   "puddles": {
@@ -60,6 +65,9 @@
       "motijheel-central": 1.6,
       "shahbag-campus": 1.3,
       "gulshan-banani": 1.2,
+      "baridhara-badda": 1.2,
+      "uttara": 1.1,
+      "jatrabari": 0.7,
       "old-dhaka": 0.6
     }
   },

@@ -1,6 +1,6 @@
 {
   "_comment": "Session 9: health packs lying on sidewalks all over the city. count = how many (placed on random road-junction corners, the same every game: seed). heal = share of max health one pack gives (0.25 = 25%). respawnSeconds = when a taken pack comes back. pickupRadius in metres. visibleDistance = drawn within this distance. A pack is only taken when health is not full.",
-  "count": 36,
+  "count": 60,
   "seed": 9025,
   "heal": 0.25,
   "respawnSeconds": 90,

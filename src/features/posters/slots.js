@@ -56,10 +56,14 @@ export function planSlots(world, cfg, worldCfg) {
   };
 
   // 1) Roof billboards and 2) first-floor wall posters, both on buildings facing a main road.
-  const roofs = [], walls = [];
+  // Roadmap 3 C3: candidates in the first city (anchor) and in the new districts are spread
+  // separately, so the old slots stay exactly where they were; the new land gets countNew more.
+  const roofs = [], walls = [], roofsNew = [], wallsNew = [];
   const B = cfg.billboard, Wl = cfg.wall;
   for (const p of L.pieces) {
     if (p.kind !== KIND.BLOCK || p.landmark || !p.content) continue;
+    const old = L.inAnchor(p.i >> 1, p.j >> 1);
+    const roofList = old ? roofs : roofsNew, wallList = old ? walls : wallsNew;
     for (const b of p.content.buildings) {
       for (const s of roadSides(b, p, sw)) {
         const len = Math.hypot(s.bx - s.ax, s.bz - s.az);
@@ -67,24 +71,27 @@ export function planSlots(world, cfg, worldCfg) {
         const heading = Math.atan2(s.nx, s.nz);
         if (b.floors >= B.minFloors && b.floors <= B.maxFloors && len >= B.width * 0.7) {
           const w = Math.min(B.width, len - 0.6), h = w * ASPECT.wide;
-          roofs.push({ kind: 'billboard', shape: 'wide', heading, w, h, tap: B.tap, x: mx - s.nx * B.setback, z: mz - s.nz * B.setback, y: p.y + b.h + B.lift + h / 2, roof: p.y + b.h, frame: 'billboard' });
+          roofList.push({ kind: 'billboard', shape: 'wide', heading, w, h, tap: B.tap, x: mx - s.nx * B.setback, z: mz - s.nz * B.setback, y: p.y + b.h + B.lift + h / 2, roof: p.y + b.h, frame: 'billboard' });
         }
         // Wall posters avoid balconies (they stick out) and glass towers.
         if (!b.balcony && b.floors >= 2 && len >= Wl.width + 1.2 && b.style !== FACADE.GLASS) {
           const w = Wl.width, h = w * ASPECT.tall;
-          walls.push({ kind: 'wall', shape: 'tall', heading, w, h, tap: Wl.tap, x: mx + s.nx * 0.07, z: mz + s.nz * 0.07, y: p.y + groundFloor + Wl.lift + h / 2, frame: 'wall' });
+          wallList.push({ kind: 'wall', shape: 'tall', heading, w, h, tap: Wl.tap, x: mx + s.nx * 0.07, z: mz + s.nz * 0.07, y: p.y + groundFloor + Wl.lift + h / 2, frame: 'wall' });
         }
       }
     }
   }
   spread(roofs, B.count, B.minSpacing, L.seed ^ 0xb111).forEach(add);
   spread(walls, Wl.count, Wl.minSpacing, L.seed ^ 0xa11).forEach(add);
+  const taken = (kind, spacing) => (c) => slots.every((s) => s.kind !== kind || Math.hypot(s.x - c.x, s.z - c.z) >= spacing);
+  spread(roofsNew.filter(taken('billboard', B.minSpacing)), B.countNew || 0, B.minSpacing, L.seed ^ 0xb112).forEach(add);
+  spread(wallsNew.filter(taken('wall', Wl.minSpacing)), Wl.countNew || 0, Wl.minSpacing, L.seed ^ 0xa12).forEach(add);
 
   // 3) LED screens on the corner of busy junctions, turned to look at the middle of the junction.
   const E = cfg.led;
   const corners = [];
   const seenJ = new Set();
-  const junctionCorner = (c, r, preferred) => {
+  const junctionCorner = (c, r, preferred, into = corners) => {
     if (seenJ.has(`${c},${r}`) || world.roads.exits(c, r).length < 3) return;
     seenJ.add(`${c},${r}`);
     const j = L.crossingCentre(c, r);
@@ -98,13 +105,20 @@ export function planSlots(world, cfg, worldCfg) {
     const sx = dc < 0 ? -1 : 1, sz = dr < 0 ? -1 : 1;
     const x = j.x + sx * (L.W / 2 + E.inset), z = j.z + sz * (L.W / 2 + E.inset);
     const h = E.width * ASPECT['16:9'];
-    corners.push({ kind: 'led', shape: '16:9', heading: Math.atan2(j.x - x, j.z - z), w: E.width, h, tap: E.tap, x, z, y: L.kerb + E.poleHeight + h / 2, pole: { x, z }, frame: 'led', preferred });
+    into.push({ kind: 'led', shape: '16:9', heading: Math.atan2(j.x - x, j.z - z), w: E.width, h, tap: E.tap, x, z, y: L.kerb + E.poleHeight + h / 2, pole: { x, z }, frame: 'led', preferred });
   };
   for (const [c, r] of E.junctions || []) junctionCorner(c, r, true);
   const fixed = corners.slice();
-  for (let c = 1; c < L.cols; c++) for (let r = 1; r < L.rows; r++) junctionCorner(c, r, false);
+  // Old city: the same interior junctions as before C3 (1 .. anchor - 1); new land: the rest.
+  const cornersNew = [];
+  const A = L.anchor;
+  for (let c = 1; c < A.cols; c++) for (let r = 1; r < A.rows; r++) junctionCorner(c, r, false);
+  for (let c = L.col0 + 1; c < L.col1; c++) for (let r = L.row0 + 1; r < L.row1; r++) {
+    if (c < 1 || r < 1 || c >= A.cols || r >= A.rows) junctionCorner(c, r, false, cornersNew);
+  }
   fixed.forEach(add);
   spread(corners.filter((c) => !c.preferred && fixed.every((f) => Math.hypot(f.x - c.x, f.z - c.z) > E.minSpacing)), Math.max(0, E.count - fixed.length), E.minSpacing, L.seed ^ 0x1ed).forEach(add);
+  spread(cornersNew.filter(taken('led', E.minSpacing)), E.countNew || 0, E.minSpacing, L.seed ^ 0x1ee).forEach(add);
 
   // 4) Bus shelters: on the back board, facing the road (roads.busStops; lx/lz point away from the road).
   const S = cfg.busStop;

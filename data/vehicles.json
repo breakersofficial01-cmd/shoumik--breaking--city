@@ -566,7 +566,12 @@
       "motijheel-central": { "sedan": 4, "motorbike": 3, "suv": 1, "cng": 1 },
       "gulshan-banani": { "sedan": 3, "suv": 3, "sports": 2, "motorbike": 1, "classic": 1, "retro_sports": 1 },
       "dhanmondi-hatirjheel": { "sedan": 4, "suv": 2, "motorbike": 2, "bicycle": 1, "sports": 1, "classic": 1, "retro_sports": 0.5 },
-      "sher-e-bangla-nagar": { "sedan": 3, "suv": 2, "motorbike": 1, "ambulance": 1 }
+      "sher-e-bangla-nagar": { "sedan": 3, "suv": 2, "motorbike": 1, "ambulance": 1 },
+      "mirpur": { "motorbike": 4, "bicycle": 2, "sedan": 2, "cng": 1 },
+      "uttara": { "sedan": 4, "suv": 3, "motorbike": 2, "classic": 1 },
+      "baridhara-badda": { "sedan": 3, "suv": 3, "sports": 1.5, "motorbike": 2, "retro_sports": 0.5 },
+      "rampura-banasree": { "sedan": 3, "motorbike": 3, "bicycle": 2, "suv": 1, "cng": 1 },
+      "jatrabari": { "motorbike": 3, "bicycle": 3, "rickshaw": 2, "sedan": 1, "cng": 1 }
     }
   },
   "garage": {
