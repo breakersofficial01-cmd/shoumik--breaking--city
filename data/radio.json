@@ -1,9 +1,25 @@
 {
   "_comment": "Vehicle radio (Session 7). 3 stations. Music is made in code (placeholder, royalty-free because it is generated) unless a station lists 'tracks' = asset ids from data/assets.json (type sound, e.g. 'sound.radio.dhakaBeats1' → assets/audio/radio/dhaka-beats-1.mp3); then those files play in a loop instead. style = which code-made music (src/features/radio/music.js). bpm = tempo. key = base note in Hz. djEverySeconds = how often the DJ talks (shown at the top of the screen). Vehicle styles in noRadio have no radio (rickshaw, bicycle). Press R (or the 📻 button while driving) to change station / switch off.",
-  "noRadio": ["rickshaw", "bicycle"],
+  "_songs": "REAL SONGS (owner 2026-12-02): copy royalty-free .mp3 files into the folder audio/radio/ and add one line per song to the 'songs' list of Breaking FM below, e.g. { \"file\": \"track1.mp3\", \"title\": \"Song name\", \"credit\": \"Artist – CC BY 4.0\" }. Any station can have songs (set its 'folder' + 'songs'). Shoumik hears them in every vehicle with a radio; tap the banner at the top to skip a song. While a station has no songs, it plays its code-made music. Only use songs you have the rights to, and add the credit to credits.html too.",
+  "noRadio": ["rickshaw", "bicycle", "nouka"],
+  "fadeSeconds": 0.6,
   "djEverySeconds": [22, 40],
   "djShowSeconds": 5,
   "stations": [
+    {
+      "id": "breakingFm",
+      "name": { "en": "Breaking FM 99.9", "bn": "ব্রেকিং এফএম ৯৯.৯" },
+      "style": "pop", "bpm": 112, "key": 123.5,
+      "folder": "audio/radio/",
+      "songs": [],
+      "tracks": [],
+      "dj": [
+        { "en": "Breaking FM — the sound of Breaking City!", "bn": "ব্রেকিং এফএম — ব্রেকিং সিটির গান!" },
+        { "en": "Breaking School: learn, earn Taka, ride in style.", "bn": "ব্রেকিং স্কুল: পড়ো, টাকা কামাও, স্টাইলে ঘোরো।" },
+        { "en": "Biology exam coming? Breaking Biology has your back.", "bn": "বায়োলজি পরীক্ষা আসছে? ব্রেকিং বায়োলজি আছে পাশে।" },
+        { "en": "Tap the radio banner to skip a song.", "bn": "গান বদলাতে উপরের রেডিও ব্যানারে ট্যাপ করো।" }
+      ]
+    },
     {
       "id": "dhakaBeats",
       "name": { "en": "Dhaka Beats 101.5", "bn": "ঢাকা বিটস ১০১.৫" },

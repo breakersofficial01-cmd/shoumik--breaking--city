@@ -114,9 +114,11 @@ Content Service, so it can become a Google Sheet tab "Rewards" with the same col
 
 ## 2c. Radio, shop signs, sounds and the profile card (Session 7)
 - **Radio** — `data/radio.json`: station names, style (`pop`, `folk`, `synth`), tempo, DJ lines
-  (`en` + `bn`). To use real songs: put royalty-free files in `assets/audio/radio/`, add each to
-  `data/assets.json` (`"sound.radio.myTrack": { "type": "sound", "url": "assets/audio/radio/my-track.mp3" }`)
-  and list the ids in the station's `tracks`. Never use songs you do not have the rights to.
+  (`en` + `bn`). **Real songs (easiest):** copy the `.mp3` into `audio/radio/` and add a line to the
+  `breakingFm` station's `songs`: `{ "file": "track1.mp3", "title": "Song name", "credit": "Artist – CC BY 4.0" }`.
+  Any station can get songs the same way (`folder` + `songs`). Older way, still works: add the file to
+  `data/assets.json` as `"sound.radio.myTrack"` and list the id in the station's `tracks`.
+  128 kbps mp3, 3–5 MB each. Never use songs you do not have the rights to; put credits in `credits.html` too.
 - **Shop signboards** — `data/signboards.json → names`: Bangla name + optional small English line
   (max 64 names, keep them short). `styles` = board / letter colours.
 - **Sounds** — every sound is made in code. To replace one with a recording, add

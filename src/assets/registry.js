@@ -71,7 +71,15 @@ class AssetRegistry {
     this.defaults.set(id, factory);
   }
 
-  /** URL of a file-based asset (for <img> tags), or null. */
+  /**
+   * Add a file-based asset from another data file (e.g. radio songs listed in data/radio.json).
+   * An entry already in data/assets.json wins, so the owner can still override it there.
+   */
+  define(id, entry) {
+    if (!this.overrides[id]) this.overrides[id] = entry;
+  }
+
+  /** URL of a file-based asset (for <img> or <audio> tags), or null. */
   url(id) {
     return this.overrides[id]?.url || null;
   }

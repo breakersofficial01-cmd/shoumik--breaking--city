@@ -46,6 +46,8 @@
   pointer-events: none !important;
 }
 .radio-banner.show { opacity: 1; transform: translate(-50%, 0); }
+/* A station with real songs: tap the banner (⏭) for the next song. Only while it is shown. */
+.radio-banner.show.skip { pointer-events: auto !important; cursor: pointer; }
 
 /* ------------------------------------------------------------ screenshot */
 #photo-button {

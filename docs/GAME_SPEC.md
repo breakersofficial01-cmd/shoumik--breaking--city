@@ -143,7 +143,8 @@ Money only comes from answering lesson questions. YouTube links open outside the
   a district has **load-shedding** for 30 s (lights, signs and LED screens go dark, generators hum).
 - Sound everywhere: guns, explosions, engines, horns and rickshaw bells, crowds, hawkers, crows,
   rain, thunder, police sirens. Volumes in Settings.
-- In a car / CNG / bus: **radio** with 3 stations and DJ lines (R or the রেডিও button changes it).
+- In any vehicle with a radio (car, CNG, bus, boat, helicopter, plane): **radio** with 4 stations and DJ lines
+  (R or the রেডিও button changes it). Breaking FM plays real songs from `audio/radio/`; tap its banner to skip a song.
 - Tap Shoumik's portrait → **profile card** (name, colleges, stats, reward codes with Copy).
 - Camera button (or P) → **screenshot** with a "Breaking City" watermark → Save / Share.
 - Settings: graphics, sound + 4 volume sliders, বাংলা / English, button size, left-handed layout,
@@ -332,9 +333,15 @@ Sky: our own painted 360° sunset (`data/world.json → sky.painted`, `src/world
   horns and random rickshaw bells, crowd murmur (louder near people), distant traffic, hawkers'
   calls, crows by day, rain, thunder, police sirens, fire, generators, UI clicks and a reward chime.
   Any sound can be replaced by a real recording: `data/assets.json → "sound.<id>"`.
-- **Radio** (`data/radio.json`): in cars, CNGs, legunas, bikes and buses (not rickshaws/bicycles):
-  ঢাকা বিটস ১০১.৫ (pop), নদী এফএম ৯২.০ (folk), নিয়ন নাইট ৮৮.৮ (synthwave). Music is generated in
-  code; real tracks can be listed per station. A DJ line slides in every 22–40 s.
+- **Radio** (`data/radio.json`): in every vehicle with a radio — cars, CNGs, legunas, bikes, buses,
+  boats, helicopters and planes (not rickshaws, bicycles or the rowing nouka; `noRadio` lists types or
+  styles): ব্রেকিং এফএম ৯৯.৯ (real songs from `audio/radio/`), ঢাকা বিটস ১০১.৫ (pop), নদী এফএম ৯২.০
+  (folk), নিয়ন নাইট ৮৮.৮ (synthwave). A station plays real song files when it lists `songs`
+  (`folder` + file, title, credit) or `tracks` (asset ids); otherwise its music is generated in code.
+  Songs stream (`src/features/radio/songs.js`, not decoded whole), fade in/out (`fadeSeconds`),
+  continue from the same spot on the next ride, and the banner shows "station — song · credit ⏭";
+  tapping it skips the song. Missing files are skipped; if none plays, the code music takes over.
+  A DJ line slides in every 22–40 s.
 - Volumes: 4 buses (all, effects, music & radio, city sounds) in Settings; the game's sound pauses
   with the game.
 
