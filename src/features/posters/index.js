@@ -194,6 +194,9 @@ export default {
     root.name = 'posters';
     g.scene.add(root);
     slots = planSlots(g.world, cfg, g.config.get('world'));
+    // Roadmap 2 G2: buildings carrying a wall poster or a roof billboard keep their code-built
+    // walls / roof (a 3D kit model could hide the poster inside its wall or under its roof boxes).
+    for (const s of slots) if (s.kind === 'wall' || s.kind === 'billboard') g.world.kit?.protect(s.x, s.z, 1.5);
     frames = buildFrames(slots, cfg, { lit: g.world.shared.facadeMaterial, glow: new THREE.MeshBasicMaterial({ vertexColors: true }) }, g.world.collision);
     root.add(frames);
     vehicles = new VehiclePosters(g, cfg.vehicles, pickFor);

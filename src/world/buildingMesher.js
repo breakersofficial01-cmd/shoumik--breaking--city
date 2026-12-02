@@ -89,8 +89,11 @@ function extraSigns(gb, b, s, len, cfg, baseY, signs) {
  * @param {object} quality   current quality level (data/quality.json)
  * @param {{gb: GeoBuilder, atlas: import('./signboards.js').SignAtlas}|null} signs
  *        Session 7: where shop-sign faces go (Bangla names); null = blank boards as before
+ * @param {''|'shell'|'far'} mode  Roadmap 2 G2 (src/world/kitBuildings/): 'shell' = a kit model
+ *        stands here — only the shop signboards (no walls, balconies, roof); 'far' = the plain
+ *        walls + roof WITHOUT any signboards (shown instead of the kit model far from Shoumik).
  */
-export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null) {
+export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null, mode = '') {
   const rng = new Rng(b.seed);
   const wallCol = hexToLinear(b.wall);
   const cBase = shade(wallCol, cfg.baseShade);        // darker at street level (grime)
@@ -102,12 +105,13 @@ export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null) 
   const doorSide = rng.int(0, 3);
   let balconies = 0;
   // 3D kit building here (src/world/hero/): skip the walls and balconies, keep roof and shop signs.
-  const hero = !!b.hero && quality.heroBuildings;
+  const hero = (!!b.hero && quality.heroBuildings) || mode === 'shell';
+  const boards = mode !== 'far'; // 'far' walls never draw signboards (the shell keeps them)
 
   for (const s of sidesOf(b)) {
     const len = Math.hypot(s.bx - s.ax, s.bz - s.az);
     const isFront = (b.front & s.bit) !== 0;
-    if (signs && isFront && !hero) extraSigns(gb, b, s, len, cfg, baseY, signs);
+    if (signs && isFront && !hero && boards) extraSigns(gb, b, s, len, cfg, baseY, signs);
     if (hero && !(b.shop && isFront)) continue;
     if (!isFront && !b.allSides) {
       // Blank side wall: one quad, floor lines only.
@@ -132,7 +136,7 @@ export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null) 
       // Ground floor: shutter, door or a normal window bay.
       if (shopSide) {
         if (!hero) gb.wall(ax, az, bx, bz, baseY, yGround, shade(shutterCol, 0.75), shutterCol, FACADE.SHUTTER);
-        if (k >= signUntil) {
+        if (k >= signUntil && boards) {
           // One blank signboard per shop (1-2 bays wide), each shop its own colour.
           const span = Math.min(bays - k, rng.int(1, 2));
           signUntil = k + span;
@@ -169,6 +173,8 @@ export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null) 
     }
   }
 
+  if (mode === 'shell') return; // the kit model brings its own roof
+
   // Roof slab.
   const roofCol = hexToLinear(cfg.roofColor);
   gb.flat(b.x0, b.z0, b.x1, b.z1, yTop, roofCol, FACADE.PLAIN, 0, Math.max(1, Math.round((b.z1 - b.z0) / 4)));
@@ -183,5 +189,6 @@ export function meshBuilding(gb, b, cfg, palette, baseY, quality, signs = null) 
     const c = shade(wallCol, 0.88);
     gb.box(sx, yTop, sz, sx + w, yTop + sr.height, sz + d, shade(c, 0.85), c, FACADE.PLAIN, 'nswe');
     gb.flat(sx, sz, sx + w, sz + d, yTop + sr.height, roofCol, FACADE.PLAIN);
+    b.stairRoom = { x0: sx, z0: sz, x1: sx + w, z1: sz + d }; // G2: rooftop details keep clear of it
   }
 }

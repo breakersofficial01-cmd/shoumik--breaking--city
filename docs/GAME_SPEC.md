@@ -945,6 +945,30 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   while inside the camera draws only the room, Shoumik, the people and the lights (the city is not
   drawn: about 300 → 130 draw calls).
 
+## 10q. City buildings per district (Roadmap 2, G2)
+- **Every district looks different**: near Shoumik, part of the buildings are real 3D models from the
+  Kenney City Kits (CC0) — Commercial (apartment blocks, office blocks, glass towers), Suburban (houses,
+  roofs recoloured Dhaka brick-red) and Industrial (factories, sheds, chimneys). Mix per district
+  (`data/kitBuildings.json`): Gulshan/Banani = glass towers + office blocks; Motijheel = towers, blocks
+  and some factories (Karwan Bazar); Dhanmondi = apartment blocks; Shahbag/Campus = apartments + houses;
+  Sher-e-Bangla Nagar = blocks, apartments, a few houses; Old Dhaka = small apartments, sheds and
+  warehouses. 50–65 % of a district's buildings may become kit buildings; the rest stay code-built, so
+  streets are a mix. Plaster walls take the district's wall colours; windows reflect the sky and a
+  random share is lit at night (dark during load-shedding); walls darken in rain.
+- Each model is fitted to the building's plot and height: walls on the building's collision box (doors,
+  camera, posters unchanged), flat roof at the old roof height (tanks, billboards, helipads unchanged),
+  front door towards the street. Buildings with wall posters / roof billboards stay code-built.
+- **Rooftop details** (Medium/High): AC units, dish antennas, rows of solar panels and water tanks on
+  stands, on code-built and kit roofs near Shoumik; mix per district (Old Dhaka: dishes + tanks,
+  Gulshan / Sher-e-Bangla: solar panels, Motijheel: AC units).
+- **Streaming**: the three packs (1.3 MB together) are not part of the first play; each district
+  downloads what it uses when Shoumik comes within ~650–720 m (`data/streaming.json` groups
+  `buildings-*`), then the nearby city chunks are rebuilt with them. Low quality, a failed download, or a
+  plot no model fits = the code-built building.
+- **Performance**: kit buildings only within `kitDistance` of Shoumik (Medium 120 m, High 200 m); further
+  away the cheap code walls show again. At most `kitChunkTriangles` kit triangles per city chunk (Medium
+  24k, High 50k). Low: none of this.
+
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
   landscape, fullscreen, purple/sunset "BC" icon. Settings → অ্যাপ → install button when the

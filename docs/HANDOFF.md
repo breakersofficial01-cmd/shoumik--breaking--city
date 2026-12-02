@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v21, after Roadmap 2 · S11 — enter buildings)
+# Handoff — how Breaking City is built (v22, after Roadmap 2 · G2 — city buildings upgrade)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -25,6 +25,7 @@ time. Quick map of this file:
 - **S10 airport + Sonali Town (built when near), flyable planes, passenger flights → §12s**
 - **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
+- **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -1298,6 +1299,41 @@ afterStart Medium/High; recipes `tools/interior-kit/furniture.json`, packed with
   `name` in `pieces[].model` (always give an `fb` fallback box).
 - Debug: `BC.interiors` (doors, inside, sitting, busy, enter(id), leave(), use(kind), spot(kind),
   build(id), report()); debug panel line `interior`.
+
+## 12u. City buildings upgrade (Roadmap 2, G2)
+Settings `data/kitBuildings.json` (packs, model sets, per-district mix + share + floors, fit limits, glass,
+roof details); per quality `data/quality.json → kitBuildings, kitDistance, kitChunkTriangles, roofDetails`
+(Low: all off); `data/world.json → chunk.kitHysteresis`. Models `assets/city/kenney-{commercial,suburban,
+industrial}.glb` (`model.city.kenney*`), streamed by `data/streaming.json → areas` groups `buildings-*`
+(Medium/High only; NOT in boot). Code `src/world/kitBuildings/` (index.js, pick.js, roofs.js).
+- **Packing** (`tools/building-kit/pack-buildings.js --three <dir> --kits <Kenney downloads> [--shot <dir>]`,
+  recipes `tools/building-kit/buildings.json`, then `tools/compress-models.js`): palette → vertex colours,
+  each model split into `<name>` (body), `<name>__wall` (light plaster, tinted with the building's district
+  wall colour in game) and `<name>__glass`. Rays measure the WALL box at ground-floor height (`probe.wallY`)
+  and the flat roof (`roofY`, `flat`, free roof `spots`) → GLB extras. The model is centred on that wall box.
+- **Choosing** (`pick.js → choose`): only READY districts (their stream group arrived → `loadDistrict`),
+  never `b.hero` / `b.construction` / protected buildings; `share` by hash, floors range, a weighted set,
+  then the best-fitting models (stretch/squash limits in `fit`; pitched roofs only ≤ 3 floors). The model
+  turns so its door faces the street side (`frontOf`) and is scaled so its wall box = the footprint and its
+  flat roof = `b.h` → walls on the collision box (S11 doors, camera, posters) and roof tanks still fit.
+  Cached as `b.kitChoice`. All hashes, no Rng: the city never changes.
+- **Chunks** (`chunks.js`): chunks within `kitDistance` are built *near* (`userData.nearBuilt`): kit
+  buildings get `meshBuilding(..., 'shell')` (signboards only) + one merged `kit-buildings` mesh (Lambert,
+  vertex colours) + `kit-glass` (Standard, sky reflections, `lit` attribute → `cityShading.patchKitGlass`
+  lights random panes at night) + `roof-details`; their plain walls go to `kit-far-walls`
+  (`meshBuilding(..., 'far')`, no boards). `kitDetail()` shows the models near and the far walls beyond
+  `kitDistance + kitHysteresis`. Far-built chunks are rebuilt near when Shoumik comes close; `refreshNear()`
+  rebuilds near chunks when a district becomes ready. Budget per chunk: `kitChunkTriangles`.
+- **Roof details** (`roofs.js`): code-built AC, dish, solar row, tank; per roof a hash-placed set (district
+  mix), clear of the stair room (`b.stairRoom`, set by buildingMesher) and the black tanks; kit roofs use the
+  measured free spots. One merged mesh per chunk with the prop material.
+- **Posters**: `features/posters` calls `world.kit.protect(x, z)` for wall posters and roof billboards, so
+  those buildings stay code-built (a kit wall could hide a poster).
+- Rain darkens kit walls (`cityShading.addWetMaterial`). Quality switch Low → Medium loads the districts
+  already streamed (`kit.setQuality`).
+- Check: `node tools/building-check.js --three <dir> --out <folder> [--qualities low,medium,high]
+  [--photos medium]` (sizes, streaming, photos per district day/night/street, FPS, triangles, doors on walls).
+  Debug: `BC.world.kit.report()`, debug line `kit`.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

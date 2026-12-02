@@ -152,6 +152,55 @@
       "assets": []
     },
     {
+      "_comment": "Roadmap 2 G2: the 3D kit buildings of one district (data/kitBuildings.json → districts.<id>.groups). Medium/High only; on Low the group loads nothing and the code-built buildings stay.",
+      "id": "buildings-sher-e-bangla",
+      "at": [3.5, 2.5],
+      "radius": 720,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-gulshan",
+      "at": [10.5, 2.5],
+      "radius": 720,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-dhanmondi-west",
+      "at": [3.5, 7],
+      "radius": 660,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-dhanmondi-east",
+      "at": [10.5, 7],
+      "radius": 660,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-shahbag",
+      "at": [3.5, 11],
+      "radius": 700,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-motijheel",
+      "at": [10.5, 11],
+      "radius": 700,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-old-dhaka-west",
+      "at": [3.5, 14.5],
+      "radius": 640,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
+      "id": "buildings-old-dhaka-east",
+      "at": [10.5, 14.5],
+      "radius": 640,
+      "assets": [{ "id": "model.city.kenneyCommercial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneyIndustrial", "qualities": ["medium", "high"] }, { "id": "model.city.kenneySuburban", "qualities": ["medium", "high"] }]
+    },
+    {
       "id": "hotel-breaking-hotel",
       "at": [
         11,

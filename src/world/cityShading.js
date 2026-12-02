@@ -178,6 +178,35 @@ export class CityShading {
     material.needsUpdate = true;
   }
 
+  /**
+   * Roadmap 2 G2: glass of the kit buildings. The 'lit' vertex attribute (1 = this window is lit,
+   * chosen per window pane in kitBuildings/pick.js) glows in the night-window colour; dark during
+   * load-shedding. @param {THREE.MeshStandardMaterial} material  @param {{strength:number}} G
+   */
+  patchKitGlass(material, G = {}) {
+    const u = this.u;
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, u, { bcKitStrength: { value: G.strength ?? 1.2 } });
+      CityShading.addWorldVaryings(shader);
+      shader.vertexShader = shader.vertexShader
+        .replace('void main() {', 'attribute float lit;\nvarying float bcLit;\nvoid main() {\n  bcLit = lit;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('void main() {', `uniform float bcWindows; uniform float bcKitStrength; uniform vec3 bcWinColors[4];
+          varying float bcLit;
+          ${CityShading.commonGlsl()}
+          void main() {`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          totalEmissiveRadiance += bcWinColors[0] * bcLit * bcWindows * bcKitStrength * bcPowered(bcWorldPos);`);
+    };
+    material.customProgramCacheKey = () => 'bc-kit-glass';
+    material.needsUpdate = true;
+  }
+
+  /** Roadmap 2 G2: another wall material that darkens in the rain like the facades. */
+  addWetMaterial(material) {
+    (this.wetExtra ||= []).push({ material, base: material.color.clone() });
+  }
+
   /** @param {number} k  0 = no window lit (day) .. 1 = full night */
   setWindows(k) { this.u.bcWindows.value = k; }
 
@@ -199,6 +228,7 @@ export class CityShading {
     const d = 1 - k * (cfg?.darken ?? 0.3);
     this.shared.groundMaterial.color.copy(this.groundBase).multiplyScalar(d);
     this.shared.facadeMaterial.color.copy(this.facadeBase).multiplyScalar(1 - (1 - d) * 0.5);
+    for (const w of this.wetExtra || []) w.material.color.copy(w.base).multiplyScalar(1 - (1 - d) * 0.5);
   }
 
   /** Load-shedding: nothing glows inside this rectangle. @param {{x0,z0,x1,z1}|null} rect */
