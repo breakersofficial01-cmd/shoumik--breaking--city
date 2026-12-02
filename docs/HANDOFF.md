@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v20, after Roadmap 2 · S10 — airport and planes)
+# Handoff — how Breaking City is built (v21, after Roadmap 2 · S11 — enter buildings)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -23,6 +23,7 @@ time. Quick map of this file:
 - **Jolt Physics extras: debris, flying wrecks, real ragdolls (Medium/High) → §12q**
 - **S9 helipad towers, flyable helicopters, roof decks, far view while flying → §12r**
 - **S10 airport + Sonali Town (built when near), flyable planes, passenger flights → §12s**
+- **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - Roadmap → §14
 
@@ -101,6 +102,14 @@ time. Quick map of this file:
   landing on the apron). Run it after touching `src/features/airport/`, `src/features/planes/`,
   `src/entities/aircraft/`, chunks / far view, `data/airport.json` / `data/planes.json` or the pads.
   The flight parts are slow headless (~15 minutes for everything); use `--only`.
+- Interiors (Roadmap 2 S11): `node tools/interior-check.js --three <dir> --out <folder> [--quality medium] [--only doors,home,shop,class,police,stars,apartment]`
+  (doors placed + no room built at the start + replaced rings off; buys a home and walks IN with the W
+  key, wardrobe, bed = full health + spawn point, garage door → next to the owned car, walks OUT; the
+  counters of a weapon shop / restaurant / clothes shop open the shop panel; classroom desk → Class Mode
+  → a Lesson Check in Bangla that pays; busted → Police HQ desk → bail → free inside → out; walking into
+  HQ with a star = busted; stars inside a shop: no damage, no fading; apartment stairwell → flat → back
+  → out; FPS per room). Run it after touching `src/features/interiors/`, `data/interiors.json`, the
+  player deck, jail / shops / entrances / classes events or the chase camera. ~8 minutes headless.
 - Villa (2026-12-01): `node tools/villa-check.js --three <dir> --out <folder> [--quality medium] [--only outside,enter,rest,tv,sleep]`
   (photos outside day/night, walk in + stars cleared, sofa heals, TV app over the TV picture, tabs,
   search, play, cache, pasted link, quota message, full screen, power, bed sleep +8 h / full health /
@@ -370,6 +379,17 @@ posters/     poster pictures + README.md (how to add one)
 | `plane:entered` / `plane:exited` | `{ id, type, stolen? }` (S10) | planes |
 | `plane:crash` / `plane:exploded` | `{ id, speed }` / `{ x, z }` (S10) | planes |
 | `controls:mode` | `{ mode: 'onFoot'\|'driving'\|'flying'\|'plane' }` ('plane' = S10: ▲ / ▼ are throttle + / −) | vehicles, helicopters, planes, Rider → touchControls |
+
+Roadmap 2 S11 (interiors):
+
+| Event | Payload | Sent by |
+|---|---|---|
+| `interior:doors` | `{ shops: [ids], homes: bool, entrances: [ids] }` these rings became doors — switch them off | interiors → shops, entrances |
+| `shops:placed` | `{ spots: [{ id, kind, homeId, x, z, name, icon }] }` where the switched-off rings are (and every new home) | shops → interiors |
+| `home:sleep` | `{ id }` sleep in this home (bed inside) — same as the old home ring | interiors → shops |
+| `bail:due` | `{ stars, bail, handled }` busted: the bail is paid at the Police HQ desk; set `handled = true` to take him there | jail → interiors |
+| `bail:atDesk` / `bail:paid` | – he stands at the front desk (open the bail screen) / bail paid or jail done, free inside | interiors → jail / jail → interiors |
+| `interior:changed` | `{ inside, id }` also sent for S11 rooms (dayNight indoor light, weather no rain) | interiors (and hotels) |
 
 S5 animals only LISTEN (weapon:fired, police:fired, explosion, danger:raised, vehicle:crashed); no new events.
 
@@ -1227,6 +1247,54 @@ prices `economy.json → prices.planes`, fare `fares.plane`, crime `wanted.crime
   it. Channel ids: Breaking School `UCILQlqjO8kLwSV-n_QiG-uQ`, Breaking Biology `UCgP3f1m1yArq_47D9tNnOlA`
   (uploads playlist = UC→UU). Add the owner's playlists as rows `{ type: "playlist", playlistId }`.
 - Sign atlas (`signs.js`) now grows in height (was a fixed square that overflowed with 9 big signs).
+
+## 12t. Walking into buildings (Roadmap 2, Session 11)
+Settings `data/interiors.json` (rooms, doors, homes, door look, indoor camera, light, police rule,
+garage exit, signs); furniture `assets/interiors/furniture.glb` (`model.furniture.kit`, streaming
+afterStart Medium/High; recipes `tools/interior-kit/furniture.json`, packed with
+`tools/food-kit/pack-food.js`); strings `interior.*`, `map.group.policehq / apartments`.
+- **Feature `src/features/interiors/`** (after hotels in LOADERS): `index.js` (doors, enter / leave with
+  a fade, spots, prompts, police / bail, camera layers), `room.js` (`buildRoom(def, frame, ctx)` →
+  `{ group, deck, solids, spots, entry, camRoom, toWorld, toLocal }`, `brandRoom` fills BRAND1/2/3),
+  `doors.js` (`findWall`, `cornerSpot`, `makeDoorMarker`), `people.js` (`RoomPeople`: crowd stayers,
+  adults only, `min` + `peopleShare`), `wardrobe.js` (outfit panel).
+- **Where doors stand**: shops / homes come from the shops feature (`interior:doors` → it switches the
+  rings off and answers `shops:placed`); Breaking School / Biology from `world.landmarks.markers`;
+  Police HQ and apartments from a junction corner (`place` + `corner` or `col`/`row`/`corner`).
+  `findWall` casts 4 axis rays (COLLIDE.CAMERA = buildings, not benches) up to `maxWallDistance` and
+  puts the door on the nearest wall with the OUTWARD normal (nx, nz); door.angle = atan2(nx, nz).
+- **Rooms live under the block**: room space z = 0 at the door wall, −d at the back; the frame origin
+  is `inset` m behind the street wall and `depth` m below the ground (`roomGap` deeper per extra room).
+  Nothing on the street is close enough to touch him (punch range, rings, cars). He stands on a
+  **deck** (`player:teleport { deck }` — S9 feature, extended): `deck.solids` = the room's furniture
+  rectangles (the player pushes out of them), `deck.exit` = the outside door spot (the save stores
+  that, so a reload starts on the street). Any teleport without that deck (jail, wasted, debug) =
+  he is outside again (the feature notices and cleans up).
+- **Camera**: mode `interior` (cfg injected), `cameraRig.room` (NEW in chaseCamera: the camera stays
+  inside the room box, the city's 2D walls are ignored, height clamped below the ceiling). While inside
+  the camera uses **layer 5** only: the room group, Shoumik (`shoumik`), the crowd (`crowd`,
+  `real-people`) and the lights get layer 5 (re-applied every 0.5 s for new meshes) — the city is not
+  drawn and its shadows are not rendered; the old mask comes back on leaving.
+- **Safe inside**: `game.player.indoor = { id, door }` (NEW). Player `hurt()` ignores everything,
+  `actions.js` does not punch, weapons do not fire, police `playerPos()` returns the door (officers wait
+  there), police do not shoot / bust while indoor; the feature sends `wanted:hold { on }` (stars do not
+  fade) and `game.transitPrompt = 'interior'` (E is not a car door).
+- **Spots** (`rooms.<id>.spots`, classroom `desks`): `counter` → `shop:open { id }`; `bed` → fade +
+  `home:sleep`; `wardrobe` → Wardrobe panel; `garage` → leave to `garageExit()` (save.data.garage road
+  segment, sidewalk offset, before the first parked car); `desk` → sit (teleport to the chair, freeze,
+  'sit') + `entrance:enter { id, place }` (classes), `class:closed` → stand up; `bail` → `bail:atDesk`
+  when due, else a toast; `link` → another room of the same building (`to` = index); a room with
+  `exitTo` = its door leads to that room instead of the street.
+- **Bail flow**: jail `toDesk(stars)` emits `bail:due`; interiors (Police HQ door exists) sets `handled`,
+  fades him to the desk spot and sends `bail:atDesk` → jail opens the normal bail screen; `release()`
+  then does NOT teleport (he is free in the lobby) and sends `bail:paid`; the HQ door says "pay first"
+  until then. Without the feature the bail screen opens at once (old behaviour).
+- **Add a room**: a new entry in `rooms` (size, height, colors, pieces, spots, people), then a door in
+  `doors` (`rooms: [id, …]`, `kind` for the colour, and `shop` / `entrance` / `place` / `col,row,corner`).
+  A new furniture model: add it to `tools/interior-kit/furniture.json`, repack, compress, then use its
+  `name` in `pieces[].model` (always give an `fb` fallback box).
+- Debug: `BC.interiors` (doors, inside, sitting, busy, enter(id), leave(), use(kind), spot(kind),
+  build(id), report()); debug panel line `interior`.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

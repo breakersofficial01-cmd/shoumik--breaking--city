@@ -20,6 +20,10 @@
       "type": "model",
       "url": "assets/food/food.glb"
     },
+    "model.furniture.kit": {
+      "type": "model",
+      "url": "assets/interiors/furniture.glb"
+    },
     "model.heli.utility": {
       "type": "model",
       "url": "assets/helicopters/utility.glb"

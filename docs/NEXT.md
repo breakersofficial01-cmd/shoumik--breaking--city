@@ -323,6 +323,20 @@
 - Planes cannot be parked inside the hangars yet (the hangars are solid boxes with open-looking
   doors); a hangar floor collider with walls would let him taxi in.
 
+
+## Ideas after Roadmap 2 S11 (walk into buildings, 2026-12-02)
+- More doors: every weapon / clothes shop and restaurant (only data: a line in `data/interiors.json →
+  doors` per shop), the car showroom (cars on display), clinics (a nurse heals him at the counter), the
+  airport terminal (check-in hall, café, gate lounge), the hotels' upper floors.
+- Different home rooms per home: a small mess room for Old Dhaka, a big two-room flat for Dhanmondi,
+  a house with a rooftop for Gulshan (rooms already support several rooms + links).
+- Police that come INSIDE at 4–5 stars (SWAT through the door after N seconds) instead of only waiting.
+- Sit on the sofa / watch TV (a short animation), cook in the flat kitchen (heals a little).
+- Restaurants: sit at a table and the S4 waiter brings the food (reuse `hotels/order.js`).
+- Real Quaternius "Ultimate Home Interior" furniture when Google Drive allows the download (the room
+  files only name child meshes — repack with the same names).
+- Shopkeeper greeting lines (Bangla voice / text bubble), a cash register "ka-ching" sound.
+- A mirror in the clothes shop that shows Shoumik (a second render target) — Medium/High only.
 ## Shoumik Villa ideas (2026-12-01)
 - Owner's YouTube playlists as TV tabs (`data/villa.json → tv.rows`, type `playlist`) — owner sends them.
 - Stairs + upstairs rooms (balcony with a lake view, roof with the water tank), a garage door for his cars.

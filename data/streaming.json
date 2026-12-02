@@ -46,6 +46,14 @@
       "id": "model.boats"
     },
     {
+      "_comment": "Roadmap 2 S11: furniture for the rooms you can walk into (Medium/High; Low and until it arrives = code-built boxes). The rooms are built only near their doors.",
+      "id": "model.furniture.kit",
+      "qualities": [
+        "medium",
+        "high"
+      ]
+    },
+    {
       "_comment": "Roadmap 2 S9: the owner's helicopter models (flyable helicopters + the police helicopter); code-built ones show until they arrive.",
       "id": "model.heli.*"
     },

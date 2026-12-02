@@ -21,6 +21,7 @@ with real brand logos.
 | `assets/boats/boats.glb` (speedboat = boat-speed-a, green speedboat = boat-speed-j, yacht = boat-sail-a, country boat = boat-row-large, river launch = ship-ocean-liner-small; palette baked into vertex colours) | Watercraft Kit 2.1, kenney.nl/assets/watercraft-kit (downloaded 2026-11-26) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/people/people.glb` (the animations of the 3D crowd) | Shoumik's Mixamo clips (walk, run, idle, sit, dance, fall, hit, punch, aim, shoot, drive, dismiss, victory) retargeted onto the Kenney body | Adobe Mixamo (via the owner's Shoumik files) | Mixamo animations are free for games |
 | `assets/food/food.glb` (steak, chicken leg, fried egg, cupcake, lettuce) | Ultimate Food Pack, quaternius.com/packs/ultimatefood.html (OBJ, downloaded 2026-11-21) | Quaternius | CC0 1.0 |
+| `assets/interiors/furniture.glb` (beds, nightstand, wardrobe, bookcases, desk + chairs, sofa, armchair, coffee table, TV + cabinet, kitchen units, fridge, stove, sink, plants, lamps, rugs, tables, bar stool, side table, coat rack, computer screen, laptop, bin, ceiling fan, speaker, books, box, washer, radio) | Furniture Kit 2.0, kenney.nl/assets/furniture-kit (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
 
 Kenney cars: packed by `tools/car-kit/pack-cars.js` (palette colours sorted into Paint / Windows /
 Headlight / Taillight / Trim / Dark / Light materials so the game can repaint them; no logos).
@@ -32,6 +33,12 @@ parade ground, yard) and the tanks are built in code (`src/features/army/base.js
 uniforms. No real Bangladesh Army insignia, crests, flags or logos. The Quaternius Tank Pack
 (CC0, quaternius.com/packs/animatedtanks.html) was tried on 2026-11-26 but Google Drive answered
 "Quota exceeded" — see docs/NEXT.md for how to swap it in later.
+
+Rooms you walk into (Roadmap 2 S11): packed by `tools/food-kit/pack-food.js --recipes
+tools/interior-kit/furniture.json --name furniture --out assets/interiors/furniture.glb` (material colours
+baked into vertex colours, one child mesh per model), then meshopt-compressed (0.9 → 0.2 MB). Walls,
+counters, clothes rails, gun-rack silhouettes, cell bars, stairs, whiteboards and the name boards are
+built in code (no brands, no real logos or crests).
 
 All GLBs are meshopt-compressed by `tools/compress-models.js` (same models, smaller files).
 

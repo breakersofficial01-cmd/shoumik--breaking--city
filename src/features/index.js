@@ -63,6 +63,9 @@ const LOADERS = {
   // Roadmap 2 S4: the three hotels — lobby, restaurant with a waiter, bar + dance lounge. After
   // dayNight + weather so its indoor light and no-rain-inside win.
   hotels: () => import('./hotels/index.js'),
+  // Roadmap 2 S11: walk into buildings — homes, shops, classrooms, Police HQ, apartments (after
+  // shops / classes / jail: it opens their panels through events; after hotels: its indoor light wins).
+  interiors: () => import('./interiors/index.js'),
   // Owner request 2026-12-01: Shoumik Villa — his house by Dhanmondi Lake: rest, sleep, YouTube TV.
   villa: () => import('./villa/index.js'),
   sound: () => import('./sound/index.js'),

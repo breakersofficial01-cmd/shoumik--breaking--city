@@ -69,7 +69,8 @@ flat colours, no big textures), add ids to `data/assets.json`.
   CC0 plane could be downloaded — Kenney and Quaternius have none, Poly Pizza answers 403) Airport
   with runway, terminal, hangars (expanded area); fly a small plane (arcade take-off / landing);
   ride a passenger plane between the airport and a far "town" stop (Sonali Town airstrip).
-- [ ] **S11 — Enter buildings.** Interiors for owned homes (sleep, wardrobe, garage door),
+- [x] **S11 — Enter buildings.** (done 2026-12-02, see CHANGELOG; Kenney Furniture Kit CC0 +
+  code-built rooms; police wait at the door) Interiors for owned homes (sleep, wardrobe, garage door),
   shops, restaurants, Breaking School / Breaking Biology classrooms, Police HQ; a few apartments.
 
 Order can change if the owner asks; S3 (bigger world) must come before S7–S10.

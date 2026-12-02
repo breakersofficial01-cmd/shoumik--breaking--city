@@ -14,6 +14,16 @@ import { CameraDebug } from './cameraDebug.js';
 
 const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
+/** Roadmap 2 S11: how far a ray from (x, z) along (dx, dz) stays inside a room (minus its padding). */
+function roomFree(R, x, z, dx, dz) {
+  let t = Infinity;
+  if (dx > 1e-6) t = Math.min(t, (R.x1 - R.pad - x) / dx);
+  else if (dx < -1e-6) t = Math.min(t, (R.x0 + R.pad - x) / dx);
+  if (dz > 1e-6) t = Math.min(t, (R.z1 - R.pad - z) / dz);
+  else if (dz < -1e-6) t = Math.min(t, (R.z0 + R.pad - z) / dz);
+  return Math.max(0, t);
+}
+
 export class ChaseCamera {
   constructor(camera, cameraCfg, world) {
     this.camera = camera;
@@ -32,6 +42,9 @@ export class ChaseCamera {
     this.zoomTarget = 1;
     // Roadmap 2 S9: extra pull-back while flying high (the helicopters feature sets it, 1 = none).
     this.pull = 1;
+    // Roadmap 2 S11: inside a building room { x0, z0, x1, z1, y0, y1, pad } — the camera stays inside
+    // it (the city's 2D walls do not apply there). Set / cleared by the interiors feature.
+    this.room = null;
     this.shoulderTarget = 0;
     // Roadmap 2 S6: inside view while riding a bus / train. { x, y, z, heading } kept up to date
     // by the ride (src/entities/transit/rider.js); dragging turns the head (insideYaw/Pitch).
@@ -136,8 +149,10 @@ export class ChaseCamera {
     const flat = Math.cos(this.pitch) * full;
     // Roadmap 2 S9: the walls are 2D (no height), so high up (a helicopter, a helipad roof) they are
     // ignored — otherwise the tower under him would pull the camera onto his back.
-    const high = t.position.y - this.world.heightAt(t.position.x, t.position.z) > (this.cfg.wallsBelow ?? 6);
-    const free = high ? flat + m.wallPadding : this.world.collision.raycast(tx, tz, -fx, -fz, flat + m.wallPadding, COLLIDE.CAMERA) - m.wallPadding;
+    const R = this.room;
+    const high = !R && t.position.y - this.world.heightAt(t.position.x, t.position.z) > (this.cfg.wallsBelow ?? 6);
+    const free = R ? roomFree(R, tx, tz, -fx, -fz)
+      : high ? flat + m.wallPadding : this.world.collision.raycast(tx, tz, -fx, -fz, flat + m.wallPadding, COLLIDE.CAMERA) - m.wallPadding;
     const wanted = Math.max(m.minDistance, Math.min(full, (free / Math.max(0.001, flat)) * full));
     if (wanted < this.distance) this.distance = wanted;                          // in: at once
     else this.distance += (wanted - this.distance) * Math.min(1, 4 * dt);        // out: gently
@@ -145,7 +160,8 @@ export class ChaseCamera {
     const d = this.distance;
     const cx = tx - fx * Math.cos(this.pitch) * d;
     const cz = tz - fz * Math.cos(this.pitch) * d;
-    const cy = Math.max(this.world.heightAt(cx, cz) + 0.35, ty + Math.sin(this.pitch) * d);
+    let cy = Math.max((R ? R.y0 : this.world.heightAt(cx, cz)) + 0.35, ty + Math.sin(this.pitch) * d);
+    if (R) cy = Math.min(cy, R.y1 - R.pad);
     this.camera.position.set(cx, cy, cz);
     this.camera.lookAt(tx, ty, tz);
     if (this.trauma > 0) this.applyShake(dt);

@@ -68,7 +68,12 @@ const BN = /[০-৯]/;
     // ---- walk into the Breaking Biology ring and press Enter
     const marker = await page.evaluate(() => window.BC.world.landmarks.markers.find((m) => m.id === 'breaking-biology'));
     check(!!marker, 'Breaking Biology entrance marker exists');
-    await page.evaluate((m) => { const p = window.BC.player.position; p.x = m.x; p.z = m.z; }, marker);
+    // Roadmap 2 S11: with the interiors feature the ring became a door → classroom → sit at a desk.
+    if (await page.evaluate(() => !!window.BC.interiors?.doors.find((d) => d.id === 'breaking-biology'))) {
+      await page.evaluate(() => window.BC.interiors.enter('breaking-biology'));
+      await page.waitForFunction(() => window.BC.interiors.inside && !window.BC.interiors.busy, null, { timeout: 15000 });
+      await page.evaluate(() => { const B = window.BC, s = B.interiors.spot('desk'); B.events.emit('player:teleport', { x: s.x, z: s.z, heading: s.heading, deck: B.interiors.inside.deck }); });
+    } else await page.evaluate((m) => { const p = window.BC.player.position; p.x = m.x; p.z = m.z; }, marker);
     await page.waitForTimeout(800);
     await page.evaluate(() => window.BC.events.emit('input:action'));
     await page.waitForSelector('#class-mode:not([hidden])', { timeout: 5000 });
@@ -171,6 +176,12 @@ const BN = /[০-৯]/;
     await click('[data-act="close"]');
     check(!(await page.evaluate(() => window.BC.paused)), 'leaving Class Mode resumes the game');
 
+    // Roadmap 2 S11: back out of the classroom to the street (inside, nothing can hurt him).
+    if (await page.evaluate(() => !!window.BC.interiors?.inside)) {
+      await page.evaluate(() => window.BC.interiors.leave());
+      await page.waitForFunction(() => !window.BC.interiors.inside && !window.BC.interiors.busy, null, { timeout: 15000 });
+    }
+
     // ---- shops
     const spots = await page.evaluate(() => window.BC.features.get('shops').spots.map((s) => ({ id: s.id, kind: s.kind, x: s.x, z: s.z })));
     const listed = await page.evaluate(() => window.BC.config.get('shops').shops.length);
@@ -220,7 +231,12 @@ const BN = /[০-৯]/;
     await page.evaluate((s) => { const p = window.BC.player.position; p.x = s.x; p.z = s.z; }, homeSpot);
     await page.waitForTimeout(600);
     await page.evaluate(() => window.BC.events.emit('player:hit', { power: 3 }));
-    await page.evaluate(() => window.BC.events.emit('input:action'));
+    if (await page.evaluate(() => !!window.BC.interiors?.doors.find((d) => d.id === 'home-dhanmondi-flat'))) {
+      // Roadmap 2 S11: the home ring became a door → walk in and sleep in the bed.
+      await page.evaluate(() => window.BC.interiors.enter('home-dhanmondi-flat'));
+      await page.waitForFunction(() => window.BC.interiors.inside && !window.BC.interiors.busy, null, { timeout: 15000 });
+      await page.evaluate(() => window.BC.interiors.use('bed'));
+    } else await page.evaluate(() => window.BC.events.emit('input:action'));
     await page.waitForSelector('#shop-panel:not([hidden])');
     check((await page.evaluate(() => window.BC.player.health.value)) === 100, 'sleeping at home restores full health');
     await click('#shop-panel .panel-close');

@@ -1,0 +1,241 @@
+{
+  "_comment": "Roadmap 2 S11: buildings you can walk into (src/features/interiors/). A glowing DOOR stands on the building wall next to a shop / home / institute / Police HQ / apartment; walk into it or press Enter (ঢোকো, E) → short fade → the room. Walk back out of the door (or E there) → fade → on the street in front of the door. ROOMS are built in code only when Shoumik comes within door.buildDistance (first play stays small) — UNDER the street (depth metres down, inset metres inside the block, so nothing on the street can reach him) and drawn only while he is inside. Room space: x = across (−w/2…w/2), z = from the door (0) into the room (−d); y = up; rot/face in degrees, 0 = facing the door (+z), 180 = facing the back wall, 90 = facing +x. pieces: model = a child of assets/interiors/furniture.glb (Kenney Furniture Kit, CC0) on qualities furnitureOn, else the code-built fallback box fb { size [w, h, d], color }; box = [x0, y0, z0, x1, y1, z1] code-built (glow = neon); sign = a canvas name board (signs below); table / clothes / racks / bars / stairs / stripes = small code-built groups (src/features/interiors/room.js); solid = Shoumik bumps into it. spots = places to use something (kind: bed, wardrobe, garage, counter, desk, bail, link); r = how close he must stand. people = adults only (archetypes of data/pedestrians.json, 'police' = an officer of data/police.json); min = shown even on Low (peopleShare = share of the others). No religious / political content, no real logos.",
+  "depth": 40,
+  "inset": 18,
+  "roomGap": 9,
+  "fadeSeconds": 0.7,
+  "furnitureAsset": "model.furniture.kit",
+  "furnitureOn": ["medium", "high"],
+  "peopleShare": { "low": 0.5, "medium": 1, "high": 1 },
+  "door": {
+    "_comment": "width/height of the glowing door frame (metres). enterRadius = E works this close; walkInRadius = walking INTO the door this close enters by itself. exitRadius = inside, this close to the doorway leaves. maxWallDistance = the door is moved onto a building wall this near its spot (else it stands free). buildDistance = the room is built (and the furniture file loaded) this near; dropDistance = a built room is thrown away this far. visibleDistance = the outside door is drawn this near. labelHeight/labelWidth = the floating name sign.",
+    "width": 1.8,
+    "height": 2.6,
+    "enterRadius": 1.9,
+    "walkInRadius": 1.0,
+    "exitRadius": 1.0,
+    "maxWallDistance": 7.5,
+    "buildDistance": 45,
+    "dropDistance": 120,
+    "visibleDistance": 70,
+    "labelHeight": 3.6,
+    "labelWidth": 3.6,
+    "labelPixels": 256,
+    "frameColor": "#fff4c2",
+    "colors": { "weapons": "#ff5050", "outfits": "#ff5fa2", "food": "#ffd35a", "home": "#7dff9b", "school": "#ff4fb0", "police": "#4d8dff", "apartment": "#36e6ff" }
+  },
+  "camera": {
+    "_comment": "The indoor chase camera (closer; it stays roomPadding metres inside the room walls).",
+    "distance": 3.6,
+    "minDistance": 0.9,
+    "targetHeight": 1.5,
+    "pitch": 0.3,
+    "pitchMin": -0.1,
+    "pitchMax": 0.7,
+    "followSpeed": 1.6,
+    "followDelay": 1.2,
+    "positionSmooth": 10,
+    "wallPadding": 0.3,
+    "roomPadding": 0.35
+  },
+  "indoorLight": { "ambient": 0.4, "selfLight": 0.22 },
+  "sleep": { "fadeSeconds": 1.6 },
+  "police": {
+    "_comment": "Police with stars cannot see or shoot him inside and his stars do NOT fade (they wait at the door) — walking out means meeting them. bustInHq: walking into Police HQ with stars = busted at once (bail at the front desk).",
+    "bustInHq": true
+  },
+  "rooms": {
+    "home": {
+      "size": [10, 8], "height": 3.2,
+      "colors": { "floor": "#9a6b45", "floor2": "#8a5e3c", "wall": "#efe3cf", "wall2": "#c9b69a", "ceiling": "#f6efe4", "trim": "#7a5236", "light": "#fff3d0", "accent": "#7dff9b" },
+      "pieces": [
+        { "model": "rug", "at": [0.5, -4.4], "rot": 0, "fb": { "size": [2.6, 0.02, 1.5], "color": "#b0413e" } },
+        { "model": "bedDouble", "at": [-2.6, -6.9], "rot": 0, "solid": true, "fb": { "size": [1.8, 0.6, 2.1], "color": "#e9e2f2" } },
+        { "model": "nightstand", "at": [-4.15, -7.7], "rot": 0, "solid": true, "fb": { "size": [0.5, 0.5, 0.4], "color": "#9a6b45" } },
+        { "model": "tableLamp", "at": [-4.15, -7.7], "y": 0.5, "rot": 0, "fb": { "size": [0.25, 0.6, 0.25], "color": "#fff1c4" } },
+        { "model": "wardrobe", "at": [4.35, -7.6], "rot": 0, "solid": true, "fb": { "size": [1.0, 2.1, 0.6], "color": "#8a5e3c" } },
+        { "model": "tvCabinet", "at": [4.7, -3.6], "rot": -90, "solid": true, "fb": { "size": [1.6, 0.6, 0.5], "color": "#6a4a32" } },
+        { "model": "tv", "at": [4.75, -3.6], "y": 0.62, "rot": -90, "fb": { "size": [1.1, 0.7, 0.1], "color": "#20242c" } },
+        { "model": "sofa", "at": [1.9, -3.6], "rot": 90, "solid": true, "fb": { "size": [2.0, 0.9, 0.85], "color": "#3d6fb0" } },
+        { "model": "coffeeTable", "at": [3.3, -3.6], "rot": 90, "solid": true, "fb": { "size": [1.1, 0.4, 0.65], "color": "#7a5236" } },
+        { "model": "plant", "at": [4.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "bookcaseWide", "at": [0.9, -7.7], "rot": 0, "solid": true, "fb": { "size": [1.8, 1.8, 0.56], "color": "#9a6b45" } },
+        { "model": "fan", "at": [0, -4.2], "y": 2.85, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } },
+        { "box": [-5.0, 0, -4.4, -4.92, 2.4, -1.6], "color": "#6f7782", "_note": "garage door (roller shutter)" },
+        { "box": [-4.93, 2.4, -4.5, -4.9, 2.55, -1.5], "color": "#7dff9b", "glow": true },
+        { "stripes": [-4.91, -4.4, -1.6, 0.1, 2.3, 0.3], "color": "#4a5058" }
+      ],
+      "spots": [
+        { "kind": "bed", "at": [-1.25, -6.6], "face": -90, "r": 1.3 },
+        { "kind": "wardrobe", "at": [4.35, -6.7], "face": 180, "r": 1.2 },
+        { "kind": "garage", "at": [-4.3, -3.0], "face": -90, "r": 1.3 }
+      ],
+      "people": []
+    },
+    "gunShop": {
+      "size": [9, 7], "height": 3.0,
+      "colors": { "floor": "#3a3a40", "floor2": "#323238", "wall": "#4a4448", "wall2": "#2a2628", "ceiling": "#2e2a2c", "trim": "#1a1a1e", "light": "#ffd9b0", "accent": "#ff5050" },
+      "pieces": [
+        { "box": [-3.2, 0, -4.4, 3.2, 1.05, -3.8], "color": "#2a2428", "top": "#6a5a50", "solid": true },
+        { "box": [-3.22, 0.2, -3.8, 3.22, 0.3, -3.76], "color": "#ff5050", "glow": true },
+        { "box": [-4.1, 1.0, -6.95, 4.1, 2.6, -6.8], "color": "#5a4636" },
+        { "racks": [-3.8, 3.8, -6.78, 1.25, 2.4], "color": "#1c1c20" },
+        { "box": [-4.1, 2.62, -6.96, 4.1, 2.7, -6.85], "color": "#ff5050", "glow": true },
+        { "model": "box", "at": [3.7, -5.6], "rot": 10, "solid": true, "fb": { "size": [0.6, 0.8, 0.6], "color": "#b8925f" } },
+        { "model": "box", "at": [3.75, -5.6], "y": 0.79, "rot": -15, "fb": { "size": [0.6, 0.8, 0.6], "color": "#b8925f" } },
+        { "model": "box", "at": [-3.8, -1.0], "rot": 5, "solid": true, "fb": { "size": [0.6, 0.8, 0.6], "color": "#b8925f" } },
+        { "model": "stool", "at": [1.6, -5.4], "rot": 0, "fb": { "size": [0.4, 0.7, 0.4], "color": "#444444" } },
+        { "model": "radio", "at": [2.6, -4.1], "y": 1.05, "rot": 0, "fb": { "size": [0.35, 0.25, 0.1], "color": "#6a5a50" } },
+        { "model": "fan", "at": [0, -2.6], "y": 2.65, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#888888" } },
+        { "model": "bin", "at": [-4.1, -3.4], "rot": 0, "fb": { "size": [0.3, 0.6, 0.3], "color": "#555555" } }
+      ],
+      "spots": [ { "kind": "counter", "at": [0, -3.15], "face": 180, "r": 1.6 } ],
+      "people": [ { "archetype": "lungi_man", "at": [0, -5.0], "face": 0, "min": true } ]
+    },
+    "clothesShop": {
+      "size": [10, 8], "height": 3.2,
+      "colors": { "floor": "#e9dfe8", "floor2": "#ddd0dc", "wall": "#fff4f8", "wall2": "#e8c7d8", "ceiling": "#ffffff", "trim": "#c25a8c", "light": "#ffffff", "accent": "#ff5fa2" },
+      "pieces": [
+        { "clothes": [-4.6, -6.5, -4.6, -1.5] },
+        { "clothes": [4.6, -4.6, 4.6, -1.5] },
+        { "clothes": [-2.4, -7.6, 1.2, -7.6] },
+        { "box": [2.2, 0, -6.6, 4.0, 1.0, -5.8], "color": "#f6e6ee", "top": "#c25a8c", "solid": true },
+        { "box": [2.18, 0.15, -5.8, 4.02, 0.25, -5.76], "color": "#ff5fa2", "glow": true },
+        { "box": [-1.2, 0.4, -7.95, 0.2, 2.6, -7.9], "color": "#cfe8ff", "glow": true, "_note": "mirror" },
+        { "model": "rugRound", "at": [0, -3.8], "rot": 0, "fb": { "size": [2, 0.02, 2], "color": "#ffc2dc" } },
+        { "model": "armchair", "at": [-1.6, -3.8], "rot": 90, "solid": true, "fb": { "size": [0.9, 0.85, 0.75], "color": "#ff8fbf" } },
+        { "model": "plant", "at": [4.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "plant", "at": [-4.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "coatRack", "at": [1.8, -1.2], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.4, 0.5], "color": "#c25a8c" } }
+      ],
+      "spots": [ { "kind": "counter", "at": [3.1, -5.1], "face": 180, "r": 1.5 } ],
+      "people": [ { "archetype": "office_woman", "at": [3.1, -7.0], "face": 0, "min": true }, { "archetype": "genz_tee_girl", "at": [-3.6, -3.2], "face": -90 }, { "archetype": "genz_jacket_boy", "at": [3.5, -2.6], "face": 90 } ]
+    },
+    "restaurant": {
+      "size": [12, 9], "height": 3.2,
+      "colors": { "floor": "#c2734a", "floor2": "#b0643e", "wall": "#fff0d8", "wall2": "#d98a4a", "ceiling": "#fff6e6", "trim": "#7a3a1e", "light": "#fff1c4", "accent": "#ffd35a" },
+      "pieces": [
+        { "box": [-2.6, 0, -8.0, 2.6, 1.05, -7.2], "color": "#7a3a1e", "top": "#d9a066", "solid": true },
+        { "box": [-2.62, 0.2, -7.2, 2.62, 0.3, -7.16], "color": "#ffd35a", "glow": true },
+        { "box": [-2.4, 1.05, -7.9, 2.4, 1.13, -7.5], "color": "#ff9a4a", "glow": true, "_note": "hot plates" },
+        { "box": [-4.0, 1.4, -8.97, 4.0, 2.7, -8.9], "color": "#5a2a14" },
+        { "sign": "menu", "at": [0, 2.05, -8.88], "w": 3.6, "h": 1.1 },
+        { "table": [-3.6, -2.6] }, { "table": [0.0, -2.6] }, { "table": [3.6, -2.6] },
+        { "table": [-3.6, -5.2] }, { "table": [3.6, -5.2] },
+        { "model": "fan", "at": [-2.5, -3.6], "y": 2.85, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } },
+        { "model": "fan", "at": [2.5, -3.6], "y": 2.85, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } },
+        { "model": "fridge", "at": [5.4, -8.2], "rot": 0, "solid": true, "fb": { "size": [0.75, 1.6, 0.5], "color": "#e8e8e8" } },
+        { "model": "plant", "at": [-5.5, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } }
+      ],
+      "spots": [ { "kind": "counter", "at": [0, -6.6], "face": 180, "r": 1.6 } ],
+      "people": [ { "archetype": "waiter", "at": [0, -8.4], "face": 0, "min": true }, { "archetype": "office_man", "at": [-3.6, -3.2], "face": 0, "sit": true }, { "archetype": "kameez_woman", "at": [3.6, -2.0], "face": 180, "sit": true }, { "archetype": "panjabi_man", "at": [3.6, -5.8], "face": 0, "sit": true } ]
+    },
+    "classroom": {
+      "size": [12, 10], "height": 3.4,
+      "colors": { "floor": "#b9b2a4", "floor2": "#aca596", "wall": "#e4dfd2", "wall2": "BRAND2", "ceiling": "#ffffff", "trim": "BRAND1", "light": "#ffffff", "accent": "BRAND1" },
+      "_brand": "BRAND1 / BRAND2 / BRAND3 are replaced by the door's brand colours (doors[].brand).",
+      "pieces": [
+        { "box": [-3.6, 0.9, -9.97, 3.6, 2.6, -9.9], "color": "BRAND1", "glow": true },
+        { "box": [-3.45, 1.0, -9.9, 3.45, 2.5, -9.86], "color": "#fbfbf8", "_note": "whiteboard" },
+        { "box": [-3.3, 0.88, -9.86, 3.3, 0.94, -9.7], "color": "#9aa0a8" },
+        { "sign": "brand", "at": [0, 2.95, -9.85], "w": 4.6, "h": 0.7 },
+        { "box": [-5.97, 2.5, -9.5, -5.9, 2.7, -0.5], "color": "BRAND1", "glow": true },
+        { "box": [5.9, 2.5, -9.5, 5.97, 2.7, -0.5], "color": "BRAND2", "glow": true },
+        { "model": "desk", "at": [-4.6, -8.6], "rot": 0, "solid": true, "fb": { "size": [1.3, 0.7, 0.7], "color": "#8a6a4a" } },
+        { "model": "laptop", "at": [-4.6, -8.6], "y": 0.68, "rot": 0, "fb": { "size": [0.38, 0.03, 0.3], "color": "#555555" } },
+        { "model": "bookcase", "at": [5.4, -9.6], "rot": 0, "solid": true, "fb": { "size": [1.0, 2.2, 0.6], "color": "#8a6a4a" } },
+        { "model": "plant", "at": [-5.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "fan", "at": [-2.5, -4.6], "y": 3.05, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } },
+        { "model": "fan", "at": [2.5, -4.6], "y": 3.05, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } }
+      ],
+      "desks": { "_comment": "Student desks (xs × zs, room metres): a desk + a chair behind it facing the whiteboard; every chair is a 'desk' spot (sit = Class Mode).", "xs": [-3.4, 0, 3.4], "zs": [-6.6, -4.6, -2.6], "chairOffset": 0.6, "r": 1.0 },
+      "spots": [],
+      "people": [ { "archetype": "office_woman", "at": [-1.8, -9.0], "face": 0, "min": true, "_note": "the teacher (adult) at the whiteboard; no students — it is Shoumik's class" } ]
+    },
+    "policeLobby": {
+      "size": [14, 10], "height": 3.6,
+      "colors": { "floor": "#9aa3ad", "floor2": "#8c95a0", "wall": "#dfe6ee", "wall2": "#2a4a7a", "ceiling": "#f2f5f8", "trim": "#1d3358", "light": "#e8f2ff", "accent": "#4d8dff" },
+      "pieces": [
+        { "box": [-4.0, 0, -6.4, 4.0, 1.15, -5.7], "color": "#1d3358", "top": "#c9d2de", "solid": true },
+        { "box": [-4.02, 0.25, -5.7, 4.02, 0.35, -5.66], "color": "#4d8dff", "glow": true },
+        { "model": "screen", "at": [1.6, -6.05], "y": 1.15, "rot": 0, "fb": { "size": [0.55, 0.4, 0.1], "color": "#20242c" } },
+        { "model": "screen", "at": [-1.6, -6.05], "y": 1.15, "rot": 0, "fb": { "size": [0.55, 0.4, 0.1], "color": "#20242c" } },
+        { "box": [-2.9, 2.3, -9.97, 2.9, 3.2, -9.9], "color": "#1d3358" },
+        { "sign": "police", "at": [0, 2.75, -9.88], "w": 5.4, "h": 0.8 },
+        { "bars": [3.0, -9.9, 6.9, -7.2] },
+        { "model": "chairCushion", "at": [-6.2, -2.0], "rot": 90, "solid": true, "fb": { "size": [0.5, 1.1, 0.5], "color": "#2a4a7a" } },
+        { "model": "chairCushion", "at": [-6.2, -2.8], "rot": 90, "solid": true, "fb": { "size": [0.5, 1.1, 0.5], "color": "#2a4a7a" } },
+        { "model": "chairCushion", "at": [-6.2, -3.6], "rot": 90, "solid": true, "fb": { "size": [0.5, 1.1, 0.5], "color": "#2a4a7a" } },
+        { "model": "chairCushion", "at": [-6.2, -4.4], "rot": 90, "solid": true, "fb": { "size": [0.5, 1.1, 0.5], "color": "#2a4a7a" } },
+        { "box": [-6.97, 1.2, -8.6, -6.9, 2.4, -6.4], "color": "#c9a46a", "_note": "notice board" },
+        { "model": "plant", "at": [6.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "plant", "at": [-6.4, -0.6], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } },
+        { "model": "bookcaseWide", "at": [-4.6, -9.65], "rot": 0, "solid": true, "fb": { "size": [1.8, 1.8, 0.56], "color": "#6a7480" } }
+      ],
+      "spots": [ { "kind": "bail", "at": [0, -5.0], "face": 180, "r": 1.6 } ],
+      "people": [
+        { "archetype": "police", "at": [0, -7.0], "face": 0, "min": true },
+        { "archetype": "police", "at": [-5.4, -6.6], "face": 60 },
+        { "archetype": "police", "at": [5.2, -3.2], "face": -90 },
+        { "archetype": "police", "at": [4.6, -6.6], "face": 180 }
+      ]
+    },
+    "stairwell": {
+      "size": [6, 8], "height": 3.4,
+      "colors": { "floor": "#b8b2a6", "floor2": "#aaa498", "wall": "#e6e0d2", "wall2": "#8a8478", "ceiling": "#f0ece2", "trim": "#5a5448", "light": "#fff6dc", "accent": "#36e6ff" },
+      "pieces": [
+        { "stairs": [0.4, 2.9, -7.9, -2.6, 3.3, 11] },
+        { "box": [-2.97, 1.0, -4.8, -2.9, 2.0, -2.6], "color": "#7a6a50", "_note": "letter boxes" },
+        { "box": [-2.9, 1.05, -4.7, -2.86, 1.95, -2.7], "color": "#c9b07a" },
+        { "model": "stool", "at": [-2.3, -1.4], "rot": 90, "fb": { "size": [0.4, 0.7, 0.4], "color": "#555555" } },
+        { "model": "plantSmall", "at": [-2.6, -0.5], "rot": 0, "fb": { "size": [0.3, 0.45, 0.3], "color": "#2f7d3a" } }
+      ],
+      "spots": [ { "kind": "link", "to": 1, "at": [1.65, -2.0], "face": 180, "r": 1.3, "key": "interior.upstairs" } ],
+      "people": [ { "archetype": "lungi_man", "at": [-2.2, -2.2], "face": 90, "min": true, "_note": "the building guard (darwan)" } ]
+    },
+    "flat": {
+      "size": [9, 8], "height": 3.0,
+      "exitTo": 0,
+      "colors": { "floor": "#c9b49a", "floor2": "#bda78c", "wall": "#f3ead8", "wall2": "#7fb0a8", "ceiling": "#fbf7ee", "trim": "#4a7a72", "light": "#fff3d0", "accent": "#36e6ff" },
+      "pieces": [
+        { "model": "rug", "at": [-1.6, -2.6], "rot": 90, "fb": { "size": [2.6, 0.02, 1.5], "color": "#b0413e" } },
+        { "model": "sofa", "at": [-2.6, -2.6], "rot": 90, "solid": true, "fb": { "size": [2.0, 0.9, 0.85], "color": "#7fb0a8" } },
+        { "model": "coffeeTable", "at": [-1.2, -2.6], "rot": 90, "solid": true, "fb": { "size": [1.1, 0.4, 0.65], "color": "#7a5236" } },
+        { "model": "tvCabinet", "at": [0.6, -2.6], "rot": -90, "solid": true, "fb": { "size": [1.6, 0.6, 0.5], "color": "#6a4a32" } },
+        { "model": "tv", "at": [0.65, -2.6], "y": 0.62, "rot": -90, "fb": { "size": [1.1, 0.7, 0.1], "color": "#20242c" } },
+        { "model": "tableCloth", "at": [-2.4, -6.0], "rot": 0, "solid": true, "fb": { "size": [1.4, 0.55, 0.75], "color": "#f6f2fa" } },
+        { "model": "chair", "at": [-2.8, -5.35], "rot": 180, "fb": { "size": [0.5, 1.1, 0.5], "color": "#9a6b45" } },
+        { "model": "chair", "at": [-2.0, -6.65], "rot": 0, "fb": { "size": [0.5, 1.1, 0.5], "color": "#9a6b45" } },
+        { "model": "stove", "at": [1.68, -7.6], "rot": 0, "solid": true, "fb": { "size": [0.72, 0.75, 0.75], "color": "#d0d0d0" } },
+        { "model": "kitchenCabinet", "at": [2.4, -7.6], "rot": 0, "solid": true, "fb": { "size": [0.72, 0.75, 0.75], "color": "#e6e0d2" } },
+        { "model": "kitchenSink", "at": [3.12, -7.6], "rot": 0, "solid": true, "fb": { "size": [0.72, 0.8, 0.75], "color": "#e6e0d2" } },
+        { "model": "fridge", "at": [4.05, -7.7], "rot": 0, "solid": true, "fb": { "size": [0.75, 1.6, 0.5], "color": "#e8e8e8" } },
+        { "model": "bedSingle", "at": [3.45, -3.6], "rot": -90, "solid": true, "fb": { "size": [1.0, 0.6, 2.0], "color": "#e9e2f2" } },
+        { "model": "fan", "at": [-1.5, -4.2], "y": 2.65, "rot": 0, "fb": { "size": [1.2, 0.2, 1.2], "color": "#d9d2c4" } },
+        { "model": "plant", "at": [-4.0, -7.5], "rot": 0, "solid": true, "fb": { "size": [0.5, 1.5, 0.5], "color": "#2f7d3a" } }
+      ],
+      "spots": [],
+      "people": [ { "archetype": "saree_woman", "at": [2.4, -6.6], "face": 180 } ]
+    }
+  },
+  "doors": [
+    { "id": "weapon-shop", "rooms": ["gunShop"], "shop": "weapon-shop", "kind": "weapons" },
+    { "id": "gun-motijheel", "rooms": ["gunShop"], "shop": "gun-motijheel", "kind": "weapons" },
+    { "id": "clothes-shop", "rooms": ["clothesShop"], "shop": "clothes-shop", "kind": "outfits" },
+    { "id": "cloth-gulshan", "rooms": ["clothesShop"], "shop": "cloth-gulshan", "kind": "outfits" },
+    { "id": "rest-kacchi", "rooms": ["restaurant"], "shop": "rest-kacchi", "kind": "food" },
+    { "id": "rest-karwan", "rooms": ["restaurant"], "shop": "rest-karwan", "kind": "food" },
+    { "id": "breaking-school", "rooms": ["classroom"], "entrance": "breaking-school", "kind": "school", "icon": "🎓", "brand": ["#ff4fb0", "#36e6ff", "#2a0a4a"] },
+    { "id": "breaking-biology", "rooms": ["classroom"], "entrance": "breaking-biology", "kind": "school", "icon": "🧬", "brand": ["#5ccf2e", "#ffc81e", "#06231f"] },
+    { "id": "police-hq", "rooms": ["policeLobby"], "place": "police-hq", "corner": "SE", "kind": "police", "icon": "🚓", "name": { "en": "Police HQ", "bn": "পুলিশ সদর দপ্তর" } },
+    { "id": "apt-lakeview", "rooms": ["stairwell", "flat"], "col": 2, "row": 6, "corner": "NE", "kind": "apartment", "icon": "🏢", "name": { "en": "Lake View Apartments", "bn": "লেক ভিউ অ্যাপার্টমেন্ট" } },
+    { "id": "apt-bokul", "rooms": ["stairwell", "flat"], "col": 6, "row": 4, "corner": "SW", "kind": "apartment", "icon": "🏢", "name": { "en": "Bokul Apartments", "bn": "বকুল অ্যাপার্টমেন্ট" } },
+    { "id": "apt-shapla", "rooms": ["stairwell", "flat"], "col": 9, "row": 13, "corner": "NW", "kind": "apartment", "icon": "🏢", "name": { "en": "Shapla Residency", "bn": "শাপলা রেসিডেন্সি" } }
+  ],
+  "homes": { "rooms": ["home"], "kind": "home", "icon": "🏠" },
+  "garageExit": { "_comment": "The home's garage door leads to the street next to the owned vehicles: on the sidewalk (sidewalkOffset metres left of the road's centre line), 'before' metres before the first parked vehicle.", "sidewalkOffset": 8.6, "before": 4 },
+  "signs": {
+    "menu": { "en": "Today: kacchi · tehari · khichuri · borhani", "bn": "আজকের মেনু: কাচ্চি · তেহারি · খিচুড়ি · বোরহানি", "bg": "#5a2a14", "fg": "#ffe9b0" },
+    "police": { "en": "POLICE HQ · Front Desk", "bn": "পুলিশ সদর দপ্তর · সামনের ডেস্ক", "bg": "#1d3358", "fg": "#ffffff" }
+  }
+}
