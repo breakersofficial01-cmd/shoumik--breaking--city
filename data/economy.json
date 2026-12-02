@@ -216,6 +216,15 @@
       "attackArmy": 1000
     }
   },
+  "studyEscape": {
+    "_comment": "Owner request 2026-12-02: study to escape the police. When a chase starts (first star) and again every time the stars go up, a card offers a class: Shoumik can take it (opens Class Mode at the chosen institute, the game pauses) or say no (or wait offerSeconds = no). Finishing a Lesson Check or a Quiz Class round with at least minCorrect right answers while wanted sends every police unit, road block, the helicopter and the army away and no crime adds stars for freeSeconds. This works for ANY finished class while wanted, also one he walked into himself. keys = desktop keys: yes opens the first institute, no closes the card.",
+    "enabled": true,
+    "offerSeconds": 10,
+    "minCorrect": 1,
+    "freeSeconds": 60,
+    "institutes": ["breaking-school", "breaking-biology"],
+    "keys": { "yes": "KeyY", "no": "KeyN" }
+  },
   "bail": {
     "_comment": "Busted: bail = perStar x stars. Enough cash -> pay and walk out at Police HQ. Not enough -> jail: the cash he has is taken as part of the bail and the rest is earned by answering questions in jail (perCorrect Taka of bail per right answer, questionsPerRound per round, timePerQuestionSec each). freeSeconds (Update 9b): after the bail is paid or the jail questions are done, every police unit leaves and no crime adds stars for this many seconds (so he walks out free).",
     "perStar": 1000,

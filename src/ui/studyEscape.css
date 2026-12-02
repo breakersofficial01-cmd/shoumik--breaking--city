@@ -1,0 +1,38 @@
+/* Study-escape offer (2026-12-02): "Police are after you! Take a class?" — a card under the
+   wanted stars that does NOT pause the game. Colours/fonts: variables in styles.css. */
+.escape-offer {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-top) + 104px); /* under the toast line (vibe.css .hud-toast) */
+  width: min(460px, calc(100vw - 32px));
+  padding: 10px 14px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: rgba(20, 13, 38, 0.9);
+  box-shadow: 0 0 0 2px #ff3b5c, 0 0 18px rgba(255, 59, 92, 0.55);
+  color: #fff;
+  text-align: center;
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  pointer-events: auto;
+  z-index: 30;
+}
+.escape-offer.show { animation: escape-in 0.35s ease forwards; }
+@keyframes escape-in { to { opacity: 1; transform: translate(-50%, 0); } }
+.escape-offer h3 { margin: 0 0 4px; font-size: 17px; color: #ffd84d; }
+.escape-offer p { margin: 0 0 8px; font-size: 14px; line-height: 1.35; }
+.escape-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.escape-row button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.escape-go { background: linear-gradient(180deg, #2fbf71, #1c8c50); }
+.escape-no { background: rgba(255, 255, 255, 0.12); }
+.escape-keys { display: block; margin-top: 5px; font-size: 11px; opacity: 0.7; }
+@media (pointer: coarse) { .escape-keys { display: none; } }

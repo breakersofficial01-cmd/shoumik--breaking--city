@@ -391,3 +391,5 @@
 - Rain drops running down the camera in heavy rain; puddle splashes when a car drives through.
 - Crows landing on wires and roofs (connect the bird flocks with the S5 crows); pigeons at Shapla Chattar.
 - A real-phone FPS check of the effects at night in the rain (Medium) by the owner (`?debug=1`).
+- Study escape ideas: a "way to the nearest institute" button on the chase card (route:set); a bigger
+  reward (keep the stars off longer) for a perfect round; analytics of how often players take the offer.

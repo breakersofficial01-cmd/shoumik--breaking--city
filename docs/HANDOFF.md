@@ -106,6 +106,9 @@ time. Quick map of this file:
   landing on the apron). Run it after touching `src/features/airport/`, `src/features/planes/`,
   `src/entities/aircraft/`, chunks / far view, `data/airport.json` / `data/planes.json` or the pads.
   The flight parts are slow headless (~15 minutes for everything); use `--only`.
+- Study escape (2026-12-02): `node tools/escape-check.js --three <dir> --out <folder>` (class offer on
+  every new star, no / timeout / Y / N, 0 right answers = still wanted, right answers = police leave and
+  the 60 s free time). Run it after touching `src/features/studyEscape/`, Class Mode or crime / police.
 - Interiors (Roadmap 2 S11): `node tools/interior-check.js --three <dir> --out <folder> [--quality medium] [--only doors,home,shop,class,police,stars,apartment]`
   (doors placed + no room built at the start + replaced rings off; buys a home and walks IN with the W
   key, wardrobe, bed = full health + spawn point, garage door → next to the owned car, walks OUT; the
@@ -366,11 +369,13 @@ posters/     poster pictures + README.md (how to add one)
 | `settings:controls` | – control size or layout changed (save.data.settings) | settings → touchControls |
 | `reward:unlocked` | `{ id }` | rewardCodes → profileCard |
 | `screenshot:taken` | `{ width, height }` | screenshot |
-| `police:standDown` | – every police unit, road block and the helicopter leave now (Update 9b) | jail → police |
-| `wanted:amnesty` | `{ seconds }` clear the stars; no crime adds heat for that long (Update 9b) | jail → crime |
+| `police:standDown` | – every police unit, road block and the helicopter leave now (Update 9b) | jail, studyEscape → police, army |
+| `wanted:amnesty` | `{ seconds }` clear the stars; no crime adds heat for that long (Update 9b) | jail, studyEscape → crime |
 | `earn:offer` | `{ reason: 'money'\|'ammo', need?, price?, item?, target? }` show the "earn Taka" panel | shops → earn |
 | `earn:landing` | `{ mode?: 'watch'\|'quiz', need? }` open the class landing page | anyone → earn |
 | `class:start` | `{ lesson }` open Class Mode on that lesson's Lesson Check | earn (landing) → classes |
+| `class:open` | `{ institute }` open that institute's Class Mode from anywhere (2026-12-02) | studyEscape → classes |
+| `class:finished` | `{ institute, kind: 'lesson'\|'quiz', correct, total }` a check / round was played to the end | classes → studyEscape |
 | `stream:loaded` | `{ group }` an `areas` group of data/streaming.json finished downloading (S3: zone ids → countryside props) | streaming → terrain |
 | `route:set` / `route:clear` | `{ x, z, label?, icon? }` / – GPS line on both maps | earn, shops, big map → minimap |
 | `map:open` / `input:map` | – open the full map (M key) | earn / Input → minimap |

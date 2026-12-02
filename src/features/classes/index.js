@@ -14,8 +14,12 @@
 // Everything in Class Mode is in Bangla (lesson.language for a lesson; data/ui.json →
 // questionLanguage elsewhere) with the Bangla font and Bangla digits.
 //
-// Events  listens entrance:enter, class:start { lesson } (Session 9: landing page)      sends cash:changed (via economy), lesson:completed,
-//         class:opened { institute }, class:closed { institute }
+// Events  listens entrance:enter, class:start { lesson } (Session 9: landing page),
+//                 class:open { institute } (2026-12-02: the study-escape offer opens Class Mode from anywhere)
+//         sends   cash:changed (via economy), lesson:completed,
+//                 class:opened { institute }, class:closed { institute },
+//                 class:finished { institute, kind: 'lesson'|'quiz', correct, total } (a check / round
+//                 was played to the end — the studyEscape feature sends the police away on it)
 
 import { tl, moneyIn, numIn } from '../../ui/i18n.js';
 import { createOverlay } from '../../ui/overlay.js';
@@ -160,6 +164,7 @@ function nextQuestion() {
 
 function finishRun() {
   const q = run.quiz;
+  game.events.emit('class:finished', { institute, kind: run.kind, correct: q.correctCount, total: q.total });
   if (run.kind === 'lesson') {
     const lesson = run.lesson;
     const r = progress.finishLesson(lesson, q.results);
@@ -242,6 +247,8 @@ export default {
       g.events.on('entrance:enter', (p) => open(p || {})),
       // Session 9: the class landing page (earn feature) starts one class's quiz from anywhere.
       g.events.on('class:start', ({ lesson } = {}) => startFromLanding(lesson)),
+      // 2026-12-02: the study-escape offer (police chase) opens an institute's Class Mode.
+      g.events.on('class:open', ({ institute: id } = {}) => { if (id) open({ id }); }),
     ];
     if (debug.flag('admin') === '1') admin = new AdminCheck(g);
     log.info(`classes: ${g.content.get('lessons').length} lessons loaded`);
