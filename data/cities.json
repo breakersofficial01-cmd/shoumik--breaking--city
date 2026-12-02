@@ -12,7 +12,7 @@
     },
     {
       "id": "city2",
-      "name": { "en": "City 2 (New York look)", "bn": "সিটি ২ (নিউ ইয়র্ক লুক)" },
+      "name": { "en": "Shoumik City", "bn": "শৌমিক সিটি" },
       "look": "newyork",
       "ready": false,
       "files": [],
@@ -20,7 +20,7 @@
     },
     {
       "id": "city3",
-      "name": { "en": "City 3 (London look)", "bn": "সিটি ৩ (লন্ডন লুক)" },
+      "name": { "en": "White Mountain City", "bn": "হোয়াইট মাউন্টেন সিটি" },
       "look": "london",
       "ready": false,
       "files": [],

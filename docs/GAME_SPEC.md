@@ -601,15 +601,15 @@ Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, 
 
 ## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
 The game has room for **three cities**, one loaded at a time (`data/cities.json`):
-**Breaking City** (`breaking`, today's Dhaka, always open), **City 2** (`city2`, New York look) and
-**City 3** (`city3`, London look). City 2 and City 3 are not built yet (`ready: false`) and the
-owner names them later (only the data changes).
+**Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, শৌমিক সিটি, New York look)
+and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Both are not built yet
+(`ready: false`). Renaming = change the name in `data/cities.json` only.
 - A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in
   its `files` / `content`; see `data/cities/README.md`). Rules, prices, lessons and quizzes are shared.
 - Money, weapons, outfits, vehicles owned and lesson progress travel with Shoumik. His home,
   garage and position belong to the city they are in.
 - Prices (Taka; Products tab of the Google Sheet, or `data/economy.json`):
-  unlock City 2 ৳15,000 (`city2`, kind `city`), City 3 ৳25,000 (`city3`); one trip:
+  unlock Shoumik City ৳15,000 (`city2`, kind `city`), White Mountain City ৳25,000 (`city3`); one trip:
   plane ৳1,200 (`cityPlane`), train ৳300 (`cityTrain`), ship ৳250 (`cityShip`),
   helicopter ৳3,000 (`cityHeli`), car toll ৳100 (`cityToll`) (kind `fare`). Travel itself comes in C2.
 - Test link: `?debug=1&autostart=1&city=<id>` opens any city with the test player; players can

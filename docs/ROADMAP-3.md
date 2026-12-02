@@ -5,9 +5,9 @@ rule 1). Each session: build, test (a tool in `tools/`), update CHANGELOG / GAME
 commit + push, then tell the owner how to test on a phone. Tick the box when a session is done.
 
 ## Owner's decisions (2026-12-02)
-- **Three cities.** City 1 = **Breaking City** (today's compressed Dhaka). City 2 looks like
-  **New York**, City 3 looks like **London**. The owner gives the final names later, so names
-  live only in data (`data/cities.json`), never in code.
+- **Three cities.** City 1 = **Breaking City** (today's compressed Dhaka). City 2 = **Shoumik City**, looks
+  like **New York**; City 3 = **White Mountain City**, looks like **London** (names given
+  2026-12-02). Names live only in data (`data/cities.json`), never in code.
 - **Breaking City grows 1.5–2×**: from 14×16 blocks to about **20×22 blocks**, so driving
   across takes roughly 3–4 minutes. The new space is filled with things to do: **hangout spots,
   live restaurants, bars, mosques and class buildings**. City 2 and City 3 are each about the
@@ -88,12 +88,12 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   **bars**, **mosques** (scenery), extra **class buildings** (a second Breaking School /
   Breaking Biology campus, coaching centres), more posters and billboards, on the map and with
   rides.
-- [ ] **C5 — City 2 (New York look).** Long straight avenues, tall glass and brick skyscrapers,
+- [ ] **C5 — Shoumik City (City 2, New York look).** Long straight avenues, tall glass and brick skyscrapers,
   water towers on roofs, a big central park, yellow taxis (no branding), elevated train and
   subway entrances, a harbour with a large statue landmark, steam from street vents, night neon.
   Breaking School + Breaking Biology buildings, posters. Its airport, station, port, helipads
   and toll plaza.
-- [ ] **C6 — City 3 (London look).** A river through the middle with bridges, a clock-tower
+- [ ] **C6 — White Mountain City (City 3, London look).** A river through the middle with bridges, a clock-tower
   parliament-style landmark, a big observation wheel, terraced brick houses, red double-decker
   buses and black cabs (no branding), red phone boxes, underground entrances, frequent drizzle
   and fog. Breaking School + Breaking Biology buildings, posters. Its airport, station, port,
@@ -106,7 +106,6 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
 Order can change if the owner asks. C1 → C2 must come first, and C3 must come before C4.
 
 ## Open questions for the owner (answer any time)
-- Final names for City 2 and City 3 (and Bangla spellings).
 - Prices: approved 2026-12-02 as suggested (City 2 ৳15,000, City 3 ৳25,000; plane ৳1,200,
   train ৳300, ship ৳250, helicopter ৳3,000, car toll ৳100). The owner changes them in the
   Products tab of the Google Sheet (kind `city` / `fare`).
