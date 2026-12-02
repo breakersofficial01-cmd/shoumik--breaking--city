@@ -50,7 +50,11 @@ const server = http.createServer((req, res) => {
 const FIRST = { x: (14 * 96 + 14) / 2, z: (16 * 96 + 14) / 2 };
 const SHIFT = 6 * 96;
 // (West of the city nothing moved: the city did not grow west, e.g. Sonali Town stays.)
-const expectedMove = (p) => ({ x: p.x + (p.x > FIRST.x + 1 ? SHIFT : 0), z: p.z - (p.z < -FIRST.z - 1 && p.x > -FIRST.x ? SHIFT : 0) });
+// Only a baseline from before the grow (a smaller grid) expects the shift; a baseline from the
+// same grid (e.g. main after C3) expects everything to stay exactly where it was.
+const expectedMove = (p, grew) => (grew
+  ? { x: p.x + (p.x > FIRST.x + 1 ? SHIFT : 0), z: p.z - (p.z < -FIRST.z - 1 && p.x > -FIRST.x ? SHIFT : 0) }
+  : { x: p.x, z: p.z });
 
 /** Runs in the page: where everything is. */
 function snapshot() {
@@ -120,10 +124,12 @@ function snapshot() {
       check(old.buildings.count === snap.buildings.count && old.buildings.sum === snap.buildings.sum,
         `first-city buildings unchanged (${old.buildings.count} → ${snap.buildings.count}, fingerprint ${old.buildings.sum} → ${snap.buildings.sum})`);
       const now = new Map(snap.items.map((i) => [`${i.group}|${i.id}`, i]));
+      const grew = !old.grid || old.grid.cols !== snap.grid.cols || old.grid.rows !== snap.grid.rows;
+      console.log(`baseline grid ${old.grid ? `${old.grid.cols} x ${old.grid.rows}` : 'unknown'} → ${grew ? 'expects the grow shift' : 'same grid: nothing may move'}`);
       const byGroup = {};
       for (const o of old.items) {
         const g = (byGroup[o.group] ||= { same: 0, moved: 0, bad: [] });
-        const want = expectedMove(o);
+        const want = expectedMove(o, grew);
         // Poster ids contain the position: look them up by the expected position instead.
         let n = now.get(`${o.group}|${o.id}`);
         if (o.group.startsWith('poster:')) n = snap.items.find((i) => i.group === o.group && Math.abs(i.x - want.x) < 0.05 && Math.abs(i.z - want.z) < 0.05);
@@ -144,10 +150,11 @@ function snapshot() {
       const d = {};
       for (const p of L.pieces) {
         const dist = L.districts[p.district];
-        const k = (d[dist.id] ||= { blocks: 0, buildings: 0, reserved: 0, water: 0, park: 0 });
+        const k = (d[dist.id] ||= { blocks: 0, buildings: 0, reserved: 0, places: 0, water: 0, park: 0 });
         const block = (p.i & 1) && (p.j & 1);
         if (p.kind === 3 && !p.reserved) { k.blocks++; k.buildings += p.content?.buildings.length || 0; }
         if (p.reserved && block) k.reserved += p.content.buildings.length === 0 ? 1 : 100;
+        else if (p.landmark && block) k.places++; // Roadmap 3 C4: the plots got their places
         if (p.kind === 4 && block) k.water++;
         if (p.kind === 5 && block) k.park++;
       }
@@ -164,7 +171,8 @@ function snapshot() {
       for (const id of ['mirpur', 'uttara', 'baridhara-badda', 'rampura-banasree', 'jatrabari']) {
         const k = info.districts[id];
         check(k && k.blocks > 10 && k.buildings > k.blocks * 4, `${id}: ${k?.blocks} blocks, ${k?.buildings} buildings, ${k?.water} lake, ${k?.park} park blocks`);
-        check(k && k.reserved >= 2 && k.reserved < 100, `${id}: ${k?.reserved} empty plots kept for C4`);
+        // C3 kept two empty plots per new district; C4 built places on them (landmark blocks).
+        check(k && k.reserved + k.places >= 2 && k.reserved < 100, `${id}: ${k?.places} landmark places + ${k?.reserved} empty plots`);
       }
       const across = Math.hypot(info.size.w, info.size.d);
       check(info.size.w > 1900 && info.size.d > 2100, `city ${info.size.w.toFixed(0)} x ${info.size.d.toFixed(0)} m (corner to corner ${across.toFixed(0)} m ≈ ${(across / 14 / 60).toFixed(1)} min at 50 km/h, more along the streets)`);

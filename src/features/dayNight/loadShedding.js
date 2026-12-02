@@ -22,7 +22,9 @@ export class LoadShedding {
   rectOf(d) {
     const L = this.game.world.layout;
     const r = d.rect;
-    return { x0: L.minX + r.col * L.P, z0: L.minZ + r.row * L.P, x1: L.minX + (r.col + r.cols) * L.P + L.W, z1: L.minZ + (r.row + r.rows) * L.P + L.W };
+    // Roadmap 3 C4 fix: junction metres via jx / jz (rows can be negative since C3; minX/minZ are the grown edges).
+    const h = L.W / 2;
+    return { x0: L.jx(r.col) - h, z0: L.jz(r.row) - h, x1: L.jx(r.col + r.cols) + h, z1: L.jz(r.row + r.rows) + h };
   }
 
   start(districtId) {

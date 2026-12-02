@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v23, after Roadmap 3 · C3 — Breaking City grows)
+# Handoff — how Breaking City is built (v24, after Roadmap 3 · C4 — Breaking City grows: things to do)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -26,7 +26,7 @@ time. Quick map of this file:
 - **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
-- **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts, C4 plots) → §12z2**
+- **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts) → §12z2 · C4 new places (live-music restaurants, lounge, hangouts, campuses, mosques) → §12z3**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -81,6 +81,11 @@ time. Quick map of this file:
   (`--root <old checkout> --write <old.json>`; make the checkout with `git worktree add <dir> <commit>`),
   checks the new districts, the MRT extension and old-save migration, and photographs the new
   districts from the street and from above (see §12z2).
+- **New places of the grown city (Roadmap 3 C4)**: `node tools/c4-check.js --three <dir> --out <folder>
+  [--only places,mosque,hangout,class,live]` — every C4 place: landmark, ride stand, GPS route, poster
+  slots; mosques scenery only; hangout dancers; campus / coaching centre → Class Mode with the right
+  institute; the band, its music and the dance floor in the live-music restaurants; photos (see §12z3).
+  Ordering food in the new venues is `tools/hotel-check.js` (it runs every hotel of data/hotels.json).
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -1540,6 +1545,43 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   spots inside keep their exact metres. Homes / garage are city places and did not move.
 - Old-version numbers in data are still right: places, posters, ramps, hotspots, jams, LED
   junctions, landmarks and the Google Sheet use the same col/row as before.
+
+## 12z3. Things to do in the grown city (Roadmap 3, C4)
+- **Places** (`data/places.json`, rows may be NEGATIVE): mirpur-hangout [3,−5], mirpur-mosque [5,−2],
+  uttara-campus [9,−5], uttara-live-kitchen [12,−2], baridhara-lounge [17,−5], baridhara-hangout
+  [18,0], banasree-campus [15,3], banasree-music-cafe [18,7], jatrabari-mosque [17,10],
+  jatrabari-coaching [14,14] (landmark blocks; `reservedPlots.list` is empty). The content
+  validator used to skip negative col/row — `validatePlaces` / `validateHotspots` now allow them.
+- **Landmark types** (`data/landmarks.json → types`, `landmarks/index.js → BUILDERS`): `mosque` and
+  `hangoutPlaza` in `landmarks/community.js`; `liveKitchen`, `musicCafe` (hotel style `live`) and
+  `nightLounge` (style `lounge`) use the hotel builder (`landmarks/hotels.js → tower()`, the same
+  60 × 48 m hollow podium); `coachingCentre` = `breakingCampus` with fewer floors and its own colours.
+- **Mosque rule** (ROADMAP-3): scenery only. No door / marker / hotel / sound / text on it; only the
+  place name board by the gate. Do not add game actions there.
+- **Class buildings**: a place may carry `institute` (`breaking-school | breaking-biology`). The
+  campus builder puts an entrance marker; `data/interiors.json → doors` has one classroom door per
+  building (`entrance: <place id>`); `features/classes/index.js → open()` uses `place.institute || id`
+  as the institute, so the lessons, money (once per lesson per player) and Enroll link are that
+  institute's. Lesson progress is per lesson, so it is shared between the campuses.
+- **Live-music restaurants** (`data/hotels.json`, entries with `stage` instead of `bar`): the hotels
+  feature builds a stage against the right wall (`hotels.json → stage`: depth, z0, z1, height,
+  musicVolume, hearDistance), instruments, a light truss, a dance floor in front of it (from
+  `stage.x0`; `stage.dancers` dancers) and the band (`stage.band` = archetypes for singer, guitar,
+  keys, drums → actions `sing / guitar / keys / drums` in `entities/people/animActions.js`; the 3D
+  bodies map them to near clips in `data/people.json → actions`). Music: one `Boombox` per song
+  (`data/audio.json → band.songs.<id>`: kick / snare / bass / lead patterns), `stage.bpm` per
+  restaurant; `BC.hotels.bands` shows the levels. Streaming groups `hotel-<id>` like the hotels.
+- **Night lounge**: a normal hotel entry with `bar` (Breaking Hotel's bar menu, waitress at the bar).
+- **Hangouts**: `data/hotspots.json` spots at the plaza blocks (side = the stage side, inset 30 —
+  the validator caps inset at 30), so the dancers face the plaza stage. `BC.hotspots.spots` (debug).
+- Every new place gets a ride stand at its `col/row` junction (front side of the block).
+- **Map pins**: `features/minimap/index.js → instituteBlips()` pins `mapView.json → institutes`
+  plus every place with `institute`; `placeBlips()` pins places by landmark type
+  (`mapView.json → placePins`: group / icon / color; legend icons `groupIcons`, names
+  `map.group.<group>` in strings). Features that start BEFORE the minimap must send their
+  `map:blips` again on `game:ready` (the hotels feature does now; it was never pinned before C4).
+- **grow-check** expects the C3 shift only when the baseline's grid is smaller than now; with a
+  baseline from main (same 20 × 22 grid) nothing may move.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

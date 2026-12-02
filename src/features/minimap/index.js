@@ -7,7 +7,8 @@
 //   map:blips { id, points: [{ x, z, color, icon?, label?, group?, big?, small?, pin?, blink?, routeable? }] }
 //     (same id again replaces the list; [] removes it). label = { en, bn } name written on the
 //     full map; pin = keep it on the minimap rim when far away (police, institutes, route target).
-// Breaking School / Breaking Biology are added here (id 'institutes', data/mapView.json → institutes).
+// Breaking School / Breaking Biology (+ C4 campuses, coaching centres) are added here (id 'institutes',
+// data/mapView.json → institutes) and C4 sights by landmark type (id 'places', mapView.json → placePins).
 //
 // Listens  map:blips, map:open, input:map (M key), route:set { x, z, label?, icon? }, route:clear
 // Sends    toast:show (arrived)
@@ -32,18 +33,40 @@ let big = null;
 let route = null;
 const blips = new Map(); // id -> points
 
-/** The two institutes as big pins (at their entrance marker, else their road junction). */
+/**
+ * The institutes as big pins (at their entrance marker, else their road junction): the two of
+ * data/mapView.json → institutes plus (Roadmap 3 C4) every place with `institute` (a second
+ * campus or a coaching centre).
+ */
 function instituteBlips() {
   const L = game.world.layout;
+  const places = game.content.get('places') || [];
+  const ids = [...mv.institutes, ...places.filter((p) => p.institute).map((p) => p.id)];
   const points = [];
-  for (const id of mv.institutes) {
-    const p = game.content.get('places').find((x) => x.id === id);
+  for (const id of ids) {
+    const p = places.find((x) => x.id === id);
     if (!p) continue;
     const m = game.world.landmarks?.markers?.find((x) => x.id === id || x.place === id);
     const c = L.crossingCentre(p.col, p.row);
     points.push({ id, x: m?.x ?? c.x, z: m?.z ?? c.z, color: mv.colors.school, icon: '🎓', label: p.name, group: 'school', big: true, pin: true, routeable: true });
   }
   blips.set('institutes', points);
+}
+
+/**
+ * Roadmap 3 C4: places to visit by landmark type (data/mapView.json → placePins: type → { group,
+ * icon, color }), e.g. hangout plazas and mosques (scenery). Pinned at the landmark site centre.
+ */
+function placeBlips() {
+  const pins = mv.placePins || {};
+  const points = [];
+  for (const p of game.content.get('places') || []) {
+    const pin = pins[p.landmark?.type];
+    const s = pin && game.world.landmarks?.sites.find((x) => x.id === p.id);
+    if (!s) continue;
+    points.push({ id: p.id, x: s.cx, z: s.cz, color: pin.color, icon: pin.icon, label: p.name, group: pin.group, big: true, routeable: true });
+  }
+  blips.set('places', points);
 }
 
 /**
@@ -216,7 +239,7 @@ export default {
     instituteBlips();
     await fontsReady(); // canvas text must wait for the Bangla font (CLAUDE.md rule 7)
     offs = [
-      g.events.on('game:ready', () => { instituteBlips(); countrysideBlips(); draw(); }),
+      g.events.on('game:ready', () => { instituteBlips(); placeBlips(); countrysideBlips(); draw(); }),
       g.events.on('map:blips', ({ id, points }) => { if (points?.length) blips.set(id, points); else blips.delete(id); }),
       g.events.on('map:open', openBig),
       g.events.on('input:map', () => (big.isOpen ? big.close() : openBig())),

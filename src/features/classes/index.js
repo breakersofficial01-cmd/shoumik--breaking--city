@@ -1,7 +1,8 @@
 // Feature: classes — Class Mode at Breaking School and Breaking Biology Institution (Session 5).
 //
 // Opens when Shoumik presses ঢোকো in the entrance ring (event entrance:enter { id, place } from
-// the entrances feature; id = the institute: 'breaking-school' | 'breaking-biology').
+// the entrances feature; id = the institute: 'breaking-school' | 'breaking-biology', or (Roadmap 3
+// C4) a place with `institute` — a second campus or a coaching centre teaching that institute's lessons).
 // A full-screen HTML overlay with three choices:
 //   1. Lesson Check — lessons of this institute (ContentService 'lessons', active only), grouped
 //      by subject/chapter with a done badge. Lesson screen: Watch on YouTube (opens OUTSIDE the
@@ -205,8 +206,10 @@ function onClick(e) {
 
 function open({ id, place: p }) {
   if (ov.isOpen) return;
-  institute = id;
   place = p || game.content.get('places').find((x) => x.id === id) || null;
+  // Roadmap 3 C4: a second campus or a coaching centre names its institute (data/places.json →
+  // institute); its lessons, money rules and Enroll link are that institute's.
+  institute = place?.institute || id;
   ov.open();
   home();
   game.events.emit('class:opened', { institute });

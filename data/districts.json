@@ -366,18 +366,7 @@
     "side": "south"
   },
   "reservedPlots": {
-    "_comment": "Roadmap 3 C3: empty plots in the new districts, kept free for session C4 (hangout spots, live restaurants, bars, mosques as scenery, class buildings). A plot is a normal city block with its sidewalk, poles and street trees but nothing inside (ground: lot = bare plot, grass, plaza). When C4 builds something there, give that place a landmark block at the same [col, row] and remove the plot here. for = what it is meant for (notes only).",
-    "list": [
-      { "id": "plot-mirpur-1", "block": [3, -5], "ground": "lot", "for": "hangout spot" },
-      { "id": "plot-mirpur-2", "block": [5, -2], "ground": "lot", "for": "mosque (scenery)" },
-      { "id": "plot-uttara-1", "block": [9, -5], "ground": "grass", "for": "class building / coaching centre" },
-      { "id": "plot-uttara-2", "block": [12, -2], "ground": "lot", "for": "live restaurant" },
-      { "id": "plot-baridhara-1", "block": [17, -5], "ground": "lot", "for": "bar" },
-      { "id": "plot-baridhara-2", "block": [18, 0], "ground": "grass", "for": "hangout spot" },
-      { "id": "plot-rampura-1", "block": [15, 3], "ground": "lot", "for": "second Breaking School / Breaking Biology campus" },
-      { "id": "plot-rampura-2", "block": [18, 7], "ground": "lot", "for": "live restaurant" },
-      { "id": "plot-jatrabari-1", "block": [17, 10], "ground": "lot", "for": "mosque (scenery)" },
-      { "id": "plot-jatrabari-2", "block": [14, 14], "ground": "lot", "for": "coaching centre" }
-    ]
+    "_comment": "Roadmap 3 C3: empty plots in the new districts, kept free for session C4 (hangout spots, live restaurants, bars, mosques as scenery, class buildings). A plot is a normal city block with its sidewalk, poles and street trees but nothing inside (ground: lot = bare plot, grass, plaza). When something is built there, give that place a landmark block at the same [col, row] and remove the plot here. for = what it is meant for (notes only). Roadmap 3 C4: all ten plots are built (data/places.json: mirpur-hangout, mirpur-mosque, uttara-campus, uttara-live-kitchen, baridhara-lounge, baridhara-hangout, banasree-campus, banasree-music-cafe, jatrabari-mosque, jatrabari-coaching), so the list is empty; add new plots here the same way.",
+    "list": []
   }
 }

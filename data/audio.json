@@ -56,5 +56,18 @@
     "_comment": "Which sound each weapon makes (weapon ids from data/weapons.json). police = police officers' guns.",
     "pistol": "gun.pistol", "revolver": "gun.revolver", "smg": "gun.smg", "shotgun": "gun.shotgun",
     "sawedOff": "gun.shotgun", "rifle": "gun.rifle", "sniper": "gun.sniper", "molotov": "glass", "heavyPistol": "gun.revolver", "uzi": "gun.smg", "combatShotgun": "gun.shotgun", "carbine": "gun.rifle", "bullpup": "gun.rifle", "marksman": "gun.sniper", "launcher": "gun.shotgun", "grenade": "glass", "police": "gun.pistol", "policeRifle": "gun.rifle", "helicopter": "gun.smg"
+  },
+  "band": {
+    "_comment": "Roadmap 3 C4: songs the band plays in the live-music restaurants (data/hotels.json → hotels[].stage.song). Made in code like the boombox (src/audio/boombox.js, royalty-free, no files). kick / snare = 16 steps (1 = hit); bass = 16 steps of semitones above root (Hz), 0 = rest except step 0; lead = the melody, any length, semitones above leadRoot (Hz), null = rest; leadType = sine | triangle | square | sawtooth; leadGain = loudness; leadLength = note length in steps. bpm is set per restaurant.",
+    "songs": {
+      "pop": { "root": 55, "leadRoot": 440, "leadType": "triangle", "leadGain": 0.11, "leadLength": 1.8,
+        "kick": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0], "snare": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+        "bass": [0, 0, 0, 0, 5, 0, 0, 0, 7, 0, 0, 0, 3, 0, 5, 0],
+        "lead": [0, null, 3, null, 5, null, 7, 5, 3, null, 0, null, 3, null, null, null, 5, null, 7, null, 10, null, 7, 5, 3, null, 5, null, 0, null, null, null] },
+      "folk": { "root": 49, "leadRoot": 392, "leadType": "sine", "leadGain": 0.13, "leadLength": 2.2, "hat": false,
+        "kick": [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0], "snare": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+        "bass": [0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0],
+        "lead": [0, null, 2, null, 4, null, 7, null, 4, null, 2, null, 0, null, null, null, 2, null, 4, null, 2, null, 0, null, -3, null, 0, null, null, null, null, null] }
+    }
   }
 }
