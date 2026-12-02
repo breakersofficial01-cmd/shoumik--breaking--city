@@ -1756,3 +1756,40 @@ Known issues
   removed, but if the owner wants zero risk, set its traffic / shop weights to 0 (see NEXT.md).
 - Fantasy outfits (Arissa, Kachujin, Medea, the wrestler) walk the streets as Gen-Z; set their share
   lower in `data/pedestrians.json` if they look out of place.
+
+## 2026-12-02 — Roadmap 2 G4: effects (Claude)
+All new effects are on **Medium / High only** — Low builds none of them and looks and runs as before. Everything
+is made in code (no files, nothing downloaded, nothing new in `data/streaming.json`; first play stays 7.8 MB).
+- **Moving clouds** over the painted sky: soft clouds drifting with the wind, white by day, orange-pink at sunset,
+  dark blue at night (stars still between them), thick and grey in the rain. Medium 3 / High 5 noise layers.
+- **Rain splashes**: rings that pop and spread on the ground around the camera in the rain (Medium 160, High 320);
+  not on water (the lakes have their own ripples), not indoors.
+- **Wet-road reflections**: street lamps, Bangla shop signs and car lamps leave long soft streaks on wet roads
+  and puddles that point at the camera — at dusk, at night and in heavy rain (Medium 48, High 96 within 70 m).
+  The shop signs now remember where they are (`SignAtlas.face` → chunk `userData.signSpots`).
+- **Car lights**: after dark (and in rain by day) driven vehicles have glowing headlights + red tail lights
+  (bloom), a headlight beam on the road and a red glow behind; braking makes the tail lights brighter. One
+  headlight on CNGs and motorbikes, only a tail lamp on rickshaws, none on bicycles; parked cars and wrecks dark.
+  Medium 90 m, High 140 m; on High the player's own car also has a real spot light.
+- **Birds**: flocks circling over the city by day (Medium 3, High 5 flocks of 6–12), flapping and gliding; gone
+  at dusk, at night and in the rain.
+- Settings `data/effects.json`; quality keys `skyClouds`, `rainSplashes`, `wetReflections`, `carLights`,
+  `carSpotLights`, `birds` (`data/quality.json`, all 0 on Low). Code `src/features/effects/` (index, clouds,
+  splashes, reflections, carLights, birds, textures). `assets/CREDITS.md` notes that nothing third-party was used.
+- New tool `tools/effects-check.js` (size, look per quality by day / night / rain, FPS + triangles, photos of
+  the sky, wet roads at night, headlights and birds).
+- Tests (headless, software GL — FPS for comparison only): `tools/effects-check.js` passes on Low / Medium / High
+  (Low: no effect meshes, also in the rain). The effects add 1–2k triangles and at most 7 draw calls
+  (Medium rain-night 586k tris / 381 calls, High 913k / 454). Also passing: `tools/smoke-test.js` (same FPS as
+  before, 22), `tools/camera-check.js` (no console errors, worst frame 27 % dark pixels — same as G2/G3),
+  `tools/street-look-check.js`, `tools/building-check.js`, `tools/boat-check.js`, `tools/ground-check.js`,
+  `tools/vibe-check.js`; `tools/poster-check.js` only its two old failures (LED rotation, S11 school door note —
+  the same on main before G4). `node tools/make-preload.js` run.
+
+Known issues
+- Reflections are streaks laid on the ground, not true mirror images: buildings and people are not reflected.
+- Clouds are not in the sky reflection on water / cars (only the painted sky is).
+- Birds can fly through the tallest towers (Motijheel) for a moment; they do not land anywhere.
+- Real-phone FPS at night in the rain (Medium: clouds + splashes + streaks + car lights together) must be checked
+  by the owner with `?debug=1`; if it is too slow, lower `rainSplashes` / `wetReflections` / `skyClouds` for
+  Medium in `data/quality.json`.

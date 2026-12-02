@@ -110,5 +110,11 @@ export class SignAtlas {
     const c = gb.vertex(bx + ox, y1, bz + oz, nx, 0, nz, white, cell.u1, cell.v1);
     const d = gb.vertex(ax + ox, y1, az + oz, nx, 0, nz, white, cell.u0, cell.v1);
     gb.idx.push(a, b, c, a, c, d);
+    // Roadmap 2 G4: remember where the sign is (centre, facing, width, colour) so wet roads can
+    // reflect it at night (src/features/effects/reflections.js). chunks.js keeps the list per chunk.
+    (gb.signSpots ||= []).push({
+      x: (ax + bx) / 2 + ox, y: (y0 + y1) / 2, z: (az + bz) / 2 + oz, nx, nz,
+      w: Math.hypot(bx - ax, bz - az), color: cell.fg, bg: cell.bg,
+    });
   }
 }

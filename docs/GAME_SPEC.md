@@ -997,6 +997,27 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   High all; shown within 70 m (Medium) / 110 m (High). Models (28 KB) stream after the start.
 - Low: none of this (the ground looks as before; only the lake colours changed).
 
+## 10s. Effects (Roadmap 2, G4)
+All on Medium/High only; Low looks and runs exactly as before. Everything is made in code (no download,
+first play unchanged). Settings `data/effects.json`; amounts per quality `data/quality.json → skyClouds,
+rainSplashes, wetReflections, carLights, carSpotLights, birds`.
+- **Moving clouds** over the painted sky: soft cumulus that drift with the wind, white by day, orange-pink at
+  sunset, dark blue at night (stars still show between them), thick and grey in the rain. Medium 3 noise
+  layers, High 5 (finer edges).
+- **Rain splashes**: small rings that pop up and spread on the ground around the camera while it rains
+  (Medium 160, High 320 at once). Not on water (the lakes have their own rain ripples), not indoors.
+- **Wet-road reflections**: when the roads are wet and it is dark (dusk, night, or a heavy downpour), every
+  street lamp, Bangla shop sign and car lamp near the camera leaves a long soft streak on the road that
+  points at the camera, like a real wet street (Medium 48, High 96 streaks, within 70 m). They dry up with
+  the roads.
+- **Car lights**: after dark (and in rain, even by day) every driven vehicle near the camera has glowing
+  headlights and red tail lights (they bloom), a soft headlight beam on the road and a red glow behind;
+  braking makes the tail lights brighter. CNGs and motorbikes have one headlight, rickshaws only a small
+  tail lamp, bicycles none. Parked cars and wrecks are dark. Medium within 90 m, High 140 m; on High the
+  player's own vehicle also has a REAL spot light that lights up walls, people and cars in front.
+- **Birds**: flocks of dark birds circling high over the city by day (Medium 3 flocks, High 5, 6–12 birds
+  each), flapping and gliding; they leave at dusk, at night and in the rain.
+
 ## 11. Release: app, offline, pages (Session 8)
 - **Installable app** (`manifest.webmanifest`, icons in `assets/icons/`): name Breaking City,
   landscape, fullscreen, purple/sunset "BC" icon. Settings → অ্যাপ → install button when the

@@ -380,3 +380,14 @@
   `data/vehicles.json → parked.mix` and remove it from the Gulshan showroom stock.
 - Textured cars keep the game's simple wheels; a real wheel mesh per model would look better close up.
 - Clip speed calibration per Mixamo body (feet can slide a little on very short / tall bodies).
+
+## Effects ideas (G4, 2026-12-02)
+- Clouds in the sky reflection map too (water and cars reflect the painted sky only today).
+- Cloud shadows drifting over the city by day (a moving noise mask on the sun light in the city shader).
+- Reflections of hotspot neon (dance mats), LED posters and lit windows on wet roads (today: lamps, shop
+  signs, car lamps).
+- Indicators / hazard blinkers on AI cars at junctions; police lights (red-blue) reflected on wet roads.
+- Headlight cones in rain / fog (volumetric-looking beam quads in the air), lens flare when a car faces you.
+- Rain drops running down the camera in heavy rain; puddle splashes when a car drives through.
+- Crows landing on wires and roofs (connect the bird flocks with the S5 crows); pigeons at Shapla Chattar.
+- A real-phone FPS check of the effects at night in the rain (Medium) by the owner (`?debug=1`).
