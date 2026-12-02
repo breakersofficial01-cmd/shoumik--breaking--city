@@ -83,8 +83,17 @@ export class AudioManager {
       if (this.ctx.state === 'running') param.setTargetAtTime(value, now, 0.05);
       else param.value = value;
     };
-    set(this.buses.master.gain, on ? B.master * (v.master ?? 1) : 0);
+    set(this.buses.master.gain, on ? B.master * (v.master ?? 1) * (this.duck ?? 1) : 0);
     for (const name of ['sfx', 'music', 'ambience']) set(this.buses[name].gain, B[name] * (v[name] ?? 1));
+  }
+
+  /**
+   * Turn ALL game sound down to `share` (0..1) while something else is heard, 1 = normal.
+   * The villa TV (src/features/villa/) ducks the city and the radio while YouTube plays.
+   */
+  setDuck(share) {
+    this.duck = Math.max(0, Math.min(1, share));
+    this.applySettings();
   }
 
   get enabled() { return this.settings.sound !== false; }

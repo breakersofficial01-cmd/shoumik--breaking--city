@@ -1521,3 +1521,43 @@ Known issues
 - The passenger cabin stays level while the airliner banks (only the outside model tilts).
 - The hangars look open but are solid (planes cannot taxi inside).
 - Real-phone FPS while flying a plane still has to be measured by the owner.
+## 2026-12-01 — Shoumik Villa: his own house, rest, sleep and a YouTube TV (owner request)
+- **Shoumik Villa** (শৌমিক ভিলা): a new landmark on block 2,7 in Dhanmondi, between the two arms of
+  Dhanmondi Lake (`data/places.json` id `shoumik-villa`, type `shoumikVilla`,
+  `src/world/landmarks/villa.js`). Cream two-storey house with a balcony, black water tank and dish on
+  the roof, split-AC units, lit windows; garden with lamps, flower beds, a gazebo and a parking space;
+  boundary wall with a gate, the **Breaking School logo plate** left of the gate and the name plate
+  right of it. On the map (🏡, "show the way" works) and a ride destination.
+- **Inside** (new feature `villa`, `src/features/villa/`, settings `data/villa.json`): living room +
+  dining (sofa with amber cushions, glass table, big TV, bookshelf, framed Breaking School logo), bedroom
+  (double bed, bedside lamps, wardrobe, mirror, AC, TV in front of the bed) and a study (desk, glowing
+  laptop, bookshelf). Wooden front door swings open. Same indoor light / camera / no-rain as the hotels.
+- **Safe house**: walking in clears ALL wanted stars — police and army stop chasing (owner decision).
+- **Rest**: E next to the sofa or the bed → sit; health comes back (4 per second). A button bar shows
+  Watch TV · Sleep (bed) · Stand up; Jump also stands up.
+- **Sleep** (bed): fade to night, clock +8 h, full health, wanted cleared, game saved, and the villa
+  becomes the place he wakes up after a restart (`save.data.home`).
+- **YouTube TV** (owner-approved exception to the YouTube rule, see CLAUDE.md): Watch TV moves the camera
+  in front of the TV and a smart-TV app sits exactly over the 3D picture. Tabs: **Breaking School** and
+  **Breaking Biology** uploads, Trending in Bangladesh, Music, Sports, Gaming, Comedy, Entertainment;
+  search all of YouTube (Bangla + English UI); suggestion chips; "More videos"; tap → YouTube's own
+  player (youtube-nocookie.com) fills the TV; Back, Home, Full screen, Off. A pasted YouTube link plays
+  at once. Game sound is turned down while the TV is on (`audio.setDuck`). TV off = the Breaking School
+  logo on the screen. No Taka for watching.
+- **Quota care** (YouTube Data API v3, owner's browser key restricted to the website, 10,000 units a day
+  for all players): home tabs use 1-unit lists cached 3 h; searches cost 100 and are cached 24 h on the
+  phone; one phone may start 40 new searches a day; when the quota runs out the TV says "search is
+  resting for today" and the tabs + pasted links still work.
+- **Logos**: the owner's Breaking School SVGs in `assets/brand/` (registry ids `image.brand.*`).
+- **Fix (all landmarks)**: the sign atlas (`src/world/landmarks/signs.js`) was a fixed 1024 px square;
+  with 9 big signs it overflowed and every small name board (Curzon Hall, TSC, MRT stations…) was drawn
+  off the canvas. It now grows as tall as its signs need.
+- New test: `tools/villa-check.js` (fake YouTube, never uses the real quota) — 36 checks pass on
+  Medium; Low checked too; smoke test passes; no console errors.
+
+Known issues
+- The playlists are not in yet (the owner sends them later → `data/villa.json → tv.rows`).
+- Some videos refuse to play outside youtube.com (their owner's choice); search already asks only for
+  playable ones, lists can still contain a few — YouTube's player then shows its own message.
+- On phones the first video may start muted or wait for a tap on YouTube's play button (browser rule).
+- Upstairs is outside only (no stairs yet); the garage door / wardrobe from Roadmap S11 are not done.

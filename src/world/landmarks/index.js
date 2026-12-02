@@ -36,6 +36,7 @@ import { ahsanManzil, lalbaghFort, sadarghat, nilkhet } from './oldDhaka.js';
 import { breakingCampus, gulshanTowers, karwanBazar, lakeDecor } from './modern.js';
 import { hotel } from './hotels.js';
 import { heliTower } from './heliTower.js';
+import { villa } from './villa.js';
 
 export const BUILDERS = {
   sangsad, shaheedMinar, shaplaChattar, curzonHall, dhakaUniversity, tsc, dhakaMedical, buet,
@@ -45,6 +46,8 @@ export const BUILDERS = {
   breakingHotel: hotel, shoumikCulinary: hotel, bengaliHeritage: hotel,
   // Roadmap 2 S9: glass towers with two helipads on the roof (the flying: src/features/helicopters/).
   heliTower,
+  // Owner request 2026-12-01: Shoumik Villa, his own house by Dhanmondi Lake (inside: src/features/villa/).
+  shoumikVilla: villa,
 };
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };

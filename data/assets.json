@@ -13,6 +13,9 @@
       "wrapT": "repeat",
       "anisotropy": 4
     },
+    "image.brand.horizontalAmber": { "type": "image", "url": "assets/brand/breaking-school-horizontal-amber.svg" },
+    "image.brand.horizontalWhite": { "type": "image", "url": "assets/brand/breaking-school-horizontal-white.svg" },
+    "image.brand.tileAmber": { "type": "image", "url": "assets/brand/breaking-school-tile-amber.svg" },
     "model.food.kit": {
       "type": "model",
       "url": "assets/food/food.glb"
