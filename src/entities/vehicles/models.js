@@ -89,7 +89,7 @@ export class VehicleLibrary {
     this.real = map || new Map();
   }
 
-  /** @returns {{geometry:THREE.BufferGeometry, wheels:Array, triangles:number}} */
+  /** @returns {{geometry:THREE.BufferGeometry, wheels:Array, triangles:number, material?:THREE.Material}} */
   get(typeId, paint, second) {
     const key = `${typeId}|${paint}|${second || ''}`;
     let entry = this.cache.get(key);
@@ -101,7 +101,8 @@ export class VehicleLibrary {
       for (const ch of paint) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       try {
         const r = buildRealVehicle(models[h % models.length], T, this.cfg.palette, paint, second);
-        entry = { geometry: r.geometry, wheels: r.wheels || wheelLayout(T), triangles: r.triangles };
+        // material: only textured models have their own (vehicle.js falls back to lib.material)
+        entry = { geometry: r.geometry, wheels: r.wheels || wheelLayout(T), triangles: r.triangles, material: r.material };
         this.cache.set(key, entry);
       } catch (err) {
         console.warn(`vehicle "${typeId}": real model failed, using the built one`, err);

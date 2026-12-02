@@ -385,6 +385,11 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   kinds of `data/pedestrians.json`, painted per person + added hair / hijab / lungi / saree /
   kameez / panjabi / bags / basket / gun pieces). The model streams in right after the start
   (602 KB, Medium/High). Settings `data/people.json`.
+- **Realistic Mixamo people (2026-12-02)**: some of those real people use one of the owner's 10
+  Mixamo characters instead (Remy, The Boss, Brute, worker, SWAT, soldier, wrestler, Arissa,
+  Kachujin, Medea; `assets/people/mixamo/`, 1.8 MB, Medium/High) — chosen per archetype by
+  `realBodies` in `data/pedestrians.json` / `police.json` / `army.json`; they play Shoumik's own
+  clips. Settings `data/people.json → mixamo`.
 - **Animals (Roadmap 2 S5)**: stray dogs and cats on sidewalks; cows (Deshi, with the hump) and
   Black Bengal goats in Old Dhaka and the Northern Fields / Char Lands / coast / desert; house
   crows on wires and roof edges; ducks on city lakes, park ponds and village ponds. They wander,
@@ -407,8 +412,10 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 | Local bus | 61 km/h | very heavy, dented, stops at bus stops |
 | Police car | 126 km/h | navy/white real 3D car on Medium/High (pickup on Low); no logos; police AI in Session 6 |
 | Ambulance | 108 km/h | real 3D body |
+| Classic sedan | 112 km/h | realistic textured model (CC BY, badges removed); ৳70,000 |
+| Retro sports car | 151 km/h | realistic textured model (CC BY, no brand name); ৳180,000 |
 
-Real 3D bodies come from free CC0 packs (`assets/CREDITS.md`), switched by
+Real 3D bodies come from free CC0 packs and two CC BY Sketchfab cars (`assets/CREDITS.md`), switched by
 `data/vehicles.json → realModels.useOn`. The MRT Line 6 trains also use a real 3D model on
 Medium/High. Gun models are ready for Session 6 (`data/weapons.json`).
 

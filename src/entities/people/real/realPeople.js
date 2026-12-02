@@ -12,11 +12,16 @@
 // Hotel waiters set person.carryObject (their tray): it is put between the hands each frame.
 //
 // Low quality: count 0 → nobody is real. Nothing is downloaded on Low (data/streaming.json).
+//
+// Two kinds of body (2026-12-02): 'kenney' = the painted body above (Dhaka clothes), or one of the
+// owner's Mixamo characters (mixamoBodies.js) for archetypes that list realBodies. A slot keeps
+// its kind; slot.clips holds the clips that fit its body.
 
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { SkinPainter } from './skinPainter.js';
 import { measureBody, buildAttachments } from './attachments.js';
+import { MixamoBodies } from './mixamoBodies.js';
 
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
@@ -49,12 +54,22 @@ export class RealPeople {
     this.timer = 0;
     this.frame = 0;
     this.painted = 0;
+    this.mix = new MixamoBodies(game, cfg.mixamo);
   }
 
   /** How many real people at once on the current quality. */
   get count() { return this.cfg.count[this.game.qualityName] ?? 0; }
 
-  makeSlot() {
+  /** A new slot for body kind 'kenney' or a Mixamo id. */
+  makeSlot(kind = 'kenney') {
+    if (kind !== 'kenney') {
+      const { root, body, clips } = this.mix.makeSlotParts(kind);
+      const extra = new THREE.SkinnedMesh(new THREE.BufferGeometry(), this.attachMaterial);
+      extra.bind(body.skeleton, body.bindMatrix);
+      extra.visible = false;
+      root.add(extra);
+      return this.addSlot({ kind, clips, root, body, extra });
+    }
     const root = SkeletonUtils.clone(this.rig);
     root.name = 'real-person';
     let body = null;
@@ -71,13 +86,17 @@ export class RealPeople {
     root.add(extra);
     const head = body.skeleton.getBoneByName('Head');
     if (head) head.scale.setScalar(this.cfg.headScale);
-    const slot = {
-      root, body, extra,
+    return this.addSlot({ kind, clips: this.clips, root, body, extra });
+  }
+
+  addSlot(slot) {
+    const { root, body } = slot;
+    Object.assign(slot, {
       hands: [body.skeleton.getBoneByName('LeftHand'), body.skeleton.getBoneByName('RightHand')],
       mixer: new THREE.AnimationMixer(root),
       actions: new Map(),
       person: null, cur: null, curAct: null, skip: 0,
-    };
+    });
     root.visible = false;
     this.group.add(root);
     this.slots.push(slot);
@@ -87,7 +106,7 @@ export class RealPeople {
   action(slot, name) {
     let a = slot.actions.get(name);
     if (!a) {
-      const clip = this.clips.get(name);
+      const clip = slot.clips.get(name);
       if (!clip) return null;
       a = slot.mixer.clipAction(clip);
       slot.actions.set(name, a);
@@ -100,12 +119,13 @@ export class RealPeople {
     const d = p.look.desc;
     s.person = p;
     p.real = s;
-    s.body.material.map = this.painter.get(d);
-    const g = buildAttachments(d, this.M, this.cfg);
+    const kenney = s.kind === 'kenney';
+    if (kenney) s.body.material.map = this.painter.get(d);
+    const g = kenney ? buildAttachments(d, this.M, this.cfg) : null; // Mixamo bodies are dressed
     s.extra.geometry.dispose();
     s.extra.geometry = g || new THREE.BufferGeometry();
     s.extra.visible = !!g;
-    s.root.scale.setScalar((p.look.scale || 1) * this.cfg.heightScale);
+    s.root.scale.setScalar((p.look.scale || 1) * (kenney ? this.cfg.heightScale : this.cfg.mixamo.heightScale));
     const noShadow = !this.cfg.shadows[this.game.qualityName];
     s.body.userData.noCastShadow = noShadow;
     s.extra.userData.noCastShadow = noShadow;
@@ -118,7 +138,7 @@ export class RealPeople {
 
   release(s) {
     if (!s.person) return;
-    this.painter.release(s.person.look.desc);
+    if (s.kind === 'kenney') this.painter.release(s.person.look.desc);
     s.person.real = null;
     s.person = null;
     s.root.visible = false;
@@ -153,12 +173,39 @@ export class RealPeople {
     this.painted = 0;
     for (const p of chosen) {
       if (p.real) continue;
-      if (!this.painter.has(p.look.desc) && this.painted >= this.cfg.paintPerFrame) continue; // next time
-      if (!this.painter.has(p.look.desc)) this.painted++;
-      const s = this.slots.find((x) => !x.person) || (this.slots.length < n ? this.makeSlot() : null);
-      if (!s) break;
+      const kind = this.mix.kindFor(p) || 'kenney';
+      if (kind === 'kenney') {
+        if (!this.painter.has(p.look.desc) && this.painted >= this.cfg.paintPerFrame) continue; // next time
+        if (!this.painter.has(p.look.desc)) this.painted++;
+      }
+      const s = this.freeSlot(kind, n);
+      if (!s) continue;
       this.attach(s, p);
     }
+  }
+
+  /**
+   * A free slot of this body kind: an idle one, a new one (up to n slots), or an idle slot of
+   * another kind thrown away to make room.
+   */
+  freeSlot(kind, n) {
+    const same = this.slots.find((x) => !x.person && x.kind === kind);
+    if (same) return same;
+    if (this.slots.length >= n) {
+      const other = this.slots.find((x) => !x.person);
+      if (!other) return null;
+      this.dropSlot(other);
+    }
+    return this.makeSlot(kind);
+  }
+
+  dropSlot(s) {
+    s.mixer.stopAllAction();
+    s.root.removeFromParent();
+    s.body.material.dispose();
+    s.extra.geometry.dispose();
+    s.fadeExtra?.dispose();
+    this.slots.splice(this.slots.indexOf(s), 1);
   }
 
   /**
@@ -187,13 +234,13 @@ export class RealPeople {
   /** Which clip this person should play now (from the Animator's state). */
   plan(s, p) {
     const an = p.anim;
-    const C = this.cfg.clips;
+    const C = s.kind === 'kenney' ? this.cfg.clips : this.cfg.mixamo.clips;
     const act = an.action;
     const map = act && !act.ending && act.w > 0.2 ? this.cfg.actions[act.name] : null;
     if (map) {
       const variants = map.variants;
       const name = variants ? variants[(act.ctx?.variant || 0) % variants.length] : map.clip;
-      const clip = this.clips.get(name);
+      const clip = s.clips.get(name);
       let ts = map.speed ?? 1;
       if (!map.loop && !map.speed && act.duration && clip) ts = clamp(clip.duration / act.duration, 0.6, 2.5);
       return { name, loop: !!map.loop, hold: !!map.hold, ts, y: map.y || 0, act };
@@ -214,6 +261,7 @@ export class RealPeople {
     this.timer -= dt;
     if (this.timer <= 0) {
       this.timer = this.cfg.assignSeconds;
+      this.mix.poll();
       this.assign(people, focus);
     }
     const fade = this.cfg.fade;
@@ -278,7 +326,9 @@ export class RealPeople {
 
   /** Debug / tests: who is real. */
   report() {
-    return { slots: this.slots.length, real: this.slots.filter((s) => s.person).length, textures: this.painter.cache.size };
+    const kinds = {};
+    for (const s of this.slots) if (s.person) kinds[s.kind] = (kinds[s.kind] || 0) + 1;
+    return { slots: this.slots.length, real: this.slots.filter((s) => s.person).length, textures: this.painter.cache.size, kinds, mixamo: this.mix.report() };
   }
 
   dispose() {
@@ -290,6 +340,7 @@ export class RealPeople {
       s.fadeExtra?.dispose();
     }
     this.slots = [];
+    this.mix.dispose();
     this.painter.dispose();
     this.blank.dispose();
     this.attachMaterial.dispose();

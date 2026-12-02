@@ -56,7 +56,7 @@ export class Vehicle {
 
     const model = lib.get(typeId, paint, second);
     this.wheels = model.wheels;
-    this.mesh = new THREE.Mesh(model.geometry, lib.material);
+    this.mesh = new THREE.Mesh(model.geometry, model.material || lib.material); // textured models bring their own
     this.mesh.name = `vehicle-${typeId}`;
     this.mesh.rotation.order = 'YXZ';
     if (T.artPanel) this.mesh.add(lib.makeArtPanel(variant));

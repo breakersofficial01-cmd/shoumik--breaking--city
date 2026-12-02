@@ -9,6 +9,8 @@
 //   hotel    – inside Breaking Hotel: waiter with the tray in his hands, receptionist, diners,
 //              bar dancers are real 3D people
 //   police   – 2 stars: police on foot are real 3D people with their guns
+//   mixamo   – the owner's Mixamo characters (data/people.json → mixamo): one of each in a row,
+//              walking, then sitting / dancing / lying down; each must get its Mixamo body
 //   animals  – dogs, cats, crows, cows / goats (Old Dhaka), ducks on a lake: counts per quality,
 //              photos by day and night, a gunshot makes them run / fly away
 // and fails on any console error.
@@ -27,7 +29,7 @@ const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); r
 const threeDir = arg('three', null);
 const outDir = arg('out', path.join(ROOT, 'shots'));
 const quality = arg('quality', 'medium');
-const only = arg('only', 'counts,gallery,actions,street,hotel,police,animals').split(',');
+const only = arg('only', 'counts,gallery,mixamo,actions,street,hotel,police,animals').split(',');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.glb': 'model/gltf-binary', '.webmanifest': 'application/json' };
 const SUB = '/shoumik--breaking--city';
 
@@ -152,6 +154,7 @@ const server = http.createServer((req, res) => {
       const x = p.x + fx * 7 + rx * off, z = p.z + fz * 7 + rz * off;
       const y = BC.world.heightAt(x, z);
       Object.assign(person, { x, y, z, groundY: y, heading: h + Math.PI });
+      if (it.body !== undefined) person.realBody = it.body; // force a Mixamo body (or null = Kenney)
       if (it.action) anim.play(it.action, { variant: it.variant || 0 });
       return { person, anim, speed: it.speed || 0, action: it.action, variant: it.variant || 0 };
     });
@@ -218,6 +221,37 @@ const server = http.createServer((req, res) => {
     await clearLine();
   }
 
+  // ---- mixamo (2026-12-02) ----
+  if (only.includes('mixamo') && quality !== 'low') {
+    console.log('--- mixamo');
+    const mx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/people.json'), 'utf8')).mixamo;
+    await page.evaluate((ids) => { for (const id of ['model.player.glb', ...ids.map((i) => `model.people.mixamo.${i}`)]) window.BC.streamer.start(id); }, mx.ids);
+    const all = await wait((n) => (window.BC.crowd.real?.mix.report().bodies.length || 0) >= n, mx.ids.length, 90000);
+    check(all, `all ${mx.ids.length} Mixamo bodies loaded`);
+    await hour(12);
+    const at0 = await toPlaza();
+    await page.waitForTimeout(1500);
+    const female = new Set(['arissa', 'kachujin', 'medea']);
+    const rows = [
+      { name: 'walk', extra: { speed: 1.4 } },
+      { name: 'sit', extra: { action: 'sit' } },
+      { name: 'dance', extra: { action: 'dance' } },
+      { name: 'down', extra: { action: 'down' } },
+    ];
+    for (const half of [mx.ids.slice(0, 5), mx.ids.slice(5)]) {
+      for (const row of rows) {
+        const part = half.map((id) => ({ arch: id === 'swat' ? 'swat' : female.has(id) ? 'genz_tee_girl' : 'shirt_pant_man', body: id, ...row.extra }));
+        const at = await lineup(part);
+        await page.waitForTimeout(2500);
+        const kinds = await page.evaluate(() => window.__line.map((x) => x.person.real?.kind || '-'));
+        check(kinds.every((k, i) => k === part[i].body), `mixamo ${row.name}: ${kinds.join(', ')}`);
+        await photoLine(`mixamo-${half[0]}-${row.name}`, at, part.length);
+      }
+    }
+    await clearLine();
+    void at0;
+  }
+
   // ---- actions ----
   if (only.includes('actions') && quality !== 'low') {
     console.log('--- actions');
@@ -241,7 +275,8 @@ const server = http.createServer((req, res) => {
         const s = x.person.real, v = new window.BC.camera.position.constructor();
         s.root.updateMatrixWorld(true);
         let low = Infinity;
-        for (const n of ['LeftFoot', 'RightFoot', 'LeftToes', 'RightToes']) { s.body.skeleton.getBoneByName(n).getWorldPosition(v); low = Math.min(low, v.y); }
+        // Kenney body: LeftToes; Mixamo bodies (2026-12-02): LeftToeBase
+        for (const n of ['LeftFoot', 'RightFoot', 'LeftToes', 'RightToes', 'LeftToeBase', 'RightToeBase']) { const b = s.body.skeleton.getBoneByName(n); if (!b) continue; b.getWorldPosition(v); low = Math.min(low, v.y); }
         return { clip: s.cur.name, up: +(low - x.person.y).toFixed(2) };
       }));
       console.log('   feet above the ground:', feet.map((f) => `${f.clip} ${f.up}`).join(', '));

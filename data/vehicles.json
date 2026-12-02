@@ -207,6 +207,28 @@
       "shape": { "clearance": 0.13, "belt": 0.72, "cabFront": 0.1, "cabBack": -0.26, "slopeFront": 0.7, "slopeBack": 0.6, "roofInset": 0.16, "spoiler": true },
       "model": { "assets": ["model.vehicle.sportsCar", "model.vehicle.sportsCar2"], "up": "z", "paint": ["Orange", "White"], "colors": { "Windows": "glass", "DarkOrange": "trim" } }
     },
+    "classic": {
+      "_comment": "2026-12-02: realistic textured model (Oldsmobile Cutlass Supreme '71 by Barbo, CC-BY, badges removed; tools/car-kit/pack-textured.js). Paint = the body colour.",
+      "name": { "en": "Classic sedan", "bn": "ক্লাসিক সেডান" },
+      "style": "car", "size": [4.9, 1.9, 1.38],
+      "wheel": { "radius": 0.34, "width": 0.24, "track": 1.6, "base": 2.85, "layout": "4" },
+      "maxSpeed": 31, "acceleration": 7.0, "brake": 14, "handling": 0.66, "mass": 1550, "health": 230,
+      "colors": ["#6e1b1b", "#1f3d2b", "#e9e1cf", "#20304f", "#b08a3c", "#151517"],
+      "seat": [-0.4, 0.6, 0.0], "closed": true, "camera": 1.05, "horn": "car", "lane": "inner", "cruise": 11,
+      "shape": { "clearance": 0.2, "belt": 0.82, "cabFront": 0.12, "cabBack": -0.3, "slopeFront": 0.5, "slopeBack": 0.4, "roofInset": 0.1 },
+      "model": { "assets": ["model.vehicle.classicSedan"], "textured": true, "noseAt": "-z" }
+    },
+    "retro_sports": {
+      "_comment": "2026-12-02: realistic textured model (1975 911 Turbo by Lionsharp Studios, CC-BY, stickers / plates removed, no brand name in the game; tools/car-kit/pack-textured.js). Paint = the body colour.",
+      "name": { "en": "Retro sports car", "bn": "রেট্রো স্পোর্টস কার" },
+      "style": "car", "size": [4.3, 1.8, 1.3],
+      "wheel": { "radius": 0.33, "width": 0.27, "track": 1.55, "base": 2.3, "layout": "4" },
+      "maxSpeed": 42, "acceleration": 12.0, "brake": 19, "handling": 0.92, "mass": 1200, "health": 180,
+      "colors": ["#c8102e", "#f2f2f2", "#ffcc00", "#0b3d91", "#1a1a1a", "#2e7d32"],
+      "seat": [-0.38, 0.47, -0.1], "closed": true, "camera": 1.0, "horn": "car", "lane": "inner", "cruise": 13,
+      "shape": { "clearance": 0.13, "belt": 0.74, "cabFront": 0.08, "cabBack": -0.28, "slopeFront": 0.65, "slopeBack": 0.62, "roofInset": 0.14, "spoiler": true },
+      "model": { "assets": ["model.vehicle.retroSports"], "textured": true }
+    },
     "bus": {
       "name": { "en": "Local bus", "bn": "লোকাল বাস" },
       "style": "bus",
@@ -542,8 +564,8 @@
       "old-dhaka": { "bicycle": 4, "motorbike": 3, "rickshaw": 2, "sedan": 1 },
       "shahbag-campus": { "bicycle": 4, "motorbike": 3, "sedan": 2, "cng": 1 },
       "motijheel-central": { "sedan": 4, "motorbike": 3, "suv": 1, "cng": 1 },
-      "gulshan-banani": { "sedan": 3, "suv": 3, "sports": 2, "motorbike": 1 },
-      "dhanmondi-hatirjheel": { "sedan": 4, "suv": 2, "motorbike": 2, "bicycle": 1, "sports": 1 },
+      "gulshan-banani": { "sedan": 3, "suv": 3, "sports": 2, "motorbike": 1, "classic": 1, "retro_sports": 1 },
+      "dhanmondi-hatirjheel": { "sedan": 4, "suv": 2, "motorbike": 2, "bicycle": 1, "sports": 1, "classic": 1, "retro_sports": 0.5 },
       "sher-e-bangla-nagar": { "sedan": 3, "suv": 2, "motorbike": 1, "ambulance": 1 }
     }
   },

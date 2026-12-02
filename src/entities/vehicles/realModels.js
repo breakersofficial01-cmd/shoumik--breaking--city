@@ -10,7 +10,10 @@
 //   colors: { "Windows": "glass", "Red": "#d0202a" }   palette key or hex, per material
 // }
 // The body is merged into ONE geometry with vertex colours (same draw cost and material as the
-// code-built bodies). The model's own wheels are dropped: their positions become the wheel
+// code-built bodies). Textured models (2026-12-02, model.textured = true, packed by
+// tools/car-kit/pack-textured.js: meshes Body / Paint / Wheel sharing one atlas) keep their texture
+// instead: Body keeps its UVs and colours, Paint gets the vehicle's paint colour, and the entry
+// carries its own material (one per model file, so still one draw call per vehicle). The model's own wheels are dropped: their positions become the wheel
 // layout, and the fleet draws its usual spinning wheels there. The body is scaled uniformly so
 // its length and width match types.<id>.size (physics keeps using the type's numbers).
 
@@ -18,6 +21,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const WHEEL = /wheel/i;
+const WHITE = new THREE.Color(1, 1, 1);
 
 /** Load every model the active quality level needs. @returns {Promise<Map<string, THREE.Object3D[]>>} */
 export async function loadVehicleModels(game, cfg) {
@@ -97,12 +101,56 @@ function wheelsFrom(geo, T) {
   return wheels.length >= 2 ? wheels : null;
 }
 
+const texMaterials = new WeakMap(); // model template -> its shared textured material
+
+/** Textured model (see the header): geometry with uv + colour, the model's own material. */
+function buildTextured(template, T, paint) {
+  const body = [], wheel = [];
+  const pc = new THREE.Color(paint);
+  let map = null;
+  template.updateMatrixWorld(true);
+  template.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    const clean = new THREE.BufferGeometry();
+    clean.setAttribute('position', g.attributes.position);
+    if (WHEEL.test(o.name)) { wheel.push(clean); return; }
+    map ||= o.material.map || null;
+    const n = g.attributes.position.count;
+    clean.setAttribute('normal', g.attributes.normal);
+    clean.setAttribute('uv', g.attributes.uv || new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+    const col = new Float32Array(n * 3);
+    const src = g.attributes.color;
+    for (let i = 0; i < n; i++) {
+      if (o.name === 'Paint' || !src) (o.name === 'Paint' ? pc : WHITE).toArray(col, i * 3);
+      else { col[i * 3] = src.getX(i); col[i * 3 + 1] = src.getY(i); col[i * 3 + 2] = src.getZ(i); }
+    }
+    clean.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    body.push(clean);
+  });
+  const geometry = mergeGeometries(body, false);
+  const wheelGeo = wheel.length ? mergeGeometries(wheel, false) : null;
+  orient([geometry, wheelGeo], T.model, T, null);
+  geometry.normalizeNormals(); // the size fit scales x / y / z a little differently
+  const wheels = wheelsFrom(wheelGeo, T);
+  wheelGeo?.dispose();
+  let material = texMaterials.get(template);
+  if (!material) {
+    material = new THREE.MeshLambertMaterial({ map, vertexColors: true });
+    texMaterials.set(template, material);
+  }
+  return { geometry, wheels, triangles: geometry.attributes.position.count / 3, material };
+}
+
+
 /**
  * Body geometry + wheel layout for one vehicle from a loaded model template.
- * @returns {{geometry:THREE.BufferGeometry, wheels:Array|null, triangles:number}}
+ * @returns {{geometry:THREE.BufferGeometry, wheels:Array|null, triangles:number, material?:THREE.Material}}
  */
 export function buildRealVehicle(template, T, palette, paint, second) {
   const M = T.model;
+  if (M.textured) return buildTextured(template, T, paint);
   const body = [], wheel = [], head = [];
   const col = new THREE.Color();
   template.updateMatrixWorld(true);
