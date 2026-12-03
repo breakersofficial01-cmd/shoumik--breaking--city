@@ -428,3 +428,9 @@
 - Make more Drive cars repaintable (only the Z coupe is): mark their body-colour parts as `paint`
   (needs a white body texture), so traffic has more colours.
 
+## Riders' hands (2026-12-03)
+- CNG: model a handlebar inside the cab and add `grips` to the cng type.
+- Mixamo Shoumik sits far back on the motorbike / bicycle seat (legs straight out), so the arm IK leans
+  him forward a lot. Move his seat point forward for those types, or add a "ride" clip from Mixamo.
+- NPC riders' legs keep the plain sit pose (feet do not reach the pedals / footrests).
+

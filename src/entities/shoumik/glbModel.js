@@ -15,6 +15,7 @@
 // Clip names and speeds: data/player.json → model.glb.
 
 import * as THREE from 'three';
+import { ArmIk } from './armIk.js';
 
 // Mixamo bones that belong to the upper body (everything else = lower body + hips).
 const UPPER = /Spine|Neck|Head|Shoulder|Arm|Hand/;
@@ -69,6 +70,7 @@ export class GlbShoumikModel {
         lower: this.mixer.clipAction(new THREE.AnimationClip(`${clip.name}:lower`, clip.duration, lower)),
       });
     }
+    this.armIk = new ArmIk(rig); // hands onto handlebars (motion.grips, 2026-12-03)
     // Right hand: weapons are hung on this bone (data/weapons.json → grips).
     this.handBone = null;
     rig.traverse((o) => { if (!this.handBone && o.isBone && /RightHand$/.test(o.name)) this.handBone = o; });
@@ -168,7 +170,8 @@ export class GlbShoumikModel {
   /**
    * Place him and animate. `pose` (the code-built skeleton pose) is ignored here; the
    * animator's state is read directly.
-   * @param {{dt?:number, speed?:number, vy?:number}} motion  from the player feature
+   * @param {{dt?:number, speed?:number, vy?:number, grips?:object}} motion  from the player feature
+   *   (grips = world handlebar points while he drives an open vehicle, see armIk.js)
    */
   update(x, y, z, heading, pose, groundY, motion = {}) {
     const dt = motion.dt || 0;
@@ -193,6 +196,12 @@ export class GlbShoumikModel {
       if (a.userData.time != null) a.time = a.userData.time;
     }
     this.mixer.update(dt);
+    // Riding a rickshaw / bicycle / motorbike: hands onto the handlebar (after the clip has posed him).
+    if (motion.grips) {
+      this.body.updateMatrixWorld(true);
+      const H = this.cfg.handlebar || {};
+      this.armIk.apply(motion.grips, H.palm ?? 0.07, H.maxLean ?? 1.1, H.leanStep ?? 0.1);
+    }
 
     const up = Math.max(0, y - groundY);
     this.shadow.position.set(x, groundY + 0.03, z);

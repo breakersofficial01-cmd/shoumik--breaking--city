@@ -2042,3 +2042,20 @@ Known issues
 - `tools/vehicle-shots.js` still fails its old stale steps after the gallery (see NEXT.md). The gallery
   itself and `tools/smoke-test.js` pass.
 
+## 2026-12-03 — Hands on the handlebars (Claude Opus 5.5)
+Owner: "their hand is above the handle" — riders of rickshaws, bicycles and motorbikes held their hands
+in the air above the handlebar. Now every rider grips it.
+- `data/vehicles.json → types.<id>.grips`: where the LEFT hand holds the bar (vehicle space, the right
+  hand is mirrored). Set for rickshaw, bicycle and motorbike.
+- NPC riders and Low-quality Shoumik (code-built people): new `src/entities/people/reach.js` bends the
+  arms (and leans the back forward when needed) so the palms sit on the grips. Solved once when a rider
+  sits down (Shoumik: cached), measured 4–7 mm from the grips.
+- Medium/High Shoumik (Mixamo model): new `src/entities/shoumik/armIk.js`, a two-bone arm IK run each
+  frame after the animation; leans the upper body forward for low bars. Numbers in
+  `data/player.json → model.glb.handlebar` (palm, maxLean, leanStep).
+- `features/vehicles/boarding.js` sends the world grip points to the player model while he drives.
+
+Known issues
+- CNG has no grips (its handlebar is not modelled; the windscreen hides it).
+- Shoumik on the motorbike / bicycle sits far back on the seat, so he leans forward a lot to reach.
+

@@ -17,6 +17,8 @@
 //   with police: true and the police feature turns him into an angry officer.
 //   controls:mode { mode: 'driving' | 'onFoot' }       player:action { name, … }
 
+import { gripsOf } from '../../entities/people/reach.js';
+
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
 const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -224,8 +226,16 @@ export class Boarding {
   /** Call after the physics step: keep him on the seat. */
   afterPhysics() {
     const v = this.vehicle;
-    if (!v || (this.state !== 'driving' && this.state !== 'riding')) return;
     const player = this.game.player;
+    // Handlebar grips in world space while he DRIVES an open vehicle (2026-12-03, types.<id>.grips):
+    // the player model pulls his hands onto them. null otherwise (cars, passenger, on foot).
+    const G = this.state === 'driving' && v ? gripsOf(v.T) : null;
+    if (G) {
+      player.grips ||= { l: { x: 0, y: 0, z: 0 }, r: { x: 0, y: 0, z: 0 } };
+      v.localToWorld(G.l, player.grips.l);
+      v.localToWorld(G.r, player.grips.r);
+    } else if (player) player.grips = null;
+    if (!v || (this.state !== 'driving' && this.state !== 'riding')) return;
     v.localToWorld(this.seat, _seat);
     player.position.x = _seat.x;
     player.position.z = _seat.z;

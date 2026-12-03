@@ -490,6 +490,10 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 | Police car (sedan) | 126 km/h | owner's Drive car; 9 of 10 police cars in a chase |
 | Ambulance (big), School bus, City bus, Garbage truck | | owner's Drive cars, traffic only |
 
+**Riders' hands (2026-12-03):** rickshaw, bicycle and motorbike riders (NPCs and Shoumik) hold the
+handlebar: `types.<id>.grips` in `data/vehicles.json`, arms solved by `entities/people/reach.js`
+(code-built people) and `entities/shoumik/armIk.js` (Mixamo Shoumik, `data/player.json → model.glb.handlebar`).
+
 **Car mix (owner, 2026-12-03):** about **90 %** of the cars in traffic and parked at the kerb are the
 owner's Drive cars (the table rows marked "owner's Drive car", plus Classic sedan and Retro sports car),
 **10 %** the older models. Rickshaws, CNGs, legunas, motorbikes, bicycles and the army are not part of the
