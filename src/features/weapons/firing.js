@@ -77,14 +77,16 @@ export class Gunner {
 
   /**
    * Fire weapon w from the muzzle along (dx, dy, dz) (normalised). Shotguns fire several
-   * pellets with spread. Returns true when anything living was hit.
+   * pellets with spread. spreadDeg = how wide the shot scatters (2026-12-03: ./aiming.js works it
+   * out from aiming / running / recent shots; default the weapon's spreadDegrees).
+   * Returns true when anything living was hit.
    */
-  fire(w, dx, dy, dz) {
+  fire(w, dx, dy, dz, spreadDeg = w.spreadDegrees || 0) {
     const o = this.muzzle();
     this.fx.flash(o.x + dx * 0.25, o.y + dy * 0.25, o.z + dz * 0.25);
     let hitSomeone = false;
     for (let i = 0; i < (w.pellets || 1); i++) {
-      const s = (w.spreadDegrees || 0) * DEG;
+      const s = spreadDeg * DEG;
       const yaw = Math.atan2(dx, dz) + (Math.random() - 0.5) * 2 * s;
       const pitch = Math.asin(Math.max(-1, Math.min(1, dy))) + (Math.random() - 0.5) * s;
       const ddx = Math.sin(yaw) * Math.cos(pitch), ddz = Math.cos(yaw) * Math.cos(pitch), ddy = Math.sin(pitch);

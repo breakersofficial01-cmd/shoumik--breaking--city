@@ -488,6 +488,10 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 | Pickup / microbus / truck / army truck | | service truck, van, garbage truck (olive for the army) |
 | Luxury car / hatchback / police jeep | | two supercars / 80s hatchback / Humvee-style jeep |
 
+**Riders' hands (2026-12-03):** rickshaw, bicycle and motorbike riders (NPCs and Shoumik) hold the
+handlebar: `types.<id>.grips` in `data/vehicles.json`, arms solved by `entities/people/reach.js`
+(code-built people) and `entities/shoumik/armIk.js` (Mixamo Shoumik, `data/player.json → model.glb.handlebar`).
+
 2026-12-03: every real 3D vehicle is one of the owner's Drive models (`assets/vehicles/`, 4.1 MB,
 licences in `assets/CREDITS.md`); the old Quaternius / Kenney cars are gone. They show on
 Medium/High (`data/vehicles.json → realModels.useOn`); Low and the leguna / tank use code-built
@@ -525,8 +529,9 @@ On foot:
 | Camera | drag on the right side | click the game, then move the mouse (Esc frees it) |
 | Sprint | দৌড় | Shift |
 | Jump | লাফ | Space |
-| Punch / swing / shoot / throw | আঘাত (guns lock on to the nearest target in front: red ring) | click (after clicking into the game); guns fire at the crosshair |
-| Aim closer (over the shoulder) | – | hold the right mouse button |
+| Punch / swing / shoot / throw | আঘাত (guns fire at the crosshair; light aim assist near it) | click (after clicking into the game); guns fire at the crosshair |
+| Aim (closer, tighter shots; sniper / marksman: look through the scope) | নিশানা (tap on, tap off; only with a gun) | hold the right mouse button |
+| Scope zoom step (sniper 4× / 8×) | জুম (only in the scope) | mouse wheel or Z |
 | Dance at a hangout spot | ঢোকো | E |
 | Get into a vehicle / hire a ride | ঢোকো | E |
 | Next weapon | অস্ত্র | Q |
@@ -759,8 +764,17 @@ switches between the weapons he owns; the badge next to the minimap shows the we
 
 - People have 100 life (police 120, the black-uniform unit 180, `data/combat.json`). Dead people lie
   in a spreading blood pool for 35 s. Running someone over faster than ~50 km/h kills.
-- Phones: **aim assist** locks on to the best target in front of the camera (red ring).
-  Computer: **free aim** at the crosshair; hold the right mouse button for a closer view.
+- **Crosshair aiming (2026-12-03, phones and computers)**: with a gun in hand a crosshair sits in
+  the middle of the screen and the view moves to the right of Shoumik. Bullets go where it points —
+  people, police, the helicopter, vehicles, walls, the ground: anything. The crosshair's four ticks
+  open up while running and shooting (spread) and close again; it turns red over an enemy.
+  Aim (নিশানা / right mouse): closer over-the-shoulder view, a little zoom, tighter spread, less
+  recoil. Sniper (4× / 8×) and marksman rifle (3×) look through a **scope** (first-person, black
+  ring, জুম = next zoom step); looking is slower when zoomed in. Every shot kicks the view up a
+  little (recoil, per weapon). Phones get light **aim assist**: a target within a few degrees of the
+  crosshair and in clear view is hit (red ring), and the look speed slows a little on it. All numbers
+  in `data/weapons.json → aim` and `data/camera.json → aim`; `aim.touchMode: "lockOn"` brings back
+  the old phone lock-on. Test: `node tools/aim-check.js --three <three dir> --out shots`.
 - Bullets stop at walls; vehicles take damage and explode; the guns are real 3D models in his hand
   (code-built bat, machete and bottle).
 - Settings → রক্ত (Blood) চালু / বন্ধ switches all blood off (pools and spray).

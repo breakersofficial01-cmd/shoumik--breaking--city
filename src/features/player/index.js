@@ -247,7 +247,7 @@ export default {
     const ground = state.mode === 'onFoot' ? groundAt(p.x, p.z) : game.world.heightAt(p.x, p.z);
     const walking = state.mode === 'onFoot';
     const pose = animator.update(dt, { speed: walking ? state.speed : 0, grounded: walking ? state.grounded : true, vy: state.velocity.y });
-    model.update(p.x, p.y, p.z, state.heading, pose, ground, { dt, speed: walking ? state.speed : 0, vy: state.velocity.y });
+    model.update(p.x, p.y, p.z, state.heading, pose, ground, { dt, speed: walking ? state.speed : 0, vy: state.velocity.y, grips: walking ? null : state.grips });
   },
 
   update(dt) {

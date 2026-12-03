@@ -1425,6 +1425,13 @@ car faces backwards in `tools/vehicle-shots.js --only gallery`.
   <three> --src <downloads> --cli <gltf-transform> --only <id>` → asset id in `data/assets.json`
   (`model.vehicle.*` streams at boot) → type in `data/vehicles.json` (+ traffic / parked mix,
   `economy.json → prices.vehicles`, a shop's stock).
+- **Many vehicles in one file / FBX** (2026-12-03): recipe `keep`, `src` may be an `.fbx` (see §12z4).
+  A parallel session's version (13 extra car types, `cover`, a 90 / 10 old/new car mix) was replaced at
+  the owner's request by this branch's version: ALL car types use the owner's Drive models (§12z4).
+- **Riders' hands** (2026-12-03): a vehicle type with `grips: [x, y, z]` (LEFT hand, vehicle space
+  [left, up, forward]) gets its riders' hands pulled onto the bar: `fleet.setRider` → `reachPose`
+  (`entities/people/reach.js`, once per rider), Shoumik → `boarding.afterPhysics` sets `player.grips`
+  (world) → `model.js` (cached `reachPose`) or `glbModel.js` → `ArmIk.apply` every frame.
 
 ## 12x. Effects (Roadmap 2, G4)
 Feature `src/features/effects/` (registered after `weather`; needs `game.weather`, `game.clock`,

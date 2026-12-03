@@ -78,6 +78,27 @@ export class Targets {
     return best;
   }
 
+  /**
+   * 2026-12-03 aim assist near the crosshair: targets whose chest (t.y + t.h × chest) is within
+   * maxAngle (radians) of the ray from (ox, oy, oz) along the unit vector (dx, dy, dz), nearest angle
+   * first. Returns [{ target, angle, x, y, z }] (x, y, z = the aim point). Walls are NOT checked here.
+   */
+  nearRay(ox, oy, oz, dx, dy, dz, maxAngle, range, filter = null, chest = 0.62, out = []) {
+    out.length = 0;
+    for (const t of this.list) {
+      if (t.dead || (filter && !filter(t))) continue;
+      const x = t.x, y = t.y + t.h * chest, z = t.z;
+      const vx = x - ox, vy = y - oy, vz = z - oz;
+      const d = Math.hypot(vx, vy, vz);
+      if (d > range || d < 0.3) continue;
+      // Wider targets (the helicopter) count a little wider: half their radius seen as an angle.
+      const cos = (vx * dx + vy * dy + vz * dz) / d;
+      const angle = Math.max(0, Math.acos(Math.max(-1, Math.min(1, cos))) - Math.atan2(t.r, d) * 0.5);
+      if (angle <= maxAngle) out.push({ target: t, angle, x, y, z });
+    }
+    return out.sort((a, b) => a.angle - b.angle);
+  }
+
   /** Every live target within `radius` of (x, z). */
   within(x, z, radius, out = []) {
     out.length = 0;

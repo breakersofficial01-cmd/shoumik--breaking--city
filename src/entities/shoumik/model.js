@@ -4,7 +4,7 @@
 //
 //   const m = new ShoumikModel(bodyCfg, outfit, faceTexture);
 //   scene.add(m.group);
-//   m.update(x, y, z, heading, pose, groundY);   // every frame
+//   m.update(x, y, z, heading, pose, groundY, { grips });   // every frame (grips: hands on a handlebar)
 //   m.setOutfit(otherOutfit);                    // rebuilds the clothes
 //
 // Look: docs/CHARACTER.md. Colours and outfits: data/player.json → model, data/outfits.json.
@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { GeoBuilder } from '../../world/geoBuilder.js';
 import { BONE, BONE_COUNT, makeBones, makeDims, computeBones, setRoot } from '../people/skeleton.js';
 import { buildHead, buildFacePatch } from './head.js';
+import { reachPose } from '../people/reach.js';
 import { outfitColors, buildTorso, buildPelvis, buildUpperArm, buildForearm, buildThigh, buildShin } from './body.js';
 
 /** Skeleton proportions the Animator uses for Shoumik (shared with the GLB model). */
@@ -125,8 +126,34 @@ export class ShoumikModel {
   }
 
   /** Place him and apply a pose. groundY = height of the ground under him (for the shadow). */
-  update(x, y, z, heading, pose, groundY) {
+  /**
+   * Hands onto the handlebar (2026-12-03): world grips → his own space, then reachPose on a copy of
+   * the pose. The solve is cached while the grips stay put relative to him (always, while riding).
+   */
+  reach(pose, grips) {
+    this._inv ||= new THREE.Matrix4();
+    this._v ||= new THREE.Vector3();
+    this._reachPose ||= new Float32Array(pose.length);
+    this._inv.copy(this.root).invert();
+    const loc = (g) => this._v.set(g.x, g.y, g.z).applyMatrix4(this._inv).toArray();
+    const l = loc(grips.l), r = loc(grips.r);
+    const key = [...l, ...r].map((v) => Math.round(v * 50)).join(',');
+    const out = this._reachPose;
+    out.set(pose);
+    if (key !== this._reachKey) {
+      reachPose(out, this.dims, { l, r });
+      this._reachArms = out.slice();
+      this._reachKey = key;
+    } else {
+      out[4] = this._reachArms[4];                                  // spine lean (skeleton.js P.SX)
+      for (let i = 10; i <= 17; i++) out[i] = this._reachArms[i];  // both arms + elbows (P.ALX..P.ER)
+    }
+    return out;
+  }
+
+  update(x, y, z, heading, pose, groundY, motion = {}) {
     setRoot(this.root, x, y, z, heading, this.scale);
+    if (motion.grips) pose = this.reach(pose, motion.grips);
     computeBones(pose, this.dims, this.root, this.bones);
     for (let i = 0; i < BONE_COUNT; i++) {
       const m = this.meshes[i];

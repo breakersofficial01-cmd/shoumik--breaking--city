@@ -2,28 +2,32 @@
 // molotovs (Roadmap 2 S2: + knife, grenades, grenade launcher). Which ones he owns comes from the weapon shop (save.data.owned.weapons); bullets
 // are in save.data.ammo. Numbers and models: data/weapons.json.
 //
-// Controls: Q / অস্ত্র button = next weapon, click / আঘাত = attack. Guns:
-//   desktop  free aim — bullets go to the crosshair in the middle of the screen; hold the
-//            right mouse button for the closer over-the-shoulder view
-//   phones   aim assist — the gun locks on to the best target in front (red ring)
+// Controls: Q / অস্ত্র button = next weapon, click / আঘাত = attack. Guns (2026-12-03, ./aiming.js):
+//   bullets go to the crosshair in the middle of the screen — people, vehicles, walls, anything.
+//   Aim = hold the right mouse button / tap নিশানা: closer view, tighter shots. Scoped guns (sniper)
+//   look through the scope; জুম / mouse wheel / Z = next zoom step. Phones get light aim assist
+//   near the crosshair (data/weapons.json → aim.touchMode 'lockOn' = the old phone lock-on).
 //
-//   ./firing.js   bullets   ./throwing.js   molotovs   ./models.js   models   ./hud.js   badge, crosshair
+//   ./firing.js   bullets   ./aiming.js   crosshair aim   ./throwing.js   molotovs   ./models.js   models
+//   ./hud.js   badge, crosshair, scope
 //
 // Events
 //   listens  input:weapon, weapon:owned { id } (shop: a new weapon → its starting ammo),
 //            weapon:ammo { id, amount } (shop: an ammo box), weapons:lose {} (wasted),
 //            vehicle:entered / vehicle:exited (weapon hidden while in a vehicle)
-//   sends    weapon:changed { id, ammo }   weapon:fired { id, x, z }   weapon:empty { id } (Session 9: no bullets left)   player:action (aim/shoot/melee)
+//   sends    controls:gun { on, scope, aiming } (2026-12-03: touch buttons নিশানা / জুম)
+//            weapon:changed { id, ammo }   weapon:fired { id, x, z }   weapon:empty { id } (Session 9: no bullets left)   player:action (aim/shoot/melee)
 //            player:attack (bat / machete swings, like a punch)   danger:raised (gunshots)
 //            crime:committed { type: 'shotsFired' }   combat:hit (firing.js)
 
 import * as THREE from 'three';
-import { debugLine, log } from '../../core/debug.js';
+import { debug, debugLine, log } from '../../core/debug.js';
 import { acquireCombatFx } from '../../entities/effects/combatFx.js';
 import { WeaponModels } from './models.js';
 import { Gunner } from './firing.js';
 import { Molotovs } from './throwing.js';
 import { WeaponHud } from './hud.js';
+import { Aiming } from './aiming.js';
 
 const DEG = Math.PI / 180;
 const _dir = new THREE.Vector3();
@@ -35,6 +39,7 @@ let models = null;
 let gunner = null;
 let molotovs = null;
 let hud = null;
+let aiming = null;
 let offs = [];
 let current = null;      // weapon entry in the hand
 let cooldown = 0;
@@ -42,6 +47,7 @@ let aimTimer = 0;        // > 0 while the gun is raised
 let pending = null;      // { t, fn } a swing / throw that lands a moment after the button
 let shotsCrimeIn = 0;
 let lockTarget = null;
+let controlsKey = '';    // last controls:gun sent (only sent on change)
 
 const save = () => game.save.data;
 const ammoOf = (w) => (w.type === 'gun' || w.type === 'throw' ? save().ammo[w.id] || 0 : null);
@@ -59,6 +65,7 @@ async function equip(id, silent = false) {
   game.player.weapon = w.type === 'fists' ? null : { id: w.id, type: w.type };
   aimTimer = 0;
   stopAim();
+  aiming?.reset();
   const model = await models.get(w);
   if (current !== w) return; // switched again while loading
   attachModel(model);
@@ -83,25 +90,21 @@ function cycle() {
 
 function stopAim() {
   game.player.aimHeading = null;
-  game.cameraRig.setAim(false);
   game.events.emit('player:action', { name: 'shoot', on: false });
   game.events.emit('player:action', { name: 'aim', on: false });
 }
 
-/** Free aim (mouse) or aim assist (touch). Returns { dx, dy, dz, heading, target }. */
+/** Where the gun points: the crosshair (./aiming.js) or the old phone lock-on. Returns { dx, dy, dz, heading, target }. */
 function aimDirection(w) {
   const p = game.player;
-  const cam = game.camera;
   const o = gunner.muzzle();
-  if (!game.input.usingTouch) {
-    // The crosshair is the middle of the screen: find what it points at, then aim the gun there.
-    const fwd = cam.getWorldDirection(_dir);
-    const skip = Math.hypot(cam.position.x - p.position.x, cam.position.z - p.position.z) + 0.6;
-    const hit = gunner.trace(cam.position.x, cam.position.y, cam.position.z, fwd.x, fwd.y, fwd.z, w.range + skip, skip);
-    const tx = cam.position.x + fwd.x * hit.dist, ty = cam.position.y + fwd.y * hit.dist, tz = cam.position.z + fwd.z * hit.dist;
-    return toPoint(o, tx, ty, tz, null);
+  if (!aiming.lockOn) {
+    // The crosshair is the middle of the screen: aim the gun at what it points at (or the assist target).
+    if (w.type !== 'gun' || !aiming.hover) aiming.look(w); // guns: already worked out this frame
+    const pt = aiming.point();
+    return toPoint(o, pt.x, pt.y, pt.z, pt.target);
   }
-  // Phones: lock on to the best target in front of the camera (or of Shoumik while he moves).
+  // Old phone aim (aim.touchMode 'lockOn'): lock on to the best target in front of the camera (or of Shoumik while he moves).
   const f = game.cameraRig.forward();
   const t = game.targets.bestInCone(p.position.x, p.position.z, f.x, f.z, (w.aimAssistDegrees || 30) * DEG, Math.min(w.range, cfg.aim.lockRange), (x) => !x.isPlayer && !x.friendly);
   if (t) return toPoint(o, t.x, t.y + t.h * 0.62, t.z, t);
@@ -127,7 +130,8 @@ function fireGun(w) {
     const o = gunner.muzzle();
     gunner.fx.flash(o.x + aim.dx * 0.4, o.y + aim.dy * 0.4, o.z + aim.dz * 0.4);
     molotovs.launch(w, o.x + aim.dx * 0.6, o.y + aim.dy * 0.6, o.z + aim.dz * 0.6, aim.dx, aim.dy, aim.dz);
-  } else if (gunner.fire(w, aim.dx, aim.dy, aim.dz)) hud.flashHit(game.config.get('combat').hitMarkerSeconds);
+  } else if (gunner.fire(w, aim.dx, aim.dy, aim.dz, aiming.lockOn ? w.spreadDegrees : aiming.spread(w))) hud.flashHit(game.config.get('combat').hitMarkerSeconds);
+  aiming.kick(w);
   const p = game.player.position;
   game.events.emit('weapon:fired', { id: w.id, x: p.x, z: p.z });
   game.events.emit('danger:raised', { x: p.x, z: p.z, radius: w.noise, source: 'player' });
@@ -217,12 +221,14 @@ export default {
     gunner = new Gunner(g, cfg, fx);
     molotovs = new Molotovs(g, fx, models);
     hud = new WeaponHud(g);
+    aiming = new Aiming(g, cfg, gunner);
+    if (debug.enabled) g.debugAim = aiming; // ?debug=1: BC.debugAim.hover = what the crosshair points at
     offs = [
       g.events.on('input:weapon', cycle),
       g.events.on('weapon:owned', onOwned),
       g.events.on('weapon:ammo', onAmmo),
       g.events.on('weapons:lose', onLose),
-      g.events.on('vehicle:entered', () => { stopAim(); g.player.hand?.clear(); }),
+      g.events.on('vehicle:entered', () => { stopAim(); aiming.reset(); g.cameraRig.setAim('off'); g.player.hand?.clear(); }),
       g.events.on('vehicle:exited', () => equip(current?.id || 'fists', true)),
       g.events.on('language:changed', () => hud.refresh()),
     ];
@@ -248,25 +254,35 @@ export default {
     }
     const input = game.input;
     const gun = w.type === 'gun';
-    const desktop = !input.usingTouch;
-    hud.showCrosshair(onFoot && gun && desktop);
+    // Aim view, crosshair target and phone aim assist (./aiming.js). Indoors (S11) no fighting → no aim.
+    const ads = aiming.update(dt, w, onFoot && gun && !p.indoor);
+    const crosshair = onFoot && gun && !p.indoor && !aiming.lockOn;
+    hud.showCrosshair(crosshair, crosshair && aiming.onEnemy, crosshair ? aiming.spread(w) : 0, aiming.scopeZoom(w));
+    // Touch controls: show নিশানা with a gun in hand, জুম while looking through a scope.
+    const scopeBtn = aiming.scopeZoom(w) > 0 && w.scope.zoom.length > 1;
+    const ctl = `${crosshair}|${scopeBtn}|${ads}`;
+    if (ctl !== controlsKey) {
+      controlsKey = ctl;
+      game.events.emit('controls:gun', { on: crosshair, scope: scopeBtn, aiming: ads });
+    }
     if (!onFoot) { lockTarget = null; hud.showLock(null); if (p.aimHeading != null) stopAim(); return; }
 
-    // Aiming view (desktop right mouse) and keeping the gun raised for a moment after a shot.
-    const aiming = gun && input.held.aim;
-    game.cameraRig.setAim(aiming);
-    if (aiming) {
+    // Aiming view and keeping the gun raised for a moment after a shot.
+    if (ads) {
       p.aimHeading = Math.atan2(game.camera.getWorldDirection(_dir).x, _dir.z);
       aimTimer = Math.max(aimTimer, 0.2);
       if (game.player.action !== 'shoot' && game.player.action !== 'aim') game.events.emit('player:action', { name: 'aim' });
     }
     if (aimTimer > 0) {
       aimTimer -= dt;
-      if (aimTimer <= 0 && !aiming) stopAim();
+      if (aimTimer <= 0 && !ads) stopAim();
     }
 
-    // Phones: show what the gun would lock on to.
-    if (gun && input.usingTouch) {
+    // Phones: show what the gun would lock on to (old lock-on aim), or the aim assist target.
+    if (gun && aiming.assist) {
+      lockTarget = aiming.assist.target;
+      hud.showLock(lockTarget);
+    } else if (gun && aiming.lockOn) {
       const f = game.cameraRig.forward();
       lockTarget = game.targets.bestInCone(p.position.x, p.position.z, f.x, f.z, (w.aimAssistDegrees || 30) * DEG, Math.min(w.range, cfg.aim.lockRange), (x) => !x.isPlayer && !x.friendly);
       hud.showLock(lockTarget);

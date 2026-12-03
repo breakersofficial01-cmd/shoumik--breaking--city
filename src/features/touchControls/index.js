@@ -3,7 +3,8 @@
 // keyboard does. Layout + sensitivity: data/controls.json → touch.
 // Shown on touch devices (or with ?touch=1 for testing on a computer).
 // Session 7: Settings → control size / left-handed layout (applyLayout, settings:controls event);
-// buttons with drivingOnly (radio) are hidden on foot.
+// buttons with drivingOnly (radio) are hidden on foot. 2026-12-03: gunOnly (নিশানা = aim) only with a
+// gun in hand on foot, scopeOnly (জুম) only while looking through a scope (event controls:gun).
 
 import { debug } from '../../core/debug.js';
 import { t } from '../../ui/i18n.js';
@@ -115,7 +116,7 @@ function makeButtons() {
   for (const b of cfg.buttons) {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}${b.flyingOnly ? ' flying-only' : ''}`;
+    el.className = `touch-btn touch-${b.action}${b.drivingOnly ? ' driving-only' : ''}${b.flyingOnly ? ' flying-only' : ''}${b.gunOnly ? ' gun-only' : ''}${b.scopeOnly ? ' scope-only' : ''}`;
     el.dataset.action = b.action;
     el.dataset.label = b.label;
     el.dataset.onFoot = b.label;
@@ -173,6 +174,12 @@ export default {
       g.events.on('language:changed', relabel),
       g.events.on('settings:controls', applyLayout),
       g.events.on('radio:available', ({ on }) => root.classList.toggle('radio', !!on)), // রেডিও button
+      // 2026-12-03 (weapons feature): নিশানা with a gun in hand, জুম while looking through a scope.
+      g.events.on('controls:gun', ({ on, scope, aiming }) => {
+        root.classList.toggle('gun', !!on);
+        root.classList.toggle('scope', !!scope);
+        root.classList.toggle('aiming', !!aiming);
+      }),
       // In a vehicle the same buttons mean Exit / Gas / Handbrake (data/controls.json → drivingLabel).
       // Roadmap 2 S9: 'flying' = driving labels + the up / down buttons, no attack / sprint / jump / weapon.
       // Roadmap 2 S10: 'plane' = like flying, but ▲ / ▼ are throttle + / − (planeLabel).

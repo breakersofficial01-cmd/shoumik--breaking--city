@@ -428,3 +428,19 @@
 - A leguna and a tank model in the Drive folder would replace the last code-built vehicles.
 - The Humvee is one grey mesh painted all over (tyres included): split tyres / glass in Blender.
 - A doctor archetype (scrubs) near Dhaka Medical College instead of mixing the doctor into office men.
+
+## Riders' hands (2026-12-03)
+- CNG: model a handlebar inside the cab and add `grips` to the cng type.
+- Mixamo Shoumik sits far back on the motorbike / bicycle seat (legs straight out), so the arm IK leans
+  him forward a lot. Move his seat point forward for those types, or add a "ride" clip from Mixamo.
+- NPC riders' legs keep the plain sit pose (feet do not reach the pedals / footrests).
+
+## From the 2026-12-03 aiming update
+- Settings: aim sensitivity slider (normal and scoped) and an aim assist On / Off switch.
+- Building heights in bullet traces so shots can fly over low buildings (walls are 2D today).
+- Bullets stopped by lamp posts, trees and signboards (sparks), and bullet holes on walls.
+- A left-side fire button for phones (fire while moving the camera with the right thumb), like many
+  mobile shooters; optional "auto-fire when the crosshair is on an enemy" setting.
+- Head-shots (more damage above the shoulders) once people have a head hit zone.
+- Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
+

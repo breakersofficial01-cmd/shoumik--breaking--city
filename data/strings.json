@@ -18,6 +18,8 @@
     "controls.action": { "en": "Enter", "bn": "ঢোকো" },
     "controls.weapon": { "en": "Gun", "bn": "অস্ত্র" },
     "controls.horn": { "en": "Horn", "bn": "হর্ন" },
+    "controls.aim": { "en": "Aim", "bn": "নিশানা" },
+    "controls.zoom": { "en": "Zoom", "bn": "জুম" },
     "settings.title": { "en": "Settings", "bn": "সেটিংস" },
     "settings.quality": { "en": "Graphics", "bn": "গ্রাফিক্স" },
     "settings.quality.low": { "en": "Low", "bn": "কম" },

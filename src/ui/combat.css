@@ -28,16 +28,42 @@
 
 /* ------------------------------------------------------------ crosshair, lock-on, hit marker */
 #crosshair, #lock-marker, #hit-marker { position: absolute; pointer-events: none; transform: translate(-50%, -50%); }
-#crosshair { left: 50%; top: 50%; width: 22px; height: 22px; }
-#crosshair::before, #crosshair::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
-#crosshair::before { left: 10px; top: 0; width: 2px; height: 22px; }
-#crosshair::after { top: 10px; left: 0; height: 2px; width: 22px; }
+/* 2026-12-03: four ticks that open up with the shot spread (--gap, set by src/features/weapons/hud.js)
+   and turn red over an enemy, plus a centre dot. */
+#crosshair { left: 50%; top: 50%; width: 0; height: 0; --gap: 6px; --len: 9px; --ch: #fff; }
+#crosshair.enemy { --ch: #ff3b3b; }
+#crosshair i { position: absolute; background: var(--ch); box-shadow: 0 0 2px #000; transition: transform 0.08s linear; }
+#crosshair .ch-t, #crosshair .ch-b { left: -1px; width: 2px; height: var(--len); }
+#crosshair .ch-l, #crosshair .ch-r { top: -1px; height: 2px; width: var(--len); }
+#crosshair .ch-t { top: calc(-1 * (var(--gap) + var(--len))); }
+#crosshair .ch-b { top: var(--gap); }
+#crosshair .ch-l { left: calc(-1 * (var(--gap) + var(--len))); }
+#crosshair .ch-r { left: var(--gap); }
+#crosshair .ch-dot { left: -1.5px; top: -1.5px; width: 3px; height: 3px; border-radius: 50%; }
+/* Sniper scope: a round window with a black surround and a thin reticle. */
+#scope-view { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; --sc: #111; }
+#scope-view[hidden] { display: none; }
+#scope-view.enemy { --sc: #d81e1e; }
+#scope-view .scope-ring {
+  position: relative; width: 86vmin; height: 86vmin; border-radius: 50%;
+  box-shadow: 0 0 0 100vmax #000, inset 0 0 6vmin 2vmin rgba(0, 0, 0, 0.85);
+}
+#scope-view .scope-ring i { position: absolute; background: var(--sc); }
+#scope-view .sc-h { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+#scope-view .sc-v { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+#scope-view .sc-dot { left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: #ff3b3b !important; }
+#scope-view .scope-zoom {
+  position: absolute; left: 50%; top: calc(50% + 30vmin); transform: translateX(-50%);
+  padding: 1px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.45); color: #fff;
+  font-family: var(--font-ui); font-size: 16px;
+}
 #lock-marker { width: 34px; height: 34px; border: 3px solid #ff4a4a; border-radius: 50%; box-shadow: 0 0 6px #ff4a4a; }
 #hit-marker { width: 18px; height: 18px; left: 50%; top: 50%; }
 #hit-marker::before, #hit-marker::after { content: ''; position: absolute; left: 8px; top: -2px; width: 2px; height: 22px; background: #ff3030; }
 #hit-marker::before { transform: rotate(45deg); }
 #hit-marker::after { transform: rotate(-45deg); }
 #crosshair[hidden], #lock-marker[hidden], #hit-marker[hidden] { display: none; }
+#hit-marker { z-index: 2; }
 
 /* ------------------------------------------------------------ BUSTED / WASTED banner */
 #big-banner {

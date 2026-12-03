@@ -149,6 +149,12 @@
 #touch.flying .touch-attack, #touch.flying .touch-sprint, #touch.flying .touch-jump, #touch.flying .touch-weapon { display: none; }
 #touch .touch-up, #touch .touch-down { border-color: #ffd23a; font-size: 20px; }
 #touch:not(.radio) .touch-radio { display: none; } /* only in vehicles with a radio */
+/* 2026-12-03 aiming: নিশানা only with a gun in hand, জুম only through a scope */
+#touch:not(.gun) .gun-only, #touch:not(.scope) .scope-only { display: none; }
+#touch.driving .gun-only, #touch.driving .scope-only { display: none; }
+.touch-aim { border-color: #ff3b3b; font-size: 13px; }
+.touch-aim.down, #touch.aiming .touch-aim { background: rgba(255, 59, 59, 0.7); }
+.touch-zoom { border-color: #ffd23a; font-size: 12px; }
 .touch-radio { border-color: var(--pink); font-size: 12px; }
 #touch.size-small .touch-btn { font-size: 12px; }
 #touch.size-large .touch-btn { font-size: 17px; }

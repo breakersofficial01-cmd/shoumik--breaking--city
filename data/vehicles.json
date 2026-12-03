@@ -1,5 +1,5 @@
 {
-  "_comment": "Everything about vehicles. Sizes in metres, speeds in metres per second (1 m/s = 3.6 km/h), mass in kg. TYPES: name, style (which model the code builds: car / pickup / van / bus / leguna / cng / rickshaw / bicycle / motorbike), size [length, width, height], wheel (radius, width, track = distance between left and right wheels, base = distance between front and rear wheels, layout '4' / '3' (one front wheel) / '2'), maxSpeed, acceleration, brake, handling 0-1 (1 = sharp steering and lots of grip, 0 = heavy and slidy), mass, health, colors (paint choices), seat [left/right, height, forward] where the driver's hips are, closed (true = the driver is hidden inside), camera (how far the chase camera sits, 1 = normal), horn (sound kind), lane (which lane AI drivers use: inner / outer), cruise (AI driving speed). ride = this type can be hired as a taxi (fare in data/economy.json → rides). busStops = AI stops at bus stops. shape = proportions of car-like models (fractions of the length are measured from the middle). maxVehicles = the most vehicles that can exist at once (AI + parked + owned).",
+  "_comment": "Everything about vehicles. Sizes in metres, speeds in metres per second (1 m/s = 3.6 km/h), mass in kg. TYPES: name, style (which model the code builds: car / pickup / van / bus / leguna / cng / rickshaw / bicycle / motorbike), size [length, width, height], wheel (radius, width, track = distance between left and right wheels, base = distance between front and rear wheels, layout '4' / '3' (one front wheel) / '2'), maxSpeed, acceleration, brake, handling 0-1 (1 = sharp steering and lots of grip, 0 = heavy and slidy), mass, health, colors (paint choices), seat [left/right, height, forward] where the driver's hips are, grips [left, height, forward] = where the LEFT hand holds the handlebar of an open vehicle (the right hand is mirrored; riders and Shoumik reach for it, src/entities/people/reach.js + src/entities/shoumik/armIk.js), closed (true = the driver is hidden inside), camera (how far the chase camera sits, 1 = normal), horn (sound kind), lane (which lane AI drivers use: inner / outer), cruise (AI driving speed). ride = this type can be hired as a taxi (fare in data/economy.json → rides). busStops = AI stops at bus stops. shape = proportions of car-like models (fractions of the length are measured from the middle). maxVehicles = the most vehicles that can exist at once (AI + parked + owned).",
   "maxVehicles": 56,
   "realModels": {
     "_comment": "Real 3D bodies (2026-12-03: ONLY the owner's Drive models — assets/vehicles/, packed by tools/car-kit/pack-textured.js, see assets/CREDITS.md) on these quality levels; code-built bodies otherwise, for leguna and tank, or if a file fails. Per type: model.assets (one picked per paint colour), textured: true (packed Body / Paint / Wheel meshes; a file without a Wheel mesh keeps its own wheels), recolor { asset id: body colour baked in its texture } = that texture is repainted in the vehicle's colour (src/entities/vehicles/recolor.js). The body is fitted to the type's size; wheel positions come from the model.",
@@ -40,6 +40,7 @@
       "health": 60,
       "colors": ["#d81b60", "#1e88e5", "#43a047", "#fdd835", "#8e24aa", "#fb8c00"],
       "seat": [0, 0.98, 0.3],
+      "grips": [0.25, 1.09, 0.7],
       "passengerSeat": [0, 0.82, -0.5],
       "closed": false,
       "camera": 0.85,
@@ -63,6 +64,7 @@
       "health": 30,
       "colors": ["#c62828", "#1565c0", "#2e7d32", "#212121", "#f9a825"],
       "seat": [0, 0.98, -0.2],
+      "grips": [0.21, 1.01, 0.33],
       "closed": false,
       "camera": 0.8,
       "horn": "bell",
@@ -125,6 +127,7 @@
       "health": 80,
       "colors": ["#b71c1c", "#0d47a1", "#111111", "#f57f17", "#1b5e20"],
       "seat": [0, 0.84, -0.22],
+      "grips": [0.29, 1.03, 0.42],
       "closed": false,
       "camera": 0.85,
       "horn": "beep",
