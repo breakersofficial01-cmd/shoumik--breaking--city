@@ -47,5 +47,6 @@
   "villa": true,
   "effects": true,
   "travel": true,
-  "studyEscape": true
+  "studyEscape": true,
+  "healthQuiz": true
 }

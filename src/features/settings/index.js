@@ -5,6 +5,7 @@
 //   Language বাংলা / English                        → setLanguage() (language:changed)  (Session 7)
 //   Control size small / normal / large + left-handed layout → settings:controls  (Session 7)
 //   Blood On/Off                                    → settings:blood { on }  (Session 6)
+//   Class offer at low health On/Off                → settings:healthQuiz { on }  (2026-12-03)
 //   Shoumik's outfit                                → outfit:set { id } (player answers outfit:changed)
 //   Reset save (asks twice)                         → save.wipe() + reload  (Session 7)
 //   App: Install button (or iPhone hint), Privacy + Credits pages  (Session 8, src/core/pwa.js)
@@ -32,6 +33,7 @@ function markActive() {
   on('[data-quality]', (b) => b.dataset.quality === game.qualityName);
   on('[data-outfit]', (b) => b.dataset.outfit === game.player?.outfit);
   on('[data-blood]', (b) => (b.dataset.blood === 'on') === (st.blood !== false));
+  on('[data-hquiz]', (b) => (b.dataset.hquiz === 'on') === (st.healthQuiz !== false));
   on('[data-sound]', (b) => (b.dataset.sound === 'on') === (st.sound !== false));
   on('[data-lang]', (b) => b.dataset.lang === getLanguage());
   on('[data-size]', (b) => b.dataset.size === (st.controlSize || 'normal'));
@@ -105,6 +107,7 @@ export default {
         ${row('settings.controlSize', segmented('size', sizes, (v) => `settings.size.${v}`))}
         ${row('settings.controlLayout', segmented('layout', ['right', 'left'], (v) => `settings.layout.${v}`))}
         ${row('settings.blood', segmented('blood', ['on', 'off'], (v) => `settings.${v}`))}
+        ${row('settings.healthQuiz', segmented('hquiz', ['on', 'off'], (v) => `settings.${v}`))}
         ${row('settings.outfit', '<div class="choices"></div>', true)}
         ${row('settings.app', '<div class="segmented"><button type="button" data-install data-i18n="settings.install"></button><a class="panel-link" data-page="privacy" target="_blank" rel="noopener" data-i18n="settings.privacy"></a><a class="panel-link" data-page="credits" target="_blank" rel="noopener" data-i18n="settings.credits"></a></div>')}
         <p class="panel-note install-note"></p>
@@ -151,6 +154,10 @@ export default {
         const on = b.dataset.blood === 'on';
         st().blood = on;
         g.events.emit('settings:blood', { on });
+      } else if ((b = pick('hquiz'))) {
+        const on = b.dataset.hquiz === 'on';
+        st().healthQuiz = on;
+        g.events.emit('settings:healthQuiz', { on });
       } else if ((b = pick('sound'))) {
         st().sound = b.dataset.sound === 'on';
         soundChanged();

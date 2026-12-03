@@ -1214,6 +1214,12 @@ rainSplashes, wetReflections, carLights, carSpotLights, birds`.
   Finishing any Lesson Check or Quiz Class round while wanted with ≥ `studyEscape.minCorrect` (1) right
   answers = all police and the army leave, stars 0, no new stars for `studyEscape.freeSeconds` (60 s).
   Feature `studyEscape`, settings `data/economy.json → studyEscape`.
+- **Study to heal (2026-12-03)**: when health falls to 50 % (lost half) and again at 25 % (lost 75 %) a
+  green card offers a class (institute buttons / "না, দরকার নেই" / 12 s = no; desktop T / X). Each level
+  offers once on the way down and again after he heals above it. Finishing the Lesson Check or Quiz
+  Class round opened from the card with ≥ `healthQuiz.minCorrect` (1) right answers = health 100 %.
+  Settings → "স্বাস্থ্য কমলে ক্লাসের অফার" On/Off (`save.data.settings.healthQuiz`). Feature
+  `healthQuiz`, numbers `data/economy.json → healthQuiz` (thresholds, offerSeconds, minCorrect, keys).
 
 ### Owner test money (2026-12-01)
 `?testcash=<amount>&key=<secret key>` sets the signed-in player's cash (capped by

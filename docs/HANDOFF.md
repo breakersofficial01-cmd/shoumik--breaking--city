@@ -125,6 +125,8 @@ time. Quick map of this file:
 - Study escape (2026-12-02): `node tools/escape-check.js --three <dir> --out <folder>` (class offer on
   every new star, no / timeout / Y / N, 0 right answers = still wanted, right answers = police leave and
   the 60 s free time). Run it after touching `src/features/studyEscape/`, Class Mode or crime / police.
+- Study to heal (2026-12-03): `node tools/health-quiz-check.js --three <dir> --out <folder>` (class offer
+  at 50 % / 25 % health, passing = 100 %, Settings On/Off).
 - Interiors (Roadmap 2 S11): `node tools/interior-check.js --three <dir> --out <folder> [--quality medium] [--only doors,home,shop,class,police,stars,apartment]`
   (doors placed + no room built at the start + replaced rings off; buys a home and walks IN with the W
   key, wardrobe, bed = full health + spawn point, garage door → next to the owned car, walks OUT; the

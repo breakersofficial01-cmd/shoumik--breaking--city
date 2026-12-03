@@ -50,6 +50,8 @@ const LOADERS = {
   earn: () => import('./earn/index.js'),
   // Owner request 2026-12-02: a chase offers a class; finishing one with a right answer = police leave.
   studyEscape: () => import('./studyEscape/index.js'),
+  // Owner request 2026-12-03: health falls to 50 % / 25 % → a class offer; passing it = full health.
+  healthQuiz: () => import('./healthQuiz/index.js'),
   // Session 6: weapons in his hand, wanted stars + stats, the police, busted / jail / wasted.
   weapons: () => import('./weapons/index.js'),
   crime: () => import('./crime/index.js'),

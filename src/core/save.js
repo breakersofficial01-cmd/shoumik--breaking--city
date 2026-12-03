@@ -68,6 +68,7 @@ function defaults({ startCash = 500, starter = null } = {}) {
     outfit: null,                     // id from data/outfits.json (null = the default outfit)
     settings: {
       quality: null, language: null, blood: true,
+      healthQuiz: true,               // 2026-12-03: offer a class when health falls to 50 % / 25 % (healthQuiz feature)
       qualityAuto: false,             // Session 8: true while the game (not the player) picked the quality
       resolutionScale: 1,             // Session 8: < 1 when the autoQuality watchdog lowered the resolution on Low
       sound: true,                    // Session 7: all sound on/off

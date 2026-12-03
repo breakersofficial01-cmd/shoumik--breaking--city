@@ -36,3 +36,8 @@
 .escape-no { background: rgba(255, 255, 255, 0.12); }
 .escape-keys { display: block; margin-top: 5px; font-size: 11px; opacity: 0.7; }
 @media (pointer: coarse) { .escape-keys { display: none; } }
+/* Health-class offer (2026-12-03, healthQuiz feature): same card, green glow; .stacked = moved
+   below the police card while both are up. */
+.health-offer { box-shadow: 0 0 0 2px #2fbf71, 0 0 18px rgba(47, 191, 113, 0.55); }
+.health-offer h3 { color: #7dffb0; }
+.health-offer.stacked { top: calc(var(--safe-top) + 250px); }

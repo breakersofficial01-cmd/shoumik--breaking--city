@@ -2116,3 +2116,21 @@ people nearby.
 - Known: walls are 2D in the game's collision, so a shot aimed just above a low building still stops
   at its wall line; small street props (lamp posts, trees) don't stop bullets.
 
+## 2026-12-03 — Study to heal: class offer at low health (owner request)
+The owner asked for a setting: when Shoumik's health drops by 50 % or 75 %, offer a quiz class that
+brings his health back to 100 %.
+- **New feature `healthQuiz`** (`src/features/healthQuiz/index.js`). Health falls to **50 %** → a green
+  card slides in (game keeps running): "❤️ স্বাস্থ্য ৫০%! পড়ে সুস্থ হও" with one button per institute
+  that has lessons and "না, দরকার নেই". Again at **25 %** (lost 75 %). Each level offers once on the way
+  down; healing above it (health pack, clinic, rest, revive) re-arms it. 12 s with no answer = no.
+  Desktop keys: **T** = class, **X** = no.
+- Finish the Lesson Check or Quiz Class round opened from the card with at least 1 right answer →
+  **health 100 %** + toast "📚 পড়াশোনা করেছ — স্বাস্থ্য আবার ১০০%!". Too few right answers → no heal
+  (toast). A class he walks into himself does not heal (so classes stay classes).
+- **Setting**: Settings → "স্বাস্থ্য কমলে ক্লাসের অফার" চালু / বন্ধ (on by default, saved).
+- If the police-chase class card is up at the same time, the health card sits below it.
+- Data: `data/economy.json → healthQuiz` (`thresholds: [0.5, 0.25]`, `offerSeconds`, `minCorrect`,
+  `institutes`, `keys`, `enabled`), strings `healthQuiz.*` + `settings.healthQuiz`, save default
+  `settings.healthQuiz: true` (old saves get it automatically). Styles in `src/ui/studyEscape.css`.
+- New test `tools/health-quiz-check.js` (all checks pass); `tools/escape-check.js` still passes.
+

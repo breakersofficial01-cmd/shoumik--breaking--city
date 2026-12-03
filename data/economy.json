@@ -225,6 +225,15 @@
     "institutes": ["breaking-school", "breaking-biology"],
     "keys": { "yes": "KeyY", "no": "KeyN" }
   },
+  "healthQuiz": {
+    "_comment": "Owner request 2026-12-03: study to heal. When Shoumik's health falls to a threshold (share of max health: 0.5 = lost 50 %, 0.25 = lost 75 %) a card offers a class (opens Class Mode at the chosen institute, the game pauses) or no (or wait offerSeconds = no). Each threshold offers once on the way down and again after he heals above it. Finishing the Lesson Check or Quiz Class round opened from the card with at least minCorrect right answers sets health to 100 %. Players can switch the offer off in Settings; enabled:false switches it off for everybody. keys = desktop keys: yes opens the first institute, no closes the card.",
+    "enabled": true,
+    "thresholds": [0.5, 0.25],
+    "offerSeconds": 12,
+    "minCorrect": 1,
+    "institutes": ["breaking-school", "breaking-biology"],
+    "keys": { "yes": "KeyT", "no": "KeyX" }
+  },
   "bail": {
     "_comment": "Busted: bail = perStar x stars. Enough cash -> pay and walk out at Police HQ. Not enough -> jail: the cash he has is taken as part of the bail and the rest is earned by answering questions in jail (perCorrect Taka of bail per right answer, questionsPerRound per round, timePerQuestionSec each). freeSeconds (Update 9b): after the bail is paid or the jail questions are done, every police unit leaves and no crime adds stars for this many seconds (so he walks out free).",
     "perStar": 1000,
