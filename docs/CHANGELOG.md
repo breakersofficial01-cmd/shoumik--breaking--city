@@ -2020,6 +2020,45 @@ Known issues
   (collision uses circles along the car).
 - At level crossings the track stands 0.45 m above the road, so cars bump over it.
 
+## 2026-12-03 — The owner's Drive cars are now 90 % of the city's cars
+- 13 new vehicles from the owner's Drive folders ("3D cars for breaking city", "3D human for breaking
+  city"), packed by `tools/car-kit/pack-textured.js` (recipes in `tools/car-kit/textured.json`):
+  Street coupe, Z coupe, Sport sedan, Big SUV, Muscle car, Supercar, Post van, Road service truck (all
+  for sale at the Gulshan Car Showroom), Police car (sedan), Ambulance (big), School bus, City bus,
+  Garbage truck. 30–165 KB each. Real 3D on Medium/High, code-built shape on Low.
+- **Logos removed:** badges, number plates and logo parts are dropped, and logos painted into a
+  texture are covered (new recipe key `cover`). The game uses no brand names.
+- **90 / 10 mix:** in every district's traffic and parked cars, each older car type keeps 10 % of its
+  weight and 90 % moves to a similar Drive car (`data/traffic.json`, `data/vehicles.json → parked.mix`).
+  9 of 10 police cars are the new police sedan (`data/police.json`). Rickshaws, CNGs, legunas, bikes
+  and the army are unchanged. The service buses stay the local bus.
+- Packer: `keep` (take one vehicle out of a file holding many), FBX input, waits for embedded FBX textures.
+- `realModels.js`: a wheel cluster spanning two axles (6-wheel trucks) uses its height as the wheel size.
+- Not used: 4 Drive models taken from the game Asphalt 8 (not really CC BY), the Humvee (wheels fused
+  to the body) and 3 files over the connector's 10 MB limit. See `assets/CREDITS.md`.
+
+Known issues
+- The Drive cars' colours are fixed by their texture (except the Z coupe), so each comes in one colour.
+- `tools/vehicle-shots.js` still fails its old stale steps after the gallery (see NEXT.md). The gallery
+  itself and `tools/smoke-test.js` pass.
+
+## 2026-12-03 — Hands on the handlebars (Claude Opus 5.5)
+Owner: "their hand is above the handle" — riders of rickshaws, bicycles and motorbikes held their hands
+in the air above the handlebar. Now every rider grips it.
+- `data/vehicles.json → types.<id>.grips`: where the LEFT hand holds the bar (vehicle space, the right
+  hand is mirrored). Set for rickshaw, bicycle and motorbike.
+- NPC riders and Low-quality Shoumik (code-built people): new `src/entities/people/reach.js` bends the
+  arms (and leans the back forward when needed) so the palms sit on the grips. Solved once when a rider
+  sits down (Shoumik: cached), measured 4–7 mm from the grips.
+- Medium/High Shoumik (Mixamo model): new `src/entities/shoumik/armIk.js`, a two-bone arm IK run each
+  frame after the animation; leans the upper body forward for low bars. Numbers in
+  `data/player.json → model.glb.handlebar` (palm, maxLean, leanStep).
+- `features/vehicles/boarding.js` sends the world grip points to the player model while he drives.
+
+Known issues
+- CNG has no grips (its handlebar is not modelled; the windscreen hides it).
+- Shoumik on the motorbike / bicycle sits far back on the seat, so he leans forward a lot to reach.
+
 ## 2026-12-03 — Crosshair aiming and sniper scope (owner request)
 The owner asked for aiming like mobile shooters (Arena Breakout / Call of Duty style, not a copy):
 a marker that shows where you aim, a zooming sniper scope, and shots that hit anything — not only

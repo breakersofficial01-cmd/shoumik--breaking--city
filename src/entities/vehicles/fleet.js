@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { Rng } from '../../core/rng.js';
 import { newPose } from '../people/skeleton.js';
 import { ACTIONS } from '../people/animActions.js';
+import { reachPose, gripsOf } from '../people/reach.js';
 import { acquireCrowd } from '../people/crowd.js';
 import { Particles } from '../effects/particles.js';
 import { Vehicle } from './vehicle.js';
@@ -99,6 +100,14 @@ export class Fleet {
     if (!look || v.T.closed) return;
     const pose = newPose();
     ACTIONS.sit.fn(pose, 1, 0, { hipY: look.dims.hipY });
+    // Hands on the handlebar (2026-12-03): grips are in vehicle space; the rider's own space
+    // starts at the seat, sitHipHeight lower (see placeRider), and is scaled by his body size.
+    const G = gripsOf(v.T);
+    if (G) {
+      const k = look.scale || 1, S = v.T.seat, drop = this.cfg.enterExit.sitHipHeight * k;
+      const local = (g) => [(g[0] - S[0]) / k, (g[1] - S[1] + drop) / k, (g[2] - S[2]) / k];
+      reachPose(pose, look.dims, { l: local(G.l), r: local(G.r) });
+    }
     v.rider = this.crowd.add(look, pose);
     this.placeRider(v);
   }

@@ -29,7 +29,20 @@
     "luxury",
     "hatchback",
     "police_jeep",
-    "army_truck"
+    "army_truck",
+    "z_coupe",
+    "sport_sedan",
+    "muscle_car",
+    "supercar",
+    "big_suv",
+    "street_coupe",
+    "police_sedan",
+    "ambulance_van",
+    "school_bus",
+    "city_bus",
+    "garbage_truck",
+    "post_van",
+    "service_truck"
   ],
   "tollPlaza": {
     "stopRadius": 9,

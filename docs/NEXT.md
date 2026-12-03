@@ -419,6 +419,21 @@
   "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
   itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
 
+## Owner's Drive cars (2026-12-03)
+- Three Drive files were too big for the Drive connector (10 MB limit): `free_porsche_911_carrera_4s.glb`
+  (25 MB), `zis-101a_sport_1938.glb` (110 MB), `lamborghini-temerario.zip` (55 MB). To add them: owner
+  re-exports each under 10 MB (Sketchfab "glTF" at a lower texture size, or Blender → Decimate), or
+  shares them by public link; then add a recipe in `tools/car-kit/textured.json` and run the packer.
+- Humvee (madtrollstudio): split the wheels out of the single mesh (Blender) to use it as an off-roader.
+- Make more Drive cars repaintable (only the Z coupe is): mark their body-colour parts as `paint`
+  (needs a white body texture), so traffic has more colours.
+
+## Riders' hands (2026-12-03)
+- CNG: model a handlebar inside the cab and add `grips` to the cng type.
+- Mixamo Shoumik sits far back on the motorbike / bicycle seat (legs straight out), so the arm IK leans
+  him forward a lot. Move his seat point forward for those types, or add a "ride" clip from Mixamo.
+- NPC riders' legs keep the plain sit pose (feet do not reach the pedals / footrests).
+
 ## From the 2026-12-03 aiming update
 - Settings: aim sensitivity slider (normal and scoped) and an aim assist On / Off switch.
 - Building heights in bullet traces so shots can fly over low buildings (walls are 2D today).

@@ -62,6 +62,12 @@
         "runClip": 6.0,
         "sprintClip": 6.3
       },
+      "handlebar": {
+        "_comment": "Riding a rickshaw / bicycle / motorbike (2026-12-03): his hands are pulled onto the handlebar grips (data/vehicles.json → types.<id>.grips). palm = metres from wrist to the middle of the palm; maxLean = how far (radians) his upper body may lean forward to reach low bars; leanStep = lean added per try.",
+        "palm": 0.07,
+        "maxLean": 1.1,
+        "leanStep": 0.1
+      },
       "jumpHoldAt": 0.95,
       "fallAfterSpeed": 3.0,
       "actions": {

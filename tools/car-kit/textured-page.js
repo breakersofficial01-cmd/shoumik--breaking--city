@@ -9,10 +9,18 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const has = (list, ...names) => (list || []).some((k) => names.some((n) => (n || '').toLowerCase().includes(k.toLowerCase())));
+
+/** Names of a node and all its parents (for recipe.keep). */
+function lineage(o) {
+  const out = [];
+  for (let n = o; n; n = n.parent) out.push(n.name);
+  return out;
+}
 
 /** Split every mesh into one piece per material, sorted into body / paint / wheel. */
 function collect(scene, R, stats) {
@@ -20,6 +28,9 @@ function collect(scene, R, stats) {
   scene.traverse((o) => {
     if (!o.isMesh) return;
     const mats = [].concat(o.material);
+    // keep (2026-12-03): files holding several vehicles; only parts whose node, a parent node or
+    // whose material matches one of these names belong to this vehicle.
+    if (R.keep && !has(R.keep, ...lineage(o), ...mats.map((m) => m.name))) return;
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     g.applyMatrix4(o.matrixWorld);
     const groups = g.groups.length ? g.groups : [{ start: 0, count: g.attributes.position.count, materialIndex: 0 }];
@@ -41,11 +52,48 @@ function collect(scene, R, stats) {
   return parts;
 }
 
+/** Load a .glb / .gltf or (2026-12-03) an .fbx; FBX textures load from the same folder. */
+async function load(src) {
+  const url = '/src/' + src.split('/').map(encodeURIComponent).join('/');
+  if (/\.fbx$/i.test(src)) {
+    const scene = await new FBXLoader().loadAsync(url);
+    // FBX textures (often embedded) finish loading after the model: wait up to 5 s for them.
+    const maps = [];
+    scene.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => m.map && maps.push(m.map)); });
+    for (let t = 0; t < 50 && maps.some((m) => !m.image || m.image.complete === false); t++) await new Promise((r) => setTimeout(r, 100));
+    return { scene };
+  }
+  return new GLTFLoader().loadAsync(url);
+}
+
+/**
+ * cover (2026-12-03): paint over logos / number plates baked into a texture. Per material name:
+ * [[u0, v0, u1, v1, "#hex"], ...] in 0..1 of that material's image (top-left origin). Returns a
+ * canvas copy so other materials sharing the image are not changed.
+ */
+function covered(img, rects) {
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d');
+  x.drawImage(img, 0, 0);
+  for (const [u0, v0, u1, v1, hex] of rects) {
+    x.fillStyle = hex;
+    x.fillRect(u0 * c.width, v0 * c.height, (u1 - u0) * c.width, (v1 - v0) * c.height);
+  }
+  return c;
+}
+
 export async function pack(R) {
-  const gltf = await new GLTFLoader().loadAsync('/src/' + encodeURIComponent(R.src));
+  const gltf = await load(R.src);
   gltf.scene.updateMatrixWorld(true);
   const stats = { dropped: 0, kept: 0 };
   const parts = collect(gltf.scene, R, stats);
+  for (const [name, rects] of Object.entries(R.cover || {})) {
+    const hit = [...parts.body, ...parts.paint].filter((p) => p.m.name === name && p.m.map?.image);
+    if (!hit.length) continue;
+    const img = covered(hit[0].m.map.image, rects);
+    for (const p of hit) { p.m = p.m.clone(); p.m.map = p.m.map.clone(); p.m.map.image = img; }
+  }
 
   // ---- atlas ----
   const S = R.atlas || 1024;
