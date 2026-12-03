@@ -107,7 +107,7 @@ const server = http.createServer((req, res) => {
 
   if (only.includes('stream') || only.includes('shots')) {
     // Fields first: walking to the north edge must trigger the download.
-    const fp = await page.evaluate(() => window.T.at(7, -3.5));
+    const fp = await page.evaluate(() => window.T.at(7, -9.5));
     await shoot('fields', fp, { x: fp.x - 60, y: (await g(fp.x, fp.z)) + 22, z: fp.z + 70 }, { x: fp.x + 20, y: 0, z: fp.z - 60 }, 4000);
     await page.evaluate(() => window.BC.setPaused('shots', false));
     await page.waitForFunction(() => window.BC.world.terrain.props.count() > 0, null, { timeout: 60000 }).catch(() => {});
@@ -118,7 +118,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (only.includes('shots')) {
-    const fp2 = await page.evaluate(() => window.T.at(7, -3.5));
+    const fp2 = await page.evaluate(() => window.T.at(7, -9.5));
     const P = await page.evaluate(() => {
       const f = window.T.f;
       const oasis = f.ponds.find((p) => p.id === 'oasis');
@@ -127,7 +127,7 @@ const server = http.createServer((req, res) => {
       const lake = L.pieces.find((p) => p.area?.id === 'gulshan-lake');
       return {
         desert: window.T.at(-6, 3), beachZ: f.Z(9), beachX: f.shoreX(f.Z(9)), bridge: f.bridge,
-        hills: window.T.at(9, -7), oasis, ramna: { x: ramna.x + ramna.w / 2, z: ramna.z + ramna.d / 2 },
+        hills: window.T.at(9, -13), oasis, ramna: { x: ramna.x + ramna.w / 2, z: ramna.z + ramna.d / 2 },
         lake: { x: lake.x + lake.w / 2, z: lake.z + lake.d / 2 }, edge: window.T.at(0, 9), river: f.river,
       };
     });
@@ -192,7 +192,7 @@ const server = http.createServer((req, res) => {
         deck: BC.world.heightAt(B.x, midZ),
         pondBlocked: col.isBlocked(pond.x, pond.z, 0.3),
         cityPondBlocked: col.isBlocked((ramna.pond.x0 + ramna.pond.x1) / 2, (ramna.pond.z0 + ramna.pond.z1) / 2, 0.3),
-        fieldsOpen: !col.isBlocked(f.X(7), f.Z(-1.5), 0.3),
+        fieldsOpen: !col.isBlocked(f.X(7), f.Z(-7.5), 0.3),
         edgeWall: col.isBlocked(f.bounds.x0 - 1, f.Z(5), 0.3),
         zone: BC.world.areaAt(f.X(-6), f.Z(3))?.name?.en,
       };

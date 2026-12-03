@@ -24,6 +24,12 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 Money only comes from answering lesson questions. YouTube links open outside the game.
 
 ## 2. What you can do today (after Roadmap 2 · Session 10, 2026-12-01)
+- **Roadmap 3 C4 — things to do in the new districts (2026-12-02):** two live-music restaurants
+  with a band on stage (Uttara Live Kitchen, Banasree Music Café), the Baridhara Night Lounge (bar +
+  dance floor, mocktails only), two hangout plazas with dancers (Mirpur 10, Baridhara Lakeside), a
+  second Breaking Biology campus (Uttara), a second Breaking School campus (Banasree), a coaching
+  centre (Jatrabari) where Lesson Check / Quiz Class open, and two mosques as scenery (Mirpur,
+  Jatrabari). Section 10t.
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
@@ -120,8 +126,9 @@ Money only comes from answering lesson questions. YouTube links open outside the
   when you leave.
 
 - Visit 18 real Dhaka landmarks (section 3b) — hire a rickshaw/CNG to any of them.
-- Watch MRT Line 6 trains run on the viaduct over Bijoy Sarani → Shahbag → Karwan Bazar →
-  Motijheel and stop at its 4 stations; the elevated expressway runs down the east side.
+- Watch MRT Line 6 trains run on the viaduct from Uttara North → Mirpur 10 → Kazipara → Bijoy
+  Sarani → Shahbag → Karwan Bazar → Motijheel and stop at its 7 stations; the elevated expressway
+  runs from the airport road down the east side and across to Jatrabari.
 - Breaking School (campus, Shahbag) and Breaking Biology Institution (Dhanmondi) glow in neon
   with their names in English and Bangla. Step into the pink ring at the door and press ঢোকো to
   open **Class Mode** (section 10b).
@@ -158,12 +165,33 @@ Money only comes from answering lesson questions. YouTube links open outside the
 What comes next: daily update prompts and the roadmap in `docs/HANDOFF.md §14`.
 
 ## 3. The city
-A fixed-seed grid: **14 × 16 big blocks**, each 82 m with 14 m roads (about 1.36 × 1.55 km).
-North is up on this sketch:
+A fixed-seed grid: **20 × 22 big blocks** (Roadmap 3 C3; it was 14 × 16), each 82 m with 14 m roads
+(about 1.93 × 2.13 km; corner to corner about 2.9 km, 3–4 minutes by car through the streets).
+The city grew by 6 columns on the **east** and 6 rows on the **north**, so the Buriganga still runs
+along Old Dhaka. Grid units never moved: rows now start at **−6** (`data/world.json → grid.origin`),
+every col/row and position from before C3 is the same spot. North is up on this sketch:
 
 ```
-        col 0 ............ 6 | 7 ............ 13
-row 0   Sher-e-Bangla Nagar  |  Gulshan / Banani
+        col 0 ............ 6 | 7 ............ 13 | 14 ........ 19
+row -6  Mirpur               |  Uttara            | Baridhara /
+ ..     (stadium grounds,    |  (lake, sector     |  Badda
+row -1   botanical garden)   |   park, MRT end)   | (lake, towers)
+        ---------------------+--------------------+    ...
+row 0   Sher-e-Bangla Nagar  |  Gulshan / Banani  |  row 1
+ ..     (Sangsad grounds,    |  (glass towers,    | -------------
+row 4    Chandrima Udyan)    |   wide plots)      | Rampura /
+        ---------------------+--------------------+  Banasree
+row 5   Dhanmondi / Hatirjheel  (cols 0..13)      | (canal, park)
+ ..     Dhanmondi Lake (west)      Hatirjheel water (east, 2 bridges)
+row 8                                             | -------------
+        ---------------------+--------------------+ Jatrabari
+row 9   Shahbag / Campus     |  Motijheel / Central (bus terminal,
+ ..     (red brick, green,   |  (tall offices)    |  markets,
+row 12   Suhrawardy Udyan)   |                    |  trucks)
+        ---------------------+--------------------+
+row 13  Old Dhaka (cols 0..13): narrow lanes, shutters, tangled wires
+row 15
+        ~~~~~~~~~~~~~~ Buriganga river ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  ..     (Sangsad grounds,    |  (glass towers,
 row 4    Chandrima Udyan)    |   wide plots)
         ---------------------+-------------------
@@ -188,6 +216,29 @@ row 15
 | Shahbag / Campus | red brick, trees, parks | 1 | 2–6 |
 | Motijheel / Central | office canyon | 1 | 6–22 (+towers) |
 | Old Dhaka | dense, narrow lanes, shops everywhere | 3×3 | 2–6 |
+| Mirpur (C3) | dense colourful family flats and shops, cricket stadium grounds, MRT | 2×2 | 4–10 |
+| Uttara (C3) | planned suburb by the airport: wide sectors, white buildings, trees, lake | 1 | 4–12 |
+| Baridhara / Badda (C3) | glass tech towers, embassy streets, Baridhara Lake | 1 | 5–20 (+towers) |
+| Rampura / Banasree (C3) | busy family blocks along a canal, Banasree Park | 2×2 | 4–11 |
+| Jatrabari (C3) | gateway to the south-east: bus terminal, markets, trucks, low dusty buildings | 3×2 | 2–7 |
+
+**New places (Roadmap 3 C4)** — the ten plots C3 kept free are built (two per new district, all
+`ride: true`, on the map, GPS works, poster slots nearby; section 10t):
+
+| Block [col, row] | Place | What |
+|---|---|---|
+| [3, −5] Mirpur | Mirpur 10 Hangout (মিরপুর ১০ আড্ডা) | hangout plaza, 10 dancers |
+| [5, −2] Mirpur | Mirpur Mosque (মিরপুর মসজিদ) | mosque, scenery only |
+| [9, −5] Uttara | Breaking Biology Uttara Campus | second Breaking Biology campus (classroom → Class Mode) |
+| [12, −2] Uttara | Uttara Live Kitchen | live-music restaurant (band, pop) |
+| [17, −5] Baridhara | Baridhara Night Lounge | night lounge: bar + dance floor (mocktails only) |
+| [18, 0] Baridhara | Baridhara Lakeside Hangout | hangout plaza, 10 dancers |
+| [15, 3] Banasree | Breaking School Banasree Campus | second Breaking School campus |
+| [18, 7] Banasree | Banasree Music Café | live-music restaurant (band, folk) |
+| [17, 10] Jatrabari | Jatrabari Mosque (যাত্রাবাড়ী মসজিদ) | mosque, scenery only |
+| [14, 14] Jatrabari | Breaking Coaching Centre Jatrabari | coaching centre (Breaking School lessons) |
+
+`data/districts.json → reservedPlots.list` is empty now; new empty plots can be added the same way.
 
 Building walls and streets use the look of the Downtown City MegaKit (CC0): real kit windows,
 brick, trim, doors and asphalt baked into the facade and ground textures
@@ -197,13 +248,16 @@ On Medium/High, four zones (start area, Breaking Biology, Shapla Chattar, Ahsan 
 real 3D kit buildings (`data/heroBuildings.json`).
 
 **Around the city (Roadmap 2 S3, `data/terrain.json`, `src/world/terrain/`):** the land runs
-from col −13 to 23 and row −12 to 27 (junction units; about 3.5 × 3.9 km):
+from col −13 to 29 and row −18 to 27 (junction units; about 4.0 × 4.3 km). Roadmap 3 C3 moved
+everything that stood north of the old city 6 rows north (fields, Northern Highway, cantonment,
+airport, railway, lotus pond) and everything east of it 6 cols east (coast, sea, Marine Drive,
+railway, the sea ghat); Sonali Town (west) and the river stayed:
 
 ```
             Green Hills (north edge) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- Golden     |   Northern Paddy Fields (rows -12..0)   | coast | sea
+ Golden     |   Northern Paddy Fields (rows -18..-6)  | coast | sea
  Sand       |   Northern Highway (col 7), lotus pond  | Marine Drive
- Desert     +--------- THE CITY (col 0..14) ----------+ beach |  Bay
+ Desert     +--------- THE CITY (col 0..20) ----------+ beach |  Bay
  (cols      |  Desert Road (row 8) → oasis             Beach Road (row 6)
   -13..0)   +~~~~~~ Buriganga river ~~~ (bridge at col 3) ~~~~~~→ sea
             |   Char Lands (south bank) + Char Road
@@ -214,7 +268,7 @@ are all in `data/terrain.json`. The countryside models are streamed (`data/strea
 areas`). City water/park areas added: Gulshan Lake, Ramna Park, Banani Lake Park,
 Dhanmondi Pond (`data/districts.json`, type `pond` = park with a stone-edged pond).
 
-Totals: about 3,800 buildings, 2,400 electric poles, 3,400 trees, 3,000 roof tanks.
+Totals: about 6,500 buildings since C3 (3,800 before; poles, trees and roof tanks roughly doubled too).
 Everything about districts (size, colours, density, heights, lakes, parks, bridges) is in
 `data/districts.json`; grid, sky, fog, props in `data/world.json`.
 
@@ -757,11 +811,40 @@ weapons (`data/economy.json → wasted`).
   rows (kind food / drink, columns price, heal, active) override the data.
 - No alcohol anywhere (mocktails only); all NPCs are adults; dancing is plain party dancing.
 
+## 10t. Things to do in the grown city (Roadmap 3, C4)
+- **Live-music restaurants** — Uttara Live Kitchen and Banasree Music Café: built like the hotels
+  (same hotel feature, style `live`: a low two-floor building with big glowing music notes and a
+  rooftop with string lights). Inside: tables, waiter, menu, 3D food, eating heals — plus a **stage**
+  against the right wall (`data/hotels.json → stage`) where a code-built band of four plays (singer,
+  guitar, keys, drums; poses `sing / guitar / keys / drums`), a dance floor with dancers in front of
+  it (ঢোকো / E = dance). The music is made in code (`data/audio.json → band.songs`: pop, folk; no
+  files, royalty-free), loud inside, quiet outside.
+- **Night lounge** — Baridhara Night Lounge (style `lounge`, purple neon): tables + a bar (9 stools,
+  mocktails / soft drinks only) + a dance floor with dancers and boombox music, like Breaking Hotel.
+- **Hangout plazas** — Mirpur 10 Hangout, Baridhara Lakeside Hangout: colourful paving, a neon
+  gateway with the name, a small stage with speakers and a light truss, a graffiti wall (shapes, no
+  words), food stalls, benches, string lights; 10 Gen-Z dancers (`data/hotspots.json`) in the middle
+  — stand with them and press ঢোকো / E to dance. All adults, plain party dancing.
+- **Mosques** — Mirpur Mosque, Jatrabari Mosque: white prayer hall with pointed arches, a green
+  dome, two minarets, a walled courtyard with a pool. **Scenery only**: no inside, no text or
+  symbols on the building, no sounds, nothing to press, no crimes or police scenes inside, never
+  damaged (ROADMAP-3 rule). Only the place name stands on a small board by the gate.
+- **Class buildings** — Breaking Biology Uttara Campus, Breaking School Banasree Campus (the campus
+  building) and Breaking Coaching Centre Jatrabari (the same building, smaller, gold and green).
+  A door leads into a classroom; sitting at a desk opens Class Mode for the place's institute
+  (`data/places.json → institute`): the same lessons, Lesson Check money rules (once per lesson
+  per player) and Quiz Class as the main campus — all in Bangla.
+- New-district places are on the full map (campuses and the coaching centre 🎓, the restaurants
+  and the lounge under Hotels, hangouts 🎉, mosques 🏛️ under Sights; `data/mapView.json →
+  placePins`), in the hired rickshaw / CNG menu and the GPS; the land around them has poster slots
+  (`data/posterSlots.json → countNew`). A coaching centre / campus shows the lessons of its
+  institute: Breaking School has no lessons in `data/lessons.json` yet, so its rooms say so.
+
 ## 10h. Riding buses, the MRT and trains (Roadmap 2, Session 6)
 - **Bus**: stand at a bus-stop shelter (`world.roads.busStops`, 162 stops, named after the nearest
   place) → a local bus drives up → E at the front door, ৳20 → sit inside; it stops at every stop
   on its line. **MRT**: stairs under a station → E → platform → E when the train stands there,
-  ৳40. **Railway**: Kamalapur Railway Station (east edge, umbrella roof) → Coconut Coast →
+  ৳40. **Railway**: Kamalapur Railway Station (east edge beyond Jatrabari, umbrella roof) → Coconut Coast →
   Sobujpur (northern fields), walkable platforms, one train (engine + 3 coaches), ৳60.
 - Get off: নামো / E / Jump = next stop; big map (M) → tap a stop → "এখানে নামবো" = the GPS shows it
   and the ride ends there; ⏩ = jump to just before the next stop. HUD: next stop in Bangla, then
@@ -891,8 +974,8 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 
 ## 10o. Airport, planes and passenger flights (Roadmap 2, Session 10)
 - **Breaking City International Airport** (`data/airport.json → airport`, pad `airport` in
-  `data/terrain.json`, junctions col 8.3–14.6, row −4.9 to −0.7: between the city's north-east edge and
-  the railway). Built in code only when Shoumik comes within ~760 m (streaming area `airport`), so the
+  `data/terrain.json`, junctions col 8.3–14.6, row −10.9 to −6.7 since C3: north of Uttara, between the
+  city's north edge and the railway). Built in code only when Shoumik comes within ~760 m (streaming area `airport`), so the
   first play stays small. Runway 09/27 (544 × 30 m: piano keys, numbers, centreline, touchdown bars,
   edge lights every 30 m, green threshold / red end lights, approach light bars — all glow brighter at
   night), a taxiway with three links and blue edge lights, the apron (stand lines, a painted helipad,

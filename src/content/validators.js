@@ -127,7 +127,8 @@ export function validateHotspots(raw) {
     if (!h || typeof h !== 'object') return skip('not an object');
     if (!isText(h.id)) return skip('id is empty');
     if (seen.has(h.id)) return skip('duplicate id');
-    if (!Number.isInteger(h.col) || !Number.isInteger(h.row) || h.col < 0 || h.row < 0) return skip('col and row must be whole numbers');
+    // Roadmap 3 C4: rows of the grown city can be NEGATIVE (row -6 = north edge, data/world.json grid.origin).
+    if (!Number.isInteger(h.col) || !Number.isInteger(h.row)) return skip('col and row must be whole numbers');
     const side = isText(h.side) ? h.side.trim().toUpperCase() : '';
     if (!SIDES.includes(side)) return skip('side must be N, S, E or W');
     seen.add(h.id);
@@ -165,13 +166,14 @@ export function validatePlaces(raw) {
     if (!p || typeof p !== 'object') return skip('not an object');
     if (!isText(p.id)) return skip('id is empty');
     if (seen.has(p.id)) return skip('duplicate id');
-    if (!Number.isInteger(p.col) || !Number.isInteger(p.row) || p.col < 0 || p.row < 0) return skip('col and row must be whole numbers');
+    // Roadmap 3 C4: rows of the grown city can be NEGATIVE (row -6 = north edge, data/world.json grid.origin).
+    if (!Number.isInteger(p.col) || !Number.isInteger(p.row)) return skip('col and row must be whole numbers');
     seen.add(p.id);
     // Optional landmark: { type, block:[col,row] | area:"<area id>", facing:"N|S|E|W", clear? }.
     let landmark = null;
     const lm = p.landmark;
     if (lm && typeof lm === 'object') {
-      const blockOk = Array.isArray(lm.block) && lm.block.length === 2 && lm.block.every((n) => Number.isInteger(n) && n >= 0);
+      const blockOk = Array.isArray(lm.block) && lm.block.length === 2 && lm.block.every((n) => Number.isInteger(n));
       if (!isText(lm.type) || (!blockOk && !isText(lm.area))) skipped.push({ id: `${label} / landmark`, reason: 'landmark needs a type and a block [col,row] or an area' });
       else if (blockOk && blocks.has(lm.block.join(','))) skipped.push({ id: `${label} / landmark`, reason: `block ${lm.block.join(',')} already has a landmark` });
       else {

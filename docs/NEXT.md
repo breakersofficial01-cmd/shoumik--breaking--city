@@ -391,5 +391,24 @@
 - Rain drops running down the camera in heavy rain; puddle splashes when a car drives through.
 - Crows landing on wires and roofs (connect the bird flocks with the S5 crows); pigeons at Shapla Chattar.
 - A real-phone FPS check of the effects at night in the rain (Medium) by the owner (`?debug=1`).
+## Ideas noted during Roadmap 3 · C3 (Breaking City grows)
+- Hire-a-ride places in the new districts (Mirpur Stadium, Uttara Lake, Jatrabari terminal) so the
+  rickshaw/CNG menu and the map list reach them (needs rows in data/places.json — C4 adds places).
+- A Mayor Hanif-style flyover over Jatrabari and a Pragati Sarani expressway link in Badda
+  (data/landmarks.json → viaducts, kind road).
+- Uttara gets few buildings per block (planned sectors): if the owner wants it busier, raise
+  `uttara.density` or lower `lot.min` in data/districts.json.
+- A second bus route type that runs the long way across the grown city (Mirpur → Jatrabari).
+- Make some of the C4 empty plots into construction sites until C4 fills them.
+- army-check "low: residents match" fails before and after C3 (Low quality spawns 1 of 2 army trucks); check data/army.json low counts vs the base's truck spots.
+
+## Ideas after Roadmap 3 C4 (2026-12-02)
+- More band songs (`data/audio.json → band.songs`) and a song change every few minutes; a real
+  royalty-free recording could replace the code-made music (asset `sound.band.<id>`).
+- Band instruments held in the hands (attach to the hand bones) instead of standing props.
+- More empty plots (`reservedPlots`) for later places: a cinema, a gym, a cricket ground.
+- A Breaking Biology coaching centre too (today the coaching centre teaches Breaking School lessons).
+- Hangout dancers in the middle of the plaza need a hotspot inset above 30 (validator cap).
+
 - Study escape ideas: a "way to the nearest institute" button on the chase card (route:set); a bigger
   reward (keep the stars off longer) for a perfect round; analytics of how often players take the offer.

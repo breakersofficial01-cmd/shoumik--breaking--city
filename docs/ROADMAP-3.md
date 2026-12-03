@@ -81,10 +81,10 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   menu with lock/unlock in Taka. No travel with wanted stars. The **travel scenes** (plane,
   helicopter, train, ship, car) keep going until the next city is loaded. Arrival points.
   Tested with a temporary copy of Breaking City (different seed) as the "other city".
-- [ ] **C3 — Breaking City grows (map).** Grid to about 20×22 blocks. New districts and roads,
+- [x] **C3 — Breaking City grows (map).** (done 2026-12-02, see CHANGELOG; 20 × 22 blocks, grew north + east, five new districts, ten empty plots for C4) Grid to about 20×22 blocks. New districts and roads,
   countryside, airport, rail line and highways moved to the new edges. The MRT is extended.
   Existing places stay where they are.
-- [ ] **C4 — Breaking City grows (things to do).** New hangout spots, **live restaurants**,
+- [x] **C4 — Breaking City grows (things to do).** (done 2026-12-02, see CHANGELOG; two live-music restaurants with a band, a night lounge, two hangout plazas, two second campuses + a coaching centre, two mosques as scenery — all ten C3 plots used) New hangout spots, **live restaurants**,
   **bars**, **mosques** (scenery), extra **class buildings** (a second Breaking School /
   Breaking Biology campus, coaching centres), more posters and billboards, on the map and with
   rides.

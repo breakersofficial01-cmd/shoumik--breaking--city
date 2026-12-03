@@ -1886,6 +1886,92 @@ Known issues
 - Leaving a city reloads the page: one short black fade, then the trip screen.
 - Owned vehicles park at the new city's default garage (homes stay in their own city).
 
+## 2026-12-02 — Roadmap 3, C3: Breaking City grows (map)
+- **The city is about twice as big**: 20 × 22 blocks (was 14 × 16), about 1.9 × 2.1 km — corner to
+  corner about 2.9 km, 3–4 minutes by car through the streets. It grew **6 columns east and 6 rows
+  north** (not south, so the Buriganga still runs along Old Dhaka and Sadarghat stays on the river).
+- **Nothing old moved.** `data/world.json → grid.origin` (rows now start at −6) and `grid.anchor` (the
+  first city's size) keep every col/row and every position in metres the same: all 36 places, all
+  3,273 first-city buildings, all 286 old poster slots, 162 bus stops, MRT stations, helipad towers and
+  the Google Sheet's col/row values were checked against the old version (tools/grow-check.js).
+- **Five new districts** (`data/districts.json`), each with its own look, traffic, crowd, parked cars,
+  3D kit buildings (same packs, no new download), kerb paint, trees and roof details:
+  - **Mirpur** (মিরপুর, north-west): dense colourful family flats and shops, Mirpur Stadium Grounds,
+    National Botanical Garden, MRT Line 6 up its middle.
+  - **Uttara** (উত্তরা, north): planned suburb by the airport — wide sectors, white buildings, many
+    trees, Uttara Lake (with a bridge) and Uttara Sector Park.
+  - **Baridhara / Badda** (বারিধারা / বাড্ডা, north-east): glass tech towers, embassy streets, Baridhara Lake.
+  - **Rampura / Banasree** (রামপুরা / বনশ্রী, east): busy family blocks, Rampura Canal, Banasree Park.
+  - **Jatrabari** (যাত্রাবাড়ী, south-east): bus terminal yard, markets, low dusty buildings, many trucks,
+    cows and goats.
+- **Ten empty plots for C4** (two per new district, `data/districts.json → reservedPlots`): sidewalk,
+  poles and trees around, nothing inside — for hangout spots, live restaurants, bars, mosques and
+  class buildings.
+- **The land around moved with the city**: northern fields, Northern Highway, Cantonment, the
+  airport and Airport Road, the lotus pond and the railway's north end 6 rows north; the coast, the
+  sea, Marine Drive, Beach Road, the railway with Kamalapur and Coconut Coast stations, the launch's
+  sea end and the beach boat ghat 6 columns east. The travel counters, the toll plaza, the army base
+  and the airport follow by themselves. The river, bridge, char lands, desert and Sonali Town stay.
+- **MRT Line 6** now starts at **Uttara North** and runs through **Mirpur 10** and **Kazipara** before
+  Bijoy Sarani (7 stations). The elevated expressway runs from the airport road to Jatrabari.
+- **New land gets posters too**: 30 more roof billboards, 12 LED screens, 36 wall posters, plus
+  161 bus-stop and 184 pillar slots (`data/posterSlots.json → countNew`). 60 health packs (was 36).
+- **Old saves**: save version 7. A saved spot in the old countryside (it was never restored) is
+  dropped so nobody starts inside a new block; everything else is kept.
+- Code: `layout.js` (data coordinates may be negative: `col0 / row0`, `jx / jz`, `inAnchor`), chunks,
+  roads, terrain, ramps, viaduct, railway, ferry, docks, parked cars, health packs, poster slots,
+  landmark plots (`reservedPlots`), save migration 6. New test `tools/grow-check.js`.
+- Tests (headless, three@0.170.0 local): smoke-test PASSED (FPS 22 before / 22 after, triangles
+  770k → 792k), grow-check PASSED (all 3,273 first-city buildings identical, every place, old poster
+  slot, bus stop, MRT station and heli tower unchanged; moved things in their new spots), world-check,
+  city-check (save v7), travel-check, airport-check, boat-check, ride-check and heli-check PASSED.
+  army-check: all pass on their own; "low: residents" (1 of 2 trucks on Low) fails the same way on
+  the old version — not caused by C3, noted in NEXT.md.
+
+## 2026-12-02 — Roadmap 3, C4: Breaking City grows (things to do)
+The ten empty plots of the new districts got their places (`data/places.json`, all on the map,
+in the hired rickshaw / CNG menu and the GPS, with poster slots nearby):
+- **Live-music restaurants**: **Uttara Live Kitchen** (pop) and **Banasree Music Café** (folk). Built
+  with the hotel feature (style `live`: low two-floor building, big glowing music notes, rooftop
+  string lights). Inside: waiter, menu, 3D food, eating heals — plus a **stage** with a code-built
+  band of four (singer, guitar, keys, drums; new poses `sing / guitar / keys / drums`), instruments,
+  a light truss and a dance floor with dancers (ঢোকো / E = dance). The band music is made in code
+  (`data/audio.json → band.songs`, the boombox now plays songs with a melody); loud inside, quiet outside.
+- **Baridhara Night Lounge**: purple-neon lounge (style `lounge`) with tables, a bar (mocktails and
+  soft drinks only) and a dance floor with dancers, like Breaking Hotel's bar.
+- **Hangout plazas**: **Mirpur 10 Hangout** and **Baridhara Lakeside Hangout** — colourful paving,
+  neon gateway with the name, small stage with speakers and lights, graffiti wall (shapes only),
+  food stalls, benches, string lights, and 10 Gen-Z dancers each (`data/hotspots.json`).
+- **Class buildings**: **Breaking Biology Uttara Campus**, **Breaking School Banasree Campus** and
+  **Breaking Coaching Centre Jatrabari** (a smaller campus building in gold and green). Door →
+  classroom → sit at a desk → Class Mode for the place's institute (`data/places.json → institute`):
+  the same lessons, money rules and Quiz Class, all in Bangla.
+- **Mosques (scenery only)**: **Mirpur Mosque** and **Jatrabari Mosque** — white prayer hall with
+  pointed arches, green dome, two minarets, walled courtyard with a pool. No inside, no text or
+  symbols on the building, no sounds, nothing to press.
+- `data/districts.json → reservedPlots.list` is now empty (the format stays for future plots).
+- Fixes: data/places.json and data/hotspots.json now accept negative rows (the grown north side;
+  the validator used to skip them); the load-shedding blackout rectangles use `layout.jx / jz`
+  (they were 6 rows off since C3).
+- **Full map**: the new campuses and the coaching centre get 🎓 pins, hangouts 🎉 and mosques 🏛️
+  ("Sights") with their names (`data/mapView.json → placePins`). Fix: hotels and the new venues
+  were never pinned on the map (the hotels feature sent its pins before the minimap started); they
+  are sent again on `game:ready` now.
+- Code: `src/world/landmarks/community.js` (mosque, hangout plaza), hotel styles `live` / `lounge`
+  (`landmarks/hotels.js`), stage + band (`features/hotels/interior.js`, `staff.js`, `index.js`),
+  band songs in `src/audio/boombox.js`, `institute` in `features/classes`, debug `BC.hotspots`,
+  `BC.hotels.bands`. New test `tools/c4-check.js`; `tools/grow-check.js` counts the built places and
+  expects the shift only for a baseline from a smaller grid (a C3 baseline: nothing may move).
+- Tests (headless, three@0.170.0 local): c4-check PASSED (88 checks + map legend: every place
+  built, named in English and Bangla, ride stand, GPS route, poster slots nearby; mosques without
+  doors or sounds; hangouts with 10 dancers; the three class buildings open Class Mode for the right
+  institute; band of four, music loud inside, dancing; lounge bar), hotel-check PASSED (the three new
+  venues + Breaking Hotel: sit, order, pay, eat), grow-check PASSED against main (C3: all 3,273
+  first-city buildings and every old place, poster slot, bus stop and station unchanged),
+  smoke-test PASSED (FPS 22 before / 22 after, 792k triangles), class-check PASSED (it expected save
+  v5; now any version from 5), world-check PASSED. No console errors. C4 adds ~50 KB of code and
+  data and no new model or sound files.
+
 ## 2026-12-02 — Study to escape the police (owner request)
 - **Class offer in a chase**: when the first wanted star appears, and again every time the stars go up
   (1★ → 2★ → … → 5★), a card under the stars says "পুলিশ তোমাকে ধাওয়া করছে!" and offers a class at
@@ -1906,4 +1992,3 @@ Known issues
 - Breaking School has no lessons yet, so only Breaking Biology is offered for now (School appears by
   itself once it has lessons with questions).
 - A long multi-line toast (the first-launch welcome) can sit partly behind the card.
-

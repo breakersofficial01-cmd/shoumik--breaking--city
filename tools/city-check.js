@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
     }, [SAVE_KEY, home]);
     await open('');
     let s = await state();
-    check(s.version === 6, `old save migrated to version ${s.version}`);
+    check(s.version === 7, `old save migrated to version ${s.version}`);
     check(s.city === 'breaking' && s.cityId === 'breaking' && s.worldCity === 'breaking', `plays Breaking City (save ${s.city}, game ${s.cityId}, world ${s.worldCity})`);
     check(s.cash === 4321 && s.home?.id === home.id, `cash ${s.cash} and home ${s.home?.id} kept`);
     check(s.seed === world.seed, `shared world.json used (seed ${s.seed})`);

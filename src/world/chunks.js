@@ -35,9 +35,10 @@ export class ChunkManager {
     this.chunks = [];
     for (let cj = 0; cj < this.nz; cj++) {
       for (let ci = 0; ci < this.nx; ci++) {
-        const i0 = ci * this.span, j0 = cj * this.span;
-        const i1 = Math.min(layout.nI, i0 + this.span) - 1;
-        const j1 = Math.min(layout.nJ, j0 + this.span) - 1;
+        // Data piece indices (Roadmap 3 C3: the grid may start at a negative row, layout.j0).
+        const i0 = layout.i0 + ci * this.span, j0 = layout.j0 + cj * this.span;
+        const i1 = Math.min(layout.i0 + layout.nI, i0 + this.span) - 1;
+        const j1 = Math.min(layout.j0 + layout.nJ, j0 + this.span) - 1;
         this.chunks.push({
           ci, cj, i0, j0, i1, j1,
           minX: layout.px(i0), minZ: layout.pz(j0),
@@ -196,7 +197,8 @@ export class ChunkManager {
     if (shared.street) for (const mesh of shared.street.buildChunk(pieces, quality)) node.add(mesh);
     // Roadmap 2 G3: road wear, puddles, kerb paint, lake railings; park plants + lilies when near.
     if (shared.groundLook) for (const mesh of shared.groundLook.buildChunk(pieces, quality, near)) node.add(mesh);
-    const lines = buildWires(wires, world, shared, quality, hashInts(layout.seed, chunk.ci, chunk.cj, 9));
+    // Seeded by the chunk's place in data units (Roadmap 3 C3: the same as before the city grew).
+    const lines = buildWires(wires, world, shared, quality, hashInts(layout.seed, Math.floor(chunk.i0 / this.span), Math.floor(chunk.j0 / this.span), 9));
     if (lines) node.add(lines);
     node.traverse((o) => { o.matrixAutoUpdate = false; });
     chunk.node = node;

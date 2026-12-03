@@ -1,5 +1,5 @@
 {
- "_comment": "Roadmap 2 S4: inside the three hotels (src/features/hotels/). Positions are LOCAL metres of the hotel plot like the landmark builder (+z = the front / door, the ground-floor room is x -30…30, z -32…16, see src/world/landmarks/hotels.js → HOTEL_SHELL). place = data/places.json id (where it stands and its name). menu = item ids from data/menu.json (prices: data/economy.json → prices.food / prices.drink; the Products tab of the Google Sheet can change name, price, heal or switch an item off). bar = a bar + dance lounge (adults only, plain party dancing, soft drinks and mocktails only — no alcohol, no sexual content). tables = restaurant table centres (xs × zs). kitchen = where the waiter comes from (x on the back wall). The inside and the food models stream in through data/streaming.json → areas 'hotel-<id>'; until then the doors stay shut.",
+ "_comment": "Roadmap 2 S4: inside the three hotels (src/features/hotels/). Positions are LOCAL metres of the hotel plot like the landmark builder (+z = the front / door, the ground-floor room is x -30…30, z -32…16, see src/world/landmarks/hotels.js → HOTEL_SHELL). place = data/places.json id (where it stands and its name). menu = item ids from data/menu.json (prices: data/economy.json → prices.food / prices.drink; the Products tab of the Google Sheet can change name, price, heal or switch an item off). bar = a bar + dance lounge (adults only, plain party dancing, soft drinks and mocktails only — no alcohol, no sexual content). tables = restaurant table centres (xs × zs). kitchen = where the waiter comes from (x on the back wall). The inside and the food models stream in through data/streaming.json → areas 'hotel-<id>'; until then the doors stay shut. Roadmap 3 C4: three more venues in the grown city — uttara-live-kitchen and banasree-music-cafe are live-music restaurants (stage = a band on a stage, see `stage` below; no bar) and baridhara-lounge is a night lounge with a bar and dance floor (soft drinks and mocktails only, adults, plain party dancing).",
  "hotels": [
   {
    "id": "breaking-hotel",
@@ -251,6 +251,250 @@
    "kitchen": {
     "x": -12
    }
+  },
+  {
+   "id": "uttara-live-kitchen",
+   "place": "uttara-live-kitchen",
+   "icon": "🎸",
+   "waiter": "waiter",
+   "menu": [
+    "burger",
+    "pizza",
+    "fried_chicken",
+    "fries",
+    "sandwich",
+    "noodles",
+    "fried_rice",
+    "pasta",
+    "kacchi",
+    "kabab",
+    "chicken_roast",
+    "fuchka",
+    "ice_cream",
+    "cake",
+    "cola",
+    "lemon_soda",
+    "mint_mojito",
+    "fruit_punch",
+    "milkshake_chocolate",
+    "cold_coffee",
+    "coffee",
+    "lassi",
+    "borhani",
+    "water"
+   ],
+   "colors": {
+    "floor": "#2a3a48",
+    "floor2": "#1e2c38",
+    "lobbyFloor": "#8a9aa8",
+    "wall": "#a8bcc8",
+    "wall2": "#1f3a4a",
+    "ceiling": "#c8d4dc",
+    "wood": "#3a2a1e",
+    "cloth": "#fffaf0",
+    "chair": "#36e6ff",
+    "accent": "#36e6ff",
+    "accent2": "#ffd35a",
+    "sofa": "#1f3a4a",
+    "desk": "#16242e",
+    "plant": "#2f7d3a",
+    "pot": "#8a5a3a",
+    "lamp": "#fff1c4"
+   },
+   "tables": {
+    "xs": [
+     -24,
+     -16,
+     -8,
+     0
+    ],
+    "zs": [
+     -24,
+     -16,
+     -8,
+     -1
+    ]
+   },
+   "kitchen": {
+    "x": -12
+   },
+   "stage": {
+    "x0": 8,
+    "song": "pop",
+    "bpm": 120,
+    "dancers": 6,
+    "guitar": "#e83a3a",
+    "band": [
+     "genz_tee_girl",
+     "genz_jacket_boy",
+     "student_girl",
+     "genz_oversized"
+    ]
+   }
+  },
+  {
+   "id": "banasree-music-cafe",
+   "place": "banasree-music-cafe",
+   "icon": "🎤",
+   "waiter": "waitress",
+   "menu": [
+    "fuchka",
+    "chotpoti",
+    "singara",
+    "samosa",
+    "piyaju",
+    "beguni",
+    "khichuri",
+    "tehari",
+    "kacchi",
+    "kabab",
+    "burger",
+    "fries",
+    "noodles",
+    "mishti_doi",
+    "roshogolla",
+    "jilapi",
+    "tea",
+    "milk_tea",
+    "coffee",
+    "lassi",
+    "borhani",
+    "mango_juice",
+    "sugarcane_juice",
+    "lemonade",
+    "water"
+   ],
+   "colors": {
+    "floor": "#8a4a3a",
+    "floor2": "#74402e",
+    "lobbyFloor": "#c8a890",
+    "wall": "#e8c8a8",
+    "wall2": "#8a2a2a",
+    "ceiling": "#ecd8c4",
+    "wood": "#4a2a14",
+    "cloth": "#fffaf0",
+    "chair": "#ff4fb0",
+    "accent": "#ff4fb0",
+    "accent2": "#ffd35a",
+    "sofa": "#8a2a2a",
+    "desk": "#3a1a10",
+    "plant": "#2f7d3a",
+    "pot": "#8a5a3a",
+    "lamp": "#fff1c4"
+   },
+   "tables": {
+    "xs": [
+     -24,
+     -16,
+     -8,
+     0
+    ],
+    "zs": [
+     -24,
+     -16,
+     -8,
+     -1
+    ]
+   },
+   "kitchen": {
+    "x": -12
+   },
+   "stage": {
+    "x0": 8,
+    "song": "folk",
+    "bpm": 104,
+    "dancers": 6,
+    "guitar": "#c8843a",
+    "band": [
+     "kameez_woman",
+     "panjabi_man",
+     "student_boy",
+     "genz_jacket"
+    ]
+   }
+  },
+  {
+   "id": "baridhara-lounge",
+   "place": "baridhara-lounge",
+   "icon": "🍹",
+   "waiter": "waiter",
+   "menu": [
+    "burger",
+    "fries",
+    "hotdog",
+    "sandwich",
+    "noodles",
+    "pizza",
+    "fried_chicken",
+    "ice_cream",
+    "doughnut",
+    "mint_mojito",
+    "blue_lagoon",
+    "fruit_punch",
+    "cola",
+    "lemon_soda",
+    "orange_soda",
+    "milkshake_strawberry",
+    "cold_coffee",
+    "lemonade",
+    "water"
+   ],
+   "colors": {
+    "floor": "#2a2440",
+    "floor2": "#1e1a30",
+    "lobbyFloor": "#6a6088",
+    "wall": "#4a3e68",
+    "wall2": "#1c1630",
+    "ceiling": "#c8c0d8",
+    "wood": "#4a3a5a",
+    "cloth": "#f6f2fa",
+    "chair": "#b45cff",
+    "accent": "#b45cff",
+    "accent2": "#36e6ff",
+    "sofa": "#3a2a5a",
+    "desk": "#2a2440",
+    "plant": "#2f7d3a",
+    "pot": "#d9d2c4",
+    "lamp": "#fff1c4"
+   },
+   "tables": {
+    "xs": [
+     -24,
+     -16,
+     -8,
+     0
+    ],
+    "zs": [
+     -24,
+     -16,
+     -8
+    ]
+   },
+   "kitchen": {
+    "x": -12
+   },
+   "bar": {
+    "x0": 8,
+    "x1": 29.5,
+    "menu": [
+     "mint_mojito",
+     "blue_lagoon",
+     "fruit_punch",
+     "cola",
+     "lemon_soda",
+     "orange_soda",
+     "milkshake_chocolate",
+     "milkshake_strawberry",
+     "cold_coffee",
+     "mango_juice",
+     "orange_juice",
+     "lemonade",
+     "water",
+     "fries",
+     "hotdog"
+    ],
+    "server": "waitress"
+   }
   }
  ],
  "room": {
@@ -355,5 +599,14 @@
   "positionSmooth": 12,
   "wallPadding": 0.3
  },
- "dishScale": 1.35
+ "dishScale": 1.35,
+ "stage": {
+  "_comment": "Roadmap 3 C4: the live-music stage of a restaurant whose entry has `stage` (src/features/hotels/interior.js). Local metres like the room: the stage stands against the right wall, `depth` deep (x), from z0 to z1, `height` high; the band plays on it (stage.band = archetypes for singer, guitar, keys, drums in that order), the dance floor runs from stage.x0 to the stage. song = data/audio.json → band.songs.<id>, bpm per restaurant. musicVolume / hearDistance = how loud and how far the band is heard (quieter outside).",
+  "depth": 7,
+  "z0": -26,
+  "z1": -7,
+  "height": 0.6,
+  "musicVolume": 0.6,
+  "hearDistance": 34
+ }
 }

@@ -37,20 +37,20 @@
       { "id": "ghat-gulshan", "name": { "en": "Gulshan Lake Ghat", "bn": "গুলশান লেক ঘাট" }, "near": [13.0, 2.5], "free": ["nouka"] },
       { "id": "ghat-dhanmondi", "name": { "en": "Dhanmondi Lake Ghat", "bn": "ধানমন্ডি লেক ঘাট" }, "near": [2.0, 4.6], "free": ["nouka"] },
       { "id": "ghat-buriganga", "name": { "en": "Buriganga Boat Ghat", "bn": "বুড়িগঙ্গা নৌকাঘাট" }, "near": [5.6, 16.1], "free": ["nouka", "nouka"] },
-      { "id": "ghat-beach", "name": { "en": "Coconut Beach Jetty", "bn": "নারকেল সৈকত জেটি" }, "near": [18.9, 6.0], "free": ["nouka"] }
+      { "id": "ghat-beach", "name": { "en": "Coconut Beach Jetty", "bn": "নারকেল সৈকত জেটি" }, "near": [24.9, 6.0], "free": ["nouka"] }
     ]
   },
   "ferry": {
     "_comment": "The river launch (src/features/ferry): one launch shuttles along the Buriganga between the ghats and you ride it with passengers (like the MRT: walk to the ghat on the bank → E → wait on the pontoon → E to get on). path / ghats in junction units [col, row]. launch = like the trains: carLength/carWidth/carHeight in metres (the model is scaled to them), speed, acceleration, stopSeconds; heightScale = height of the model relative to its width. Fare: data/economy.json → fares.launch.",
     "id": "buriganga-launch",
     "name": { "en": "Buriganga Launch", "bn": "বুড়িগঙ্গা লঞ্চ" },
-    "path": [[4.0, 16.45], [5.8, 16.45], [6.5, 17.05], [7.9, 17.05], [8.6, 16.45], [12.0, 16.55], [18.7, 16.55]],
+    "path": [[4.0, 16.45], [5.8, 16.45], [6.5, 17.05], [7.9, 17.05], [8.6, 16.45], [12.0, 16.55], [24.7, 16.55]],
     "cornerRadius": 40,
     "pontoon": { "length": 30, "width": 5, "gangwayWidth": 2.4, "colors": { "pontoon": "#4a4a4c", "top": "#8f8a82", "gangway": "#b03a2e", "rail": "#d8d2c4", "roof": "#2f6b4a" } },
     "ghats": [
       { "id": "ghat-babubazar", "name": { "en": "Babubazar Launch Ghat", "bn": "বাবুবাজার লঞ্চঘাট" }, "at": [4.4, 16.45] },
       { "id": "ghat-sadarghat", "name": { "en": "Sadarghat Launch Terminal", "bn": "সদরঘাট লঞ্চ টার্মিনাল" }, "at": [9.2, 16.45] },
-      { "id": "ghat-sea", "name": { "en": "Sea Mouth Ghat", "bn": "মোহনা ঘাট" }, "at": [18.0, 16.55] }
+      { "id": "ghat-sea", "name": { "en": "Sea Mouth Ghat", "bn": "মোহনা ঘাট" }, "at": [24.0, 16.55] }
     ],
     "launch": {
       "count": 1, "cars": 1, "carLength": 44, "carWidth": 11, "carHeight": 12, "gap": 0, "trackOffset": 0,

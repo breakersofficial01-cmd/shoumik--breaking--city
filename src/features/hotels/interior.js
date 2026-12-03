@@ -1,6 +1,7 @@
 // The inside of one hotel's ground floor (Roadmap 2 S4): lobby with a reception desk and sofas,
 // the restaurant (tables + chairs, kitchen door, serving counter) and — in hotels with `bar` —
-// a bar counter with stools and a dance lounge with a glowing floor and a DJ booth.
+// a bar counter with stools and a dance lounge with a glowing floor and a DJ booth; in hotels with
+// `stage` (Roadmap 3 C4, live-music restaurants) a band stage with instruments and a dance floor.
 //
 // Built with the landmark Kit (src/world/landmarks/kit.js) in the hotel's LOCAL space
 // (+z = the front door, room x −30…30, z −32…16 = HOTEL_SHELL) into three geometries:
@@ -13,6 +14,7 @@
 //   stools  [{ x, z, heading, server: { x, z } }]   (bar seats; served across the counter)
 //   kitchen { x, z, heading }   reception { x, z, heading }   barServer { x, z, heading }
 //   dance   { x0, z0, x1, z1 } (local rectangle) + danceSpots [{ x, z, heading }]
+//   stage   { x0, x1, z0, z1, height } (local) + band [{ role, archetype, x, z, heading }]  (C4)
 //   toLocal(x, z) / toWorld(x, z) helpers and `room` (local inside rectangle).
 
 import { Kit } from '../../world/landmarks/kit.js';
@@ -85,7 +87,8 @@ export function buildInterior(site, hotel, cfg, signUv) {
   const ceil = R.ceiling;
   const x0 = S.x0 + S.wall, x1 = S.x1 - S.wall, z0 = S.z0 + S.wall, z1 = S.z1 - S.wall;
   const bar = hotel.bar || null;
-  const restX1 = bar ? bar.x0 : x1;
+  const live = hotel.stage || null; // Roadmap 3 C4: live-music restaurants
+  const restX1 = bar ? bar.x0 : live ? live.x0 : x1;
   const LZ = R.lobbyWall, LO = R.lobbyOpening;
 
   // ---- shell: floors, inner walls, ceiling, a lit cornice
@@ -214,6 +217,62 @@ export function buildInterior(site, hotel, cfg, signUv) {
     }
   }
 
+  // ---- Roadmap 3 C4: a live-music stage against the right wall (hotel.stage, numbers in
+  // data/hotels.json → stage), the band's spots on it and a small dance floor in front of it.
+  let stage = null, band = [];
+  if (live) {
+    const ST = cfg.stage, h = ST.height, sx0 = x1 - ST.depth, sz0 = ST.z0, sz1 = ST.z1, mz = (sz0 + sz1) / 2;
+    k.box(sx0, 0, sz0, x1, h, sz1, C.desk, { flat: true, faces: 'nswt', top: C.wood });
+    k.box(sx0 - 0.04, h - 0.16, sz0, sx0, h - 0.04, sz1, C.accent, { glow: true, faces: 'w' });
+    k.solid(sx0, sz0, x1, sz1);
+    // Backdrop with a neon frame, a light truss with coloured spots over the stage.
+    k.box(x1 - 0.3, h, sz0, x1, ceil, sz1, C.wall2, { flat: true, faces: 'w' });
+    k.box(x1 - 0.34, h + 0.6, sz0 + 0.6, x1 - 0.3, ceil - 0.8, sz0 + 0.8, C.accent2, { glow: true, faces: 'w' });
+    k.box(x1 - 0.34, h + 0.6, sz1 - 0.8, x1 - 0.3, ceil - 0.8, sz1 - 0.6, C.accent2, { glow: true, faces: 'w' });
+    k.box(sx0 + 0.5, ceil - 0.7, sz0, sx0 + 0.8, ceil - 0.5, sz1, C.desk, { flat: true, faces: 'nsewb' });
+    for (let z = sz0 + 1.5, i = 0; z < sz1 - 1; z += 2.4, i++) k.box(sx0 + 0.45, ceil - 1.0, z - 0.25, sx0 + 0.85, ceil - 0.7, z + 0.25, [C.accent, C.accent2, C.lamp][i % 3], { glow: true, faces: 'nsewb' });
+    // Instruments (static props in front of each player): drum kit, keyboard, mic, guitar, amps.
+    const dx = x1 - 3.2;
+    k.prism(dx - 1.2, mz, h, h + 0.7, 0.55, 0.55, 10, C.accent, { cap: true, top: '#e8e8e8' });
+    for (const [ox, oz, r, y] of [[-1.6, -0.9, 0.3, 0.9], [-1.6, 0.9, 0.3, 0.9], [-0.6, -1.5, 0.35, 0.6], [-0.6, 1.5, 0.35, 0.6]]) {
+      k.prism(dx + ox, mz + oz, h, h + y - 0.05, 0.03, 0.03, 4, '#888888');
+      k.prism(dx + ox, mz + oz, h + y - 0.25, h + y, r, r, 8, C.cloth, { cap: true });
+    }
+    for (const oz of [-1.9, 1.9]) { k.prism(dx - 0.9, mz + oz, h, h + 1.4, 0.03, 0.03, 4, '#888888'); k.prism(dx - 0.9, mz + oz, h + 1.4, h + 1.43, 0.55, 0.55, 10, '#e8c04a', { cap: true }); }
+    k.prism(dx + 0.3, mz, h, h + 0.55, 0.3, 0.3, 8, C.wood, { cap: true });
+    const kz = mz + 5;
+    k.box(sx0 + 1.9, h + 0.85, kz - 0.8, sx0 + 2.3, h + 0.95, kz + 0.8, '#1a1a1a', { flat: true });
+    k.box(sx0 + 1.92, h + 0.95, kz - 0.75, sx0 + 2.18, h + 0.97, kz + 0.75, '#f4f4f4', { flat: true, faces: 't' });
+    for (const oz of [-0.6, 0.6]) k.box(sx0 + 2.05, h, kz + oz - 0.03, sx0 + 2.15, h + 0.85, kz + oz + 0.03, '#888888', { flat: true });
+    k.prism(sx0 + 0.9, mz, h, h + 1.55, 0.025, 0.025, 4, '#cccccc');
+    k.prism(sx0 + 0.9, mz, h + 1.55, h + 1.7, 0.05, 0.05, 6, '#222222', { cap: true });
+    const gz = mz - 4.5;
+    k.box(sx0 + 1.55, h + 1.0, gz - 0.35, sx0 + 1.7, h + 1.25, gz + 0.1, live.guitar || C.accent, { flat: true });
+    k.box(sx0 + 1.58, h + 1.2, gz + 0.1, sx0 + 1.66, h + 1.28, gz + 0.9, C.wood, { flat: true });
+    for (const oz of [-6.5, 7.5]) k.box(x1 - 1.6, h, mz + oz - 0.6, x1 - 0.5, h + 1.1, mz + oz + 0.6, '#1a1a22', { flat: true });
+    band = [
+      { role: 'sing', lx: sx0 + 1.6, lz: mz, lh: -Math.PI / 2 },
+      { role: 'guitar', lx: sx0 + 2.2, lz: gz, lh: -Math.PI / 2 },
+      { role: 'keys', lx: sx0 + 2.8, lz: kz, lh: -Math.PI / 2 },
+      { role: 'drums', lx: dx + 0.3, lz: mz, lh: -Math.PI / 2 },
+    ].slice(0, live.band.length).map((b, i) => ({ ...b, archetype: live.band[i] }));
+    stage = { x0: sx0, x1, z0: sz0, z1: sz1, height: h };
+    // Dance floor in front of the stage (the player can dance here too: ঢোকো / E).
+    const D = { x0: live.x0 + 0.6, x1: sx0 - 0.8, z0: sz0 + 1, z1: sz1 - 1 };
+    dance = D;
+    for (let x = D.x0, i = 0; x < D.x1 - 0.01; x += 1.5, i++) {
+      for (let z = D.z0, j = 0; z < D.z1 - 0.01; z += 1.5, j++) {
+        const lit = (i + j) % 2 === 0;
+        floor(k, x + 0.05, z + 0.05, Math.min(x + 1.45, D.x1), Math.min(z + 1.45, D.z1), lit ? ((i + 2 * j) % 3 ? C.accent : C.accent2) : C.floor2, 0.03, lit);
+      }
+    }
+    const n = live.dancers ?? 0, cols = 3;
+    for (let i = 0; i < n; i++) {
+      const u = (i % cols + 0.5) / cols, v = (Math.floor(i / cols) + 0.5) / Math.ceil(n / cols);
+      danceSpots.push({ lx: D.x0 + 0.8 + u * (D.x1 - D.x0 - 1.6), lz: D.z0 + 1 + v * (D.z1 - D.z0 - 2), lh: Math.PI / 2 + ((i * 0.37) % 0.6) - 0.3 });
+    }
+  }
+
   // ---- local → world for everything the feature needs
   const cs = Math.cos(site.angle), sn = Math.sin(site.angle);
   const toWorld = (x, z) => ({ x: site.cx + x * cs + z * sn, z: site.cz - x * sn + z * cs });
@@ -230,6 +289,7 @@ export function buildInterior(site, hotel, cfg, signUv) {
     reception: W({ lx: -18.5, lz: 7.6, lh: 0 }),
     barServer: barServer ? W(barServer) : null,
     dance, danceSpots: danceSpots.map(W),
+    stage, band: band.map(W),
     room: { x0, z0, x1, z1 }, lobbyZ: LZ, toWorld, toLocal,
   };
   return out;

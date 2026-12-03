@@ -1,8 +1,8 @@
 {
-  "_comment": "Roadmap 2 S3: the land AROUND the city (src/world/terrain/). Positions are in road-junction units like the rest of the data: [col, row], junction 0,0 = north-west corner of the city, one unit = 96 m (data/world.json grid.pitch); the city covers col 0..14, row 0..16. Negative or bigger numbers are outside the city. bounds = the playable land (a wall stops Shoumik at the edge; the outer mountains stand there). tile = terrain chunk size in metres, cell = metres between terrain points near the player (farCell further away), viewMargin = tiles are built this far beyond the view distance. flat = metres next to the city that stay flat, rise = metres over which the land then reaches full height. zones = what kind of land lies where (type fields | desert | coast; rect in junction units; the first matching zone wins, edges are blended over 'blend' metres). name = shown when Shoumik walks in (like the districts). mountains = hills along the outer edge (sides = which edges; band = metres; height = metres). river = the Buriganga south of the city (width is data/world.json water.riverWidth). sea = the Bay on the east side (shoreCol = where the water starts, beach = metres of sand before it). highways = roads out of the city (points in junction units, width in metres). bridge = road bridge over the river (col = junction column it starts from, height = deck height in metres, ramp = metres to climb up). ponds = small ponds placed by seed in fields/desert zones (count per zone, radius in metres) plus fixed ones (at, radius). props = countryside models from assets/nature/outskirts.glb (+ trees.glb) per zone type: kind, per = how many per 10,000 m² (one hectare), size = [min, max] metres. backdrop = far mountains painted around the horizon (elevation in degrees). streaming = this data's models are an 'areas' group in data/streaming.json (group ids = zone ids).",
+  "_comment": "Roadmap 2 S3: the land AROUND the city (src/world/terrain/). Positions are in road-junction units like the rest of the data: [col, row], junction 0,0 = north-west corner of the FIRST city (Roadmap 3 C3: the city now reaches row -6 in the north and col 20 in the east; everything north or east of it moved 6 rows north / 6 cols east), one unit = 96 m (data/world.json grid.pitch); the city covers col 0..14, row 0..16. Negative or bigger numbers are outside the city. bounds = the playable land (a wall stops Shoumik at the edge; the outer mountains stand there). tile = terrain chunk size in metres, cell = metres between terrain points near the player (farCell further away), viewMargin = tiles are built this far beyond the view distance. flat = metres next to the city that stay flat, rise = metres over which the land then reaches full height. zones = what kind of land lies where (type fields | desert | coast; rect in junction units; the first matching zone wins, edges are blended over 'blend' metres). name = shown when Shoumik walks in (like the districts). mountains = hills along the outer edge (sides = which edges; band = metres; height = metres). river = the Buriganga south of the city (width is data/world.json water.riverWidth). sea = the Bay on the east side (shoreCol = where the water starts, beach = metres of sand before it). highways = roads out of the city (points in junction units, width in metres). bridge = road bridge over the river (col = junction column it starts from, height = deck height in metres, ramp = metres to climb up). ponds = small ponds placed by seed in fields/desert zones (count per zone, radius in metres) plus fixed ones (at, radius). props = countryside models from assets/nature/outskirts.glb (+ trees.glb) per zone type: kind, per = how many per 10,000 m² (one hectare), size = [min, max] metres. backdrop = far mountains painted around the horizon (elevation in degrees). streaming = this data's models are an 'areas' group in data/streaming.json (group ids = zone ids).",
   "enabled": true,
   "seed": 4417,
-  "bounds": { "col0": -13, "row0": -12, "col1": 23, "row1": 27 },
+  "bounds": { "col0": -13, "row0": -18, "col1": 29, "row1": 27 },
   "tile": 192,
   "cell": 8,
   "farCell": 24,
@@ -16,22 +16,22 @@
     {
       "id": "northern-fields", "type": "fields",
       "name": { "en": "Northern Paddy Fields", "bn": "উত্তরের ধানক্ষেত" },
-      "rect": { "col0": -2, "row0": -12, "col1": 16, "row1": 0 }, "ponds": 9
+      "rect": { "col0": -2, "row0": -18, "col1": 22, "row1": -6 }, "ponds": 9
     },
     {
       "id": "golden-desert", "type": "desert",
       "name": { "en": "Golden Sand Desert", "bn": "সোনালি মরুভূমি" },
-      "rect": { "col0": -13, "row0": -12, "col1": 0, "row1": 21 }, "ponds": 2
+      "rect": { "col0": -13, "row0": -18, "col1": 0, "row1": 21 }, "ponds": 2
     },
     {
       "id": "coconut-coast", "type": "coast",
       "name": { "en": "Coconut Coast", "bn": "নারকেল উপকূল" },
-      "rect": { "col0": 14, "row0": -12, "col1": 23, "row1": 21 }, "ponds": 2
+      "rect": { "col0": 20, "row0": -18, "col1": 29, "row1": 21 }, "ponds": 2
     },
     {
       "id": "char-fields", "type": "fields",
       "name": { "en": "Char Lands (south bank)", "bn": "চরাঞ্চল (দক্ষিণ পাড়)" },
-      "rect": { "col0": -13, "row0": 20, "col1": 23, "row1": 27 }, "ponds": 5
+      "rect": { "col0": -13, "row0": 20, "col1": 29, "row1": 27 }, "ponds": 5
     }
   ],
   "types": {
@@ -68,7 +68,7 @@
   },
   "sea": {
     "name": { "en": "Bay of Bengal beach", "bn": "বঙ্গোপসাগরের সৈকত" },
-    "shoreCol": 19.6,
+    "shoreCol": 25.6,
     "wobble": 26,
     "wobbleMetres": 520,
     "beach": 95,
@@ -93,14 +93,14 @@
     "dash": [5, 7],
     "minimapColor": "#a8a8ac",
     "list": [
-      { "id": "northern-highway", "name": { "en": "Northern Highway", "bn": "উত্তর মহাসড়ক" }, "points": [[7, 0], [7, -5], [6, -8], [6, -10.6]] },
+      { "id": "northern-highway", "name": { "en": "Northern Highway", "bn": "উত্তর মহাসড়ক" }, "points": [[7, -6], [7, -11], [6, -14], [6, -16.6]] },
       { "id": "desert-road", "name": { "en": "Desert Road", "bn": "মরু সড়ক" }, "points": [[0, 8], [-4, 8], [-7, 6.5], [-10.2, 6.5]] },
-      { "id": "beach-road", "name": { "en": "Beach Road", "bn": "সৈকত সড়ক" }, "points": [[14, 6], [18.2, 6]] },
-      { "id": "marine-drive", "name": { "en": "Marine Drive", "bn": "মেরিন ড্রাইভ" }, "points": [[18.2, -10.6], [18.2, 6], [18.2, 15.6]] },
-      { "id": "north-link", "name": { "en": "Fields Link Road", "bn": "মাঠের সংযোগ সড়ক" }, "points": [[14, 1], [16, -1], [18.2, -2]] },
-      { "id": "char-road", "name": { "en": "Char Road", "bn": "চর সড়ক" }, "points": [[3, 20.6], [3, 22], [8, 22.5], [15, 22.5]] },
-      { "id": "cantonment-road", "name": { "en": "Cantonment Road", "bn": "ক্যান্টনমেন্ট সড়ক" }, "points": [[7, -4], [4.3, -4]] },
-      { "id": "airport-road", "name": { "en": "Airport Road", "bn": "এয়ারপোর্ট রোড" }, "points": [[7, -1.2375], [8.45, -1.2375]] },
+      { "id": "beach-road", "name": { "en": "Beach Road", "bn": "সৈকত সড়ক" }, "points": [[20, 6], [24.2, 6]] },
+      { "id": "marine-drive", "name": { "en": "Marine Drive", "bn": "মেরিন ড্রাইভ" }, "points": [[24.2, -16.6], [24.2, 6], [24.2, 15.6]] },
+      { "id": "north-link", "name": { "en": "Fields Link Road", "bn": "মাঠের সংযোগ সড়ক" }, "points": [[20, -5], [22, -7], [24.2, -8]] },
+      { "id": "char-road", "name": { "en": "Char Road", "bn": "চর সড়ক" }, "points": [[3, 20.6], [3, 22], [8, 22.5], [21, 22.5]] },
+      { "id": "cantonment-road", "name": { "en": "Cantonment Road", "bn": "ক্যান্টনমেন্ট সড়ক" }, "points": [[7, -10], [4.3, -10]] },
+      { "id": "airport-road", "name": { "en": "Airport Road", "bn": "এয়ারপোর্ট রোড" }, "points": [[7, -7.2375], [8.45, -7.2375]] },
       { "id": "sonali-road", "name": { "en": "Sonali Town Road", "bn": "সোনালি টাউন রোড" }, "points": [[0, 0], [-1.2, -1.2], [-4.6, -1.2], [-4.6, -2.5]] }
     ]
   },
@@ -121,8 +121,8 @@
   "pads": {
     "_comment": "Roadmap 2 S8: flat ground for areas built later (cantonment; the airport of S10 can use the same). rect in junction units, height in metres, margin = metres over which the land blends back, color = ground colour, mapColor = colour on the map. Nothing grows on a pad and no pond is placed there; zoneAt names it (the HUD shows the name when Shoumik walks in).",
     "list": [
-      { "id": "cantonment", "name": { "en": "Dhaka Cantonment", "bn": "ঢাকা সেনানিবাস" }, "rect": { "col0": 1.5, "row0": -5.5, "col1": 4.5, "row1": -2.5 }, "height": 0, "margin": 36, "color": "#7f9a4c", "mapColor": "#8a9a5a" },
-      { "_comment": "Roadmap 2 S10: the airport (data/airport.json → airport), north-east of the city between the city edge and the railway.", "id": "airport", "name": { "en": "Breaking City International Airport", "bn": "ব্রেকিং সিটি আন্তর্জাতিক বিমানবন্দর" }, "rect": { "col0": 8.3, "row0": -4.9, "col1": 14.6, "row1": -0.7 }, "height": 0, "margin": 40, "color": "#86965f", "mapColor": "#b9bba8" },
+      { "id": "cantonment", "name": { "en": "Dhaka Cantonment", "bn": "ঢাকা সেনানিবাস" }, "rect": { "col0": 1.5, "row0": -11.5, "col1": 4.5, "row1": -8.5 }, "height": 0, "margin": 36, "color": "#7f9a4c", "mapColor": "#8a9a5a" },
+      { "_comment": "Roadmap 2 S10: the airport (data/airport.json → airport), north-east of the city between the city edge and the railway.", "id": "airport", "name": { "en": "Breaking City International Airport", "bn": "ব্রেকিং সিটি আন্তর্জাতিক বিমানবন্দর" }, "rect": { "col0": 8.3, "row0": -10.9, "col1": 14.6, "row1": -6.7 }, "height": 0, "margin": 40, "color": "#86965f", "mapColor": "#b9bba8" },
       { "_comment": "Roadmap 2 S10: Sonali Town airstrip (data/airport.json → town), the far stop of the passenger flight, in the north-west desert at the foot of the hills.", "id": "town", "name": { "en": "Sonali Town Airstrip", "bn": "সোনালি টাউন এয়ারস্ট্রিপ" }, "rect": { "col0": -7.6, "row0": -5.0, "col1": -2.4, "row1": -2.6 }, "height": 0, "margin": 40, "color": "#c8ad78", "mapColor": "#d8c08a" }
     ]
   },
@@ -134,7 +134,7 @@
     "bankColor": "#6b5a3a",
     "list": [
       { "id": "oasis", "at": [-6.2, 10.5], "radius": 34, "palms": true },
-      { "id": "lotus-pond", "at": [5.6, -1.4], "radius": 26 }
+      { "id": "lotus-pond", "at": [5.6, -7.4], "radius": 26 }
     ]
   },
   "props": {

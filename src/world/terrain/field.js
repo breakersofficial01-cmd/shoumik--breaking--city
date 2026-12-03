@@ -32,8 +32,8 @@ export class TerrainField {
     this.cfg = cfg;
     this.seed = cfg.seed;
     const half = layout.W / 2;
-    this.X = (col) => layout.minX + half + col * layout.P;
-    this.Z = (row) => layout.minZ + half + row * layout.P;
+    this.X = (col) => layout.jx(col); // data junction units (Roadmap 3 C3: layout.jx)
+    this.Z = (row) => layout.jz(row);
     const b = cfg.bounds;
     this.bounds = { x0: this.X(b.col0), z0: this.Z(b.row0), x1: this.X(b.col1), z1: this.Z(b.row1) };
     this.city = { x0: layout.minX, z0: layout.minZ, x1: layout.maxX, z1: layout.maxZ };
@@ -91,7 +91,7 @@ export class TerrainField {
     if (this.bridge) {
       const B = this.bridge;
       const on = this.highways.find((h) => Math.hypot(h.pts[0][0] - B.x, h.pts[0][1] - B.landZ) < 60);
-      this.routeLines.push({ c: B.col, r: layout.rows, pts: [[B.x, this.Z(layout.rows)], [B.x, B.landZ], ...(on ? on.pts : [])] });
+      this.routeLines.push({ c: B.col, r: layout.row1, pts: [[B.x, this.Z(layout.row1)], [B.x, B.landZ], ...(on ? on.pts : [])] });
     }
 
     // Roadmap 2 S8: flat pads (cantonment, later the airport). Planned before the ponds so no

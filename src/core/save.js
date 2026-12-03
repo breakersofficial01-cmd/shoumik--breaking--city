@@ -13,7 +13,13 @@
 import { events } from './events.js';
 import { log } from './debug.js';
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
+
+// Roadmap 3 C3: the first city's edges in metres (14 x 16 blocks of 96 m + one 14 m road,
+// centred on 0, 0 — data/world.json → grid.anchor). Kept here as a historical fact for migration 6.
+const FIRST_CITY = { x: (14 * 96 + 14) / 2, z: (16 * 96 + 14) / 2 };
+/** A saved spot { x, z } that was outside the first city (countryside) — dropped by migration 6. */
+const outsideFirstCity = (p) => !p || !Number.isFinite(p.x) || !Number.isFinite(p.z) || Math.abs(p.x) > FIRST_CITY.x || Math.abs(p.z) > FIRST_CITY.z;
 
 /** MIGRATIONS[n] upgrades a save from version n to n+1. */
 const MIGRATIONS = {
@@ -38,6 +44,16 @@ const MIGRATIONS = {
   // Version 6 (Roadmap 3 C1) added cities. Everything a player had so far happened in Breaking
   // City, so their home / garage / position simply stay where they are (src/core/city.js).
   5: (old) => ({ ...old, city: 'breaking', unlockedCities: ['breaking'], cities: {}, travel: null }),
+  // Version 7 (Roadmap 3 C3): Breaking City grew north and east, and the land around it moved
+  // with it. A saved spot in the old countryside (the game never restored those anyway) could now
+  // be inside a new block, so it is dropped: he starts at home or at the spawn corner, as before.
+  // Spots inside the first city keep their exact metres (grid.anchor), so nothing else changes.
+  6: (old) => {
+    const fix = (st) => (st && st.player && outsideFirstCity(st.player) ? { ...st, player: null } : st);
+    const cities = { ...(old.cities || {}) };
+    if (cities.breaking) cities.breaking = fix(cities.breaking);
+    return (old.city || 'breaking') === 'breaking' ? { ...fix(old), cities } : { ...old, cities };
+  },
 };
 
 function defaults({ startCash = 500, starter = null } = {}) {

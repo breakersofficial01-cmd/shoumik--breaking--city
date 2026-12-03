@@ -142,6 +142,7 @@ export default {
       spots.push(spot);
     }
     log.info('hotspots:', spots.map((s) => `${s.id} @ ${s.x.toFixed(0)},${s.z.toFixed(0)}`).join(' | '));
+    g.hotspots = { get spots() { return spots; } }; // debug / test tools (Roadmap 3 C4: tools/c4-check.js)
     offs = [
       g.events.on('input:action', () => {
         if (inside && !dancing && game.player?.mode === 'onFoot') g.events.emit('player:action', { name: 'dance', beat: () => boombox.beat() });
@@ -209,6 +210,7 @@ export default {
     spots = [];
     boombox?.dispose();
     root?.removeFromParent();
+    game.hotspots = null;
     game.events.emit('prompt:hide', { id: 'hotspot' });
   },
 };
