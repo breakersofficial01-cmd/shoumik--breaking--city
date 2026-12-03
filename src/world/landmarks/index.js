@@ -37,6 +37,7 @@ import { breakingCampus, gulshanTowers, karwanBazar, lakeDecor } from './modern.
 import { hotel } from './hotels.js';
 import { heliTower } from './heliTower.js';
 import { villa } from './villa.js';
+import { mosque, hangoutPlaza } from './community.js';
 
 export const BUILDERS = {
   sangsad, shaheedMinar, shaplaChattar, curzonHall, dhakaUniversity, tsc, dhakaMedical, buet,
@@ -48,13 +49,26 @@ export const BUILDERS = {
   heliTower,
   // Owner request 2026-12-01: Shoumik Villa, his own house by Dhanmondi Lake (inside: src/features/villa/).
   shoumikVilla: villa,
+  // Roadmap 3 C4: the grown city's new places — a coaching centre (the campus building, smaller),
+  // live-music restaurants and a night lounge (the hotel builder: inside by src/features/hotels/),
+  // mosques (scenery only) and hangout plazas (dancers: data/hotspots.json).
+  coachingCentre: breakingCampus,
+  liveKitchen: hotel, musicCafe: hotel, nightLounge: hotel,
+  mosque, hangoutPlaza,
 };
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };
 
-/** For the layout: which blocks are landmark plots. Map "col,row" → { id, ground }. */
-export function landmarkBlocks(places, cfg) {
+/**
+ * For the layout: which blocks are landmark plots. Map "col,row" → { id, ground, reserved }.
+ * Roadmap 3 C3: `reserved` = data/districts.json → reservedPlots.list, empty blocks kept for C4
+ * (a landmark of a place wins when both name the same block).
+ */
+export function landmarkBlocks(places, cfg, reserved = []) {
   const map = new Map();
+  for (const r of reserved) {
+    if (Array.isArray(r.block)) map.set(`${r.block[0]},${r.block[1]}`, { id: r.id, ground: r.ground || 'lot', reserved: true });
+  }
   for (const p of places) {
     const lm = p.landmark;
     if (!lm || !Array.isArray(lm.block) || !BUILDERS[lm.type]) continue;

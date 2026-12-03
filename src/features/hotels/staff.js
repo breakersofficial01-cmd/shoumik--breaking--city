@@ -4,6 +4,7 @@
 //   - the receptionist behind the lobby desk
 //   - diners sitting at some tables with their own dishes (one merged mesh for all their food)
 //   - dancers on the bar's dance floor (plain party dancing, adults only — CLAUDE.md)
+//   - Roadmap 3 C4: the band on a live-music stage (actions sing / guitar / keys / drums)
 // Everybody only exists while Shoumik is near the hotel (wake / sleep), like the hotspots.
 
 import * as THREE from 'three';
@@ -166,6 +167,10 @@ export class HotelPeople {
     const B = cfg.barCounter;
     for (const spot of place.danceSpots) {
       this.people.push(stayer(this.crowd, this.look(rng.weighted(B.danceArchetypes)), spot, this.y + 0.03, rng.chance(0.2) ? 'clap' : 'dance', { variant: rng.int(0, 2), beat }));
+    }
+    // Roadmap 3 C4: the band on the stage of a live-music restaurant (singer, guitar, keys, drums).
+    for (const b of place.band || []) {
+      this.people.push(stayer(this.crowd, this.look(b.archetype), b, this.y + place.stage.height, b.role, { beat }));
     }
   }
 

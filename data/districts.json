@@ -1,5 +1,5 @@
 {
-  "_comment": "The districts of Breaking City (a compressed Dhaka). 'rect' is in big-block units (col/row from the north-west corner; see data/world.json grid). subdivide = small lanes cutting each block into sub-blocks. lot = size of one building plot in metres. density = share of plots that get a building (the rest are open/green). floors = building height range (bias > 1 means more low buildings). Colours are plain hex. 'areas' are lakes, parks and plazas that replace blocks; 'bridges' keep a road across the water between two neighbouring blocks [col,row]. Roadmap 2 S3: type 'pond' = a park block with a stone-edged pond in the middle (inset = metres of grass between the road and the water). The land outside the city is in data/terrain.json.",
+  "_comment": "The districts of Breaking City (a compressed Dhaka). 'rect' is in big-block units (col/row from the north-west corner; see data/world.json grid). subdivide = small lanes cutting each block into sub-blocks. lot = size of one building plot in metres. density = share of plots that get a building (the rest are open/green). floors = building height range (bias > 1 means more low buildings). Colours are plain hex. 'areas' are lakes, parks and plazas that replace blocks; 'bridges' keep a road across the water between two neighbouring blocks [col,row]. Roadmap 2 S3: type 'pond' = a park block with a stone-edged pond in the middle (inset = metres of grass between the road and the water). The land outside the city is in data/terrain.json. Roadmap 3 C3: rows go from -6 (north edge) to 15 and cols from 0 to 19 (data/world.json grid.origin); five new districts (Mirpur, Uttara, Baridhara / Badda, Rampura / Banasree, Jatrabari) and reservedPlots = empty blocks kept for C4.",
   "districts": [
     {
       "id": "sher-e-bangla-nagar",
@@ -17,12 +17,7 @@
       "wireStrands": 2,
       "streetTreeChance": 0.75,
       "greenTreeDensity": 0.012,
-      "palette": {
-        "walls": ["#d9d2c2", "#c9c3b5", "#e3d8c0", "#b9b4a8", "#cfc0a6", "#d6cdbd"],
-        "shutters": ["#5d6f7c", "#7a8088", "#4f6a58"],
-        "signs": ["#2f6f4f", "#1f4f7a", "#8a2f2f", "#e0d9c5"],
-        "balcony": ["#a59f93", "#8f8a80"]
-      },
+      "palette": { "walls": ["#d9d2c2", "#c9c3b5", "#e3d8c0", "#b9b4a8", "#cfc0a6", "#d6cdbd"], "shutters": ["#5d6f7c", "#7a8088", "#4f6a58"], "signs": ["#2f6f4f", "#1f4f7a", "#8a2f2f", "#e0d9c5"], "balcony": ["#a59f93", "#8f8a80"] },
       "minimapColor": "#4a5a4a"
     },
     {
@@ -41,12 +36,7 @@
       "wireStrands": 2,
       "streetTreeChance": 0.6,
       "greenTreeDensity": 0.01,
-      "palette": {
-        "walls": ["#e8e4da", "#cfd8dc", "#b8c7cf", "#e2d6c2", "#9fb4bf", "#d9d9d9", "#c2b59b"],
-        "shutters": ["#3d4a57", "#6b7178", "#2f3b45"],
-        "signs": ["#111111", "#f2efe6", "#0f5a6a", "#b0282e", "#d9a521"],
-        "balcony": ["#9aa7ad", "#7f8a90", "#c9c2b2"]
-      },
+      "palette": { "walls": ["#e8e4da", "#cfd8dc", "#b8c7cf", "#e2d6c2", "#9fb4bf", "#d9d9d9", "#c2b59b"], "shutters": ["#3d4a57", "#6b7178", "#2f3b45"], "signs": ["#111111", "#f2efe6", "#0f5a6a", "#b0282e", "#d9a521"], "balcony": ["#9aa7ad", "#7f8a90", "#c9c2b2"] },
       "minimapColor": "#4d5560"
     },
     {
@@ -65,12 +55,7 @@
       "wireStrands": 3,
       "streetTreeChance": 0.7,
       "greenTreeDensity": 0.014,
-      "palette": {
-        "walls": ["#e6d3b3", "#d9b99b", "#c7a17f", "#e9e1cf", "#b9c4a7", "#d6a98c", "#cfc7b6", "#e0c9a6", "#a9b8c2"],
-        "shutters": ["#4a6a8a", "#5a7d5a", "#7b7b7b", "#8a5a3c"],
-        "signs": ["#c0392b", "#1e6f9f", "#f1c40f", "#27ae60", "#f2efe6", "#8e44ad"],
-        "balcony": ["#b08a6a", "#8f7a66", "#a8a091", "#6f6a62"]
-      },
+      "palette": { "walls": ["#e6d3b3", "#d9b99b", "#c7a17f", "#e9e1cf", "#b9c4a7", "#d6a98c", "#cfc7b6", "#e0c9a6", "#a9b8c2"], "shutters": ["#4a6a8a", "#5a7d5a", "#7b7b7b", "#8a5a3c"], "signs": ["#c0392b", "#1e6f9f", "#f1c40f", "#27ae60", "#f2efe6", "#8e44ad"], "balcony": ["#b08a6a", "#8f7a66", "#a8a091", "#6f6a62"] },
       "minimapColor": "#5a5148"
     },
     {
@@ -89,12 +74,7 @@
       "wireStrands": 3,
       "streetTreeChance": 0.85,
       "greenTreeDensity": 0.02,
-      "palette": {
-        "walls": ["#b5533c", "#c4694d", "#e3d9c4", "#d8ccb4", "#a8452f", "#cbbf9f", "#e9e2d0"],
-        "shutters": ["#3f5f7f", "#5f6f5f", "#7a6a5a"],
-        "signs": ["#f2efe6", "#1a5276", "#922b21", "#196f3d"],
-        "balcony": ["#8a5a48", "#a89f8f"]
-      },
+      "palette": { "walls": ["#b5533c", "#c4694d", "#e3d9c4", "#d8ccb4", "#a8452f", "#cbbf9f", "#e9e2d0"], "shutters": ["#3f5f7f", "#5f6f5f", "#7a6a5a"], "signs": ["#f2efe6", "#1a5276", "#922b21", "#196f3d"], "balcony": ["#8a5a48", "#a89f8f"] },
       "minimapColor": "#4f5a44"
     },
     {
@@ -113,12 +93,7 @@
       "wireStrands": 4,
       "streetTreeChance": 0.25,
       "greenTreeDensity": 0.006,
-      "palette": {
-        "walls": ["#c9c4b8", "#b3aea2", "#d6cfbf", "#9da3a6", "#bfb49d", "#a79f92", "#d2c7ad", "#8f9a9f"],
-        "shutters": ["#566573", "#7b7d7d", "#34495e", "#5d6d5d"],
-        "signs": ["#c0392b", "#1f618d", "#f4d03f", "#1e8449", "#f2efe6", "#111111"],
-        "balcony": ["#8a857b", "#a39d90"]
-      },
+      "palette": { "walls": ["#c9c4b8", "#b3aea2", "#d6cfbf", "#9da3a6", "#bfb49d", "#a79f92", "#d2c7ad", "#8f9a9f"], "shutters": ["#566573", "#7b7d7d", "#34495e", "#5d6d5d"], "signs": ["#c0392b", "#1f618d", "#f4d03f", "#1e8449", "#f2efe6", "#111111"], "balcony": ["#8a857b", "#a39d90"] },
       "minimapColor": "#565656"
     },
     {
@@ -137,13 +112,108 @@
       "wireStrands": 6,
       "streetTreeChance": 0.12,
       "greenTreeDensity": 0.004,
-      "palette": {
-        "walls": ["#d98c6a", "#e2b17a", "#c96f5a", "#e6cfa0", "#9fc2b0", "#d4a0a0", "#b7c49a", "#e0d2b8", "#c7b07a", "#8fb3c9", "#d9a15c", "#b98b73"],
-        "shutters": ["#2f6f9f", "#3f8f5f", "#8a8a8a", "#a0522d", "#356a6a"],
-        "signs": ["#d62828", "#f4b400", "#0b7a4b", "#1565c0", "#f2efe6", "#e85d04", "#6a1b9a"],
-        "balcony": ["#8a5f45", "#6f7f72", "#9a8a70", "#5f5f5f"]
-      },
+      "palette": { "walls": ["#d98c6a", "#e2b17a", "#c96f5a", "#e6cfa0", "#9fc2b0", "#d4a0a0", "#b7c49a", "#e0d2b8", "#c7b07a", "#8fb3c9", "#d9a15c", "#b98b73"], "shutters": ["#2f6f9f", "#3f8f5f", "#8a8a8a", "#a0522d", "#356a6a"], "signs": ["#d62828", "#f4b400", "#0b7a4b", "#1565c0", "#f2efe6", "#e85d04", "#6a1b9a"], "balcony": ["#8a5f45", "#6f7f72", "#9a8a70", "#5f5f5f"] },
       "minimapColor": "#6a5140"
+    },
+    {
+      "id": "mirpur",
+      "name": { "en": "Mirpur", "bn": "মিরপুর" },
+      "_comment": "Dense, colourful family flats and shops around the cricket stadium; the MRT Line 6 runs up its middle.",
+      "rect": { "col": 0, "row": -6, "cols": 7, "rows": 6 },
+      "subdivide": { "x": 2, "z": 2, "laneWidth": 6 },
+      "lot": { "min": 11, "max": 18, "gap": [0.4, 1.8] },
+      "density": 0.95,
+      "floors": { "min": 4, "max": 10, "bias": 1.2 },
+      "towerChance": 0.02,
+      "styles": { "residential": 0.65, "office": 0.15, "glass": 0.05, "old": 0.15 },
+      "shopChance": 0.7,
+      "balconyChance": 0.8,
+      "tankChance": 0.85,
+      "wireStrands": 4,
+      "streetTreeChance": 0.35,
+      "greenTreeDensity": 0.008,
+      "palette": { "walls": ["#e8b4b8", "#f2d08a", "#9fd3c7", "#e9e1cf", "#d9a07a", "#c7d98f", "#f0c9a0", "#b9c9e0", "#e6cfa0"], "shutters": ["#2f6f9f", "#3f8f5f", "#8a5a3c", "#7b7b7b"], "signs": ["#d62828", "#0b7a4b", "#f4b400", "#1565c0", "#f2efe6", "#e85d04"], "balcony": ["#8a5f45", "#6f7f72", "#9a8a70"] },
+      "minimapColor": "#5e4f4a"
+    },
+    {
+      "id": "uttara",
+      "name": { "en": "Uttara", "bn": "উত্তরা" },
+      "_comment": "A planned suburb next to the airport: wide sectors, tidy white buildings, lots of trees and a lake.",
+      "rect": { "col": 7, "row": -6, "cols": 7, "rows": 6 },
+      "subdivide": { "x": 2, "z": 1, "laneWidth": 8 },
+      "lot": { "min": 18, "max": 28, "gap": [2, 5] },
+      "density": 0.78,
+      "floors": { "min": 4, "max": 12, "bias": 1.3 },
+      "towerChance": 0.05,
+      "styles": { "residential": 0.45, "office": 0.25, "glass": 0.3, "old": 0 },
+      "shopChance": 0.35,
+      "balconyChance": 0.6,
+      "tankChance": 0.5,
+      "wireStrands": 2,
+      "streetTreeChance": 0.85,
+      "greenTreeDensity": 0.016,
+      "palette": { "walls": ["#f2efe6", "#dcd8cc", "#c9d3d6", "#e6dcc8", "#b9c4c9", "#efe3cf", "#d2c6b0"], "shutters": ["#3d4a57", "#6b7178", "#4f6a58"], "signs": ["#0f5a6a", "#111111", "#f2efe6", "#b0282e", "#2f6f4f"], "balcony": ["#9aa7ad", "#c9c2b2", "#8f8a80"] },
+      "minimapColor": "#4f5a52"
+    },
+    {
+      "id": "baridhara-badda",
+      "name": { "en": "Baridhara / Badda", "bn": "বারিধারা / বাড্ডা" },
+      "_comment": "Glass tech towers along Pragati Sarani and the quiet embassy streets of Baridhara by its lake.",
+      "rect": { "col": 14, "row": -6, "cols": 6, "rows": 8 },
+      "subdivide": { "x": 2, "z": 1, "laneWidth": 8 },
+      "lot": { "min": 16, "max": 26, "gap": [1.5, 4] },
+      "density": 0.86,
+      "floors": { "min": 5, "max": 20, "bias": 1.4 },
+      "towerChance": 0.12,
+      "styles": { "residential": 0.2, "office": 0.35, "glass": 0.45, "old": 0 },
+      "shopChance": 0.4,
+      "balconyChance": 0.4,
+      "tankChance": 0.4,
+      "wireStrands": 2,
+      "streetTreeChance": 0.65,
+      "greenTreeDensity": 0.011,
+      "palette": { "walls": ["#e8e4da", "#b8c7cf", "#9fb4bf", "#cfd8dc", "#d9d9d9", "#a9bcc6", "#e2d6c2"], "shutters": ["#2f3b45", "#3d4a57", "#6b7178"], "signs": ["#111111", "#0f5a6a", "#f2efe6", "#d9a521", "#1e6f9f"], "balcony": ["#9aa7ad", "#7f8a90"] },
+      "minimapColor": "#4a5560"
+    },
+    {
+      "id": "rampura-banasree",
+      "name": { "en": "Rampura / Banasree", "bn": "রামপুরা / বনশ্রী" },
+      "_comment": "Busy family neighbourhoods along the canal, the TV centre road and the Banasree blocks.",
+      "rect": { "col": 14, "row": 2, "cols": 6, "rows": 7 },
+      "subdivide": { "x": 2, "z": 2, "laneWidth": 6.5 },
+      "lot": { "min": 12, "max": 19, "gap": [0.6, 2] },
+      "density": 0.93,
+      "floors": { "min": 4, "max": 11, "bias": 1.15 },
+      "towerChance": 0.03,
+      "styles": { "residential": 0.7, "office": 0.2, "glass": 0.05, "old": 0.05 },
+      "shopChance": 0.55,
+      "balconyChance": 0.85,
+      "tankChance": 0.8,
+      "wireStrands": 4,
+      "streetTreeChance": 0.45,
+      "greenTreeDensity": 0.012,
+      "palette": { "walls": ["#e6d3b3", "#d9b99b", "#e9e1cf", "#c7a17f", "#b9c4a7", "#e0c9a6", "#d6a98c", "#a9b8c2"], "shutters": ["#4a6a8a", "#5a7d5a", "#8a5a3c"], "signs": ["#c0392b", "#1e6f9f", "#f1c40f", "#27ae60", "#f2efe6"], "balcony": ["#b08a6a", "#8f7a66", "#a8a091"] },
+      "minimapColor": "#5a4f46"
+    },
+    {
+      "id": "jatrabari",
+      "name": { "en": "Jatrabari", "bn": "যাত্রাবাড়ী" },
+      "_comment": "The gateway to the south-east: bus counters, wholesale fish and vegetable markets, low dusty buildings and lots of trucks.",
+      "rect": { "col": 14, "row": 9, "cols": 6, "rows": 7 },
+      "subdivide": { "x": 3, "z": 2, "laneWidth": 5 },
+      "lot": { "min": 8, "max": 14, "gap": [0.1, 0.6] },
+      "density": 0.96,
+      "floors": { "min": 2, "max": 7, "bias": 1.3 },
+      "towerChance": 0,
+      "styles": { "residential": 0.4, "office": 0.15, "glass": 0.05, "old": 0.4 },
+      "shopChance": 0.9,
+      "balconyChance": 0.6,
+      "tankChance": 0.85,
+      "wireStrands": 6,
+      "streetTreeChance": 0.1,
+      "greenTreeDensity": 0.004,
+      "palette": { "walls": ["#c9b08a", "#b89a7a", "#d9c4a0", "#a8987f", "#cfa27a", "#9fb0a0", "#d8b59a", "#bfa98c"], "shutters": ["#7a6a5a", "#8a8a8a", "#356a6a", "#a0522d"], "signs": ["#d62828", "#f4b400", "#1565c0", "#0b7a4b", "#e85d04", "#f2efe6"], "balcony": ["#6f6a62", "#8a5f45", "#5f5f5f"] },
+      "minimapColor": "#64503e"
     }
   ],
   "areas": [
@@ -151,63 +221,57 @@
       "id": "dhanmondi-lake",
       "type": "water",
       "name": { "en": "Dhanmondi Lake", "bn": "ধানমন্ডি লেক" },
-      "rects": [
-        { "col": 2, "row": 5, "cols": 1, "rows": 2 },
-        { "col": 3, "row": 6, "cols": 1, "rows": 3 }
-      ],
-      "bridges": [ [[3, 6], [3, 7]] ]
+      "rects": [{ "col": 2, "row": 5, "cols": 1, "rows": 2 }, { "col": 3, "row": 6, "cols": 1, "rows": 3 }],
+      "bridges": [[[3, 6], [3, 7]]]
     },
     {
       "id": "hatirjheel",
       "type": "water",
       "name": { "en": "Hatirjheel", "bn": "হাতিরঝিল" },
-      "rects": [
-        { "col": 8, "row": 6, "cols": 5, "rows": 1 },
-        { "col": 8, "row": 7, "cols": 2, "rows": 1 }
-      ],
-      "bridges": [ [[9, 6], [10, 6]], [[11, 6], [12, 6]] ]
+      "rects": [{ "col": 8, "row": 6, "cols": 5, "rows": 1 }, { "col": 8, "row": 7, "cols": 2, "rows": 1 }],
+      "bridges": [[[9, 6], [10, 6]], [[11, 6], [12, 6]]]
     },
     {
       "id": "sangsad-grounds",
       "type": "plaza",
       "_comment": "Kept empty for Jatiya Sangsad Bhaban (Session 4).",
       "name": { "en": "Sangsad Grounds", "bn": "সংসদ ভবন চত্বর" },
-      "rects": [ { "col": 2, "row": 1, "cols": 2, "rows": 2 } ],
+      "rects": [{ "col": 2, "row": 1, "cols": 2, "rows": 2 }],
       "bridges": []
     },
     {
       "id": "chandrima-udyan",
       "type": "park",
       "name": { "en": "Chandrima Udyan", "bn": "চন্দ্রিমা উদ্যান" },
-      "rects": [ { "col": 2, "row": 0, "cols": 2, "rows": 1 } ],
+      "rects": [{ "col": 2, "row": 0, "cols": 2, "rows": 1 }],
       "bridges": []
     },
     {
       "id": "suhrawardy-udyan",
       "type": "park",
       "name": { "en": "Suhrawardy Udyan", "bn": "সোহরাওয়ার্দী উদ্যান" },
-      "rects": [ { "col": 4, "row": 10, "cols": 2, "rows": 2 } ],
+      "rects": [{ "col": 4, "row": 10, "cols": 2, "rows": 2 }],
       "bridges": []
     },
     {
       "id": "gulshan-lake",
       "type": "water",
       "name": { "en": "Gulshan Lake", "bn": "গুলশান লেক" },
-      "rects": [ { "col": 13, "row": 1, "cols": 1, "rows": 3 } ],
-      "bridges": [ [[13, 2], [13, 3]] ]
+      "rects": [{ "col": 13, "row": 1, "cols": 1, "rows": 3 }],
+      "bridges": [[[13, 2], [13, 3]]]
     },
     {
       "id": "ramna-park",
       "type": "pond",
       "name": { "en": "Ramna Park", "bn": "রমনা পার্ক" },
-      "rects": [ { "col": 6, "row": 10, "cols": 1, "rows": 1 } ],
+      "rects": [{ "col": 6, "row": 10, "cols": 1, "rows": 1 }],
       "bridges": []
     },
     {
       "id": "banani-lake-park",
       "type": "pond",
       "name": { "en": "Banani Lake Park", "bn": "বনানী লেক পার্ক" },
-      "rects": [ { "col": 11, "row": 1, "cols": 1, "rows": 1 } ],
+      "rects": [{ "col": 11, "row": 1, "cols": 1, "rows": 1 }],
       "bridges": []
     },
     {
@@ -215,19 +279,94 @@
       "type": "pond",
       "inset": 20,
       "name": { "en": "Dhanmondi Pond", "bn": "ধানমন্ডি পুকুর" },
-      "rects": [ { "col": 12, "row": 7, "cols": 1, "rows": 1 } ],
+      "rects": [{ "col": 12, "row": 7, "cols": 1, "rows": 1 }],
+      "bridges": []
+    },
+    {
+      "id": "botanical-garden",
+      "type": "park",
+      "name": { "en": "National Botanical Garden", "bn": "জাতীয় উদ্ভিদ উদ্যান" },
+      "rects": [{ "col": 0, "row": -6, "cols": 2, "rows": 2 }],
+      "bridges": []
+    },
+    {
+      "id": "mirpur-stadium",
+      "type": "plaza",
+      "name": { "en": "Mirpur Stadium Grounds", "bn": "মিরপুর স্টেডিয়াম মাঠ" },
+      "rects": [{ "col": 1, "row": -3, "cols": 2, "rows": 1 }],
+      "bridges": []
+    },
+    {
+      "id": "uttara-lake",
+      "type": "water",
+      "name": { "en": "Uttara Lake", "bn": "উত্তরা লেক" },
+      "rects": [{ "col": 10, "row": -4, "cols": 2, "rows": 1 }],
+      "bridges": [[[10, -4], [11, -4]]]
+    },
+    {
+      "id": "uttara-sector-park",
+      "type": "pond",
+      "name": { "en": "Uttara Sector Park", "bn": "উত্তরা সেক্টর পার্ক" },
+      "rects": [{ "col": 8, "row": -2, "cols": 1, "rows": 1 }],
+      "bridges": []
+    },
+    {
+      "id": "baridhara-lake",
+      "type": "water",
+      "name": { "en": "Baridhara Lake", "bn": "বারিধারা লেক" },
+      "rects": [{ "col": 15, "row": -4, "cols": 1, "rows": 3 }],
+      "bridges": [[[15, -3], [15, -2]]]
+    },
+    {
+      "id": "rampura-canal",
+      "type": "water",
+      "name": { "en": "Rampura Canal", "bn": "রামপুরা খাল" },
+      "rects": [{ "col": 16, "row": 5, "cols": 2, "rows": 1 }],
+      "bridges": [[[16, 5], [17, 5]]]
+    },
+    {
+      "id": "banasree-park",
+      "type": "pond",
+      "name": { "en": "Banasree Park", "bn": "বনশ্রী পার্ক" },
+      "rects": [{ "col": 18, "row": 3, "cols": 1, "rows": 1 }],
+      "bridges": []
+    },
+    {
+      "id": "jatrabari-terminal",
+      "type": "plaza",
+      "name": { "en": "Jatrabari Bus Terminal", "bn": "যাত্রাবাড়ী বাস টার্মিনাল" },
+      "rects": [{ "col": 15, "row": 12, "cols": 2, "rows": 1 }],
       "bridges": []
     }
   ],
   "areaTypes": {
-    "park": { "treeDensity": 0.02, "minimapColor": "#3f7a3a" },
-    "plaza": { "treeDensity": 0.0015, "minimapColor": "#9a9080" },
-    "water": { "minimapColor": "#3d7fb0" },
-    "pond": { "treeDensity": 0.016, "inset": 16, "minimapColor": "#3f7a3a" }
+    "park": {
+      "treeDensity": 0.02,
+      "minimapColor": "#3f7a3a"
+    },
+    "plaza": {
+      "treeDensity": 0.0015,
+      "minimapColor": "#9a9080"
+    },
+    "water": {
+      "minimapColor": "#3d7fb0"
+    },
+    "pond": {
+      "treeDensity": 0.016,
+      "inset": 16,
+      "minimapColor": "#3f7a3a"
+    }
   },
   "river": {
     "id": "buriganga",
-    "name": { "en": "Buriganga River", "bn": "বুড়িগঙ্গা নদী" },
+    "name": {
+      "en": "Buriganga River",
+      "bn": "বুড়িগঙ্গা নদী"
+    },
     "side": "south"
+  },
+  "reservedPlots": {
+    "_comment": "Roadmap 3 C3: empty plots in the new districts, kept free for session C4 (hangout spots, live restaurants, bars, mosques as scenery, class buildings). A plot is a normal city block with its sidewalk, poles and street trees but nothing inside (ground: lot = bare plot, grass, plaza). When something is built there, give that place a landmark block at the same [col, row] and remove the plot here. for = what it is meant for (notes only). Roadmap 3 C4: all ten plots are built (data/places.json: mirpur-hangout, mirpur-mosque, uttara-campus, uttara-live-kitchen, baridhara-lounge, baridhara-hangout, banasree-campus, banasree-music-cafe, jatrabari-mosque, jatrabari-coaching), so the list is empty; add new plots here the same way.",
+    "list": []
   }
 }

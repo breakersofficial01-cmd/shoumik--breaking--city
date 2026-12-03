@@ -48,6 +48,8 @@ const LOADERS = {
   // Session 9: health packs on the streets; the earn offer + class landing page.
   healthPacks: () => import('./healthPacks/index.js'),
   earn: () => import('./earn/index.js'),
+  // Owner request 2026-12-02: a chase offers a class; finishing one with a right answer = police leave.
+  studyEscape: () => import('./studyEscape/index.js'),
   // Session 6: weapons in his hand, wanted stars + stats, the police, busted / jail / wasted.
   weapons: () => import('./weapons/index.js'),
   crime: () => import('./crime/index.js'),

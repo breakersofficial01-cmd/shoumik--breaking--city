@@ -1,7 +1,8 @@
 // RoadNet: the city's roads as a graph that vehicles can follow. PURE DATA, built from the
 // layout (no meshes). Available to every feature as  game.world.roads.
 //
-// A JUNCTION is a road crossing (c, r) of the city grid (c = 0..cols, r = 0..rows).
+// A JUNCTION is a road crossing (c, r) of the city grid (data units: c = col0..col1, r = row0..row1;
+// Roadmap 3 C3: rows start at -6).
 // A SEGMENT is the road from junction (c, r) towards direction d to the next junction.
 // Directions: 0 = north (-z), 1 = east (+x), 2 = south (+z), 3 = west (-x).
 // Bangladesh drives on the LEFT, so the lane of a segment lies to the left of its direction.
@@ -38,7 +39,7 @@ export class RoadNet {
     this.buildBusStops();
   }
 
-  key(c, r, d = 0) { return (c * 64 + r) * 4 + d; }
+  key(c, r, d = 0) { return (c * 64 + r + 32) * 4 + d; } // unique for -32 < r < 32
 
   isJunction(c, r) {
     const p = this.layout.piece(2 * c, 2 * r);
@@ -124,8 +125,8 @@ export class RoadNet {
   nearestJunction(x, z) {
     const L = this.layout;
     // Clamped to the grid: a point in the countryside (Roadmap 2 S3) gets the nearest edge junction.
-    const c0 = Math.max(0, Math.min(L.cols, Math.round((x - L.minX - L.W / 2) / L.P)));
-    const r0 = Math.max(0, Math.min(L.rows, Math.round((z - L.minZ - L.W / 2) / L.P)));
+    const c0 = Math.max(L.col0, Math.min(L.col1, Math.round((x - L.jx(0)) / L.P)));
+    const r0 = Math.max(L.row0, Math.min(L.row1, Math.round((z - L.jz(0)) / L.P)));
     let best = null, bestD = Infinity;
     for (let c = c0 - 2; c <= c0 + 2; c++) {
       for (let r = r0 - 2; r <= r0 + 2; r++) {
@@ -171,8 +172,8 @@ export class RoadNet {
     const b = this.cfg.busStops;
     this.busStops = [];
     this.busStopMap = new Map();
-    for (let c = 0; c <= L.cols; c++) {
-      for (let r = 0; r <= L.rows; r++) {
+    for (let c = L.col0; c <= L.col1; c++) {
+      for (let r = L.row0; r <= L.row1; r++) {
         for (let d = 0; d < 4; d++) {
           if (!this.hasRoad(c, r, d) || hashInts(L.seed, c, r, d, 77) % b.every !== 0) continue;
           const seg = this.segment(c, r, d, this.cfg.lanes.outer);

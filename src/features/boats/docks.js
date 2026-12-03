@@ -39,7 +39,7 @@ export function planDock(world, def) {
 
 function planWith(world, def, okLand) {
   const L = world.layout;
-  const cx = L.minX + def.near[0] * L.P + L.W / 2, cz = L.minZ + def.near[1] * L.P + L.W / 2;
+  const cx = L.jx(def.near[0]), cz = L.jz(def.near[1]);
   for (let r = 0; r <= 150; r += 3) {
     const steps = r === 0 ? 1 : Math.max(8, Math.round(r / 2));
     let best = null;

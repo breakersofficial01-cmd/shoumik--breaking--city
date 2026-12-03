@@ -138,7 +138,7 @@ export function buildRailway(layout, line, C, makeBuilders, sign, groundAt) {
   }
   const stations = [];
   for (const st of line.stations) {
-    const jx = layout.minX + st.at[0] * layout.P + layout.W / 2, jz = layout.minZ + st.at[1] * layout.P + layout.W / 2;
+    const jx = layout.jx(st.at[0]), jz = layout.jz(st.at[1]);
     const s = path.nearest(jx, jz);
     const here = path.at(s, {});
     const base = railTop(s) - R.bed - R.sleeper - R.railHeight;

@@ -76,7 +76,12 @@
   "motijheel-central": { "density": 1.0, "mix": { "office_man": 6, "office_woman": 3, "shirt_pant_man": 3, "hawker": 2, "rickshaw_puller": 1, "lungi_man": 1, "saree_woman": 1, "hijab_woman": 1 } },
   "gulshan-banani": { "density": 0.7, "mix": { "office_man": 3, "office_woman": 2, "genz_oversized": 3, "genz_jacket": 3, "genz_tee_girl": 2, "genz_jacket_boy": 2, "shirt_pant_man": 2, "kameez_woman": 1 } },
   "dhanmondi-hatirjheel": { "density": 0.85, "mix": { "shirt_pant_man": 3, "kameez_woman": 3, "genz_oversized": 2, "genz_jacket": 2, "genz_tee_girl": 2, "student_boy": 2, "student_girl": 2, "saree_woman": 1, "hijab_woman": 1, "panjabi_man": 1 } },
-  "sher-e-bangla-nagar": { "density": 0.5, "mix": { "shirt_pant_man": 3, "office_man": 2, "kameez_woman": 2, "panjabi_man": 1, "hijab_woman": 1, "student_boy": 1, "hawker": 1 } }
+  "sher-e-bangla-nagar": { "density": 0.5, "mix": { "shirt_pant_man": 3, "office_man": 2, "kameez_woman": 2, "panjabi_man": 1, "hijab_woman": 1, "student_boy": 1, "hawker": 1 } },
+  "mirpur": { "density": 0.95, "mix": { "shirt_pant_man": 3, "kameez_woman": 3, "lungi_man": 2, "hijab_woman": 2, "hawker": 2, "student_boy": 2, "student_girl": 1, "genz_oversized": 1, "panjabi_man": 1, "rickshaw_puller": 1 } },
+  "uttara": { "density": 0.7, "mix": { "shirt_pant_man": 3, "office_man": 2, "office_woman": 2, "genz_oversized": 2, "genz_jacket": 2, "genz_tee_girl": 2, "kameez_woman": 2, "student_girl": 1 } },
+  "baridhara-badda": { "density": 0.75, "mix": { "office_man": 4, "office_woman": 3, "genz_oversized": 2, "genz_jacket_boy": 2, "genz_tee_girl": 1, "shirt_pant_man": 2, "kameez_woman": 1, "hawker": 1 } },
+  "rampura-banasree": { "density": 0.9, "mix": { "shirt_pant_man": 3, "kameez_woman": 3, "hijab_woman": 2, "student_boy": 2, "student_girl": 2, "panjabi_man": 1, "saree_woman": 1, "hawker": 1, "genz_oversized": 1 } },
+  "jatrabari": { "density": 1.0, "mix": { "lungi_man": 4, "hawker": 3, "rickshaw_puller": 3, "shirt_pant_man": 3, "panjabi_man": 2, "saree_woman": 2, "hijab_woman": 1, "kameez_woman": 1 } }
  },
  "shouts": {
   "flee": ["ped.shout.flee1", "ped.shout.flee2", "ped.shout.flee3", "ped.shout.flee4"],

@@ -260,6 +260,44 @@ function clap(o, u, t, ctx) {
   arm(o, -1, -0.95, 0.5 + c * 0.3, 0.05, 1.5);
 }
 
+// ---- Roadmap 3 C4: the band on a live-music restaurant stage (in time with ctx.beat).
+function sing(o, u, t, ctx) { // right hand holds the mic at the mouth, left arm sways
+  const b = ctx.beat ? ctx.beat() : t * 2;
+  const s = sin(PI * b * 0.5);
+  o.fill(0);
+  o[P.Y] = -abs(sin(PI * b)) * 0.03; o[P.SZ] = s * 0.08; o[P.HZ] = s * 0.12; o[P.HX] = -0.08;
+  arm(o, 1, -1.35, 0.55, 0.1, 2.1);
+  arm(o, -1, -0.9 - abs(s) * 0.9, 0.35, 0.3 + s * 0.2, 0.5);
+  leg(o, 1, 0.05, 0.08, 0.12 + max(0, s) * 0.12);
+  leg(o, -1, -0.05, 0.08, 0.12 + max(0, -s) * 0.12);
+}
+function guitar(o, u, t, ctx) { // left hand on the neck, right hand strums on every beat
+  const b = ctx.beat ? ctx.beat() : t * 2;
+  const st = sin(PI * 2 * b);
+  o.fill(0);
+  o[P.Y] = -abs(sin(PI * b)) * 0.04; o[P.SX] = 0.1; o[P.HX] = 0.12 + abs(st) * 0.06;
+  arm(o, -1, -1.0, 0.75, 0.2, 0.9);
+  arm(o, 1, -0.55 + st * 0.18, 0.55, 0.05, 1.7);
+  leg(o, 1, 0.1, 0.12, 0.15);
+  leg(o, -1, -0.12, 0.1, 0.2 + abs(sin(PI * b)) * 0.15);
+}
+function keys(o, u, t, ctx) { // both hands forward on the keys, fingers bob
+  const b = ctx.beat ? ctx.beat() : t * 2;
+  const q = sin(PI * 4 * b);
+  o.fill(0);
+  o[P.SX] = 0.15; o[P.HX] = 0.15 + abs(sin(PI * b)) * 0.08; o[P.SZ] = sin(PI * b * 0.5) * 0.06;
+  arm(o, 1, -1.0 + q * 0.06, 0.3, 0.1, 1.45);
+  arm(o, -1, -1.0 - q * 0.06, 0.3, 0.1, 1.45);
+}
+function drums(o, u, t, ctx) { // sitting on the stool, sticks hit in turn
+  const b = ctx.beat ? ctx.beat() : t * 2;
+  const r = abs(sin(PI * 2 * b)), l = abs(sin(PI * 2 * b + PI / 2));
+  sit(o, 1, t, ctx);
+  o[P.SX] = 0.12; o[P.HX] = 0.1 + r * 0.05;
+  arm(o, 1, -0.75 - r * 0.6, 0.35, 0.1, 1.2 + r * 0.4);
+  arm(o, -1, -0.75 - l * 0.6, 0.35, 0.1, 1.2 + l * 0.4);
+}
+
 export const ACTIONS = {
   punch:        { fn: punch, duration: 0.42, mask: 'full', fadeIn: 0.06, fadeOut: 0.16 },
   melee:        { fn: melee, duration: 0.62, mask: 'full', fadeIn: 0.06, fadeOut: 0.18 },
@@ -275,6 +313,10 @@ export const ACTIONS = {
   shout:        { fn: shout, duration: 1.4, mask: 'upper', fadeIn: 0.15, fadeOut: 0.3 },
   hit:          { fn: hit, duration: 0.4, mask: 'full', fadeIn: 0.04, fadeOut: 0.15 },
   clap:         { fn: clap, duration: null, mask: 'upper', fadeIn: 0.2, fadeOut: 0.25 },
+  sing:         { fn: sing, duration: null, mask: 'full', fadeIn: 0.2, fadeOut: 0.25 },
+  guitar:       { fn: guitar, duration: null, mask: 'full', fadeIn: 0.2, fadeOut: 0.25 },
+  keys:         { fn: keys, duration: null, mask: 'upper', fadeIn: 0.2, fadeOut: 0.25 },
+  drums:        { fn: drums, duration: null, mask: 'full', fadeIn: 0.2, fadeOut: 0.25 },
 };
 
 export const ACTION_NAMES = Object.keys(ACTIONS);

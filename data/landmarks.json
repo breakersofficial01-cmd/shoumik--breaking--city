@@ -17,7 +17,7 @@
     "enterRadius": 2.3,
     "visibleDistance": 140
   },
-  "_hotels": "Roadmap 2 S4: the three hotels (src/world/landmarks/hotels.js). style = glass (tall neon tower) | grand (cream + gold, crown) | heritage (red brick, white arches, domed kiosks). towerFloors = floors above the ground-floor podium (the lobby + restaurant inside, src/features/hotels/). Interior numbers: data/hotels.json.",
+  "_hotels": "Roadmap 2 S4: the three hotels (src/world/landmarks/hotels.js). style = glass (tall neon tower) | grand (cream + gold, crown) | heritage (red brick, white arches, domed kiosks). towerFloors = floors above the ground-floor podium (the lobby + restaurant inside, src/features/hotels/). Interior numbers: data/hotels.json. Roadmap 3 C4: style live = a low two-floor live-music restaurant (big glowing music notes, rooftop string lights; the stage + band inside: data/hotels.json → stage) | lounge = a dark night lounge with purple neon bands (soft drinks / mocktails only). mosque and hangoutPlaza: src/world/landmarks/community.js (a mosque is scenery only: no inside, no text, no actions). coachingCentre = the Breaking campus building, smaller (floors) and in its own colours.",
   "types": {
     "sangsad": {
       "ground": "plaza", "height": 34, "lakeHalf": 50,
@@ -145,7 +145,13 @@
       "bigSign": { "background": ["#5a0e0e", "#2a0606"], "text": "#fff4d6", "accent": "#f2c14e" },
       "wall": "#a8442c", "trim": "#f4ead8", "glass": "#6a5a4a", "roof": "#7a2e1e", "neonA": "#f2c14e", "neonB": "#fff1c4",
       "door": "#ffd890", "canopy": "#5a1a10", "forecourt": "#b89a7a", "step": "#d8c4a8", "signBack": "#3a0a06", "beacon": "#ff2a2a", "lamp": "#ffe2a0", "plant": "#2f7d3a", "pot": "#b8643a", "dome": "#f4ead8"
-    }
+    },
+    "liveKitchen": { "ground": "plaza", "style": "live", "towerFloors": 2, "bigSign": { "background": ["#06243a", "#021420"], "text": "#ffffff", "accent": "#36e6ff" }, "wall": "#1f3a4a", "trim": "#e8eef2", "glass": "#7fc4d9", "roof": "#26323a", "neonA": "#36e6ff", "neonB": "#ffd35a", "door": "#bff3ff", "canopy": "#10202a", "forecourt": "#5a6670", "step": "#a8b4bc", "signBack": "#06141c", "beacon": "#ff2a2a", "lamp": "#fff1c4", "plant": "#2f7d3a", "pot": "#8a5a3a", "note": "#ffd35a" },
+    "musicCafe": { "ground": "plaza", "style": "live", "towerFloors": 2, "bigSign": { "background": ["#3a0a2a", "#1a0414"], "text": "#ffe7f4", "accent": "#ff4fb0" }, "wall": "#c84a3a", "trim": "#f4e2c8", "glass": "#f0c890", "roof": "#4a2a24", "neonA": "#ff4fb0", "neonB": "#ffd35a", "door": "#ffe2a0", "canopy": "#3a1a14", "forecourt": "#9a7a6a", "step": "#d8c2b0", "signBack": "#2a0a14", "beacon": "#ff2a2a", "lamp": "#fff1c4", "plant": "#2f7d3a", "pot": "#8a5a3a", "note": "#36e6ff" },
+    "nightLounge": { "ground": "plaza", "style": "lounge", "towerFloors": 3, "bigSign": { "background": ["#1a0636", "#0a0220"], "text": "#ffffff", "accent": "#b45cff" }, "wall": "#1c1630", "trim": "#8a7ab0", "glass": "#5a4a8a", "roof": "#16121f", "neonA": "#b45cff", "neonB": "#36e6ff", "door": "#d8c8ff", "canopy": "#0c0818", "forecourt": "#3a3450", "step": "#7a7090", "signBack": "#0a0618", "beacon": "#ff2a2a", "lamp": "#e0d0ff", "plant": "#2f7d3a", "pot": "#8a5a3a", "note": "#ff4fb0" },
+    "coachingCentre": { "ground": "plaza", "floors": 5, "bigSign": { "background": ["#06302a", "#021a16"], "text": "#ffffff", "accent": "#ffc81e" }, "forecourt": "#3a4a44", "neonA": "#ffc81e", "neonB": "#5ccf2e", "glass": "#7fb0a0", "roof": "#2b2a33", "podium": "#1b2b26", "door": "#bff3ff", "step": "#8e8aa6", "signBack": "#06140f", "beacon": "#ff2a2a" },
+    "mosque": { "ground": "plaza", "courtyard": "#e8e0d0", "wall": "#f4f1ea", "trim": "#c9b58a", "dome": "#2f8a5a", "domeSmall": "#e8e4da", "arch": "#7a8a90", "minaret": "#f0ece2", "band": "#2f8a5a", "fence": "#d8d0c0", "gate": "#c9b58a", "pool": "#3a8aa8", "lamp": "#fff1c4", "plant": "#2f7d3a", "signBack": "#3a3d42" },
+    "hangoutPlaza": { "ground": "plaza", "tiles": ["#ff4d6d", "#00f5d4", "#fee440", "#9b5de5", "#3a3550"], "paving": "#5a5466", "bench": "#d9a066", "benchLeg": "#2b2a33", "stall": ["#ff7a1a", "#2fb86a", "#e8304a"], "awning": ["#ffd35a", "#ffffff", "#36e6ff"], "stage": "#2b2a33", "stageEdge": "#ff4fb0", "speaker": "#16161c", "neonA": "#ff4fb0", "neonB": "#36e6ff", "bulb": "#fff1c4", "pole": "#3a3d42", "wall": "#4a4458", "graffiti": ["#ff4fb0", "#36e6ff", "#fee440", "#7dff9b"], "plant": "#2f7d3a", "pot": "#d9d2c4", "signBack": "#1a1626", "lamp": "#fff1c4" }
   },
   "lakes": {
     "dhanmondi-lake": {
@@ -169,13 +175,16 @@
       "id": "mrt-line-6",
       "kind": "rail",
       "name": { "en": "MRT Line 6", "bn": "এমআরটি লাইন ৬" },
-      "path": [[4, -0.7], [4, 10], [11, 10], [11, 11.95]],
+      "path": [[9, -6.7], [9, -4], [4, -4], [4, 10], [11, 10], [11, 11.95]],
       "cornerRadius": 20,
       "deckY": 9.2, "deckWidth": 8.6, "deckThickness": 1.2, "parapet": 1.0,
       "step": 8, "sectionLength": 128, "mastEvery": 4,
       "pillar": { "width": 0.9, "length": 1.7, "head": 1.5, "collider": 0.7, "perBlock": 4, "fromJunction": 12 },
       "station": { "length": 58, "platform": 3.2, "roofHeight": 5.6, "roofRise": 2.3, "legOffset": 8.6 },
       "stations": [
+        { "id": "mrt-uttara-north", "name": { "en": "Uttara North Station", "bn": "উত্তরা উত্তর স্টেশন" }, "at": [9, -5.5] },
+        { "id": "mrt-mirpur-10", "name": { "en": "Mirpur 10 Station", "bn": "মিরপুর ১০ স্টেশন" }, "at": [6.5, -4] },
+        { "id": "mrt-kazipara", "name": { "en": "Kazipara Station", "bn": "কাজীপাড়া স্টেশন" }, "at": [4, -1.5] },
         { "id": "mrt-bijoy-sarani", "name": { "en": "Bijoy Sarani Station", "bn": "বিজয় সরণি স্টেশন" }, "at": [4, 2.5] },
         { "id": "mrt-shahbag", "name": { "en": "Shahbag Station", "bn": "শাহবাগ স্টেশন" }, "at": [4, 9.5] },
         { "id": "mrt-karwan-bazar", "name": { "en": "Karwan Bazar Station", "bn": "কারওয়ান বাজার স্টেশন" }, "at": [8.5, 10] },
@@ -199,7 +208,7 @@
       "id": "elevated-expressway",
       "kind": "road",
       "name": { "en": "Elevated Expressway", "bn": "এলিভেটেড এক্সপ্রেসওয়ে" },
-      "path": [[13, -0.7], [13, 9], [14.7, 9]],
+      "path": [[13, -6.7], [13, 9], [20.7, 9]],
       "cornerRadius": 24,
       "deckY": 8.4, "deckWidth": 9.6, "deckThickness": 1.1, "parapet": 0.9,
       "step": 8, "sectionLength": 128, "mastEvery": 4,
@@ -213,15 +222,15 @@
       "id": "dhaka-railway",
       "kind": "railway",
       "name": {"en": "Breaking City Railway", "bn": "ব্রেকিং সিটি রেলপথ"},
-      "path": [[14.55, 13.3], [14.55, 9.4], [15.4, 8.4], [15.4, -4.6], [14.4, -5.5], [9.4, -5.5]],
+      "path": [[20.55, 13.3], [20.55, 9.4], [21.4, 8.4], [21.4, -10.6], [20.4, -11.5], [9.4, -11.5]],
       "cornerRadius": 45,
       "sectionLength": 192,
       "track": {"gauge": 1.676, "railHeight": 0.16, "sleeper": 0.14, "sleeperLength": 2.7, "sleeperEvery": 0.9, "bed": 0.3, "bedWidth": 3.6, "smooth": 6, "minGround": 0},
       "station": {"length": 74, "edge": 1.8, "width": 5, "height": 0.8, "roofHeight": 3.6, "columnEvery": 9, "waveLength": 6, "waveRise": 1.4, "houseDepth": 7, "houseLength": 26, "houseHeight": 6},
       "stations": [
-        {"id": "rail-kamalapur", "name": {"en": "Kamalapur Railway Station", "bn": "কমলাপুর রেলস্টেশন"}, "at": [14.55, 11.4], "platformSide": 1, "roof": "waves"},
-        {"id": "rail-coconut-coast", "name": {"en": "Coconut Coast Station", "bn": "নারকেল উপকূল স্টেশন"}, "at": [15.4, 3.5], "platformSide": 1, "roof": "gable"},
-        {"id": "rail-sobujpur", "name": {"en": "Sobujpur Station", "bn": "সবুজপুর স্টেশন"}, "at": [11.4, -5.5], "platformSide": 1, "roof": "gable"}
+        {"id": "rail-kamalapur", "name": {"en": "Kamalapur Railway Station", "bn": "কমলাপুর রেলস্টেশন"}, "at": [20.55, 11.4], "platformSide": 1, "roof": "waves"},
+        {"id": "rail-coconut-coast", "name": {"en": "Coconut Coast Station", "bn": "নারকেল উপকূল স্টেশন"}, "at": [21.4, 3.5], "platformSide": 1, "roof": "gable"},
+        {"id": "rail-sobujpur", "name": {"en": "Sobujpur Station", "bn": "সবুজপুর স্টেশন"}, "at": [11.4, -11.5], "platformSide": 1, "roof": "gable"}
       ],
       "train": {"_comment": "count = trains on the line (single track: keep 1). Speeds in metres per second.", "count": 1, "cars": 4, "carLength": 15.5, "carWidth": 3.0, "carHeight": 3.7, "gap": 0.8, "trackOffset": 0, "speed": 20, "acceleration": 1.1, "stopSeconds": 14, "visibleDistance": 520, "body": "#2f6b4a", "stripeA": "#f2c230", "stripeB": "#c62828", "window": "#1d2a36", "roof": "#9aa0a6", "under": "#2b2b2e", "headlight": "#fff3c4",
         "model": {"_comment": "Real cars on these qualities: the front is the Quaternius high-speed front recoloured as a diesel engine, the coaches are the Quaternius passenger wagon.", "useOn": ["medium", "high"], "front": "model.train.highSpeedFront", "wagon": "model.train.locomotivePassengerWagon", "noseAt": "+x", "heightScale": 1.1, "roughness": 0.55, "metalness": 0.2, "recolor": {"White": "body", "Blue": "stripeA", "DarkBlue": "stripeB", "Black": "under", "Grey": "roof", "Green": "body", "DarkGreen": "stripeB", "Red": "stripeA", "Windows": "window", "LightWood": "stripeA", "Wheels": "under"}}

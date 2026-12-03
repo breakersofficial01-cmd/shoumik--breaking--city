@@ -56,7 +56,7 @@ export class World {
     // Places (with their landmark plots) were loaded by the Content Service at boot.
     const places = this.game.content.get('places');
     const landmarkCfg = config.get('landmarks');
-    this.layout = new CityLayout(this.cfg, config.get('districts'), landmarkBlocks(places, landmarkCfg));
+    this.layout = new CityLayout(this.cfg, config.get('districts'), landmarkBlocks(places, landmarkCfg, config.get('districts').reservedPlots?.list || []));
     log.info(`city layout: ${this.layout.pieces.length} pieces in ${(performance.now() - t0).toFixed(0)} ms`);
     // Ramps first: they remove the trees in their way before any mesh or collider exists.
     this.ramps = new Ramps(this.layout, this.cfg.ramps);
