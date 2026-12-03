@@ -2,8 +2,9 @@
 // into, so gameplay code never cares where input came from.
 //
 //   input.move      { x, y }   -1..1, y = forward
-//   input.held      { sprint, jump, action, attack, weapon, horn, open, aim, radio, photo }  (true while down)
-//                   aim = right mouse button while the mouse is captured (desktop aiming)
+//   input.held      { sprint, jump, action, attack, weapon, horn, open, aim, radio, photo, zoom }  (true while down)
+//                   aim = right mouse button while the mouse is captured (desktop aiming) or the নিশানা button
+//                   zoom = Z / mouse wheel / জুম button: next scope zoom step
 //   input.pressed   same names, true only on the frame the button went down
 //   input.look      { x, y }   camera turn collected this frame (radians)
 // Each press also emits an event: `input:jump`, `input:action`, `input:attack`, ...
@@ -12,7 +13,8 @@
 import { events } from './events.js';
 
 // up / down: Roadmap 2 S9 (helicopter climb / descend; the touch buttons only show while flying).
-const ACTIONS = ['sprint', 'jump', 'action', 'attack', 'weapon', 'horn', 'open', 'aim', 'radio', 'photo', 'map', 'up', 'down']; // map: Session 9 (M)
+// zoom: 2026-12-03 (next scope zoom step: Z, mouse wheel, or the জুম touch button).
+const ACTIONS = ['sprint', 'jump', 'action', 'attack', 'weapon', 'horn', 'open', 'aim', 'radio', 'photo', 'map', 'up', 'down', 'zoom']; // map: Session 9 (M)
 // Keys that are themselves modifiers (Ctrl = descend in a helicopter) are not filtered out.
 const MODIFIER_KEYS = new Set(['ControlLeft', 'ControlRight']);
 
@@ -84,11 +86,18 @@ export class Input {
       if (e.pointerType !== 'mouse' || (!this.pointerLocked && !this.dragging)) return;
       this.addLook(e.movementX * sens, e.movementY * sens * inv);
     };
+    // Mouse wheel (mouse captured) = one 'zoom' press: the next scope zoom step (weapons feature).
+    this._wheel = (e) => {
+      if (!this.pointerLocked) return;
+      this.setButton('zoom', true);
+      this.setButton('zoom', false); // pressed.zoom stays true until the end of this frame
+    };
     this._lockchange = () => { this.pointerLocked = document.pointerLockElement === c; };
     c.addEventListener('pointerdown', this._mousedown);
     window.addEventListener('pointerup', this._mouseup);
     window.addEventListener('pointermove', this._mousemove);
     document.addEventListener('pointerlockchange', this._lockchange);
+    c.addEventListener('wheel', this._wheel, { passive: true });
     c.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
@@ -151,5 +160,6 @@ export class Input {
     window.removeEventListener('pointerup', this._mouseup);
     window.removeEventListener('pointermove', this._mousemove);
     document.removeEventListener('pointerlockchange', this._lockchange);
+    this.canvas.removeEventListener('wheel', this._wheel);
   }
 }

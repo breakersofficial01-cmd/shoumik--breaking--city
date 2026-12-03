@@ -434,3 +434,12 @@
   him forward a lot. Move his seat point forward for those types, or add a "ride" clip from Mixamo.
 - NPC riders' legs keep the plain sit pose (feet do not reach the pedals / footrests).
 
+## From the 2026-12-03 aiming update
+- Settings: aim sensitivity slider (normal and scoped) and an aim assist On / Off switch.
+- Building heights in bullet traces so shots can fly over low buildings (walls are 2D today).
+- Bullets stopped by lamp posts, trees and signboards (sparks), and bullet holes on walls.
+- A left-side fire button for phones (fire while moving the camera with the right thumb), like many
+  mobile shooters; optional "auto-fire when the crosshair is on an enemy" setting.
+- Head-shots (more damage above the shoulders) once people have a head hit zone.
+- Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
+

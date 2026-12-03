@@ -2059,3 +2059,32 @@ Known issues
 - CNG has no grips (its handlebar is not modelled; the windscreen hides it).
 - Shoumik on the motorbike / bicycle sits far back on the seat, so he leans forward a lot to reach.
 
+## 2026-12-03 — Crosshair aiming and sniper scope (owner request)
+The owner asked for aiming like mobile shooters (Arena Breakout / Call of Duty style, not a copy):
+a marker that shows where you aim, a zooming sniper scope, and shots that hit anything — not only
+people nearby.
+- **Phones now aim with a crosshair** like computers: bullets go where the crosshair points —
+  people, vehicles, walls and buildings, the ground, the helicopter. The old auto-lock on the nearest
+  person is gone (kept as an option: `data/weapons.json → aim.touchMode: "lockOn"`).
+- Gun in hand → crosshair + view to the right of Shoumik ("hip"). New touch button **নিশানা** (aim,
+  tap on / off; desktop: hold right mouse): closer over-the-shoulder view, slight zoom, tighter spread,
+  less recoil; you can look further up / down while aiming.
+- **Sniper scope**: the sniper (4× / 8×) and marksman rifle (3×) look through a scope — first-person
+  from his eye, black ring, thin reticle, zoom shown in Bangla digits; new touch button **জুম**
+  (desktop: mouse wheel or Z) steps the zoom. Turning is slower when zoomed so aiming stays steady.
+- **Dynamic crosshair**: four ticks that open up with the real shot spread (running, full-auto fire)
+  and close again; red over an enemy. **Recoil**: each gun kicks the view up a little (`recoil`).
+- **Phone aim assist** near the crosshair: a target within a few degrees and in clear view is hit
+  (red ring), and the look speed slows a little while on it.
+- Files: new `src/features/weapons/aiming.js`; `weapons/index.js`, `weapons/hud.js`,
+  `weapons/firing.js` (spread from aiming), `src/entities/chaseCamera.js` (hip / aim / scope views,
+  field-of-view zoom, look speed), `src/core/targets.js` (`nearRay`), `src/core/input.js` (`zoom`
+  action, mouse wheel), touch controls (`gunOnly` / `scopeOnly` buttons, event `controls:gun`),
+  `src/ui/combat.css`, `src/ui/vibe.css`. Data: `data/weapons.json` (`aim`, per-weapon `recoil`,
+  `scope`), `data/camera.json → aim`, `data/controls.json` (two buttons, Z key), `data/strings.json`.
+- New test `tools/aim-check.js` (crosshair, aim view, spread, scope 4×/8×, a sniper shot damaging a
+  car, the crosshair on a wall, views reset). `tools/crime-check.js`, `smoke-test.js` and
+  `session9-check.js` still pass.
+- Known: walls are 2D in the game's collision, so a shot aimed just above a low building still stops
+  at its wall line; small street props (lamp posts, trees) don't stop bullets.
+
