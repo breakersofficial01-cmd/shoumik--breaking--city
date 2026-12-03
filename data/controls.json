@@ -1,5 +1,5 @@
 {
-  "_comment": "Key bindings and touch-control layout. Touch button positions are distances from the bottom-right corner in px (before safe-area padding). 'action' names are used by the game code; labels are in data/strings.json under controls.* drivingLabel = the label shown on a button while Shoumik is in a vehicle. drivingOnly = the button only shows while driving (radio). Roadmap 2 S9: flyingOnly = only in a helicopter (up / down); while flying the attack, sprint, jump and weapon buttons are hidden (Space / Shift / Ctrl on a keyboard also climb / descend). Settings can make the controls bigger/smaller (sizes) and mirror them for left-handed players. Roadmap 2 S10: in a plane the up / down buttons are throttle + / − (planeLabel); on a keyboard Shift = throttle up, Ctrl = throttle down, Space = wheel brake (buttons on the left, joystick on the right).",
+  "_comment": "Key bindings and touch-control layout. Touch button positions are distances from the bottom-right corner in px (before safe-area padding). 'action' names are used by the game code; labels are in data/strings.json under controls.* drivingLabel = the label shown on a button while Shoumik is in a vehicle. drivingOnly = the button only shows while driving (radio). Roadmap 2 S9: flyingOnly = only in a helicopter (up / down); while flying the attack, sprint, jump and weapon buttons are hidden (Space / Shift / Ctrl on a keyboard also climb / descend). Settings can make the controls bigger/smaller (sizes) and mirror them for left-handed players. Roadmap 2 S10: in a plane the up / down buttons are throttle + / − (planeLabel); on a keyboard Shift = throttle up, Ctrl = throttle down, Space = wheel brake (buttons on the left, joystick on the right). Aiming (2026-12-03): gunOnly = the button only shows on foot with a gun in hand (নিশানা = aim, tap on / tap off); scopeOnly = only while looking through a scope (জুম = next zoom step; desktop: mouse wheel or Z).",
   "keyboard": {
     "forward": ["KeyW", "ArrowUp"],
     "back": ["KeyS", "ArrowDown"],
@@ -14,6 +14,7 @@
     "radio": ["KeyR"],
     "photo": ["KeyP"],
     "map": ["KeyM"],
+    "zoom": ["KeyZ"],
     "up": [],
     "down": ["ControlLeft", "ControlRight"]
   },
@@ -29,6 +30,8 @@
       { "action": "weapon", "label": "controls.weapon", "right": 134, "bottom": 194, "size": 50 },
       { "action": "horn", "label": "controls.horn", "right": 216, "bottom": 78, "size": 50 },
       { "action": "radio", "label": "controls.radio", "right": 216, "bottom": 150, "size": 46, "drivingOnly": true },
+      { "action": "aim", "label": "controls.aim", "right": 214, "bottom": 148, "size": 60, "gunOnly": true },
+      { "action": "zoom", "label": "controls.zoom", "right": 222, "bottom": 222, "size": 46, "scopeOnly": true },
       { "action": "up", "label": "controls.up", "right": 40, "bottom": 96, "size": 74, "flyingOnly": true, "planeLabel": "controls.throttleUp" },
       { "action": "down", "label": "controls.down", "right": 132, "bottom": 40, "size": 66, "flyingOnly": true, "planeLabel": "controls.throttleDown" }
     ],

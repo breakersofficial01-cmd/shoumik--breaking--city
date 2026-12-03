@@ -418,3 +418,13 @@
 - `tools/vehicle-shots.js` fails 4–5 steps (ramp jump, drift, rickshaw pedalling, explosion, sometimes
   "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
   itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
+
+## From the 2026-12-03 aiming update
+- Settings: aim sensitivity slider (normal and scoped) and an aim assist On / Off switch.
+- Building heights in bullet traces so shots can fly over low buildings (walls are 2D today).
+- Bullets stopped by lamp posts, trees and signboards (sparks), and bullet holes on walls.
+- A left-side fire button for phones (fire while moving the camera with the right thumb), like many
+  mobile shooters; optional "auto-fire when the crosshair is on an enemy" setting.
+- Head-shots (more damage above the shoulders) once people have a head hit zone.
+- Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
+

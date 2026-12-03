@@ -63,8 +63,14 @@
     "frequency": 28
   },
   "aim": {
-    "_comment": "While aiming a gun (desktop: hold the right mouse button): zoom = share of the normal distance, shoulder = metres the view moves to the right.",
+    "_comment": "Aiming a gun. hip = gun drawn but not aiming (the view moves a little to the right so the crosshair is not on Shoumik's head); ads = aiming (desktop: hold the right mouse button, phones: tap নিশানা). zoom = share of the normal distance, shoulder = metres the view moves to the right, fovScale = share of the normal field of view (smaller = zoomed in). pitchMin / pitchMax = how far up / down you can look while aiming (radians; up is negative). scope (guns with a scope, e.g. the sniper): the view moves to Shoumik's eye; eyeHeight / eyeAhead = metres above his feet / in front of his head; the zoom itself comes from data/weapons.json → scope.zoom (field of view ÷ zoom); pitchMin / pitchMax as above. fovSpeed = how fast the zoom changes.",
     "zoom": 0.6,
-    "shoulder": 0.55
+    "shoulder": 0.75,
+    "fovScale": 0.82,
+    "pitchMin": -0.7,
+    "pitchMax": 0.9,
+    "hip": { "zoom": 0.88, "shoulder": 0.8 },
+    "scope": { "eyeHeight": 1.6, "eyeAhead": 0.38, "pitchMin": -1.0, "pitchMax": 1.0 },
+    "fovSpeed": 12
   }
 }

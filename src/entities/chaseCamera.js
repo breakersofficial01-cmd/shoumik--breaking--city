@@ -46,6 +46,13 @@ export class ChaseCamera {
     // it (the city's 2D walls do not apply there). Set / cleared by the interiors feature.
     this.room = null;
     this.shoulderTarget = 0;
+    // 2026-12-03 aiming: 'off' | 'hip' (gun drawn) | 'ads' (aiming); scope = zoom (×) while looking
+    // through a scope (first-person from his eye), 0 = no scope. fov eases to fovTarget.
+    this.aimLevel = 'off';
+    this.scope = 0;
+    this.baseFov = camera.fov;
+    this.fovTarget = camera.fov;
+    this.assistScale = 1;   // < 1 while the crosshair is over a target (phone aim assist slowdown)
     // Roadmap 2 S6: inside view while riding a bus / train. { x, y, z, heading } kept up to date
     // by the ride (src/entities/transit/rider.js); dragging turns the head (insideYaw/Pitch).
     this.inside = null;
@@ -76,11 +83,30 @@ export class ChaseCamera {
     if (eye) this.yaw = eye.heading;
   }
 
-  /** Over-the-shoulder aiming view on/off (the weapons feature calls this). */
-  setAim(on) {
+  /**
+   * Aiming view (the weapons feature calls this). level: 'off' | 'hip' (gun drawn: view a little to
+   * the right) | 'ads' (aiming: closer, over the shoulder, a little zoomed). true = 'ads', false = 'off'.
+   * scope: zoom × while looking through a scope (first-person from his eye), 0 = none.
+   */
+  setAim(level, scope = 0) {
+    if (level === true) level = 'ads';
+    if (!level) level = 'off';
     const a = this.cfg.aim || { zoom: 0.62, shoulder: 0.55 };
-    this.zoomTarget = on ? a.zoom : 1;
-    this.shoulderTarget = on ? a.shoulder : 0;
+    const v = level === 'ads' ? a : level === 'hip' ? (a.hip || { zoom: 1, shoulder: 0 }) : { zoom: 1, shoulder: 0 };
+    this.aimLevel = level;
+    this.zoomTarget = v.zoom;
+    this.shoulderTarget = v.shoulder;
+    this.scope = level === 'ads' ? scope : 0;
+    this.fovTarget = this.scope > 0 ? this.baseFov / this.scope : level === 'ads' ? this.baseFov * (a.fovScale ?? 1) : this.baseFov;
+    if (level === 'off') this.pitch = Math.min(this.mode.pitchMax, Math.max(this.mode.pitchMin, this.pitch));
+  }
+
+  /** Pitch limits now: aiming / a scope let you look further up and down. */
+  pitchLimits() {
+    const a = this.cfg.aim;
+    if (this.scope > 0 && a?.scope) return [a.scope.pitchMin, a.scope.pitchMax];
+    if (this.aimLevel === 'ads' && a?.pitchMin != null) return [a.pitchMin, a.pitchMax];
+    return [this.mode.pitchMin, this.mode.pitchMax];
   }
 
   setTarget(target, modeName = 'onFoot', snap = false, scale = 1) {
@@ -104,8 +130,11 @@ export class ChaseCamera {
       this.insidePitch = Math.max(-L.pitch, Math.min(L.pitch, this.insidePitch + dy));
       return;
     }
-    this.yaw = wrapAngle(this.yaw - dx);
-    this.pitch = Math.min(this.mode.pitchMax, Math.max(this.mode.pitchMin, this.pitch + dy));
+    // Zoomed in = slower turning (so the crosshair moves the same on screen), plus the aim assist slowdown.
+    const k = (this.camera.fov / this.baseFov) * this.assistScale;
+    const [lo, hi] = this.pitchLimits();
+    this.yaw = wrapAngle(this.yaw - dx * k);
+    this.pitch = Math.min(hi, Math.max(lo, this.pitch + dy * k));
     this.sinceLook = 0;
   }
 
@@ -127,6 +156,8 @@ export class ChaseCamera {
     if (!t) return;
     const m = this.mode;
     this.sinceLook += dt;
+    this.updateFov(dt);
+    if (this.scope > 0 && this.cfg.aim?.scope) { this.scopeView(t, dt); return; }
 
     // Swing back behind the target while it moves (not when it runs towards the camera).
     if (this.sinceLook > m.followDelay && t.speed > 0.5) {
@@ -166,6 +197,27 @@ export class ChaseCamera {
     this.camera.lookAt(tx, ty, tz);
     if (this.trauma > 0) this.applyShake(dt);
     this.dbg?.update();
+  }
+
+  /** Ease the field of view towards fovTarget (aiming / scope zoom). */
+  updateFov(dt) {
+    const c = this.camera;
+    if (Math.abs(c.fov - this.fovTarget) < 0.01) return;
+    c.fov += (this.fovTarget - c.fov) * Math.min(1, (this.cfg.aim?.fovSpeed ?? 12) * dt);
+    if (Math.abs(c.fov - this.fovTarget) < 0.05) c.fov = this.fovTarget;
+    c.updateProjectionMatrix();
+  }
+
+  /** Looking through a scope: from his eye, along yaw / pitch (pitch > 0 looks down). */
+  scopeView(t, dt) {
+    const S = this.cfg.aim.scope;
+    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+    const x = t.position.x + fx * S.eyeAhead, z = t.position.z + fz * S.eyeAhead, y = t.position.y + S.eyeHeight;
+    this.focusY = t.position.y;
+    this.camera.position.set(x, y, z);
+    this.camera.lookAt(x + fx * cp * 10, y - sp * 10, z + fz * cp * 10);
+    if (this.trauma > 0) this.applyShake(dt);
   }
 
   /** Smooth shake on top of the chase view (offset + a little roll), fading with the trauma. */
