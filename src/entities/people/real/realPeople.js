@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { SkinPainter } from './skinPainter.js';
 import { measureBody, buildAttachments } from './attachments.js';
+import { fixHips } from './hipsFix.js';
 import { MixamoBodies } from './mixamoBodies.js';
 
 const _a = new THREE.Vector3();
@@ -55,6 +56,16 @@ export class RealPeople {
     this.frame = 0;
     this.painted = 0;
     this.mix = new MixamoBodies(game, cfg.mixamo);
+    // The crowd body's clips lost their hips motion when packed: copy it from Shoumik's clips so the
+    // dead and the knocked-down really lie on the ground (2026-12-03, ./hipsFix.js).
+    if (cfg.hipsFrom) {
+      game.assets.load('model.player.glb').then((g) => {
+        const src = new Map((g.userData.animations || []).map((c) => [c.name, c]));
+        for (const name of fixHips(this.clips, src, cfg.hipsFrom)) {
+          for (const s of this.slots) if (s.clips === this.clips) s.actions.delete(name); // re-made from the new clip
+        }
+      }).catch((err) => console.warn('crowd hips fix:', err.message));
+    }
   }
 
   /** How many real people at once on the current quality. */

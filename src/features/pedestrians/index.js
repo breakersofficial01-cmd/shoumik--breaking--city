@@ -12,11 +12,13 @@
 // Events
 //   listens  player:attack { x, z, heading, range, arc, power }   → who got hit
 //            danger:raised { x, z, radius, source }               → run / cower / shout
-//            vehicle:driverEjected { x, z, heading, archetype, angry }  → a driver thrown out of his vehicle becomes a pedestrian
+//            vehicle:driverEjected { x, z, heading, archetype, angry, vehicleId }  → a driver thrown out of his vehicle becomes a
+//              pedestrian; dragged out by Shoumik (vehicleId set) he mostly tries to get his car back (./carOwner.js)
 //            explosion { x, z, radius }                            → everybody close is knocked down
 //   Vehicles: people dive away from fast vehicles and are knocked down when hit (roadSense.js).
 //   sends    ped:hit { x, z, down }      danger:raised (when the player hits somebody)
 //            player:hit { x, z, power }  (a pedestrian punched Shoumik)
+//            vehicle:pullOut { id, x, z }  the owner drags Shoumik out of his car   traffic:adopt { id }  he drives off in it
 //            ped:killed { x, z, by }     crime:committed { type: 'assault' | 'murder' }   (Session 6)
 //   Session 6: every pedestrian is a shootable target in game.targets (src/core/targets.js) with
 //   `life` (data/combat.json → people.life). Weapons hurt life; at 0 he dies (state 'dead': lies
@@ -34,6 +36,8 @@ import { Bubbles } from '../../ui/bubbles.js';
 import { RoadSense } from './roadSense.js';
 import { updateImpact } from './impact.js';
 import { acquireCombatFx } from '../../entities/effects/combatFx.js';
+import { acquireFleet } from '../../entities/vehicles/fleet.js';
+import { CarOwner } from './carOwner.js';
 
 const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -52,6 +56,8 @@ let active = 0;
 let warm = true;    // first fill: people may appear anywhere, even in view
 let offs = [];
 let impact = null;  // context for ./impact.js (car hits)
+let carOwner = null; // drivers who want their car back (./carOwner.js)
+let fleet = null;    // the shared vehicles (read only: carOwner finds the stolen car)
 
 function makePed() {
   const ped = {
@@ -134,6 +140,7 @@ function spawn(ped, spot, district, archetype = null) {
     walkSpeed: rng.range(arch.speed[0], arch.speed[1]),
     fighter: rng.chance(arch.brave), fleeFrom: null, hitIn: -1,
     fly: null, airborne: false, getUpAfter: false, hitByCar: false, poolPending: false, // car hits (./impact.js)
+    angry: false, carId: null, carArch: null, pulled: false, stumble: 0,                  // hit back / car owner
   });
   ped.hp = ped.fighter ? cfg.behaviour.fighterHealth : cfg.behaviour.health;
   ped.life = combat.life;
@@ -194,7 +201,7 @@ function onDanger({ x, z, radius, source }) {
   const b = cfg.behaviour;
   const r = radius || b.dangerRadius;
   for (const ped of peds) {
-    if (!ped.active || ped.state === 'down' || ped.state === 'dead' || ped.state === 'dive' || ped.state === 'fight' || ped.state === 'flee') continue;
+    if (!ped.active || ped.state === 'down' || ped.state === 'dead' || ped.state === 'dive' || ped.state === 'fight' || ped.state === 'flee' || ped.state === 'reclaim') continue;
     if (Math.hypot(ped.x - x, ped.z - z) > r) continue;
     if (rng.chance(b.shoutChance)) shout(ped, 'flee');
     if (rng.chance(b.cowerChance)) brain.startCower(ped, { x, z });
@@ -230,6 +237,10 @@ function onPlayerAttack({ x, z, heading, range, arc, power = 1, damage = 0, weap
     return;
   }
   if (best.state === 'down') return;
+  // 2026-12-03: people hit back. Most of the ones he hits become fighters (data → behaviour.hitBack).
+  best.angry = true;
+  if (best.state === 'reclaim') best.carId = null;
+  if (!best.fighter && rng.chance(cfg.behaviour.hitBack.chance)) { best.fighter = true; best.hp = cfg.behaviour.fighterHealth; }
   best.hp -= power;
   const down = best.hp <= 0;
   if (down) {
@@ -245,7 +256,7 @@ function onPlayerAttack({ x, z, heading, range, arc, power = 1, damage = 0, weap
 }
 
 /** A driver was dragged (or jumped) out of his vehicle: he becomes a pedestrian right there. */
-function onDriverEjected({ x, z, heading, archetype, angry, police }) {
+function onDriverEjected({ x, z, heading, archetype, angry, police, vehicleId }) {
   if (police) return; // a police driver: the police feature makes him an officer
   let ped = peds.find((p) => !p.active);
   if (!ped) {
@@ -264,7 +275,11 @@ function onDriverEjected({ x, z, heading, archetype, angry, police }) {
   spawn(ped, { ...spot, x, z }, game.world.districtAt(x, z), archetype);
   ped.heading = heading;
   shout(ped, 'jack');
-  if (angry) {
+  // Dragged out by Shoumik: he mostly comes back for his car (./carOwner.js).
+  const v = vehicleId != null ? fleet?.byId(vehicleId) : null;
+  if (v && rng.chance(cfg.behaviour.carOwner.reclaimChance)) {
+    carOwner.start(ped, v, archetype);
+  } else if (angry) {
     ped.fighter = true;
     ped.hp = cfg.behaviour.fighterHealth;
     brain.startFight(ped);
@@ -297,6 +312,7 @@ export default {
     cfg = g.config.get('pedestrians');
     combat = g.config.get('combat').people;
     fx = await acquireCombatFx(g);
+    fleet = await acquireFleet(g);
     rng = new Rng(g.config.get('world').seed ^ 0x5eed);
     crowd = await acquireCrowd(g);
     nav = new SidewalkNav(g.world.layout);
@@ -304,7 +320,9 @@ export default {
     brain = new Brain({
       game: g, cfg: cfg.behaviour, spawnCfg: cfg.spawn, nav, rng, shout,
       hitPlayer: (ped) => g.events.emit('player:hit', { x: ped.x, z: ped.z, power: cfg.behaviour.punchPower }),
+      reclaim: (ped, dt) => carOwner.update(ped, dt),
     });
+    carOwner = new CarOwner({ game: g, cfg: cfg.behaviour, fleet, brain, shout });
     roadSense = new RoadSense({ game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, brain, rng, shout, killSpeed: combat.runOverKillSpeed, kill });
     impact = { game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, fx, combat };
     const most = Math.max(...Object.values(g.config.get('quality').levels).map((q) => q.pedestrians || 0));
@@ -335,6 +353,7 @@ export default {
       if (traffic && near && ped.state !== 'down' && ped.state !== 'dive' && ped.state !== 'dead' && ped.state !== 'getup') roadSense.check(ped);
       const flying = updateImpact(impact, ped, dt); // thrown by a car: arc / ragdoll / fade (./impact.js)
       brain.update(ped, dt, near);
+      if (ped.boarded) { ped.boarded = false; despawn(ped); continue; } // back in his car (./carOwner.js)
       const ground = game.world.heightAt(ped.x, ped.z);
       if (!flying) ped.y += (ground - ped.y) * Math.min(1, 14 * dt);
       ped.circle.x = ped.x;
@@ -358,6 +377,6 @@ export default {
     for (const ped of peds) despawn(ped);
     peds = [];
     bubbles?.dispose();
-    bubbles = brain = nav = roadSense = null;
+    bubbles = brain = nav = roadSense = carOwner = fleet = null;
   },
 };

@@ -20,6 +20,7 @@
 //            vehicle:exploded { id }          he is thrown out if he was inside
 //            vehicle:horn { x, z, kind, ai }  play a horn (AI drivers send these)
 //            vehicle:forceExit {}             throw him out at once (busted / wasted)
+//            vehicle:pullOut { id, x, z }     2026-12-03: the car's owner drags him out (pedestrians/carOwner.js)
 //            vehicle:arrive { type, color, x, z, heading }  Roadmap 3 C2: he arrives in this city
 //                                             driving this vehicle (made here, he sits in it at once)
 //   sends    prompt:show / prompt:hide, vehicle:horn, player:hit, and everything listed in
@@ -192,6 +193,12 @@ export default {
       g.events.on('garage:changed', reparkOwned),
       g.events.on('vehicle:horn', ({ x, z, kind, ai }) => horn.play(kind, x, z, ai)),
       g.events.on('vehicle:forceExit', () => { if (!boarding.onFoot) boarding.exitNow(true); }),
+      g.events.on('vehicle:pullOut', ({ id, x, z }) => {
+        // Only a driver sitting in that car (not a hired ride, not climbing in or out).
+        if (boarding.state !== 'driving' || boarding.vehicle?.id !== id) return;
+        boarding.exitNow();
+        g.events.emit('player:hit', { x, z, power: cfg.enterExit.pullOutPower, by: 'owner' });
+      }),
       g.events.on('vehicle:arrive', ({ type, color, x, z, heading }) => {
         const v = cfg.types[type] ? fleet.create(type, { x, z, heading, color }) : null;
         if (v) boarding.enterNow(v);

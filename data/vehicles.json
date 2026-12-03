@@ -530,7 +530,7 @@
     "skidAtSlip": 4.5
   },
   "enterExit": {
-    "_comment": "range = how close Shoumik must stand to get in. Times in seconds. exitMaxSpeed = he waits until the vehicle is this slow before stepping out (pressing Exit brakes for you). doorGap = how far from the side of the vehicle he stands. ejectAngry = chance that a driver who was dragged out fights back.",
+    "_comment": "range = how close Shoumik must stand to get in. Times in seconds. exitMaxSpeed = he waits until the vehicle is this slow before stepping out (pressing Exit brakes for you). doorGap = how far from the side of the vehicle he stands. ejectAngry = chance that a driver who was dragged out fights back (when he does not come back for his car: data/pedestrians.json → behaviour.carOwner). pullOutPower = how hard it hurts when the owner drags Shoumik back out of the car (player:hit power).",
     "range": 2.3,
     "walkSeconds": 0.2,
     "enterSeconds": 0.7,
@@ -539,6 +539,7 @@
     "doorGap": 0.6,
     "sitHipHeight": 0.48,
     "ejectAngry": 0.35,
+    "pullOutPower": 0.3,
     "jackDangerRadius": 10
   },
   "rides": {

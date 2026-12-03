@@ -11,7 +11,7 @@
 //
 // Events sent
 //   vehicle:entered { id, type, jacked, passenger }    vehicle:exited { id, type, passenger }
-//   vehicle:driverEjected { x, z, heading, archetype, angry, flee }
+//   vehicle:driverEjected { x, z, heading, archetype, angry, flee, vehicleId } (vehicleId: the owner may come back for it)
 //   crime:committed { type: 'carjack' | 'stealPolice', x, z }   (wanted stars)
 //   A police pickup (driver 'police', tags.police) can be jacked too: its driver is sent out
 //   with police: true and the police feature turns him into an angry officer.
@@ -63,7 +63,7 @@ export class Boarding {
     const angry = this.rng.chance(this.cfg.ejectAngry);
     const ev = this.game.events;
     const police = !!v.tags.police;
-    ev.emit('vehicle:driverEjected', { x: _door.x, z: _door.z, heading: v.heading, archetype: v.tags.riderArchetype || null, angry: angry || police, flee: !angry && !police, police });
+    ev.emit('vehicle:driverEjected', { x: _door.x, z: _door.z, heading: v.heading, archetype: v.tags.riderArchetype || null, angry: angry || police, flee: !angry && !police, police, vehicleId: v.id });
     ev.emit('crime:committed', { type: police ? 'stealPolice' : 'carjack', x: v.x, z: v.z });
     ev.emit('danger:raised', { x: v.x, z: v.z, radius: this.cfg.jackDangerRadius, source: 'player' });
   }

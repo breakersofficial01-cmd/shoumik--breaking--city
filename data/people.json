@@ -12,6 +12,7 @@
   "modelHeight": 1.72,
   "headScale": 0.78,
   "clips": { "idle": "idle", "walk": "walk", "run": "run", "walkSpeed": 1.35, "runSpeed": 4.6, "runFrom": 3.0 },
+  "hipsFrom": { "_comment": "2026-12-03: the crowd body (people.glb) lost the hips motion of these clips when it was packed; the game copies it from Shoumik's clips (crowd clip: Shoumik clip) so the dead and knocked-down lie on the ground. src/entities/people/real/hipsFix.js.", "fall": "fallOver" },
   "actions": {
     "punch": { "clip": "punch" },
     "melee": { "clip": "punch" },
