@@ -4,7 +4,8 @@
 // A type opts in with  types.<id>.model = {
 //   assets: ["model.vehicle.normalCar1", ...]   one is picked per paint colour (variety)
 //   up: "z"            the file is Z-up (default "y")
-//   noseAt: "-z"       force the nose direction (default: found from the 'Headlights' material)
+//   noseAt: "-z"       force the nose direction (default: found from the 'Headlights' material);
+//                      or per asset: { "model.vehicle.classicSedan": "-z" }
 //   paint: ["White"]   materials painted with the vehicle's paint colour
 //   second: ["Bottom"] materials painted with its second colour (falls back to paint)
 //   colors: { "Windows": "glass", "Red": "#d0202a" }   palette key or hex, per material
@@ -19,20 +20,27 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { recolorKey, recolorMap, setRecolorConfig } from './recolor.js';
 
 const WHEEL = /wheel/i;
 const WHITE = new THREE.Color(1, 1, 1);
+const WHEEL_GAP = 0.06; // metres of empty road between two tyres = two separate wheels
 
 /** Load every model the active quality level needs. @returns {Promise<Map<string, THREE.Object3D[]>>} */
 export async function loadVehicleModels(game, cfg) {
   const out = new Map();
   const R = cfg.realModels;
   if (!R?.useOn?.includes(game.qualityName)) return out;
+  setRecolorConfig(R.recolor);
   const jobs = [];
   for (const [typeId, T] of Object.entries(cfg.types)) {
     const ids = (T.model?.assets || []).filter((id) => game.assets.url(id));
     if (!ids.length) continue;
-    jobs.push(game.assets.loadMany(ids).then((models) => out.set(typeId, models), () => null));
+    // Remember which asset each template is (model.recolor is set per asset id).
+    jobs.push(game.assets.loadMany(ids).then((models) => {
+      models.forEach((m, i) => { if (m) m.userData.assetId = ids[i]; });
+      out.set(typeId, models);
+    }, () => null));
   }
   await Promise.all(jobs);
   return out;
@@ -77,32 +85,46 @@ function orient(geos, M, T, head) {
   apply((g) => { g.translate(-c.x, -box.min.y, -c.z); g.scale(kx, ky, kz); });
 }
 
-/** Wheels from the model's wheel geometry: split by side (x sign), one wheel per cluster. */
+/**
+ * Wheels from the model's wheel geometry (already in game metres). Points are split by side
+ * (x sign; a two-wheeler has one column) and then along the length wherever there is a gap, so
+ * a truck with two rear axles gets two wheels per side, and dual rear tyres stay one wheel.
+ */
 function wheelsFrom(geo, T) {
   if (!geo) return null;
   const p = geo.attributes.position;
-  const v = new THREE.Vector3();
-  // Group by axle too: front (z > 0) and back.
-  const boxes = new Map();
+  const one = T.wheel.layout === '2';
+  const sides = new Map();
   for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    const key = `${v.x >= 0 ? 'r' : 'l'}${v.z >= 0 ? 'f' : 'b'}`;
-    if (!boxes.has(key)) boxes.set(key, new THREE.Box3());
-    boxes.get(key).expandByPoint(v);
+    const x = p.getX(i), key = one ? 'c' : x >= 0 ? 'r' : 'l';
+    if (!sides.has(key)) sides.set(key, []);
+    sides.get(key).push(i);
   }
   const wheels = [];
-  for (const [key, b] of boxes) {
-    const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
-    // A cluster longer than it is tall holds two axles (6-wheel trucks): its height is the wheel size.
-    const r = (s.z > s.y * 1.5 ? s.y : Math.max(s.y, s.z)) / 2;
-    if (r < 0.05) continue;
-    wheels.push({ x: c.x, y: r, z: c.z, r, w: Math.max(0.08, s.x), front: key.endsWith('f') });
+  const v = new THREE.Vector3();
+  for (const list of sides.values()) {
+    list.sort((a, b) => p.getZ(a) - p.getZ(b));
+    let box = new THREE.Box3(), lastZ = -Infinity;
+    const flush = () => {
+      if (box.isEmpty()) return;
+      const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+      const r = s.y / 2;
+      if (r >= 0.05) wheels.push({ x: one ? 0 : c.x, y: r, z: c.z, r, w: Math.max(0.08, s.x), front: c.z > 0 });
+      box = new THREE.Box3();
+    };
+    for (const i of list) {
+      v.fromBufferAttribute(p, i);
+      if (v.z - lastZ > WHEEL_GAP) flush();
+      box.expandByPoint(v);
+      lastZ = v.z;
+    }
+    flush();
   }
   // Fall back to the type's layout if the model's wheels could not be read.
   return wheels.length >= 2 ? wheels : null;
 }
 
-const texMaterials = new WeakMap(); // model template -> its shared textured material
+const texMaterials = new WeakMap(); // model template -> Map(paint or '' -> its textured material)
 
 /** Textured model (see the header): geometry with uv + colour, the model's own material. */
 function buildTextured(template, T, paint) {
@@ -132,14 +154,25 @@ function buildTextured(template, T, paint) {
   });
   const geometry = mergeGeometries(body, false);
   const wheelGeo = wheel.length ? mergeGeometries(wheel, false) : null;
-  orient([geometry, wheelGeo], T.model, T, null);
+  // noseAt may be per asset: { "model.vehicle.classicSedan": "-z" } (types mixing models).
+  const nose = T.model.noseAt;
+  const noseAt = nose && typeof nose === 'object' ? nose[template.userData.assetId] : nose;
+  orient([geometry, wheelGeo], { ...T.model, noseAt }, T, null);
   geometry.normalizeNormals(); // the size fit scales x / y / z a little differently
-  const wheels = wheelsFrom(wheelGeo, T);
+  // No 'Wheel' mesh = the model keeps its own wheels in the body (the owner's rickshaw / CNG
+  // scans, bicycles, the Humvee): the fleet draws no extra spinning wheels for it.
+  const wheels = wheelGeo ? wheelsFrom(wheelGeo, T) : [];
   wheelGeo?.dispose();
-  let material = texMaterials.get(template);
+  // A baked-texture car can still change colour: recolour.js repaints the body colour of its
+  // texture (one material per model + colour). Others share one material per model file.
+  const key = recolorKey(template, T.model);
+  const cacheKey = key ? paint : '';
+  let mats = texMaterials.get(template);
+  if (!mats) texMaterials.set(template, (mats = new Map()));
+  let material = mats.get(cacheKey);
   if (!material) {
-    material = new THREE.MeshLambertMaterial({ map, vertexColors: true });
-    texMaterials.set(template, material);
+    material = new THREE.MeshLambertMaterial({ map: key ? recolorMap(map, key, paint) : map, vertexColors: true });
+    mats.set(cacheKey, material);
   }
   return { geometry, wheels, triangles: geometry.attributes.position.count / 3, material };
 }

@@ -126,6 +126,8 @@
     "ride.noMoney": { "en": "Not enough Taka. Study a lesson to earn more!", "bn": "টাকা কম আছে। লেসন পড়ে টাকা আয় করো!" },
     "ride.noRoute": { "en": "The driver can't get there from here.", "bn": "এখান থেকে ওখানে যাওয়ার রাস্তা নেই।" },
     "ride.skip": { "en": "Take me there ▶▶", "bn": "পৌঁছে দাও ▶▶" },
+    "ped.shout.reclaim1": { "en": "Get out of my car!", "bn": "নাম আমার গাড়ি থেকে!" },
+    "ped.shout.reclaim2": { "en": "Give it back, thief!", "bn": "চোর! গাড়ি ফেরত দে!" },
     "ped.shout.jack1": { "en": "Hey! My vehicle!", "bn": "এই! আমার গাড়ি!" },
     "ped.shout.jack2": { "en": "Thief! Thief!", "bn": "চোর! চোর!" },
     "ped.shout.dive1": { "en": "Watch out!", "bn": "সামলে!" },

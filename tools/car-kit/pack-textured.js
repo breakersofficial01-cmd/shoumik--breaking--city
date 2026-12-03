@@ -55,7 +55,17 @@ const server = http.createServer((req, res) => {
     console.log(id, JSON.stringify(r));
     const raw = path.join(work, `${id}.glb`), low = path.join(work, `${id}.low.glb`);
     const ratio = Math.min(1, R.tris / Math.max(1, r.kept));
-    execFileSync(cli, ['simplify', raw, low, '--ratio', String(ratio), '--error', '0.002'], { stdio: 'ignore' });
+    // The page writes unshared vertices: weld first, or simplify cannot merge anything.
+    const welded = path.join(work, `${id}.weld.glb`);
+    execFileSync(cli, ['weld', raw, welded], { stdio: 'ignore' });
+    // R.error: how far (share of the model size) simplify may move the surface; raise it for
+    // very dense scans like the rickshaw (default 0.002).
+    if (R.sloppy) {
+      // Dense 3D scans (rickshaw, CNG, bicycle): seam-blind reduction, see ./sloppy.mjs.
+      execFileSync(process.execPath, [path.join(__dirname, 'sloppy.mjs'), path.dirname(path.resolve(threeDir)), welded, low, String(R.tris)], { stdio: 'inherit' });
+    } else {
+      execFileSync(cli, ['simplify', welded, low, '--ratio', String(ratio), '--error', String(R.error || 0.002)], { stdio: 'ignore' });
+    }
     const out = path.join(ROOT, 'assets/vehicles', `${id}.glb`);
     const webp = path.join(work, `${id}.webp.glb`);
     execFileSync(cli, ['webp', low, webp, '--quality', '82'], { stdio: 'ignore' }); // atlas PNG → WebP

@@ -419,14 +419,15 @@
   "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
   itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
 
-## Owner's Drive cars (2026-12-03)
-- Three Drive files were too big for the Drive connector (10 MB limit): `free_porsche_911_carrera_4s.glb`
-  (25 MB), `zis-101a_sport_1938.glb` (110 MB), `lamborghini-temerario.zip` (55 MB). To add them: owner
-  re-exports each under 10 MB (Sketchfab "glTF" at a lower texture size, or Blender → Decimate), or
-  shares them by public link; then add a recipe in `tools/car-kit/textured.json` and run the packer.
-- Humvee (madtrollstudio): split the wheels out of the single mesh (Blender) to use it as an off-roader.
-- Make more Drive cars repaintable (only the Z coupe is): mark their body-colour parts as `paint`
-  (needs a white body texture), so traffic has more colours.
+## From the 2026-12-03 Drive vehicles session
+- Vehicle LOD: far rickshaws / CNGs (18k triangles each) could switch to the code-built body beyond
+  ~60 m to save triangles in busy Old Dhaka on Medium.
+- Better rickshaw / CNG textures: bake the scan texture into a fresh UV atlas (Blender) before cutting
+  triangles, so the colours do not smear.
+- Show the real vehicles on Low too once the LOD above exists.
+- A leguna and a tank model in the Drive folder would replace the last code-built vehicles.
+- The Humvee is one grey mesh painted all over (tyres included): split tyres / glass in Blender.
+- A doctor archetype (scrubs) near Dhaka Medical College instead of mixing the doctor into office men.
 
 ## Riders' hands (2026-12-03)
 - CNG: model a handlebar inside the cab and add `grips` to the cng type.

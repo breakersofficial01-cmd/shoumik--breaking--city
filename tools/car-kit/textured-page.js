@@ -13,14 +13,9 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const has = (list, ...names) => (list || []).some((k) => names.some((n) => (n || '').toLowerCase().includes(k.toLowerCase())));
-
-/** Names of a node and all its parents (for recipe.keep). */
-function lineage(o) {
-  const out = [];
-  for (let n = o; n; n = n.parent) out.push(n.name);
-  return out;
-}
+// Case-insensitive substring match on the mesh or material name; "^abc" = the name STARTS with abc.
+const match = (n, k) => (k.startsWith('^') ? n.startsWith(k.slice(1).toLowerCase()) : n.includes(k.toLowerCase()));
+const has = (list, ...names) => (list || []).some((k) => names.some((n) => match((n || '').toLowerCase(), k)));
 
 /** Split every mesh into one piece per material, sorted into body / paint / wheel. */
 function collect(scene, R, stats) {
@@ -28,14 +23,13 @@ function collect(scene, R, stats) {
   scene.traverse((o) => {
     if (!o.isMesh) return;
     const mats = [].concat(o.material);
-    // keep (2026-12-03): files holding several vehicles; only parts whose node, a parent node or
-    // whose material matches one of these names belong to this vehicle.
-    if (R.keep && !has(R.keep, ...lineage(o), ...mats.map((m) => m.name))) return;
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     g.applyMatrix4(o.matrixWorld);
     const groups = g.groups.length ? g.groups : [{ start: 0, count: g.attributes.position.count, materialIndex: 0 }];
     for (const gr of groups) {
       const m = mats[gr.materialIndex] || mats[0];
+      // keep (2026-12-03): a pack with several vehicles in one file → only this vehicle's parts.
+      if (R.keep && !has(R.keep, o.name, m.name)) continue;
       if (has(R.drop, o.name, m.name)) { stats.dropped += gr.count / 3; continue; }
       const cut = (a) => new THREE.BufferAttribute(a.array.slice(gr.start * a.itemSize, (gr.start + gr.count) * a.itemSize), a.itemSize);
       const piece = new THREE.BufferGeometry();
@@ -52,48 +46,37 @@ function collect(scene, R, stats) {
   return parts;
 }
 
-/** Load a .glb / .gltf or (2026-12-03) an .fbx; FBX textures load from the same folder. */
+/** GLB / glTF or FBX (2026-12-03: some Drive cars are FBX). */
 async function load(src) {
   const url = '/src/' + src.split('/').map(encodeURIComponent).join('/');
-  if (/\.fbx$/i.test(src)) {
-    const scene = await new FBXLoader().loadAsync(url);
-    // FBX textures (often embedded) finish loading after the model: wait up to 5 s for them.
-    const maps = [];
-    scene.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => m.map && maps.push(m.map)); });
-    for (let t = 0; t < 50 && maps.some((m) => !m.image || m.image.complete === false); t++) await new Promise((r) => setTimeout(r, 100));
-    return { scene };
-  }
-  return new GLTFLoader().loadAsync(url);
+  if (/\.fbx$/i.test(src)) return new FBXLoader().loadAsync(url);
+  return (await new GLTFLoader().loadAsync(url)).scene;
 }
 
 /**
- * cover (2026-12-03): paint over logos / number plates baked into a texture. Per material name:
- * [[u0, v0, u1, v1, "#hex"], ...] in 0..1 of that material's image (top-left origin). Returns a
- * canvas copy so other materials sharing the image are not changed.
+ * Turn the model so it stands Y-up with its nose towards +Z (what the game expects).
+ * R.up: "z" when the file is Z-up. R.turn: extra quarter turns around Y (1, 2 or 3), found by
+ * looking at the packed car (tools/car-kit: the nose must point to +Z).
  */
-function covered(img, rects) {
-  const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
-  const x = c.getContext('2d');
-  x.drawImage(img, 0, 0);
-  for (const [u0, v0, u1, v1, hex] of rects) {
-    x.fillStyle = hex;
-    x.fillRect(u0 * c.width, v0 * c.height, (u1 - u0) * c.width, (v1 - v0) * c.height);
-  }
-  return c;
+function stand(root, R) {
+  if (R.up === 'z') root.rotateX(-Math.PI / 2);
+  if (R.turn) root.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (R.turn * Math.PI) / 2);
+  root.updateMatrixWorld(true);
 }
 
 export async function pack(R) {
-  const gltf = await load(R.src);
-  gltf.scene.updateMatrixWorld(true);
-  const stats = { dropped: 0, kept: 0 };
-  const parts = collect(gltf.scene, R, stats);
-  for (const [name, rects] of Object.entries(R.cover || {})) {
-    const hit = [...parts.body, ...parts.paint].filter((p) => p.m.name === name && p.m.map?.image);
-    if (!hit.length) continue;
-    const img = covered(hit[0].m.map.image, rects);
-    for (const p of hit) { p.m = p.m.clone(); p.m.map = p.m.map.clone(); p.m.map.image = img; }
+  const root = await load(R.src);
+  if (R.map) {
+    // FBX files often point at a texture path from the author's PC: use the file the recipe names.
+    const tex = await new THREE.TextureLoader().loadAsync('/src/' + R.map.split('/').map(encodeURIComponent).join('/'));
+    root.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { m.map = tex; m.color?.set(0xffffff); }); });
   }
+  const holder = new THREE.Group();
+  holder.add(root);
+  stand(holder, R);
+  holder.updateMatrixWorld(true);
+  const stats = { dropped: 0, kept: 0 };
+  const parts = collect(holder, R, stats);
 
   // ---- atlas ----
   const S = R.atlas || 1024;

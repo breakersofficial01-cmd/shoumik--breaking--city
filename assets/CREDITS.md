@@ -6,13 +6,10 @@ with real brand logos.
 
 | Folder | Pack | Author | Licence |
 |---|---|---|---|
-| `assets/vehicles/` (cop, normal-car1/2, suv, sports-car, sports-car2, taxi) | Cars Pack | Quaternius (quaternius.com) | CC0 1.0 |
-| `assets/vehicles/` (ambulance, bus) | Public Transport Pack | Quaternius | CC0 1.0 |
 | `assets/trains/` | Train Pack | Quaternius | CC0 1.0 |
 | `assets/weapons/` | Ultimate Gun Pack | Quaternius | CC0 1.0 |
 | `assets/shoumik/shoumik.glb` | Owner's Shoumik model rigged and animated with Mixamo | owner / Adobe Mixamo | owner's files; Mixamo animations are free for games |
 | `assets/city/facades.jpg`, `assets/city/ground.jpg` (baked from kit pieces and textures) | Downtown City MegaKit (free Standard version) | Quaternius | CC0 1.0 |
-| `assets/vehicles/kenney-*.glb` (pickup, van → microbus, delivery → box truck, flatbed → army truck, sedan-sports → luxury car, hatchback, suv-luxury → police jeep) | Car Kit, kenney.nl/assets/car-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/nature/trees.glb` (oak, round, detailed, fat trees, three palms; recoloured) | Nature Kit, kenney.nl/assets/nature-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/nature/outskirts.glb` (cacti, desert rocks, dry bush, paddy, corn, bamboo, bushes, grass, fence, logs, boulder, crag, pine, beach rock, canoe, tent; recoloured) | Nature Kit, kenney.nl/assets/nature-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/street/street-props.glb` (street lamps, park double lamps, cones, barriers, site fences, waste containers) | City Kit (Roads) 2.2, kenney.nl/assets/city-kit-roads (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
@@ -25,23 +22,22 @@ with real brand logos.
 | `assets/city/kenney-commercial.glb` (apartment blocks building-a…n, skyscrapers a…e), `assets/city/kenney-suburban.glb` (houses building-type-a…u; green roofs recoloured brick red), `assets/city/kenney-industrial.glb` (factories and sheds building-a…t) | City Kit (Commercial) 2.1, City Kit (Suburban), City Kit (Industrial) — kenney.nl/assets/city-kit-commercial, -suburban, -industrial (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/nature/parks.glb` (park grass tufts, small shrub, yellow / red / purple / orange-white flowers, water lilies; recoloured) | Nature Kit 2.1, kenney.nl/assets/nature-kit (downloaded 2026-12-02) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/people/mixamo/*.glb` (remy, boss, brute, worker = Mixamo "Ch17", swat = "Ch15", soldier = "Ch49", wrestler = "Ch43", arissa, kachujin, medea; merged to one mesh + one 512 px WebP atlas, ~7.5k triangles each, props like the axe / cigar / weapons removed) | Mixamo characters downloaded by the owner (2026-12-02, FBX, T-pose), packed by `tools/people-kit/pack-mixamo.js` | Adobe Mixamo | Mixamo characters and animations are free for games (Adobe terms) |
+| `assets/vehicles/tp-*.glb` (tp-sedan → sedan + taxi, tp-muscle → sedan, tp-supercar → sports, tp-suv → SUV, tp-police → police car, tp-ambulance, tp-citybus + tp-schoolbus → bus, tp-garbage → truck + army truck (olive, no insignia), tp-van → microbus, tp-service → pickup) | "Traffic Ai Vehicles Lowpoly", sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc (owner's Drive folder "3d car for breaking city", 2026-12-03) | 00amza (sketchfab.com/00amza) | CC BY 4.0 — changed: one vehicle per file, "POSTAL SERVICE" / "911" / school-bus / service-truck decals removed, textures combined, body colour repainted in game (`src/entities/vehicles/recolor.js`) |
+| `assets/vehicles/rx8.glb`, `essenza.glb` (sports), `lightning.glb` (motorbike) | "mazda rx-8" (sketchfab.com/3d-models/mazda-rx-8-4ad4003f3e024d17bf3821126c58cc5a), "lamborghini essenza scv12" (…/lamborghini-essenza-scv12-6c4b6440d79b4f3388f98a7182659d22), "lightning ls-218" (…/lightning-ls-218-8e48a8400df24adda5b4061f8dadff51) | amogusstrikesback2 (sketchfab.com/amogusstrikesback2) | CC BY 4.0 — changed: light-beam glows, plates and motion-blur wheels removed, simplified, textures combined |
+| `assets/vehicles/g130.glb` (retro_sports) | "130", sketchfab.com/3d-models/130-d9485f5360224e9dbaafd24b2eec0f1a | ｍononofu (sketchfab.com/guest248) | CC BY 4.0 — changed: logo and number plate removed, simplified, textures combined |
+| `assets/vehicles/zis.glb` (classic) | "ZIS-101A Sport (1938)", sketchfab.com/3d-models/zis-101a-sport-1938-a361c0f7b7e041fc8f3437a5cbec681a | Comrade1280 (sketchfab.com/comrade1280) | CC BY 4.0 — changed: interior and ground plane removed, simplified 700k → 30k triangles |
+| `assets/vehicles/carrera.glb` (luxury) | "(FREE) Porsche 911 Carrera 4S", sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf | Karol Miklas (sketchfab.com/karolmiklas) | **CC BY-SA 4.0** — changed: shadow plane, plates, logo and clear-coat shell removed, simplified 475k → 17k triangles. ShareAlike: this changed file is shared under CC BY-SA 4.0 too. |
+| `assets/vehicles/bicycle.glb`, `bmx.glb` (bicycle) | "Bicycle m." (sketchfab.com/3d-models/bicycle-m-f927bdf50ecd4848b89a8f0961270bc1), "BMX" (sketchfab.com/3d-models/bmx-17219902f20d4536beaf383774aba844) | Milionna (sketchfab.com/milionna), Fortis (sketchfab.com/Fortis) | CC BY 4.0 — changed: simplified, textures combined |
+| `assets/vehicles/rickshaw.glb`, `cng.glb`, `humvee.glb` (police jeep), `ae86.glb` (hatchback), `temerario.glb` (luxury) | The owner's Drive folder "3d car for breaking city" (2026-12-03); no licence file came with them — the owner supplied them as his own models. | — | Owner's models — changed: simplified (rickshaw / CNG scans ~2M → 18k triangles), interior / badges removed, textures combined |
 | `assets/vehicles/classic-sedan.glb` (game type `classic`, "Classic sedan") | "Oldsmobile Cutlass Supreme Sedan '71", sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab (downloaded by the owner 2026-12-02) | Barbo (sketchfab.com/barbo-autos) | CC BY 4.0 — changed: simplified 70k → 16k triangles, badges / plate / screws removed, textures combined into one atlas (`tools/car-kit/pack-textured.js`) |
 | `assets/vehicles/retro-sports.glb` (game type `retro_sports`, "Retro sports car" — no brand name in the game) | "FREE 1975 Porsche 911 (930) Turbo", sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e (downloaded by the owner 2026-12-02) | Lionsharp Studios (sketchfab.com/lionsharp) | CC BY 4.0 — changed: simplified 241k → 23k triangles, stickers / plates / clear-coat shell / air freshener removed, textures combined into one atlas |
-| `assets/vehicles/z-coupe.glb` (game type `z_coupe`, "Z coupe" — no brand name in the game) | "130", sketchfab.com/3d-models/130-d9485f5360224e9dbaafd24b2eec0f1a (owner's Drive folder "3D human for breaking city", 2026-12-03) | ｍononofu (sketchfab.com/guest248) | CC BY 4.0 — changed: logo, badge, number plate, interior and the five spare colour shells removed, simplified, textures combined into one atlas |
-| `assets/vehicles/sport-sedan.glb`, `compact-cubara.glb` (muscle car), `compact-liga.glb` (supercar), `compact-terra.glb` (big SUV), `police-sedan.glb`, `ambulance-van.glb`, `school-bus.glb`, `city-bus.glb`, `garbage-truck.glb`, `post-van.glb`, `service-truck.glb` | "Traffic Ai Vehicles Lowpoly", sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc (owner's Drive folder "3D cars for breaking city", 2026-12-03) | 00amza (sketchfab.com/00amza) | CC BY 4.0 — changed: split into one file per vehicle, sedan's front badge and number plate painted over, textures combined into one atlas per vehicle. Decals are generic words only (AMBULANCE, POLICE, POSTAL SERVICE, ROAD SERVICE). Note: some texture names in this pack hint it was assembled from a driving-game mod; keep the Sketchfab page, and swap these out if the owner ever gets a complaint. |
-| `assets/vehicles/street-coupe.glb` (game type `street_coupe`, "Street coupe" — no brand name in the game) | "Toyota AE86" by IvOfficial, Poly Pizza (poly.pizza, model ZEFWmOPSgh; owner's Drive folder "3D human for breaking city", 2026-12-03) | IvOfficial | CC BY (Poly Pizza) — changed: FBX converted, simplified, palette texture kept |
 
-Not used from the owner's Drive car folder (2026-12-03): `asphalt_8_generic_traffic_cars.glb`,
-`asphalt_8_track_exclusive_traffic.glb`, `mazda_rx-8.glb`, `lamborghini_essenza_scv12.glb` (all by the same
-Sketchfab uploader). They are extracted from the game Asphalt 8 (Gameloft), so the uploader's "CC BY" label
-is not valid. The rule at the top of this file forbids them. `Humvee by madtrollstudio` is one single mesh
-(wheels fused to the body), so the game's spinning wheels would double up. `free_porsche_911_carrera_4s.glb`
-(25 MB), `zis-101a_sport_1938.glb` (110 MB) and `lamborghini-temerario.zip` (55 MB) are over the Drive
-connector's 10 MB download limit (see docs/NEXT.md).
-
-Kenney cars: packed by `tools/car-kit/pack-cars.js` (palette colours sorted into Paint / Windows /
-Headlight / Taillight / Trim / Dark / Light materials so the game can repaint them; no logos).
-Army truck: plain olive, no insignia (CLAUDE.md / ROADMAP-2).
+Vehicles (2026-12-03): the owner asked for ONLY the models in his Drive folders ("3d model",
+"3d human for breaking city", "3d car for breaking city"); the Quaternius Cars / Public Transport
+packs and the Kenney Car Kit cars were removed. Not used on purpose: the two Asphalt 8 packs (taken
+from a game) and the "dakar-2-kawasaki-klr-650" (licence problem). All are packed by
+`tools/car-kit/pack-textured.js` (recipe `tools/car-kit/textured.json`). Leguna and tank stay
+code-built (no model in the folders). Army truck: plain olive, no insignia (CLAUDE.md / ROADMAP-2).
 
 Cantonment and army (Roadmap 2 S8): no new files. The cantonment (walls, gate, barracks, office,
 parade ground, yard) and the tanks are built in code (`src/features/army/base.js`,

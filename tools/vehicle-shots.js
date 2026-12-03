@@ -183,7 +183,7 @@ const server = http.createServer((req, res) => {
       await wait(900);
       const s = await state();
       check(s.mode === 'vehicle' && s.v?.type === jack.type, 'carjacked it');
-      const ejected = await page.evaluate(() => window.BC.debugPeds.some((p) => p.active && (p.state === 'down' || p.state === 'fight') && Math.hypot(p.x - window.JV.x, p.z - window.JV.z) < 6));
+      const ejected = await page.evaluate(() => window.BC.debugPeds.some((p) => p.active && (p.state === 'down' || p.state === 'fight' || p.state === 'reclaim') && Math.hypot(p.x - window.JV.x, p.z - window.JV.z) < 6));
       check(ejected, 'the driver was thrown out next to it');
       await page.keyboard.press('KeyH');
       await page.keyboard.down('KeyW'); await wait(2500); await page.keyboard.up('KeyW');
