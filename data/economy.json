@@ -50,7 +50,15 @@
       "pickup": 45000,
       "microbus": 55000,
       "luxury": 120000,
-      "truck": 80000
+      "truck": 80000,
+      "street_coupe": 60000,
+      "z_coupe": 90000,
+      "sport_sedan": 85000,
+      "big_suv": 110000,
+      "muscle_car": 140000,
+      "supercar": 260000,
+      "post_van": 50000,
+      "service_truck": 70000
     },
     "boats": {
       "speedboat": 60000,

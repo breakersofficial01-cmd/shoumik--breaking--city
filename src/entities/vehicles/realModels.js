@@ -93,7 +93,8 @@ function wheelsFrom(geo, T) {
   const wheels = [];
   for (const [key, b] of boxes) {
     const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
-    const r = Math.max(s.y, s.z) / 2;
+    // A cluster longer than it is tall holds two axles (6-wheel trucks): its height is the wheel size.
+    const r = (s.z > s.y * 1.5 ? s.y : Math.max(s.y, s.z)) / 2;
     if (r < 0.05) continue;
     wheels.push({ x: c.x, y: r, z: c.z, r, w: Math.max(0.08, s.x), front: key.endsWith('f') });
   }

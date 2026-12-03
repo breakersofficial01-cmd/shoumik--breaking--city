@@ -418,3 +418,13 @@
 - `tools/vehicle-shots.js` fails 4–5 steps (ramp jump, drift, rickshaw pedalling, explosion, sometimes
   "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
   itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
+
+## Owner's Drive cars (2026-12-03)
+- Three Drive files were too big for the Drive connector (10 MB limit): `free_porsche_911_carrera_4s.glb`
+  (25 MB), `zis-101a_sport_1938.glb` (110 MB), `lamborghini-temerario.zip` (55 MB). To add them: owner
+  re-exports each under 10 MB (Sketchfab "glTF" at a lower texture size, or Blender → Decimate), or
+  shares them by public link; then add a recipe in `tools/car-kit/textured.json` and run the packer.
+- Humvee (madtrollstudio): split the wheels out of the single mesh (Blender) to use it as an off-roader.
+- Make more Drive cars repaintable (only the Z coupe is): mark their body-colour parts as `paint`
+  (needs a white body texture), so traffic has more colours.
+

@@ -480,6 +480,21 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 | Ambulance | 108 km/h | real 3D body |
 | Classic sedan | 112 km/h | realistic textured model (CC BY, badges removed); ৳70,000 |
 | Retro sports car | 151 km/h | realistic textured model (CC BY, no brand name); ৳180,000 |
+| Street coupe | 119 km/h | owner's Drive car (2026-12-03); ৳60,000 |
+| Z coupe | 137 km/h | owner's Drive car, repaintable; ৳90,000 |
+| Sport sedan | 148 km/h | owner's Drive car, badge + plate painted over; ৳85,000 |
+| Big SUV | 101 km/h | owner's Drive car; ৳1,10,000 |
+| Muscle car | 148 km/h | owner's Drive car; ৳1,40,000 |
+| Supercar | 166 km/h | owner's Drive car; ৳2,60,000 |
+| Post van / Road service truck | 97 / 108 km/h | owner's Drive cars; ৳50,000 / ৳70,000 |
+| Police car (sedan) | 126 km/h | owner's Drive car; 9 of 10 police cars in a chase |
+| Ambulance (big), School bus, City bus, Garbage truck | | owner's Drive cars, traffic only |
+
+**Car mix (owner, 2026-12-03):** about **90 %** of the cars in traffic and parked at the kerb are the
+owner's Drive cars (the table rows marked "owner's Drive car", plus Classic sedan and Retro sports car),
+**10 %** the older models. Rickshaws, CNGs, legunas, motorbikes, bicycles and the army are not part of the
+split. The service buses on bus routes are still the local bus. Weights: `data/traffic.json → mix`,
+`data/vehicles.json → parked.mix`, `data/police.json → car.types`.
 
 Real 3D bodies come from free CC0 packs and two CC BY Sketchfab cars (`assets/CREDITS.md`), switched by
 `data/vehicles.json → realModels.useOn`. The MRT Line 6 trains also use a real 3D model on
