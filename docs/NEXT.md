@@ -391,7 +391,6 @@
 - Rain drops running down the camera in heavy rain; puddle splashes when a car drives through.
 - Crows landing on wires and roofs (connect the bird flocks with the S5 crows); pigeons at Shapla Chattar.
 - A real-phone FPS check of the effects at night in the rain (Medium) by the owner (`?debug=1`).
-
 ## Ideas noted during Roadmap 3 · C3 (Breaking City grows)
 - Hire-a-ride places in the new districts (Mirpur Stadium, Uttara Lake, Jatrabari terminal) so the
   rickshaw/CNG menu and the map list reach them (needs rows in data/places.json — C4 adds places).
@@ -410,3 +409,6 @@
 - More empty plots (`reservedPlots`) for later places: a cinema, a gym, a cricket ground.
 - A Breaking Biology coaching centre too (today the coaching centre teaches Breaking School lessons).
 - Hangout dancers in the middle of the plaza need a hotspot inset above 30 (validator cap).
+
+- Study escape ideas: a "way to the nearest institute" button on the chase card (route:set); a bigger
+  reward (keep the stars off longer) for a perfect round; analytics of how often players take the offer.

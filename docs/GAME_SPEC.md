@@ -1182,6 +1182,11 @@ rainSplashes, wetReflections, carLights, carSpotLights, birds`.
 - **Start**: ৳1,000 + pistol with 30 bullets (`data/economy.json → startCash, starter`).
 - **Update 9b**: health 0 = dead → new session at the start point, only ৳500 cut, everything kept.
   After paying bail / finishing jail questions he is free: all police leave, no new stars for 60 s.
+- **Study to escape (2026-12-02)**: each time the wanted stars go up (first star included) a card offers
+  a class at the institutes that have lessons (take it / "না, পালাবো" / 10 s = no; desktop Y / N).
+  Finishing any Lesson Check or Quiz Class round while wanted with ≥ `studyEscape.minCorrect` (1) right
+  answers = all police and the army leave, stars 0, no new stars for `studyEscape.freeSeconds` (60 s).
+  Feature `studyEscape`, settings `data/economy.json → studyEscape`.
 
 ### Owner test money (2026-12-01)
 `?testcash=<amount>&key=<secret key>` sets the signed-in player's cash (capped by

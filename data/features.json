@@ -46,5 +46,6 @@
   "interiors": true,
   "villa": true,
   "effects": true,
-  "travel": true
+  "travel": true,
+  "studyEscape": true
 }

@@ -1971,3 +1971,24 @@ in the hired rickshaw / CNG menu and the GPS, with poster slots nearby):
   smoke-test PASSED (FPS 22 before / 22 after, 792k triangles), class-check PASSED (it expected save
   v5; now any version from 5), world-check PASSED. No console errors. C4 adds ~50 KB of code and
   data and no new model or sound files.
+
+## 2026-12-02 — Study to escape the police (owner request)
+- **Class offer in a chase**: when the first wanted star appears, and again every time the stars go up
+  (1★ → 2★ → … → 5★), a card under the stars says "পুলিশ তোমাকে ধাওয়া করছে!" and offers a class at
+  each institute that has lessons. The player can take it (opens Class Mode; the game pauses there)
+  or say no ("না, পালাবো"). No answer for 10 s = no. Desktop keys: Y = class, N = no. The game keeps
+  running while the card is up.
+- **Escape rule (owner chose option 2)**: finishing a Lesson Check or a Quiz Class round while wanted
+  with at least 1 right answer sends every police unit, road block, the helicopter and the army away,
+  clears the stars, and no crime adds stars for 60 s (same "free" as after bail). This also works for a
+  class he walked into himself. 0 right answers: the chase goes on (a toast says so).
+- Settings in `data/economy.json → studyEscape` (enabled, offerSeconds, minCorrect, freeSeconds,
+  institutes, keys). New feature `src/features/studyEscape/` (+ `src/ui/studyEscape.css`); Class Mode
+  now sends `class:finished` and listens to `class:open`. 7 strings (en + bn).
+- Tests: new `tools/escape-check.js` passed (21 checks). `class-check` and `crime-check` show the same
+  failures as before this change (save-version and blast tests, not related).
+
+Known issues
+- Breaking School has no lessons yet, so only Breaking Biology is offered for now (School appears by
+  itself once it has lessons with questions).
+- A long multi-line toast (the first-launch welcome) can sit partly behind the card.
