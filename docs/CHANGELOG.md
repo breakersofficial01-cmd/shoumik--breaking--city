@@ -1992,3 +1992,31 @@ Known issues
 - Breaking School has no lessons yet, so only Breaking Biology is offered for now (School appears by
   itself once it has lessons with questions).
 - A long multi-line toast (the first-launch welcome) can sit partly behind the card.
+
+## 2026-12-02 — Vehicles no longer sink into the ground or stand inside walls (owner bug report)
+The owner's screenshots showed three problems; all three are fixed.
+- **Hill roads** (black car sunk to its roof on the Northern Highway): the drawn highway is level
+  across its width, but the ground the cars follow sloped with the hillside under the outer lanes
+  (up to 2 m off on the Northern Highway, 15 m on Marine Drive near the hills, where the beach
+  shaping came after the road). `src/world/terrain/field.js`: the road corridor is now flattened to
+  the height of the nearest centre-line point, as the LAST shaping step (`afterRoads()`, `roadLevel()`).
+  Every highway is now level within 10 cm across.
+- **Railway** (yellow car sunk between the rails): the raised ballast bed was only drawn, not part of the
+  ground. `railway.js → bedAt` + `landmarks.railBedAt` + `world.terrainAt`: cars, people and parked
+  vehicles stand on the sleepers; the bed's side slopes are ramps; cars still drive over the level
+  crossings at any speed.
+- **Bridge walls** (red car half inside the Hatirjheel bridge wall): parked cars stood a fixed 6.35 m
+  from the road's middle whatever their width, and the low wall along bridges / lakeside roads had no
+  collision. Now `kerbSegment()` (`features/vehicles/parked.js`, also used for the garage) places each
+  vehicle by its width (`data/vehicles.json → parked.kerbGap 0.12 m`, next to water `bridgeGap 0.5 m`),
+  and `world.addWaterWallColliders()` makes those walls solid, so moving cars stop at them too.
+- **Hills**: vehicles now also lean sideways with the land (not just nose up / down), so one side no
+  longer digs into a slope or the railway when crossing at an angle (`fleet.js`, `vehicle.js syncVisual`).
+- `parked.wideKerbOffset` / `wideAboveWidth` removed (replaced by the width-based spot).
+- New test: `node tools/vehicle-ground-check.js --three <dir> [--out <folder>]`.
+
+Known issues
+- A car's square corners can still touch a wall by a few centimetres when it hits at an angle
+  (collision uses circles along the car).
+- At level crossings the track stands 0.45 m above the road, so cars bump over it.
+

@@ -49,6 +49,10 @@ time. Quick map of this file:
   type and tests driving, the ramp jump, drifting, carjacking, a hired ride, an explosion and a
   minute of traffic (`--only gallery,drive,jack,ride,boom,traffic`). Run it after touching
   anything in `src/entities/vehicles/`, `src/world/roads.js` or the two features.
+- Vehicles on the ground (2026-12-02): `node tools/vehicle-ground-check.js --three <dir> [--out <folder>]`
+  checks highways are level across, the railway bed is ground (+ level crossings), the bridge walls
+  stop cars and parked spots stay inside them. Run it after touching `terrain/field.js`, railways,
+  `world.terrainAt`, the parked spots or wall colliders.
 - Night light: `node tools/night-shots.js --three <dir> --out <folder> [--hour 22] [--only metro]` street-level
   photos at night (glare check at Breaking Biology, Bengali Heritage, MRT station).
 - Landmarks: `node tools/landmark-shots.js --three <dir> --out <folder> [--only tsc,sadarghat]`

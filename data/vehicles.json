@@ -550,11 +550,11 @@
     "speedFactor": 1.25
   },
   "parked": {
-    "_comment": "Empty vehicles left at the side of the road for Shoumik to take. chance = share of road sides that have one; kerbOffset = how far from the middle of the road they stand (the kerb is at half the road width); spawnDistance / despawnDistance in metres; resetDistance = a spot you emptied fills again once you are this far away. mix = which types per district (weights). Vehicles nobody is using disappear beyond despawnDistance.",
+    "_comment": "Empty vehicles left at the side of the road for Shoumik to take. chance = share of road sides that have one; kerbOffset = the most a vehicle's middle may be from the middle of the road (the kerb is at half the road width); kerbGap = space between the vehicle's side and the kerb (so wide vehicles stand further in); bridgeGap = the same next to water (bridges, lakeside roads: the low wall stands inside the road edge); spawnDistance / despawnDistance in metres; resetDistance = a spot you emptied fills again once you are this far away. mix = which types per district (weights). Vehicles nobody is using disappear beyond despawnDistance.",
     "chance": 0.34,
     "kerbOffset": 6.35,
-    "wideKerbOffset": 6.6,
-    "wideAboveWidth": 1.5,
+    "kerbGap": 0.12,
+    "bridgeGap": 0.5,
     "spawnDistance": 115,
     "despawnDistance": 150,
     "resetDistance": 260,

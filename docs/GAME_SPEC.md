@@ -486,8 +486,11 @@ Real 3D bodies come from free CC0 packs and two CC BY Sketchfab cars (`assets/CR
 Medium/High. Gun models are ready for Session 6 (`data/weapons.json`).
 
 - **Driving**: arcade physics made for this game (no physics engine). Handbrake = drift.
-  Buildings, poles, trees and lake edges are solid; kerbs are not. Kerb-high steps are driven
-  over, anything taller is a wall.
+  Buildings, poles, trees, lake edges and the low walls along bridges / lakeside roads are solid;
+  kerbs are not. Kerb-high steps are driven over, anything taller is a wall. Outside the city cars
+  follow the land and lean with it (along and across); highways are level across their width;
+  the railway's raised bed is ground (cars drive over level crossings and along the track).
+  Parked cars stand by their width just inside the kerb (further in next to water).
 - **Damage**: health per vehicle; crashes above 16 km/h cost health; under 50% smoke, under
   20% fire, at 0 it burns for 5 s and explodes (9 m blast).
 - **Traffic**: left-hand driving, 2 lanes each way on the main roads (inner 1.7 m and outer
