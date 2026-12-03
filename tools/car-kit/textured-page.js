@@ -9,10 +9,13 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const has = (list, ...names) => (list || []).some((k) => names.some((n) => (n || '').toLowerCase().includes(k.toLowerCase())));
+// Case-insensitive substring match on the mesh or material name; "^abc" = the name STARTS with abc.
+const match = (n, k) => (k.startsWith('^') ? n.startsWith(k.slice(1).toLowerCase()) : n.includes(k.toLowerCase()));
+const has = (list, ...names) => (list || []).some((k) => names.some((n) => match((n || '').toLowerCase(), k)));
 
 /** Split every mesh into one piece per material, sorted into body / paint / wheel. */
 function collect(scene, R, stats) {
@@ -25,6 +28,8 @@ function collect(scene, R, stats) {
     const groups = g.groups.length ? g.groups : [{ start: 0, count: g.attributes.position.count, materialIndex: 0 }];
     for (const gr of groups) {
       const m = mats[gr.materialIndex] || mats[0];
+      // keep (2026-12-03): a pack with several vehicles in one file → only this vehicle's parts.
+      if (R.keep && !has(R.keep, o.name, m.name)) continue;
       if (has(R.drop, o.name, m.name)) { stats.dropped += gr.count / 3; continue; }
       const cut = (a) => new THREE.BufferAttribute(a.array.slice(gr.start * a.itemSize, (gr.start + gr.count) * a.itemSize), a.itemSize);
       const piece = new THREE.BufferGeometry();
@@ -41,11 +46,37 @@ function collect(scene, R, stats) {
   return parts;
 }
 
+/** GLB / glTF or FBX (2026-12-03: some Drive cars are FBX). */
+async function load(src) {
+  const url = '/src/' + src.split('/').map(encodeURIComponent).join('/');
+  if (/\.fbx$/i.test(src)) return new FBXLoader().loadAsync(url);
+  return (await new GLTFLoader().loadAsync(url)).scene;
+}
+
+/**
+ * Turn the model so it stands Y-up with its nose towards +Z (what the game expects).
+ * R.up: "z" when the file is Z-up. R.turn: extra quarter turns around Y (1, 2 or 3), found by
+ * looking at the packed car (tools/car-kit: the nose must point to +Z).
+ */
+function stand(root, R) {
+  if (R.up === 'z') root.rotateX(-Math.PI / 2);
+  if (R.turn) root.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), (R.turn * Math.PI) / 2);
+  root.updateMatrixWorld(true);
+}
+
 export async function pack(R) {
-  const gltf = await new GLTFLoader().loadAsync('/src/' + encodeURIComponent(R.src));
-  gltf.scene.updateMatrixWorld(true);
+  const root = await load(R.src);
+  if (R.map) {
+    // FBX files often point at a texture path from the author's PC: use the file the recipe names.
+    const tex = await new THREE.TextureLoader().loadAsync('/src/' + R.map.split('/').map(encodeURIComponent).join('/'));
+    root.traverse((o) => { if (o.isMesh) [].concat(o.material).forEach((m) => { m.map = tex; m.color?.set(0xffffff); }); });
+  }
+  const holder = new THREE.Group();
+  holder.add(root);
+  stand(holder, R);
+  holder.updateMatrixWorld(true);
   const stats = { dropped: 0, kept: 0 };
-  const parts = collect(gltf.scene, R, stats);
+  const parts = collect(holder, R, stats);
 
   // ---- atlas ----
   const S = R.atlas || 1024;

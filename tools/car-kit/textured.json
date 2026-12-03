@@ -1,23 +1,393 @@
 {
-  "_comment": "Recipe for tools/car-kit/pack-textured.js (2026-12-02): realistic Sketchfab cars (CC-BY, see assets/CREDITS.md) → assets/vehicles/<id>.glb with ONE textured body. Parts are matched by mesh name or material name (case-insensitive substring). drop = removed (brand badges, number plates, clear-coat shells, interior clutter); wheels = become the 'Wheel' mesh (the game reads its wheel positions and draws its own spinning wheels); paint = parts the game recolours per vehicle (white in the atlas, tinted by vertex colour); flat = parts drawn with one fixed colour (hex) instead of their texture. atlas = texture size in pixels. tris = triangle target after simplification.",
+  "_comment": "Recipe for tools/car-kit/pack-textured.js (2026-12-02): realistic Sketchfab cars (CC-BY, see assets/CREDITS.md) \u2192 assets/vehicles/<id>.glb with ONE textured body. Parts are matched by mesh name or material name (case-insensitive substring). drop = removed (brand badges, number plates, clear-coat shells, interior clutter); wheels = become the 'Wheel' mesh (the game reads its wheel positions and draws its own spinning wheels); paint = parts the game recolours per vehicle (white in the atlas, tinted by vertex colour); flat = parts drawn with one fixed colour (hex) instead of their texture. atlas = texture size in pixels. tris = triangle target after simplification.",
   "cars": {
     "classic-sedan": {
       "src": "oldsmobile.glb",
-      "drop": ["badge", "plate", "license", "ground", "dome", "screws"],
-      "wheels": ["M_Wheel"],
-      "paint": ["M_Paint"],
-      "flat": { "M_Glass": "#1d2a36" },
+      "drop": [
+        "badge",
+        "plate",
+        "license",
+        "ground",
+        "dome",
+        "screws"
+      ],
+      "wheels": [
+        "M_Wheel"
+      ],
+      "paint": [
+        "M_Paint"
+      ],
+      "flat": {
+        "M_Glass": "#1d2a36"
+      },
       "atlas": 1024,
       "tris": 16000
     },
     "retro-sports": {
       "src": "porsche930.glb",
-      "drop": ["material_0", "930_stickers", "plate", "coat", "930_lights_refraction", "930_wunderbaum"],
-      "wheels": ["930_rim", "930_tire"],
-      "paint": ["paint"],
-      "flat": { "glass": "#1d2a36", "black": "#0e0e10" },
+      "drop": [
+        "material_0",
+        "930_stickers",
+        "plate",
+        "coat",
+        "930_lights_refraction",
+        "930_wunderbaum"
+      ],
+      "wheels": [
+        "930_rim",
+        "930_tire"
+      ],
+      "paint": [
+        "paint"
+      ],
+      "flat": {
+        "glass": "#1d2a36",
+        "black": "#0e0e10"
+      },
       "atlas": 1024,
       "tris": 16000
+    },
+    "tp-sedan": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "SedanBody",
+        "Lexus"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000,
+      "flat": {
+        "Lexus_wheel": "#1a1a1a"
+      }
+    },
+    "tp-muscle": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "Cubara"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-supercar": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "Liga"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-suv": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "Terra"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-police": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "PoliceSedan",
+        "police_baked"
+      ],
+      "drop": [
+        "Police_decals"
+      ],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-ambulance": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "Ambulance",
+        "ambulance"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-schoolbus": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "BodyBus_",
+        "schoolbus",
+        "SchoolBus"
+      ],
+      "drop": [
+        "SchoolBus_decals"
+      ],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-citybus": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "CityBus",
+        "citybus"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-garbage": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "GarbageTruck",
+        "garbagetruck"
+      ],
+      "drop": [],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-van": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "Post_Van",
+        "postvan"
+      ],
+      "drop": [
+        "postvan_decal"
+      ],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "tp-service": {
+      "src": "traffic_ai.glb",
+      "keep": [
+        "RdServTruck",
+        "servicetruck"
+      ],
+      "drop": [
+        "rdservtruck_decal"
+      ],
+      "wheels": [
+        "Graphic"
+      ],
+      "atlas": 512,
+      "tris": 4000
+    },
+    "rx8": {
+      "src": "mazda_rx8.glb",
+      "drop": [
+        "glows",
+        "licenseplate"
+      ],
+      "wheels": [
+        "Wheel",
+        "caliper"
+      ],
+      "paint": [
+        "carpaint"
+      ],
+      "flat": {
+        "glass": "#1d2a36"
+      },
+      "atlas": 512,
+      "tris": 12000
+    },
+    "essenza": {
+      "src": "lambo_essenza.glb",
+      "drop": [
+        "glows",
+        "licenseplate"
+      ],
+      "wheels": [
+        "wheel",
+        "caliper"
+      ],
+      "paint": [
+        "carpaint"
+      ],
+      "flat": {
+        "glass": "#1d2a36"
+      },
+      "atlas": 512,
+      "tris": 12000
+    },
+    "g130": {
+      "src": "g130.glb",
+      "drop": [
+        "logo",
+        "number",
+        "color_b_"
+      ],
+      "wheels": [
+        "tire",
+        "w_chrome",
+        "w_gold"
+      ],
+      "paint": [
+        "body_body_0"
+      ],
+      "atlas": 512,
+      "tris": 12000
+    },
+    "carrera": {
+      "src": "carrera.glb",
+      "drop": [
+        "Plane_0",
+        "license",
+        "logo",
+        "coat"
+      ],
+      "wheels": [
+        "Cylinder000",
+        "Cylinder001"
+      ],
+      "paint": [
+        "paint"
+      ],
+      "flat": {
+        "window": "#1d2a36",
+        "glass": "#c8d6e0"
+      },
+      "atlas": 1024,
+      "tris": 16000
+    },
+    "zis": {
+      "src": "zis.glb",
+      "drop": [
+        "floor",
+        "interior",
+        "Indoor",
+        "instr",
+        "STwheel",
+        "StW",
+        "Buttons"
+      ],
+      "wheels": [
+        "Wheel"
+      ],
+      "paint": [
+        "body01"
+      ],
+      "flat": {
+        "Glass": "#1d2a36"
+      },
+      "atlas": 1024,
+      "tris": 16000
+    },
+    "temerario": {
+      "src": "temerario/source/Lamborghini Temerario.glb",
+      "drop": [
+        "^INT_",
+        "^CHS_",
+        "Emblem"
+      ],
+      "wheels": [
+        "WHL_",
+        "Rim.001",
+        "Wheel.001",
+        "W_Rims"
+      ],
+      "paint": [
+        "Carpaint",
+        "metallic_paint"
+      ],
+      "flat": {
+        "Glass_Windows": "#1d2a36",
+        "Blackplane": "#0e0e10"
+      },
+      "atlas": 1024,
+      "tris": 16000,
+      "turn": 1
+    },
+    "lightning": {
+      "src": "lightning.glb",
+      "drop": [
+        "glows",
+        "licenseplate",
+        "motion"
+      ],
+      "wheels": [
+        "Wheel_"
+      ],
+      "paint": [
+        "Material.001"
+      ],
+      "atlas": 512,
+      "tris": 10000
+    },
+    "ae86": {
+      "src": "ae86/ToyotaAE86.fbx",
+      "map": "ae86/Palette.png",
+      "wheels": [
+        "Wheel"
+      ],
+      "atlas": 512,
+      "tris": 12000
+    },
+    "humvee": {
+      "src": "humvee/humvee.001.fbx",
+      "turn": 1,
+      "paint": [
+        "Material"
+      ],
+      "atlas": 256,
+      "tris": 8000
+    },
+    "bicycle": {
+      "src": "small/bicycle.glb",
+      "drop": [],
+      "atlas": 512,
+      "tris": 6000,
+      "turn": 3,
+      "sloppy": true
+    },
+    "bmx": {
+      "src": "bmx.glb",
+      "drop": [],
+      "atlas": 512,
+      "tris": 6000
+    },
+    "rickshaw": {
+      "src": "small/rickshaw.glb",
+      "drop": [],
+      "atlas": 1024,
+      "tris": 18000,
+      "sloppy": true
+    },
+    "cng": {
+      "src": "small/cng.glb",
+      "drop": [],
+      "atlas": 1024,
+      "tris": 18000,
+      "turn": 1,
+      "sloppy": true
     }
-  }
+  },
+  "_comment2": "2026-12-03 (all cars now come from the owner's Drive folders): keep = only parts whose mesh/material name contains one of these (one vehicle out of a multi-vehicle pack); up = 'z' for Z-up files; turn = quarter turns around Y so the nose points to +Z; FBX files work too. No wheels list = the model keeps its own (non-spinning) wheels: give the type's model block \"ownWheels\": true. map = texture file for FBX models whose own texture path does not load. small/<file> = the raw file first welded + simplified with gltf-transform (weld, then simplify --ratio 0.02 --error 0.01): the 2-million-triangle rickshaw / CNG crash the page otherwise. error = simplify tolerance (default 0.002). sloppy = true for dense scans: ./sloppy.mjs reduces to about `tris` triangles, collapsing across UV seams (below ~18k the rickshaw / CNG textures smear)."
 }

@@ -2,8 +2,13 @@
   "_comment": "Everything about vehicles. Sizes in metres, speeds in metres per second (1 m/s = 3.6 km/h), mass in kg. TYPES: name, style (which model the code builds: car / pickup / van / bus / leguna / cng / rickshaw / bicycle / motorbike), size [length, width, height], wheel (radius, width, track = distance between left and right wheels, base = distance between front and rear wheels, layout '4' / '3' (one front wheel) / '2'), maxSpeed, acceleration, brake, handling 0-1 (1 = sharp steering and lots of grip, 0 = heavy and slidy), mass, health, colors (paint choices), seat [left/right, height, forward] where the driver's hips are, closed (true = the driver is hidden inside), camera (how far the chase camera sits, 1 = normal), horn (sound kind), lane (which lane AI drivers use: inner / outer), cruise (AI driving speed). ride = this type can be hired as a taxi (fare in data/economy.json → rides). busStops = AI stops at bus stops. shape = proportions of car-like models (fractions of the length are measured from the middle). maxVehicles = the most vehicles that can exist at once (AI + parked + owned).",
   "maxVehicles": 56,
   "realModels": {
-    "_comment": "Real 3D bodies (CC0 Quaternius packs, assets/vehicles/) on these quality levels; code-built bodies otherwise or if a file fails. Per type: model.assets (one picked per paint colour), up (file's up axis), paint / second (materials painted with the vehicle's colours), colors (material -> palette key or hex). The body is fitted to the type's size; its wheel positions come from the model.",
-    "useOn": ["medium", "high"]
+    "_comment": "Real 3D bodies (2026-12-03: ONLY the owner's Drive models — assets/vehicles/, packed by tools/car-kit/pack-textured.js, see assets/CREDITS.md) on these quality levels; code-built bodies otherwise, for leguna and tank, or if a file fails. Per type: model.assets (one picked per paint colour), textured: true (packed Body / Paint / Wheel meshes; a file without a Wheel mesh keeps its own wheels), recolor { asset id: body colour baked in its texture } = that texture is repainted in the vehicle's colour (src/entities/vehicles/recolor.js). The body is fitted to the type's size; wheel positions come from the model.",
+    "useOn": ["medium", "high"],
+    "recolor": {
+      "_comment": "How close (hue 0–1) a texture pixel must be to the recolour key, and how colourful, to be repainted.",
+      "hueTolerance": 0.06,
+      "minSaturation": 0.18
+    }
   },
   "palette": {
     "glass": "#1d2a36",
@@ -42,7 +47,8 @@
       "lane": "outer",
       "cruise": 3.6,
       "ride": true,
-      "artPanel": true
+      "artPanel": true,
+      "model": { "assets": ["model.vehicle.rickshaw"], "textured": true }
     },
     "bicycle": {
       "name": { "en": "Bicycle", "bn": "সাইকেল" },
@@ -61,7 +67,8 @@
       "camera": 0.8,
       "horn": "bell",
       "lane": "outer",
-      "cruise": 4.4
+      "cruise": 4.4,
+      "model": { "assets": ["model.vehicle.bmx", "model.vehicle.bicycle"], "textured": true }
     },
     "cng": {
       "name": { "en": "CNG auto-rickshaw", "bn": "সিএনজি" },
@@ -82,7 +89,8 @@
       "horn": "beep",
       "lane": "outer",
       "cruise": 8,
-      "ride": true
+      "ride": true,
+      "model": { "assets": ["model.vehicle.cng"], "textured": true }
     },
     "leguna": {
       "name": { "en": "Leguna", "bn": "লেগুনা" },
@@ -121,7 +129,8 @@
       "camera": 0.85,
       "horn": "beep",
       "lane": "inner",
-      "cruise": 11
+      "cruise": 11,
+      "model": { "assets": ["model.vehicle.lightning"], "textured": true }
     },
     "sedan": {
       "name": { "en": "Sedan", "bn": "সেডান গাড়ি" },
@@ -141,8 +150,20 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 11,
-      "shape": { "clearance": 0.2, "belt": 0.86, "cabFront": 0.16, "cabBack": -0.3, "slopeFront": 0.55, "slopeBack": 0.45, "roofInset": 0.1 },
-      "model": { "assets": ["model.vehicle.normalCar1"], "up": "z", "paint": ["Blue"], "colors": { "Windows": "glass", "Yellow": "headlight", "DarkOrange": "taillight" } }
+      "shape": {
+        "clearance": 0.2,
+        "belt": 0.86,
+        "cabFront": 0.16,
+        "cabBack": -0.3,
+        "slopeFront": 0.55,
+        "slopeBack": 0.45,
+        "roofInset": 0.1
+      },
+      "model": {
+        "assets": ["model.vehicle.tpSedan", "model.vehicle.tpMuscle"],
+        "textured": true,
+        "recolor": { "model.vehicle.tpSedan": "#a5683f", "model.vehicle.tpMuscle": "#6fd3d6" }
+      }
     },
     "taxi": {
       "name": { "en": "Yellow cab", "bn": "ইয়েলো ক্যাব" },
@@ -162,8 +183,20 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 11,
-      "shape": { "clearance": 0.2, "belt": 0.86, "cabFront": 0.16, "cabBack": -0.3, "slopeFront": 0.55, "slopeBack": 0.45, "roofInset": 0.1 },
-      "model": { "assets": ["model.vehicle.taxi"], "up": "z", "paint": ["Yellow"], "colors": { "Windows": "glass", "DarkOrange": "trim" } }
+      "shape": {
+        "clearance": 0.2,
+        "belt": 0.86,
+        "cabFront": 0.16,
+        "cabBack": -0.3,
+        "slopeFront": 0.55,
+        "slopeBack": 0.45,
+        "roofInset": 0.1
+      },
+      "model": {
+        "assets": ["model.vehicle.tpSedan"],
+        "textured": true,
+        "recolor": { "model.vehicle.tpSedan": "#a5683f" }
+      }
     },
     "suv": {
       "name": { "en": "SUV", "bn": "এসইউভি" },
@@ -183,8 +216,16 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 11,
-      "shape": { "clearance": 0.3, "belt": 1.12, "cabFront": 0.18, "cabBack": -0.47, "slopeFront": 0.4, "slopeBack": 0.12, "roofInset": 0.08 },
-      "model": { "assets": ["model.vehicle.suv"], "up": "z", "paint": ["White"], "colors": { "Windows": "glass" } }
+      "shape": {
+        "clearance": 0.3,
+        "belt": 1.12,
+        "cabFront": 0.18,
+        "cabBack": -0.47,
+        "slopeFront": 0.4,
+        "slopeBack": 0.12,
+        "roofInset": 0.08
+      },
+      "model": { "assets": ["model.vehicle.tpSuv"], "textured": true, "recolor": {"model.vehicle.tpSuv": "#2b3a9e"} }
     },
     "sports": {
       "name": { "en": "Sports car", "bn": "স্পোর্টস কার" },
@@ -204,30 +245,85 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 13,
-      "shape": { "clearance": 0.13, "belt": 0.72, "cabFront": 0.1, "cabBack": -0.26, "slopeFront": 0.7, "slopeBack": 0.6, "roofInset": 0.16, "spoiler": true },
-      "model": { "assets": ["model.vehicle.sportsCar", "model.vehicle.sportsCar2"], "up": "z", "paint": ["Orange", "White"], "colors": { "Windows": "glass", "DarkOrange": "trim" } }
+      "shape": {
+        "clearance": 0.13,
+        "belt": 0.72,
+        "cabFront": 0.1,
+        "cabBack": -0.26,
+        "slopeFront": 0.7,
+        "slopeBack": 0.6,
+        "roofInset": 0.16,
+        "spoiler": true
+      },
+      "model": {
+        "assets": ["model.vehicle.rx8", "model.vehicle.essenza", "model.vehicle.tpSupercar"],
+        "textured": true
+      }
     },
     "classic": {
       "_comment": "2026-12-02: realistic textured model (Oldsmobile Cutlass Supreme '71 by Barbo, CC-BY, badges removed; tools/car-kit/pack-textured.js). Paint = the body colour.",
       "name": { "en": "Classic sedan", "bn": "ক্লাসিক সেডান" },
-      "style": "car", "size": [4.9, 1.9, 1.38],
+      "style": "car",
+      "size": [4.9, 1.9, 1.38],
       "wheel": { "radius": 0.34, "width": 0.24, "track": 1.6, "base": 2.85, "layout": "4" },
-      "maxSpeed": 31, "acceleration": 7.0, "brake": 14, "handling": 0.66, "mass": 1550, "health": 230,
+      "maxSpeed": 31,
+      "acceleration": 7.0,
+      "brake": 14,
+      "handling": 0.66,
+      "mass": 1550,
+      "health": 230,
       "colors": ["#6e1b1b", "#1f3d2b", "#e9e1cf", "#20304f", "#b08a3c", "#151517"],
-      "seat": [-0.4, 0.6, 0.0], "closed": true, "camera": 1.05, "horn": "car", "lane": "inner", "cruise": 11,
-      "shape": { "clearance": 0.2, "belt": 0.82, "cabFront": 0.12, "cabBack": -0.3, "slopeFront": 0.5, "slopeBack": 0.4, "roofInset": 0.1 },
-      "model": { "assets": ["model.vehicle.classicSedan"], "textured": true, "noseAt": "-z" }
+      "seat": [-0.4, 0.6, 0.0],
+      "closed": true,
+      "camera": 1.05,
+      "horn": "car",
+      "lane": "inner",
+      "cruise": 11,
+      "shape": {
+        "clearance": 0.2,
+        "belt": 0.82,
+        "cabFront": 0.12,
+        "cabBack": -0.3,
+        "slopeFront": 0.5,
+        "slopeBack": 0.4,
+        "roofInset": 0.1
+      },
+      "model": {
+        "assets": ["model.vehicle.classicSedan", "model.vehicle.zis"],
+        "textured": true,
+        "noseAt": { "model.vehicle.classicSedan": "-z" }
+      }
     },
     "retro_sports": {
       "_comment": "2026-12-02: realistic textured model (1975 911 Turbo by Lionsharp Studios, CC-BY, stickers / plates removed, no brand name in the game; tools/car-kit/pack-textured.js). Paint = the body colour.",
       "name": { "en": "Retro sports car", "bn": "রেট্রো স্পোর্টস কার" },
-      "style": "car", "size": [4.3, 1.8, 1.3],
+      "style": "car",
+      "size": [4.3, 1.8, 1.3],
       "wheel": { "radius": 0.33, "width": 0.27, "track": 1.55, "base": 2.3, "layout": "4" },
-      "maxSpeed": 42, "acceleration": 12.0, "brake": 19, "handling": 0.92, "mass": 1200, "health": 180,
+      "maxSpeed": 42,
+      "acceleration": 12.0,
+      "brake": 19,
+      "handling": 0.92,
+      "mass": 1200,
+      "health": 180,
       "colors": ["#c8102e", "#f2f2f2", "#ffcc00", "#0b3d91", "#1a1a1a", "#2e7d32"],
-      "seat": [-0.38, 0.47, -0.1], "closed": true, "camera": 1.0, "horn": "car", "lane": "inner", "cruise": 13,
-      "shape": { "clearance": 0.13, "belt": 0.74, "cabFront": 0.08, "cabBack": -0.28, "slopeFront": 0.65, "slopeBack": 0.62, "roofInset": 0.14, "spoiler": true },
-      "model": { "assets": ["model.vehicle.retroSports"], "textured": true }
+      "seat": [-0.38, 0.47, -0.1],
+      "closed": true,
+      "camera": 1.0,
+      "horn": "car",
+      "lane": "inner",
+      "cruise": 13,
+      "shape": {
+        "clearance": 0.13,
+        "belt": 0.74,
+        "cabFront": 0.08,
+        "cabBack": -0.28,
+        "slopeFront": 0.65,
+        "slopeBack": 0.62,
+        "roofInset": 0.14,
+        "spoiler": true
+      },
+      "model": { "assets": ["model.vehicle.retroSports", "model.vehicle.g130"], "textured": true }
     },
     "bus": {
       "name": { "en": "Local bus", "bn": "লোকাল বাস" },
@@ -250,7 +346,8 @@
       "lane": "outer",
       "cruise": 8.5,
       "busStops": true,
-      "backPanel": true
+      "backPanel": true,
+      "model": { "assets": ["model.vehicle.tpCityBus", "model.vehicle.tpSchoolBus"], "textured": true }
     },
     "police_pickup": {
       "name": { "en": "Police pickup", "bn": "পুলিশের পিকআপ" },
@@ -272,7 +369,7 @@
       "horn": "siren",
       "lane": "inner",
       "cruise": 12,
-      "model": { "assets": ["model.vehicle.cop"], "up": "z", "paint": ["Black"], "colors": { "Windows": "glass", "White": "#f2f2f2", "BlueLights": "lightBlue", "TailLights": "lightRed" } }
+      "model": { "assets": ["model.vehicle.tpPolice"], "textured": true }
     },
     "ambulance": {
       "name": { "en": "Ambulance", "bn": "অ্যাম্বুলেন্স" },
@@ -294,7 +391,7 @@
       "horn": "siren",
       "lane": "inner",
       "cruise": 13,
-      "model": { "assets": ["model.vehicle.ambulance"], "paint": ["White"], "colors": { "Red": "#d0202a", "Windows": "glass", "Grey": "#8f9298", "Bumper": "trim", "Lights": "headlight", "Material": "tyre" } }
+      "model": { "assets": ["model.vehicle.tpAmbulance"], "textured": true }
     },
     "pickup": {
       "name": { "en": "Pickup", "bn": "পিকআপ" },
@@ -314,7 +411,7 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 11,
-      "model": { "assets": ["model.vehicle.kenneyPickup"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "model": { "assets": ["model.vehicle.tpServiceTruck"], "textured": true }
     },
     "microbus": {
       "name": { "en": "Microbus", "bn": "মাইক্রোবাস" },
@@ -334,7 +431,7 @@
       "horn": "car",
       "lane": "outer",
       "cruise": 10,
-      "model": { "assets": ["model.vehicle.kenneyVan"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "model": { "assets": ["model.vehicle.tpVan"], "textured": true }
     },
     "truck": {
       "name": { "en": "Box truck", "bn": "ট্রাক" },
@@ -354,7 +451,11 @@
       "horn": "bus",
       "lane": "outer",
       "cruise": 8.5,
-      "model": { "assets": ["model.vehicle.kenneyDelivery"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "model": {
+        "assets": ["model.vehicle.tpGarbageTruck"],
+        "textured": true,
+        "recolor": { "model.vehicle.tpGarbageTruck": "#2f5a3f" }
+      }
     },
     "luxury": {
       "name": { "en": "Luxury car", "bn": "বিলাসবহুল গাড়ি" },
@@ -374,8 +475,16 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 12,
-      "shape": { "clearance": 0.2, "belt": 0.86, "cabFront": 0.16, "cabBack": -0.3, "slopeFront": 0.55, "slopeBack": 0.45, "roofInset": 0.1 },
-      "model": { "assets": ["model.vehicle.kenneyLuxury"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "shape": {
+        "clearance": 0.2,
+        "belt": 0.86,
+        "cabFront": 0.16,
+        "cabBack": -0.3,
+        "slopeFront": 0.55,
+        "slopeBack": 0.45,
+        "roofInset": 0.1
+      },
+      "model": { "assets": ["model.vehicle.temerario", "model.vehicle.carrera"], "textured": true }
     },
     "hatchback": {
       "name": { "en": "Hatchback", "bn": "হ্যাচব্যাক" },
@@ -395,8 +504,16 @@
       "horn": "car",
       "lane": "inner",
       "cruise": 10.5,
-      "shape": { "clearance": 0.2, "belt": 0.86, "cabFront": 0.16, "cabBack": -0.3, "slopeFront": 0.55, "slopeBack": 0.45, "roofInset": 0.1 },
-      "model": { "assets": ["model.vehicle.kenneyHatchback"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "shape": {
+        "clearance": 0.2,
+        "belt": 0.86,
+        "cabFront": 0.16,
+        "cabBack": -0.3,
+        "slopeFront": 0.55,
+        "slopeBack": 0.45,
+        "roofInset": 0.1
+      },
+      "model": { "assets": ["model.vehicle.ae86"], "textured": true }
     },
     "police_jeep": {
       "name": { "en": "Police jeep", "bn": "পুলিশের জিপ" },
@@ -418,7 +535,7 @@
       "horn": "siren",
       "lane": "inner",
       "cruise": 12,
-      "model": { "assets": ["model.vehicle.kenneyJeep"], "paint": ["Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#f2f2f2" } }
+      "model": { "assets": ["model.vehicle.humvee"], "textured": true }
     },
     "army_truck": {
       "name": { "en": "Army truck", "bn": "আর্মি ট্রাক" },
@@ -438,7 +555,11 @@
       "horn": "bus",
       "lane": "outer",
       "cruise": 9,
-      "model": { "assets": ["model.vehicle.kenneyFlatbed"], "paint": ["Light", "Paint"], "colors": { "Windows": "glass", "Headlight": "headlight", "Taillight": "taillight", "Dark": "tyre", "Trim": "#74777e", "Light": "#e9e9e4" } }
+      "model": {
+        "assets": ["model.vehicle.tpGarbageTruck"],
+        "textured": true,
+        "recolor": { "model.vehicle.tpGarbageTruck": "#2f5a3f" }
+      }
     },
     "tank": {
       "_comment": "Roadmap 2 S8: army tank, code-built (src/entities/vehicles/modelsMilitary.js; plain olive, no markings). The hull is a normal fleet vehicle; turret = size of the turning turret (metres; back = how far it reaches behind the ring, y = ring height, z = ring position along the hull). Driven only by the army (src/features/army/tank.js): Shoumik cannot get in (tags.noBoard). Wheels are hidden inside the tracks.",

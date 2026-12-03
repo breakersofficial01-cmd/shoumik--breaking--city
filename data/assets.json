@@ -340,42 +340,6 @@
       "type": "model",
       "url": "assets/trains/railway-track-straight.glb"
     },
-    "model.vehicle.normalCar1": {
-      "type": "model",
-      "url": "assets/vehicles/normal-car1.glb"
-    },
-    "model.vehicle.normalCar2": {
-      "type": "model",
-      "url": "assets/vehicles/normal-car2.glb"
-    },
-    "model.vehicle.suv": {
-      "type": "model",
-      "url": "assets/vehicles/suv.glb"
-    },
-    "model.vehicle.sportsCar": {
-      "type": "model",
-      "url": "assets/vehicles/sports-car.glb"
-    },
-    "model.vehicle.sportsCar2": {
-      "type": "model",
-      "url": "assets/vehicles/sports-car2.glb"
-    },
-    "model.vehicle.cop": {
-      "type": "model",
-      "url": "assets/vehicles/cop.glb"
-    },
-    "model.vehicle.taxi": {
-      "type": "model",
-      "url": "assets/vehicles/taxi.glb"
-    },
-    "model.vehicle.ambulance": {
-      "type": "model",
-      "url": "assets/vehicles/ambulance.glb"
-    },
-    "model.vehicle.bus": {
-      "type": "model",
-      "url": "assets/vehicles/bus.glb"
-    },
     "model.street.props": {
       "type": "model",
       "url": "assets/street/street-props.glb"
@@ -392,36 +356,32 @@
       "type": "model",
       "url": "assets/nature/parks.glb"
     },
-    "model.vehicle.kenneyPickup": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-pickup.glb"
-    },
-    "model.vehicle.kenneyVan": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-van.glb"
-    },
-    "model.vehicle.kenneyDelivery": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-delivery.glb"
-    },
-    "model.vehicle.kenneyFlatbed": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-flatbed.glb"
-    },
-    "model.vehicle.kenneyLuxury": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-luxury.glb"
-    },
-    "model.vehicle.kenneyHatchback": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-hatchback.glb"
-    },
-    "model.vehicle.kenneyJeep": {
-      "type": "model",
-      "url": "assets/vehicles/kenney-jeep.glb"
-    },
     "model.vehicle.classicSedan": { "type": "model", "url": "assets/vehicles/classic-sedan.glb" },
     "model.vehicle.retroSports": { "type": "model", "url": "assets/vehicles/retro-sports.glb" },
+    "model.vehicle.tpSedan": { "type": "model", "url": "assets/vehicles/tp-sedan.glb" },
+    "model.vehicle.tpMuscle": { "type": "model", "url": "assets/vehicles/tp-muscle.glb" },
+    "model.vehicle.tpSupercar": { "type": "model", "url": "assets/vehicles/tp-supercar.glb" },
+    "model.vehicle.tpSuv": { "type": "model", "url": "assets/vehicles/tp-suv.glb" },
+    "model.vehicle.tpPolice": { "type": "model", "url": "assets/vehicles/tp-police.glb" },
+    "model.vehicle.tpAmbulance": { "type": "model", "url": "assets/vehicles/tp-ambulance.glb" },
+    "model.vehicle.tpSchoolBus": { "type": "model", "url": "assets/vehicles/tp-schoolbus.glb" },
+    "model.vehicle.tpCityBus": { "type": "model", "url": "assets/vehicles/tp-citybus.glb" },
+    "model.vehicle.tpGarbageTruck": { "type": "model", "url": "assets/vehicles/tp-garbage.glb" },
+    "model.vehicle.tpVan": { "type": "model", "url": "assets/vehicles/tp-van.glb" },
+    "model.vehicle.tpServiceTruck": { "type": "model", "url": "assets/vehicles/tp-service.glb" },
+    "model.vehicle.rx8": { "type": "model", "url": "assets/vehicles/rx8.glb" },
+    "model.vehicle.essenza": { "type": "model", "url": "assets/vehicles/essenza.glb" },
+    "model.vehicle.g130": { "type": "model", "url": "assets/vehicles/g130.glb" },
+    "model.vehicle.carrera": { "type": "model", "url": "assets/vehicles/carrera.glb" },
+    "model.vehicle.zis": { "type": "model", "url": "assets/vehicles/zis.glb" },
+    "model.vehicle.temerario": { "type": "model", "url": "assets/vehicles/temerario.glb" },
+    "model.vehicle.lightning": { "type": "model", "url": "assets/vehicles/lightning.glb" },
+    "model.vehicle.ae86": { "type": "model", "url": "assets/vehicles/ae86.glb" },
+    "model.vehicle.humvee": { "type": "model", "url": "assets/vehicles/humvee.glb" },
+    "model.vehicle.bicycle": { "type": "model", "url": "assets/vehicles/bicycle.glb" },
+    "model.vehicle.bmx": { "type": "model", "url": "assets/vehicles/bmx.glb" },
+    "model.vehicle.rickshaw": { "type": "model", "url": "assets/vehicles/rickshaw.glb" },
+    "model.vehicle.cng": { "type": "model", "url": "assets/vehicles/cng.glb" },
     "model.people": {
       "type": "model",
       "url": "assets/people/people.glb"
@@ -439,6 +399,13 @@
     "model.people.mixamo.wrestler": { "type": "model", "url": "assets/people/mixamo/wrestler.glb" },
     "model.people.mixamo.arissa": { "type": "model", "url": "assets/people/mixamo/arissa.glb" },
     "model.people.mixamo.kachujin": { "type": "model", "url": "assets/people/mixamo/kachujin.glb" },
-    "model.people.mixamo.medea": { "type": "model", "url": "assets/people/mixamo/medea.glb" }
+    "model.people.mixamo.medea": { "type": "model", "url": "assets/people/mixamo/medea.glb" },
+    "model.people.mixamo.sweater_girl": { "type": "model", "url": "assets/people/mixamo/sweater_girl.glb" },
+    "model.people.mixamo.hoodie_boy": { "type": "model", "url": "assets/people/mixamo/hoodie_boy.glb" },
+    "model.people.mixamo.office_woman": { "type": "model", "url": "assets/people/mixamo/office_woman.glb" },
+    "model.people.mixamo.doctor": { "type": "model", "url": "assets/people/mixamo/doctor.glb" },
+    "model.people.mixamo.tee_boy": { "type": "model", "url": "assets/people/mixamo/tee_boy.glb" },
+    "model.people.mixamo.eve": { "type": "model", "url": "assets/people/mixamo/eve.glb" },
+    "model.people.mixamo.peasant_girl": { "type": "model", "url": "assets/people/mixamo/peasant_girl.glb" }
   }
 }

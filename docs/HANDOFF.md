@@ -1592,6 +1592,21 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
 - **grow-check** expects the C3 shift only when the baseline's grid is smaller than now; with a
   baseline from main (same 20 × 22 grid) nothing may move.
 
+## 12z4. Owner's Drive vehicles + characters, people behaviour (2026-12-03)
+- Vehicles: ONLY the owner's Drive models. Raw files are NOT in the repo; to repack, download the
+  Drive folders, then `node tools/car-kit/pack-textured.js --three <three> --src <downloads> --cli
+  <gltf-transform> --only <id>` (recipes in `tools/car-kit/textured.json`; the rickshaw / CNG / bicycle
+  read `small/<file>.glb` = the raw file after `gltf-transform weld` + `simplify --ratio 0.02 --error 0.01`).
+  Check orientation by rendering the output: the nose must point to +Z (fix with `turn`).
+  `tools/car-kit/pack-cars.js` + `cars.json` are the OLD Quaternius/Kenney packer (kept only for reference).
+- Game side: `realModels.js` (no Wheel mesh = own wheels; per-axle wheel finding; per-asset `noseAt`),
+  `recolor.js` (baked-colour cars repainted; key colour per asset in `model.recolor`).
+- Characters: 7 more Mixamo bodies via `tools/people-kit/pack-mixamo.js --mode export --tex 1024`, then
+  simplify to ~7.5k tris, resize 512, webp, `tools/compress-models.js --only mixamo` (§12w).
+- People: `pedestrians/carOwner.js` (state 'reclaim'), `brain.js` (dodge without falling, `afterDown`
+  hit-back), `entities/people/real/hipsFix.js` (crowd body's fall clip gets Shoumik's hips motion).
+  Events: `vehicle:driverEjected` carries `vehicleId`; new `vehicle:pullOut { id, x, z }`.
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

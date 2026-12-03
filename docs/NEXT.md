@@ -418,3 +418,13 @@
 - `tools/vehicle-shots.js` fails 4–5 steps (ramp jump, drift, rickshaw pedalling, explosion, sometimes
   "stopped and got out") on the code from BEFORE that fix too (checked on commit a8f43a6), so the test
   itself has gone stale (probably slow headless FPS or moved places). Repair the test in its own session.
+
+## From the 2026-12-03 Drive vehicles session
+- Vehicle LOD: far rickshaws / CNGs (18k triangles each) could switch to the code-built body beyond
+  ~60 m to save triangles in busy Old Dhaka on Medium.
+- Better rickshaw / CNG textures: bake the scan texture into a fresh UV atlas (Blender) before cutting
+  triangles, so the colours do not smear.
+- Show the real vehicles on Low too once the LOD above exists.
+- A leguna and a tank model in the Drive folder would replace the last code-built vehicles.
+- The Humvee is one grey mesh painted all over (tyres included): split tyres / glass in Blender.
+- A doctor archetype (scrubs) near Dhaka Medical College instead of mixing the doctor into office men.

@@ -2020,3 +2020,52 @@ Known issues
   (collision uses circles along the car).
 - At level crossings the track stands 0.45 m above the road, so cars bump over it.
 
+
+## 2026-12-03 — Owner's Drive vehicles and characters; people behave more realistically (owner request)
+People (4 fixes the owner asked for)
+- **Cars no longer knock people flat by coming close**: a person in a car's path flinches (upper-body
+  "hit") and steps aside on their feet (`pedestrians/brain.js → startDive`, `behaviour.vehicles.diveTime
+  / diveRunSpeed / dodgeRecoverSeconds`). Only a real hit still knocks them down.
+- **Shot police lie dead on the ground**: the painted crowd body's "fall" clip had lost its hip motion,
+  so blue-uniform officers (and saree / lungi / panjabi people) died standing. `entities/people/real/
+  hipsFix.js` copies the hips track from Shoumik's own `fallOver` clip (`data/people.json → hipsFrom`).
+- **A carjacked driver wants his car back** (`pedestrians/carOwner.js`, `behaviour.carOwner`): he
+  stumbles, shouts, runs to his door; if Shoumik sits in the stopped car he drags him out
+  (`vehicle:pullOut` → the vehicles feature) and drives off; if Shoumik stands next to him he fights;
+  if Shoumik drives away he chases and gives up after 25 s / 28 m. New shouts `ped.shout.reclaim1/2`.
+- **Punched people hit back** (`behaviour.hitBack`: 75% fight at once, 70% fight again after getting up).
+
+Vehicles: only the owner's models (Drive folders "3d model", "3d human for breaking city",
+"3d car for breaking city")
+- Removed all Quaternius and Kenney car GLBs (16 files). New in `assets/vehicles/` (24 files, 4.1 MB with
+  the 2 earlier Sketchfab cars): the owner's rickshaw and CNG (replace the code-built ones on
+  Medium/High), traffic pack (sedan, muscle car, supercar, SUV, police car, ambulance, city bus, school
+  bus, garbage truck, van, service truck), RX-8-style and Essenza-style sports cars, "130" coupe,
+  ZIS-101 classic, Carrera-style and Temerario-style luxury cars, AE86-style hatchback, Humvee-style
+  police jeep, sport motorbike, BMX and mountain bike. Mapping: `data/vehicles.json → types.*.model`.
+- Not used on purpose: the bikini character, the two Asphalt 8 packs and the KLR 650 (licences).
+- Packer `tools/car-kit/pack-textured.js` now reads FBX, picks one vehicle out of a multi-vehicle pack
+  (`keep`), turns models nose-forward (`up`, `turn`), takes a texture for FBX files (`map`), welds before
+  simplifying, and reduces 2-million-triangle scans with `tools/car-kit/sloppy.mjs` (`sloppy`).
+- Game: a packed model without a Wheel mesh keeps its own wheels (no extra spinning wheels drawn);
+  wheels are found per axle (trucks with two rear axles, bikes with one column); `noseAt` can be per
+  asset; baked-colour cars are repainted per paint colour (`src/entities/vehicles/recolor.js`,
+  `realModels.recolor`, `model.recolor`) so sedans, SUVs, taxis and trucks still come in many colours.
+
+Characters
+- 7 new Mixamo crowd bodies from the Drive folder (`assets/people/mixamo/`): sweater_girl, hoodie_boy,
+  office_woman, doctor, tee_boy, eve, peasant_girl (~170–220 KB each), used by the office, student,
+  Gen-Z and kameez archetypes in `data/pedestrians.json → realBodies`.
+
+Credits: `assets/CREDITS.md` and the Credits page (`data/pages.json`, en + bn) name every CC BY author;
+the Carrera-style car is CC BY-SA (our changed copy is shared under the same licence).
+
+Tests: smoke-test passed; people-check (mixamo) passed with all 17 bodies; vehicle-shots: gallery, jack,
+ride and traffic fine — the ramp jump, "got out again", rickshaw pedalling and explosion steps fail
+exactly the same on the previous commit (stale test, see NEXT.md).
+
+Known issues
+- The rickshaw and CNG scans had to be cut from ~2 million to 18k triangles; their textures look a bit
+  smeared close up. Leguna and tank have no model in the folders (still code-built).
+- Low quality still shows the code-built vehicles (for slow phones).
+- The rickshaw, CNG, Humvee, AE86 and Temerario came without licence files (used as the owner's own).

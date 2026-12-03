@@ -440,7 +440,11 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   you on Low / Medium / High. All adults.
 - **Behaviour**: walk sidewalks, wait and cross at corners, pause, make way for Shoumik. When
   somebody is hit nearby they run, cower or shout (Bangla speech bubbles). Brave ones fight
-  back (3 punches to drop them).
+  back (3 punches to drop them). 2026-12-03: a car coming at somebody makes them flinch and
+  step aside, never lie down; most people Shoumik punches hit back (`behaviour.hitBack`); a
+  driver he drags out of a car runs back to his door, pulls Shoumik out if he sits in the stopped
+  car, fights him if he stands nearby, or chases on foot and gives up (`behaviour.carOwner`).
+  Dead police officers (and every other crowd body) now lie flat on the ground.
 - **Hangout spots** (`data/hotspots.json`): TSC (park, 8 dancers), Dhanmondi lakeside,
   Hatirjheel, Gulshan café. Dance mat, boombox, neon posts, Gen-Z dancers in time with the
   beat. Shoumik can join. No sexual content, no romance.
@@ -451,9 +455,10 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   kinds of `data/pedestrians.json`, painted per person + added hair / hijab / lungi / saree /
   kameez / panjabi / bags / basket / gun pieces). The model streams in right after the start
   (602 KB, Medium/High). Settings `data/people.json`.
-- **Realistic Mixamo people (2026-12-02)**: some of those real people use one of the owner's 10
-  Mixamo characters instead (Remy, The Boss, Brute, worker, SWAT, soldier, wrestler, Arissa,
-  Kachujin, Medea; `assets/people/mixamo/`, 1.8 MB, Medium/High) — chosen per archetype by
+- **Realistic Mixamo people (2026-12-02, +7 on 2026-12-03)**: some of those real people use one of
+  the owner's 17 Mixamo characters instead (Remy, The Boss, Brute, worker, SWAT, soldier, wrestler,
+  Arissa, Kachujin, Medea, and new: sweater girl, hoodie boy, office woman, doctor in scrubs, tee boy,
+  Eve, peasant-dress woman; `assets/people/mixamo/`, 3.2 MB, Medium/High) — chosen per archetype by
   `realBodies` in `data/pedestrians.json` / `police.json` / `army.json`; they play Shoumik's own
   clips. Settings `data/people.json → mixamo`.
 - **Animals (Roadmap 2 S5)**: stray dogs and cats on sidewalks; cows (Deshi, with the hump) and
@@ -466,23 +471,28 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 ## 5c. Vehicles and traffic
 | Vehicle | Top speed | Notes |
 |---|---|---|
-| Rickshaw | 22 km/h | painted art panel; can be hired (৳20) |
-| Bicycle | 31 km/h | |
-| CNG | 50 km/h | green three-wheeler; can be hired (৳100) |
-| Leguna | 58 km/h | stops at bus stops |
-| Motorbike | 112 km/h | leans into corners |
-| Sedan | 108 km/h | real 3D body on Medium/High |
-| Yellow cab | 104 km/h | real 3D body on Medium/High |
-| SUV | 101 km/h | heavy, tough; real 3D body |
-| Sports car | 155 km/h | fastest, best grip; 2 real 3D shapes |
-| Local bus | 61 km/h | very heavy, dented, stops at bus stops |
-| Police car | 126 km/h | navy/white real 3D car on Medium/High (pickup on Low); no logos; police AI in Session 6 |
-| Ambulance | 108 km/h | real 3D body |
-| Classic sedan | 112 km/h | realistic textured model (CC BY, badges removed); ৳70,000 |
-| Retro sports car | 151 km/h | realistic textured model (CC BY, no brand name); ৳180,000 |
+| Rickshaw | 22 km/h | the owner's own 3D rickshaw (painted hood and seat); can be hired (৳20) |
+| Bicycle | 31 km/h | BMX or mountain bike |
+| CNG | 50 km/h | the owner's own 3D green CNG; can be hired (৳100) |
+| Leguna | 58 km/h | stops at bus stops; code-built (no model yet) |
+| Motorbike | 112 km/h | sport bike, leans into corners |
+| Sedan | 108 km/h | sedan or muscle car, repainted in many colours |
+| Yellow cab | 104 km/h | yellow sedan |
+| SUV | 101 km/h | heavy, tough |
+| Sports car | 155 km/h | fastest, best grip; 3 shapes |
+| Local bus | 61 km/h | city bus or yellow school bus; stops at bus stops |
+| Police car | 126 km/h | black-and-white police sedan; no logos |
+| Ambulance | 108 km/h | |
+| Classic sedan | 112 km/h | two classic shapes; ৳70,000 |
+| Retro sports car | 151 km/h | two retro coupes, no brand names; ৳180,000 |
+| Pickup / microbus / truck / army truck | | service truck, van, garbage truck (olive for the army) |
+| Luxury car / hatchback / police jeep | | two supercars / 80s hatchback / Humvee-style jeep |
 
-Real 3D bodies come from free CC0 packs and two CC BY Sketchfab cars (`assets/CREDITS.md`), switched by
-`data/vehicles.json → realModels.useOn`. The MRT Line 6 trains also use a real 3D model on
+2026-12-03: every real 3D vehicle is one of the owner's Drive models (`assets/vehicles/`, 4.1 MB,
+licences in `assets/CREDITS.md`); the old Quaternius / Kenney cars are gone. They show on
+Medium/High (`data/vehicles.json → realModels.useOn`); Low and the leguna / tank use code-built
+bodies. Cars whose colour is baked into their texture are repainted in game
+(`src/entities/vehicles/recolor.js`). The MRT Line 6 trains also use a real 3D model on
 Medium/High. Gun models are ready for Session 6 (`data/weapons.json`).
 
 - **Driving**: arcade physics made for this game (no physics engine). Handbrake = drift.
