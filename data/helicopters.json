@@ -46,7 +46,7 @@
       "camera": 1.1
     },
     "apache": {
-      "_comment": "Owner request 2026-12-04: Shoumik's army attack helicopter on the helipad on the roof of Shoumik Villa (villa below), plain olive, no real army markings. Owner 2026-12-04: drawn with the SAME real Apache model as the police helicopter (model.heli.police = assets/helicopters/police.glb, repainted with colors); seatGlb = the pilot's seat in that model. The code-built gunship (build 'attack', seat; src/features/helicopters/model.js) shows only until the file has loaded, or if it fails. Rockets: the arsenal feature (data/villa.json → arsenal.apache.pods = the model's rocket pod mouths).",
+      "_comment": "Owner request 2026-12-04: Shoumik's army attack helicopter on the helipad on the roof of Shoumik Villa (villa below), plain olive, no real army markings. Owner 2026-12-04: drawn with the SAME real Apache model as the police helicopter (model.heli.police = assets/helicopters/police.glb, repainted with colors); seatGlb = the pilot's seat in that model. The code-built gunship (build 'attack', seat; src/features/helicopters/model.js) shows only until the file has loaded, or if it fails. Rockets: the arsenal feature (data/villa.json → arsenal.apache.pods = the model's rocket pod mouths). cameraMode (owner 2026-12-04) = the camera block of data/camera.json used while flying it (gunship: whole helicopter on screen, crosshair ahead of it; other types use flying).",
       "name": { "en": "Army Attack Helicopter", "bn": "আর্মি অ্যাটাক হেলিকপ্টার" },
       "model": "model.heli.police",
       "seatGlb": [0, 0.95, 1.9],
@@ -57,7 +57,8 @@
       "turn": 1.15,
       "climb": 1.2,
       "health": 900,
-      "camera": 1.15
+      "camera": 1.15,
+      "cameraMode": "gunship"
     }
   },
   "villa": {

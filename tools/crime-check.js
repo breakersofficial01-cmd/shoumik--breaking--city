@@ -1,7 +1,7 @@
 // Crime, weapons and police check (Session 6) for Claude sessions (not part of the game).
 // Boots the game headless with a fresh save and runs, checking every number:
 //   weapon shop (pistol + ammo + armour), shooting a pedestrian dead with phone aim assist,
-//   wanted stars from the crimes, police on foot / pickups / helicopter by star level, stars
+//   wanted stars from the NUMBER of crimes (10 per star), police on foot / pickups / helicopter (5 stars + 50 more crimes), stars
 //   fading out of sight, BUSTED with enough cash (pay bail → Police HQ), BUSTED without cash
 //   (jail → study → released), jail kept after a reload, WASTED (new session: ৳500 cut, everything kept, start point),
 //   desktop free aim, the cricket bat, a molotov fire, knife, grenade, grenade launcher
@@ -166,8 +166,14 @@ const BN = /[০-৯]/;
     check(s.ammo.pistol < pistol.startAmmo + pistol.ammoPack, 'bullets were used');
     await wait(400);
     await shot('shot-dead');
+    // Owner rule 2026-12-04: stars come from the NUMBER of crimes (10 → 1 star). One murder (plus
+    // shots fired) is not enough yet; 10 crimes in all are.
     let stars = await page.evaluate(() => Number(document.querySelectorAll('.hud-stars span.on').length));
-    check(stars >= 1, `murder gives wanted stars (${stars})`);
+    check(stars === 0, `one murder alone gives no star yet (${stars})`);
+    await page.evaluate(() => { for (let i = 0; i < 10; i++) window.BC.events.emit('crime:committed', { type: 'assault', x: 0, z: 0 }); });
+    await wait(300);
+    stars = await page.evaluate(() => Number(document.querySelectorAll('.hud-stars span.on').length));
+    check(stars === 1, `10+ crimes = 1 star (${stars})`);
 
     // ---- police by level
     await wait(4000);
@@ -182,7 +188,11 @@ const BN = /[০-৯]/;
     await ev('wanted:set', { stars: 5 });
     await wait(3500);
     pol = await police();
-    check(pol.heli, '5 stars: helicopter');
+    check(!pol.heli, '5 stars (50 crimes): no helicopter yet');
+    await ev('wanted:set', { crimes: 100 });   // 50 more crimes at 5 stars
+    await wait(3500);
+    pol = await police();
+    check(pol.heli, '5 stars + 50 more crimes: helicopter');
     await page.evaluate(() => { window.BC.cameraRig.pitch = 0.8; });
     await wait(1500);
     await shot('police-heli');

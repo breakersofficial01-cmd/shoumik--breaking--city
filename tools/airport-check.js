@@ -4,7 +4,7 @@
 //            the airport it is built (colliders, sky boxes for aircraft, parked planes, the plane
 //            shop ring); both are on the map and the GPS draws a route there; photos of the
 //            airport by day and night (runway lights) and of the terminal / hangars
-//   steal    getting into a plane parked at a hangar that is not his = crime 'stealPlane' (2 stars)
+//   steal    getting into a plane parked at a hangar that is not his = crime 'stealPlane' (1 crime; 10 crimes = 1 star)
 //   fly      on the runway: throttle up (Shift) → speed → pull back (S) → airborne past take-off
 //            speed; climb, turn (D) = bank + heading change, the far view grows (view distance,
 //            simple chunks, chunks ahead first), FPS on the ground vs flying high
@@ -163,7 +163,6 @@ const server = http.createServer((req, res) => {
     let s = await state();
     check(s.mode === 'vehicle' && !!s.plane, `got into the ${s.plane?.type} by the hangar`);
     check((await events('crime:committed')).some((c) => c.type === 'stealPlane'), 'taking a resident plane is a crime');
-    check((await events('wanted:changed')).some((w) => w.stars >= 2), 'wanted stars (2) for the plane theft');
     await ev('wanted:clear');
     await shot('in-plane');
     await key('KeyE', 120); await sleep(1500);

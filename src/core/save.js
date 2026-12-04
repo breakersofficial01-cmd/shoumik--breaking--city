@@ -13,13 +13,16 @@
 import { events } from './events.js';
 import { log } from './debug.js';
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 // Roadmap 3 C3: the first city's edges in metres (14 x 16 blocks of 96 m + one 14 m road,
 // centred on 0, 0 — data/world.json → grid.anchor). Kept here as a historical fact for migration 6.
 const FIRST_CITY = { x: (14 * 96 + 14) / 2, z: (16 * 96 + 14) / 2 };
 /** A saved spot { x, z } that was outside the first city (countryside) — dropped by migration 6. */
 const outsideFirstCity = (p) => !p || !Number.isFinite(p.x) || !Number.isFinite(p.z) || Math.abs(p.x) > FIRST_CITY.x || Math.abs(p.z) > FIRST_CITY.z;
+
+/** Wanted heat points per star before save v8 (historical, for migration 7 only). */
+const OLD_HEAT_STARS = [30, 120, 300, 600, 1000];
 
 /** MIGRATIONS[n] upgrades a save from version n to n+1. */
 const MIGRATIONS = {
@@ -53,6 +56,15 @@ const MIGRATIONS = {
     const cities = { ...(old.cities || {}) };
     if (cities.breaking) cities.breaking = fix(cities.breaking);
     return (old.city || 'breaking') === 'breaking' ? { ...fix(old), cities } : { ...old, cities };
+  },
+  // Version 8 (owner rule 2026-12-04): wanted stars come from the NUMBER of crimes (10 / 20 / 30 /
+  // 40 / 50) instead of heat points. A chase saved in the old points keeps its stars: the old star
+  // thresholds below are a historical fact (economy.json before this version), each star → 10 crimes.
+  7: (old) => {
+    const heat = old.wanted?.heat;
+    if (!Number.isFinite(heat) || heat <= 0) return { ...old, wanted: null };
+    const stars = OLD_HEAT_STARS.filter((at) => heat >= at).length;
+    return { ...old, wanted: { heat: stars * 10 } };
   },
 };
 
@@ -89,7 +101,7 @@ function defaults({ startCash = 500, starter = null } = {}) {
     ammo: gun ? { [gun]: starter.ammo || 0 } : {}, // weapon id -> bullets (molotovs: bottles)
     weapon: gun,                     // weapon id in his hand (null = fists)
     armour: 0,                        // body armour points (data/combat.json → player.armourMax)
-    wanted: null,                     // { heat } — a chase goes on after a reload
+    wanted: null,                     // { heat } = the crime count (save v8) — a chase goes on after a reload
     jail: null,                       // { owed, paid } while he studies his way out of jail
     stats: {},                        // kills, policeKilled, carsDestroyed, longestChase, busted, wasted, shotsFired
     flags: {},                        // misc one-off flags (age gate etc.)

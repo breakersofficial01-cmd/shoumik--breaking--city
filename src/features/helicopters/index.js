@@ -168,7 +168,7 @@ function enter(h) {
   p.grounded = true;
   g.events.emit('player:action', { name: 'sit' });
   g.events.emit('controls:mode', { mode: 'flying' });
-  g.cameraRig.setTarget(h, 'flying', true, h.T.camera || 1);
+  g.cameraRig.setTarget(h, h.T.cameraMode || 'flying', true, h.T.camera || 1); // the Apache: 'gunship' (data/camera.json)
   setPrompt(null);
   seatPlayer();
   g.events.emit('heli:entered', { id: h.id, type: h.type, stolen });

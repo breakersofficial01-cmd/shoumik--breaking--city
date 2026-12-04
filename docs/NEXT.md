@@ -468,3 +468,10 @@
 - Police woman's thighs stretch a little in the run clip; a hand-rigged version would fix it.
 - Show 3D people on Low too (a few, citizens only) once Low-phone fps allows it.
 - Visible drivers in closed cars (citizens at the wheel behind glass).
+
+## Ideas noted 2026-12-04 (crime-count stars, Apache view, HQ fight)
+- Show the crime count on the HUD next to the stars (e.g. "২৩/৩০") so players see how close the next
+  star is; `wanted:changed` already carries `crimes`.
+- A Settings slider for the Apache view distance (`data/camera.json → gunship.distance`) for players who
+  want the helicopter bigger on screen.
+- Police HQ fight: officers could take cover behind the front desk; a lockdown of the HQ door.

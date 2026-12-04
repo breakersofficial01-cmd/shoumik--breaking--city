@@ -3,7 +3,8 @@
 //   2 stars  more officers, now with pistols
 //   3 stars  + police pickups that chase and ram him; their crew jumps out when he is on foot
 //   4 stars  + the black-uniform unit (rifles) in black pickups, and road blocks ahead of him
-//   5 stars  everything + a helicopter with a spotlight and a gunner
+//   5 stars  everything; the helicopter (spotlight + gunner) only after wanted.helicopterAfter MORE
+//            crimes at 5 stars (owner rule 2026-12-04: crime feature → wanted:changed { helicopter })
 // Numbers: data/police.json (levels, spawn, officer, car, roadblock, helicopter). No real
 // police names, crests or logos are used.
 //
@@ -14,7 +15,7 @@
 // vehicle that has stopped) → player:busted { stars }. The jail feature does the rest.
 //
 // Events
-//   listens  wanted:changed { stars }, police:standDown {} (Update 9b: penalty paid → all units leave), player:attack (punches / bat / machete on officers),
+//   listens  wanted:changed { stars, helicopter }, police:standDown {} (Update 9b: penalty paid → all units leave), player:attack (punches / bat / machete on officers),
 //            explosion { x, z, radius, by }, vehicle:driverEjected { police: true } (a police
 //            driver dragged out becomes an officer), vehicle:entered (he took a police car)
 //   sends    map:blips { id: 'police' } (Session 9: where the police are, while wanted)
@@ -45,6 +46,7 @@ let heli = null;
 let roadblocks = null;
 let bubbles = null;
 let stars = 0;
+let heliAllowed = false;  // wanted:changed { helicopter } — 50 more crimes at 5 stars
 let spawnIn = 0;
 let sightIn = 0;
 let seen = null;          // last police:sight sent (null = send the next one whatever it is)
@@ -121,7 +123,7 @@ function staff(dt) {
   } else if (chasing < scaled(L.cars)) {
     spawnCar();
   }
-  if (L.helicopter && !heli) {
+  if (L.helicopter && heliAllowed && !heli) {
     const p = playerPos();
     heli = new Helicopter({ ...ctx, hooks: heliHooks }, p.x + 60, p.z + 60);
   }
@@ -294,15 +296,19 @@ function standDown() {
   heli = null;
   heliKiller = null;
   stars = 0;
+  heliAllowed = false;
   bust = 0;
   spawnIn = cfg.spawn.every;
   blipsShown = true; // so the next map update removes the dots
   blipIn = 0;
 }
 
-function onWanted({ stars: n }) {
+function onWanted({ stars: n, helicopter = false }) {
   const before = stars;
   stars = n || 0;
+  const heliBefore = heliAllowed;
+  heliAllowed = !!helicopter;
+  if (heliBefore && !heliAllowed && stars > 0) heli?.leave(); // a star faded: the helicopter goes home
   if (stars === 0 && before > 0) {
     for (const o of officers) o.retreat();
     for (const c of cars) c.retreat();

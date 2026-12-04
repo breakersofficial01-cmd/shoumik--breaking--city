@@ -195,6 +195,10 @@ export class ChaseCamera {
     if (R) cy = Math.min(cy, R.y1 - R.pad);
     this.camera.position.set(cx, cy, cz);
     this.camera.lookAt(tx, ty, tz);
+    // lookUp (radians; 2026-12-04 the Apache 'gunship' view): tilt the view up from the target by a
+    // fixed angle, so the whole aircraft always sits in the lower part of the screen (whatever the
+    // pitch) and the crosshair in the middle shows what is AHEAD of it instead of its cockpit.
+    if (m.lookUp) this.camera.rotateX(m.lookUp);
     if (this.trauma > 0) this.applyShake(dt);
     this.dbg?.update();
   }

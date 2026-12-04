@@ -4,10 +4,10 @@
 //            the map; photos of a tower and its roof (day + night)
 //   lift     the lift ring in front of a tower → E → Shoumik on the roof deck (y = roof); walking
 //            keeps him on it; the roof lift ring → E → back on the street
-//   steal    getting into the resident helicopter = crime 'stealHelicopter' (2 stars)
+//   steal    getting into the resident helicopter = crime 'stealHelicopter' (1 crime; 10 crimes = 1 star)
 //   fly      take off (Space), climb past 100 m, fly forward (W) and turn (D): speed, tilt; the far
 //            view grows (view distance, simple far chunks, camera pull); FPS logged on the pad and
-//            flying high; the police helicopter at 5 stars flies above him
+//            flying high; the police helicopter (5 stars + 50 more crimes) flies above him
 //   crash    flying into a tall building stops it (no flying through) and costs health
 //   land     over another tower: down (Shift) onto its helipad → E → on that roof deck; lift down
 //   ground   an empty helicopter sinks to the road; get in, hop, land on the road → E → street
@@ -154,7 +154,6 @@ const server = http.createServer((req, res) => {
     const s = await state();
     check(s.mode === 'vehicle' && !!s.heli, 'got into the helicopter on the pad');
     check((await events('crime:committed')).some((c) => c.type === 'stealHelicopter'), 'taking a resident helicopter is a crime');
-    check((await events('wanted:changed')).some((w) => w.stars >= 2), 'wanted stars (2) for the helicopter theft');
     await ev('wanted:clear');
   }
 
@@ -188,7 +187,7 @@ const server = http.createServer((req, res) => {
     await page.keyboard.up('KeyW');
     await shot('far-view');
     // Police at 5 stars: their helicopter flies above him.
-    await ev('wanted:set', { stars: 5 });
+    await ev('wanted:set', { crimes: 100 }); // 5 stars + 50 more crimes = the police helicopter (owner rule 2026-12-04)
     const above = await wait(() => { const h = window.BC.debugPolice?.heli(); const p = window.BC.player.position; return h && h.alive && h.y > p.y + 5; }, null, 90000);
     check(above, 'the police helicopter (5 stars) comes and flies above the flying player');
     await shot('police-heli');

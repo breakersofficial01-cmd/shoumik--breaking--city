@@ -43,8 +43,25 @@
   "indoorLight": { "ambient": 0.4, "selfLight": 0.22 },
   "sleep": { "fadeSeconds": 1.6 },
   "police": {
-    "_comment": "Police with stars cannot see or shoot him inside and his stars do NOT fade (they wait at the door) — walking out means meeting them. bustInHq: walking into Police HQ with stars = busted at once (bail at the front desk).",
-    "bustInHq": true
+    "_comment": "Police with stars cannot see or shoot him inside and his stars do NOT fade (they wait at the door) — walking out means meeting them. bustInHq: walking into Police HQ with stars = busted at once (bail at the front desk). hqFight (2026-12-04): attacking an officer inside = alarm, see below.",
+    "bustInHq": true,
+    "hqFight": {
+      "_comment": "Owner request 2026-12-04 (src/features/interiors/hqFight.js): hurting or killing an officer INSIDE Police HQ sets off the alarm: crime policeHqAttack (data/economy.json, at least 1 star at once, the street police wait at the door), every living officer in the lobby shoots back and more officers (reinforcementArchetype of data/police.json → archetypes) run in through the door. accuracy = chance a shot hits at 8 m (more when closer); damage / reinforcementDamage = health per hit; fireEvery / reinforcementFireEvery = seconds between shots [min, max]; firstShotSeconds = delay before an officer's first shot; reinforceEvery = seconds between new officers (firstReinforcementSeconds for the first); maxInside = most fighting officers alive at once; maxReinforcements = most that come in per visit; runInSeconds / runSpeed (m/s) = how long and fast a new officer runs in from the door before he stops (or keepDistance m from Shoumik).",
+      "accuracy": 0.4,
+      "damage": 7,
+      "reinforcementDamage": 6,
+      "fireEvery": [0.9, 1.6],
+      "reinforcementFireEvery": [0.35, 0.8],
+      "firstShotSeconds": [0.5, 1.2],
+      "firstReinforcementSeconds": 3,
+      "reinforceEvery": 4,
+      "maxInside": 5,
+      "maxReinforcements": 8,
+      "reinforcementArchetype": "swat",
+      "runInSeconds": 1.2,
+      "runSpeed": 4.5,
+      "keepDistance": 4
+    }
   },
   "rooms": {
     "home": {

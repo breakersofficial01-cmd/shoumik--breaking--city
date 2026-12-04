@@ -17,7 +17,9 @@
 // Police rule (owner's choice for S11): police WAIT AT THE DOOR. Inside, nobody can see, shoot,
 // punch or bust him and his stars do not fade (wanted:hold); officers gather at the door, so walking
 // out with stars means meeting them. Walking into Police HQ with stars = busted at once.
-// Inside he is safe (game.player.indoor: no damage). 2026-12-04 (owner): he can punch and shoot inside
+// 2026-12-04 (owner): hurting or killing an officer INSIDE Police HQ sets off the alarm (./hqFight.js):
+// stars at once (crime policeHqAttack), the officers there shoot back and more run in.
+// Inside he is otherwise safe (game.player.indoor: no damage). 2026-12-04 (owner): he can punch and shoot inside
 // and everybody in a room can be killed (./people.js, src/entities/people/shootable.js).
 //
 // Events  listens shops:placed { spots } (shops: rings that became doors + homes), home:owned,
@@ -36,6 +38,7 @@ import { log, debugLine } from '../../core/debug.js';
 import { pickName } from '../../ui/i18n.js';
 import { dirByName } from '../../world/roads.js';
 import { acquireCrowd } from '../../entities/people/crowd.js';
+import { acquireCombatFx } from '../../entities/effects/combatFx.js';
 import { buildRoom, brandRoom } from './room.js';
 import { findWall, cornerSpot, makeDoorMarker } from './doors.js';
 import { RoomPeople } from './people.js';
@@ -61,7 +64,7 @@ let offs = [];
 let seed = 1;
 
 const LAYER = 5;           // camera layer used while inside: only the room, Shoumik, people and lights
-const KEEP = ['shoumik', 'crowd', 'real-people'];
+const KEEP = ['shoumik', 'crowd', 'real-people', 'bullet-tracers', 'blood-pools'];
 let layerTimer = 0;
 let cameraMask = null;
 const furnitureOn = () => cfg.furnitureOn.includes(game.qualityName);
@@ -215,7 +218,7 @@ function show(door, index, at = null) {
   game.events.emit('player:teleport', { x: spot.x, z: spot.z, heading: spot.heading, deck: { ...room.deck, exit: door.outside } });
   room.group.visible = true;
   const share = cfg.peopleShare[game.qualityName] ?? 1;
-  const people = prev?.room === room ? prev.people : new RoomPeople(game, crowd, room, share, seed ^ (doors.indexOf(door) * 977 + index * 31));
+  const people = prev?.room === room ? prev.people : new RoomPeople(game, crowd, room, share, seed ^ (doors.indexOf(door) * 977 + index * 31), door.kind === 'police');
   inside = { door, index, room, people, armed: false, deck: game.player.deck };
   game.cameraRig.room = { ...room.camRoom, pad: cfg.camera.roomPadding };
   setLayer(true);
@@ -404,6 +407,7 @@ export default {
     seed = (g.config.get('world').seed ^ 0x51a7e) >>> 0;
     g.cameraRig.cfg.interior = cfg.camera;
     crowd = await acquireCrowd(g);
+    await acquireCombatFx(g); // muzzle flashes / tracers / blood of the Police HQ fight (./hqFight.js)
     const facade = g.world.shared.facadeMaterial;
     mats = {
       lit: selfLit(new THREE.MeshLambertMaterial({ map: facade.map, vertexColors: true }), cfg.indoorLight.selfLight),
@@ -421,7 +425,12 @@ export default {
       g.events.on('shops:placed', onShopsPlaced),
       g.events.on('input:action', onAction),
       g.events.on('class:closed', () => standUp(true)),
-      g.events.on('wanted:changed', ({ stars: s }) => { stars = s || 0; }),
+      g.events.on('wanted:changed', ({ stars: s }) => {
+        // Stars that come up INSIDE (e.g. the Police HQ alarm): they must not fade while he hides in
+        // here — the police wait at the door, like when he walked in wanted.
+        if (inside && !stars && s > 0) game.events.emit('wanted:hold', { on: true });
+        stars = s || 0;
+      }),
       g.events.on('bail:due', onBailDue),
       g.events.on('bail:paid', () => { bailDue = false; }),
       g.events.on('language:changed', () => doors.forEach((d) => d.marker.redraw())),

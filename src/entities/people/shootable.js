@@ -17,6 +17,9 @@
 // Killing one: he falls ('down', lies still), a blood pool spreads under him, ped:killed and
 // crime:committed { murder } are sent (wanted stars like on the street); the rest of the room is
 // scared (opts.scare). The body stays until the room / venue is thrown away.
+// Police (opts.police, e.g. Police HQ officers, 2026-12-04): a hit is combat:hit { police } (the crime
+// feature makes it 'assaultPolice') and a death is police:killed (crime 'killPolice', police stats)
+// instead of assault / murder. opts.hurt(s, info) (constructor) is told about every hit and death.
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const REACH_Y = 2.5;  // a punch only reaches people on the same floor (rooms sit under the city)
@@ -25,12 +28,14 @@ const BLAST_Y = 4;    // a blast only reaches people this close in height (not a
 export class Shootables {
   /**
    * @param {object} game
-   * @param {object} opts  { fx: CombatFx (blood), scare(x, z): called when someone is hurt or killed }
+   * @param {object} opts  { fx: CombatFx (blood), scare(x, z): called when someone is hurt or killed,
+   *                         hurt(entry, info): called on every hit / death (info.by = who) }
    */
   constructor(game, opts = {}) {
     this.game = game;
     this.fx = opts.fx || game.combatFx || null;
     this.scare = opts.scare || null;
+    this.hurt = opts.hurt || null;
     this.cfg = game.config.get('combat').people;
     this.list = new Set();
     this.offs = [
@@ -70,7 +75,12 @@ export class Shootables {
     if (info.kind === 'melee' && info.weapon !== 'fists') this.fx?.blood(p.x, p.y + 1.2, p.z, info.dirX || 0, info.dirZ || 0);
     if (s.life <= 0) { this.kill(s, info); return 'killed'; }
     if (info.kind !== 'fire' || Math.random() < 0.3) s.animator.play('hit');
-    if (info.by === 'player') this.game.events.emit('crime:committed', { type: 'assault', x: p.x, z: p.z });
+    if (info.by === 'player') {
+      // Melee sends its own combat:hit (onMelee); bullets / fire on an officer = assaulting the police.
+      if (!s.police) this.game.events.emit('crime:committed', { type: 'assault', x: p.x, z: p.z });
+      else if (info.kind !== 'melee') this.game.events.emit('combat:hit', { kind: 'police', by: 'player', police: true, killed: false });
+    }
+    this.hurt?.(s, info);
     this.scare?.(p.x, p.z);
     return 'hit';
   }
@@ -85,8 +95,12 @@ export class Shootables {
     if (dirX || dirZ) p.heading = Math.atan2(-dirX, -dirZ); // falls away from the shot
     s.animator.play('down');
     this.fx?.pool(p.x + dirX * 0.5, p.z + dirZ * 0.5, null, p.y);
-    this.game.events.emit('ped:killed', { x: p.x, z: p.z, by: info.by || null });
-    if (info.by === 'player') this.game.events.emit('crime:committed', { type: 'murder', x: p.x, z: p.z });
+    if (s.police) this.game.events.emit('police:killed', { x: p.x, z: p.z, by: info.by || null }); // crime 'killPolice'
+    else {
+      this.game.events.emit('ped:killed', { x: p.x, z: p.z, by: info.by || null });
+      if (info.by === 'player') this.game.events.emit('crime:committed', { type: 'murder', x: p.x, z: p.z });
+    }
+    this.hurt?.(s, info);
     this.scare?.(p.x, p.z);
   }
 

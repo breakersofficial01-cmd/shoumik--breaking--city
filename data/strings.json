@@ -158,6 +158,7 @@
     "interior.noBail": { "en": "Nothing to pay here. You are free!", "bn": "এখানে কিছু দিতে হবে না। তুমি মুক্ত!" },
     "interior.payFirst": { "en": "Pay the bail at the front desk first!", "bn": "আগে সামনের ডেস্কে জামিনের টাকা দাও!" },
     "interior.policeWait": { "en": "The police are waiting outside the door!", "bn": "পুলিশ দরজার বাইরে অপেক্ষা করছে!" },
+    "interior.hqAlarm": { "en": "ALARM! The police in the HQ are shooting back — more officers are coming!", "bn": "পুলিশ সদর দপ্তরে সতর্কতা! পুলিশ গুলি চালাচ্ছে — আরও পুলিশ আসছে!" },
     "entrance.prompt": { "en": "{place} — press Enter (E) to go in", "bn": "{place} — ভেতরে যেতে ‘ঢোকো’ চাপো" },
     "entrance.soon": { "en": "Classes open soon here! Lesson Check and Quiz Class are coming.", "bn": "শীঘ্রই এখানে ক্লাস শুরু হবে! লেসন চেক আর কুইজ ক্লাস আসছে।" },
     "class.title": { "en": "{place} — Class Mode", "bn": "{place} — ক্লাস মোড" },

@@ -1,7 +1,10 @@
 // Feature: crime (Session 6). Turns crimes into wanted stars and keeps Shoumik's crime stats.
 //
-// Wanted level: every crime adds heat points (data/economy.json → wanted.crimes); the number
-// of stars is how many wanted.starAt values the heat has passed (max 5). While stars are up and
+// Wanted level (OWNER RULE 2026-12-04): stars come from the NUMBER of crimes. `heat` is the crime
+// count: every crime adds wanted.crimes[type] (data/economy.json; 1 for almost every crime) and the
+// number of stars is how many wanted.starAt values it has passed (10 → 1 star, 20, 30, 40, 50 → 5).
+// The police helicopter is NOT sent with the 5th star: only after wanted.helicopterAfter MORE crimes
+// while he has 5 stars (wanted:changed { helicopter: true }; the police feature sends it then). While stars are up and
 // no police unit can see him (police:sight { seen: false }) for wanted.fadeSeconds, one star
 // fades. Stars blink on the HUD while he is out of sight. Busted / wasted clear everything.
 //
@@ -18,7 +21,8 @@
 //            wanted:set { stars }         (debug / testing: force a level)
 //            wanted:amnesty { seconds }   (Update 9b: after bail / jail / a new life no crime counts for a while,
 //                                          e.g. a car set on fire in the chase that explodes later)
-//   sends    wanted:changed { stars, seen }    stats:changed { stats }
+//   sends    wanted:changed { stars, seen, helicopter, crimes }    stats:changed { stats }
+//            (crimes = the crime count now; helicopter = the police may send the helicopter)
 
 import { debugLine, log } from '../../core/debug.js';
 
@@ -35,6 +39,7 @@ let grace = 0;           // seconds a fresh crime counts as "seen" (police are o
 let chase = 0;           // seconds of the current chase
 let assaultCooldown = 0;
 let amnesty = 0;         // seconds in which crimes add no heat (after the penalty is paid)
+let heliSent = false;     // the last `helicopter` flag sent in wanted:changed
 let offs = [];
 
 const stats = () => game.save.data.stats;
@@ -60,18 +65,30 @@ function onSight() {
   publish();
 }
 
+/** 5 stars AND helicopterAfter more crimes on top of the 5th star's count → the helicopter may come. */
+function heliAllowed() {
+  const max = game.config.get('game').wantedStarsMax;
+  return stars >= max && heat >= W.starAt[max - 1] + (W.helicopterAfter ?? 0);
+}
+
 function publish() {
-  game.events.emit('wanted:changed', { stars, seen: seen || grace > 0 });
+  game.events.emit('wanted:changed', { stars, seen: seen || grace > 0, helicopter: heliAllowed(), crimes: Math.round(heat) });
 }
 
 function setHeat(h) {
   heat = Math.max(0, Math.min(W.maxHeat, h));
   const next = starsFor(heat);
-  if (next === stars) return;
+  if (next === stars) {
+    // Same stars, but the helicopter may just have been earned (50 more crimes at 5 stars).
+    const heliNow = heliAllowed();
+    if (heliNow !== heliSent) { heliSent = heliNow; publish(); }
+    return;
+  }
   if (next > 0 && stars === 0) chase = 0;
   if (next === 0 && stars > 0) endChase();
   stars = next;
   unseen = 0;
+  heliSent = heliAllowed();
   publish();
 }
 
@@ -99,6 +116,7 @@ function clear() {
   stars = 0;
   unseen = 0;
   grace = 0;
+  heliSent = false;
   publish();
 }
 
@@ -120,7 +138,8 @@ export default {
       // Roadmap 2 S6: riding a bus / train never clears stars (no fading while riding).
       g.events.on('wanted:hold', ({ on }) => { hold = !!on; }),
       g.events.on('wanted:amnesty', ({ seconds = 0 } = {}) => { amnesty = Math.max(amnesty, seconds); clear(); }),
-      g.events.on('wanted:set', ({ stars: n = 0 }) => setHeat(n > 0 ? W.starAt[Math.min(n, W.starAt.length) - 1] : 0)),
+      // Debug / tests: { stars } = the lowest count of that many stars, or { crimes } = an exact count.
+      g.events.on('wanted:set', ({ stars: n = 0, crimes }) => setHeat(Number.isFinite(crimes) ? crimes : n > 0 ? W.starAt[Math.min(n, W.starAt.length) - 1] : 0)),
       g.events.on('police:sight', ({ seen: s }) => { policeSeen = !!s; onSight(); }),
       g.events.on('army:sight', ({ seen: s }) => { armySeen = !!s; onSight(); }),
       g.events.on('army:killed', ({ by }) => { if (by === 'player') bump('kills'); }),
@@ -166,7 +185,7 @@ export default {
         setHeat(stars >= 2 ? W.starAt[stars - 2] : 0);
       }
     }
-    debugLine('wanted', `stars ${stars} heat ${Math.round(heat)} ${seen ? 'seen' : `unseen ${unseen.toFixed(0)}s`} chase ${chase.toFixed(0)}s`);
+    debugLine('wanted', `stars ${stars} crimes ${Math.round(heat)}${heliSent ? ' HELI' : ''} ${seen ? 'seen' : `unseen ${unseen.toFixed(0)}s`} chase ${chase.toFixed(0)}s`);
   },
 
   dispose() {

@@ -2286,3 +2286,28 @@ with the models in "animals" (all of them).
   rockets leave from the model's wing pods (`data/villa.json → arsenal.apache.pods` [±1.45, 1.0, 0.95]).
 - The villa tank already uses the owner's Drive tank (hull + turning turret) since the merge with main.
 - Tested headless: the real model loads on the roof, enter (no crime), fly, rockets fire and explode.
+
+## 2026-12-04 — Wanted stars by crime count, Apache camera + aim, Police HQ fight (owner request)
+- **Wanted stars = number of crimes** (owner rule). Every crime now counts once
+  (`data/economy.json → wanted.crimes`, almost all 1): 10 crimes = ★, 20 = ★★, 30 = ★★★, 40 = ★★★★,
+  50 = ★★★★★ (`wanted.starAt`). Kept as special rules: army trespass = 10 (★ at once), attacking the army
+  = 50 (★★★★★ at once), attacking an officer inside Police HQ = 10 (★ at once).
+- **The police helicopter no longer comes with the 5th star**: only after **50 more crimes** at 5 stars
+  (`wanted.helicopterAfter`). `src/features/crime/` sends `wanted:changed { stars, seen, helicopter,
+  crimes }`; `src/features/police/` only sends the helicopter when `helicopter` is true (and sends it home
+  if a star fades). `wanted:set { crimes }` sets an exact count (debug / tests).
+- Save v8 (`src/core/save.js`, migration 7): a chase saved in the old heat points keeps its stars.
+- **Apache camera** (`data/camera.json → gunship`, `data/helicopters.json → types.apache.cameraMode`):
+  further back and higher so the whole helicopter is on screen, and tilted up by `lookUp` (new in
+  `src/entities/chaseCamera.js`) so the helicopter sits low on the screen and the yellow crosshair in the
+  middle is in FRONT of it, on the target, instead of on the cockpit. Rockets land on the crosshair
+  (tested: blast at 0.50, 0.50 of the screen). Other helicopters keep the old view.
+- **Police HQ fight** (`src/features/interiors/hqFight.js`, `data/interiors.json → police.hqFight`):
+  hurting or killing an officer inside Police HQ = alarm: ★ at once, the officers in the lobby shoot
+  back (`player:damage { indoor: true }` is the only damage that reaches him indoors), black-uniform
+  officers run in through the door; the stars no longer fade while he hides inside (before, a kill in
+  the HQ faded away inside and nobody came). Killing a room officer now counts as killing police
+  (`police:killed`, police stats); shooting one is `assaultPolice` (`src/entities/people/shootable.js`).
+- New string `interior.hqAlarm`. Bullet tracers and blood pools are now also drawn inside rooms.
+- Tools: `tools/crime-check.js` (10 crimes = 1 star, no helicopter at 50, helicopter at 100),
+  `heli-check.js` / `airport-check.js` (thefts are crimes, no longer 2 stars).

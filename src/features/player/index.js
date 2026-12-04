@@ -7,7 +7,8 @@
 //               player:died { x, z, by }               health reached 0 (the jail feature takes over)
 // Events heard: player:heal { amount | share | full }  (food stalls, sleeping at home)
 //               player:hit { power }            punches, crashes (power × health.damagePerPower)
-//               player:damage { amount, x?, z?, by? }  bullets, fire, blasts (armour takes a share first)
+//               player:damage { amount, x?, z?, by?, indoor? }  bullets, fire, blasts (armour takes a share first;
+//                 indoor = true also hurts him inside a building — the Police HQ fight)
 //               player:armour { amount | full } body armour from the weapon shop
 //               explosion { x, z, radius }      hurts him when he is on foot nearby
 //               player:teleport { x, z, heading, deck? }  move him (after busted / wasted).
@@ -91,8 +92,10 @@ function setArmour(value) {
 }
 
 /** Lose health (armour takes its share first). Reaching 0 = he dies once. */
-function hurt(amount, by = null, x = null, z = null) {
-  if (state.dead || !(amount > 0) || state.indoor) return; // S11: nothing reaches him inside a building
+function hurt(amount, by = null, x = null, z = null, indoor = false) {
+  // S11: nothing from the street reaches him inside a building; only damage from inside the room
+  // itself (indoor = true: the Police HQ officers shooting back, src/features/interiors/hqFight.js).
+  if (state.dead || !(amount > 0) || (state.indoor && !indoor)) return;
   const share = game.config.get('combat').player.armourShare;
   const soak = Math.min(state.armour.value, amount * share);
   if (soak > 0) setArmour(state.armour.value - soak);
@@ -207,7 +210,7 @@ export default {
       // Session 9: share = part of max health (health packs and clinics: 0.25 = 25%).
       g.events.on('player:heal', ({ amount = 0, full = false, share = 0 } = {}) => { if (!state.dead) setHealth(full ? hc.max : state.health.value + amount + share * hc.max); }),
       g.events.on('player:hit', ({ power = 1, by = null } = {}) => hurt(power * hc.damagePerPower, by)),
-      g.events.on('player:damage', ({ amount = 0, by = null, x = null, z = null } = {}) => hurt(amount, by, x, z)),
+      g.events.on('player:damage', ({ amount = 0, by = null, x = null, z = null, indoor = false } = {}) => hurt(amount, by, x, z, indoor)),
       g.events.on('player:armour', ({ amount = 0, full = false } = {}) => setArmour(full ? state.armour.max : state.armour.value + amount)),
       g.events.on('explosion', ({ x, z, radius, by = null }) => {
         if (state.mode !== 'onFoot' || !Number.isFinite(x)) return;

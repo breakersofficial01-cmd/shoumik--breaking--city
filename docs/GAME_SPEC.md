@@ -45,7 +45,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
   the fields north-east of the city (Airport Road leads from the Northern Highway to its gate): a
   544 m runway (09 / 27) with markings and edge lights, a taxiway, the apron, a glass terminal with
   its name board, a control tower, three hangars, a windsock, a fence with a gate. Planes wait by
-  the hangars — taking one is a crime (2 stars) — or buy your own at **Breaking Air Planes** by the
+  the hangars — taking one is a crime (1 crime; 10 crimes = 1 star) — or buy your own at **Breaking Air Planes** by the
   hangars (Sparrow ৳5,50,000, Falcon ৳9,50,000). Arcade flying: ▲ / ▼ = throttle, stick = nose up /
   down + bank, take off from the runway, land gently, stall when too slow. **Passenger flight**:
   the ring in front of the terminal → ticket ৳১,২০০ → sit in the airliner with other passengers →
@@ -54,7 +54,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
   on the roof — **Banani Sky Tower**, **Gulshan Heliport Tower** (next to Breaking Hotel),
   **Hatirjheel Sky Tower** (next to Shoumik's Culinary) and **Motijheel Trade Tower** (🚁 on the
   map). The yellow ring at the lobby is the lift: E → up on the roof (and back down). A helicopter
-  waits on every tower — taking it is a crime (2 stars) — or buy your own at **Banani Sky
+  waits on every tower — taking it is a crime (1 crime; 10 crimes = 1 star) — or buy your own at **Banani Sky
   Helicopters** (Skybird ৳3,00,000, Orange Rescue ৳4,20,000, Executive ৳7,00,000); it then waits on
   the second pad of whichever tower you go up. Arcade flying (stick = forward / back + turn, ▲ / ▼
   buttons = up / down), crash damage, get out only on the ground or a helipad. Flying high pulls the
@@ -692,7 +692,7 @@ in ~3 ms on a desktop CPU. Real-phone numbers still need to be measured by the o
 day), `rewards` (unlocked reward codes), `playSeconds`, `flags.ageOk` (17+ accepted), owned vehicles (`owned.vehicles` = list of `{ type, color }`), owned homes /
 weapons / outfits, `health`, `home` (spawn point), `garage`, Lesson Check results per lesson
 (`lessons[id] = { attempts, paid: [question ids], earned, best }`), Quiz Class stats (`classes`),
-`ammo` (bullets per weapon), `weapon` (in his hand), `armour`, `wanted` (heat — a chase goes on
+`ammo` (bullets per weapon), `weapon` (in his hand), `armour`, `wanted` (`heat` = the crime count — a chase goes on
 after a reload), `jail` (`{ owed, paid }` while in jail), `stats` (kills, policeKilled,
 carsDestroyed, longestChase, busted, wasted, shotsFired) and flags. Migrations in
 `src/core/save.js`. Unreadable saves are backed up to `breakingCity.save.broken`.
@@ -824,12 +824,15 @@ switches between the weapons he owns; the badge next to the minimap shows the we
 - Settings → রক্ত (Blood) চালু / বন্ধ switches all blood off (pools and spray).
 
 ## 10e. Wanted stars and police (Session 6)
-Crimes add heat (`data/economy.json → wanted.crimes`): punching someone 10, hitting someone with a
-vehicle 30, carjacking 40, shots fired 15, murder 60, molotov 40, destroying a vehicle 50,
-attacking police 45, killing a police officer / destroying a police vehicle 150, stealing a police
-pickup 90; Roadmap 2 S8: entering the cantonment without a pass 30 (1 star), attacking the army
-1000 (5 stars, section 10j). Stars at 30 / 120 / 300 / 600 / 1000 heat. When no police unit has seen him for 14 s
-the stars blink and one star fades.
+**Owner rule (2026-12-04): stars come from the NUMBER of crimes.** Every crime counts once
+(`data/economy.json → wanted.crimes`, 1 each: punching or shooting someone, hitting someone with a
+vehicle, carjacking, shots fired (at most once every 3 s), murder, molotov, explosion, destroying a
+vehicle, attacking / killing police, destroying / stealing a police vehicle, stealing a helicopter or a
+plane, arson). **10 crimes = ★, 20 = ★★, 30 = ★★★, 40 = ★★★★, 50 = ★★★★★** (`wanted.starAt`).
+Kept as special rules: entering the cantonment without a pass = 10 (★ at once), attacking the army =
+50 (★★★★★ at once, section 10j), attacking an officer inside Police HQ = 10 (★ at once + the HQ fight,
+section 11). When no police unit has seen him for 14 s the stars blink and one star fades (the count
+drops back to the start of the star below). Save v8 turned old saved heat into the same stars.
 
 | Stars | Police (`data/police.json → levels`) |
 |---|---|
@@ -837,7 +840,7 @@ the stars blink and one star fades.
 | ★★ | 4 officers with pistols |
 | ★★★ | + 2 police pickups that chase and ram; the crew jumps out when he is on foot |
 | ★★★★ | + the black-uniform unit with rifles, black pickups, road blocks ahead of him while he drives |
-| ★★★★★ | everything + a helicopter with a spotlight and a gunner (it can be shot down) |
+| ★★★★★ | everything; the **helicopter** (spotlight + gunner, can be shot down) comes only after **50 more crimes** at 5 stars (`wanted.helicopterAfter`) — not with the 5th star |
 
 Counts are scaled by quality (`data/quality.json → police`: Low 0.6, Medium 0.85, High 1).
 No real police names, crests or logos.
@@ -970,7 +973,7 @@ weapons (`data/economy.json → wasted`).
 - **Counts** (`data/army.json → quality`): Low 3 soldiers, 1 tank (alert: +2 soldiers, 1 truck,
   1 tank); Medium 5 soldiers, 2 tanks, 3 trucks; High 8 soldiers, 3 tanks, 4 trucks.
 - Numbers: `data/army.json` (base layout, routes, posts, rules, soldier, truck, tank), crimes
-  `data/economy.json → wanted.crimes` (trespassArmy 30, attackArmy 1000), the tank type
+  `data/economy.json → wanted.crimes` (trespassArmy 10 = 1 star, attackArmy 50 = 5 stars; crime counts since 2026-12-04), the tank type
   `data/vehicles.json → types.tank`, strings `army.*`.
 
 ## 10k. Jolt Physics extras (2026-12-01)
@@ -1035,7 +1038,7 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   (white), Executive (navy, fastest), Orange Rescue (toughest). The police helicopter is the owner's
   Apache model in dark police blue (weapon pods removed). Both are a temporary licence exception
   (assets/CREDITS.md). A resident's helicopter waits on pad 1 of every tower near
-  him — taking it = crime "stealHelicopter" (2 stars). Bought ones (shop **Banani Sky
+  him — taking it = crime "stealHelicopter" (1 crime). Bought ones (shop **Banani Sky
   Helicopters**, Products tab kind `helicopters`) wait on pad 2 of the tower he goes up; any number
   can be owned. A helicopter left on a street stays there until he is far away.
 - **Flying**: the rotor spins up (~2 s) before it lifts; then stick forward / back, turn, ▲ climb,
@@ -1073,7 +1076,7 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 - **Planes** (code-built, no logos; a CC0 GLB can replace them later — none could be downloaded):
   Sparrow (white high-wing light plane, ~220 km/h), Falcon (blue sport plane, ~330 km/h), Trainer
   (yellow, the residents' third plane). Residents wait in front of the hangars (and one on the Sonali
-  Town apron) — taking one = crime `stealPlane` (2 stars). Bought ones (shop **Breaking Air Planes**
+  Town apron) — taking one = crime `stealPlane` (1 crime). Bought ones (shop **Breaking Air Planes**
   by the hangars, Products tab kind `planes`) wait on the owned spot by the hangars (or on the Sonali
   Town apron when that is nearer); any number can be owned.
 - **Flying** (arcade, `data/planes.json`): throttle up and roll down the runway; past take-off speed
@@ -1109,6 +1112,10 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   until the file loads; flying it is no crime; faster and 900 health); pad 2 =
   where a helicopter he bought waits. The lift house on the roof takes him down. If the attack
   helicopter is destroyed or left far away it is back the next time he comes home.
+  **Camera (2026-12-04, owner)**: its own "gunship" view (`data/camera.json → gunship`): further back
+  and higher so the whole helicopter (rotor and tail) is on screen, and tilted up by `lookUp` so the
+  helicopter sits in the lower part of the screen and the yellow crosshair in the middle is AHEAD of it
+  (shows what the rockets will hit, not the cockpit). Drag down to aim lower; the helicopter stays in view.
   **Hold Attack while flying it = rockets** from the wing pods towards the middle of the screen
   (crosshair; the touch Attack button shows in it).
 - **Garage + tank (2026-12-04)**: a garage in the right of the yard opens to a wide **side gate** in
@@ -1145,7 +1152,7 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   with a tall black smoke column, can jump to a building next door, then smoulders a minute and goes
   out. The building goes black (soot) and stays black until he is 700 m away. At most 6 burn at once.
 - Standing right next to a burning wall hurts. People nearby run away.
-- Setting a building alight = crime **arson** (120 heat ≈ 2 stars). Landmarks never burn.
+- Setting a building alight = crime **arson** (1 crime). Landmarks never burn.
 - Numbers: `data/fire.json`; code `src/features/buildingFire/`; `BC.fires` in the console.
 
 ## 10p. Walking into buildings (Roadmap 2, Session 11)
@@ -1185,6 +1192,12 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   with stars means meeting them. Inside he is safe (no damage). **2026-12-04 (owner):** he CAN punch,
   swing and shoot inside (guns, bat, machete; molotovs and the grenade launcher stay outdoor-only), and
   everybody inside can be killed — see "Everybody can be killed" below.
+- **Police HQ fight (2026-12-04, owner)**: hurting or killing an officer **inside Police HQ** sets off
+  the alarm (`src/features/interiors/hqFight.js`, `data/interiors.json → police.hqFight`): crime
+  `policeHqAttack` (★ at once; killing an officer is also `killPolice`), every living officer in the lobby
+  draws and shoots back (this is the one thing that can hurt him indoors), and black-uniform officers run
+  in through the door every 4 s (at most 5 fighting at once, 8 per visit). His stars do not fade while he
+  is inside, and the street police wait for him at the HQ door.
 - **People inside** are adults only (pedestrian archetypes / police officers); no sexual, religious or
   political content. Low keeps the essential ones (shopkeeper, cashier, teacher, desk officer, guard)
   and half of the others.

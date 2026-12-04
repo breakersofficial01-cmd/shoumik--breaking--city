@@ -41,6 +41,21 @@
     "wallPadding": 0.5,
     "maxPull": 1.8
   },
+  "gunship": {
+    "_comment": "Owner request 2026-12-04: the view while flying the Apache (data/helicopters.json → types.apache.cameraMode). Like 'flying' but further back and higher so the WHOLE helicopter (rotor, tail) is on screen, and lookUp = the view is tilted up from the helicopter by this angle (radians), so the helicopter always sits in the lower part of the screen (also when you drag down to aim lower) and the crosshair in the middle shows the target ahead (rockets go where the crosshair is). Drag down to aim lower. distance / pitch = as in flying (pitch also sets how high above it the camera sits).",
+    "distance": 27,
+    "minDistance": 6,
+    "targetHeight": 1.6,
+    "pitch": 0.36,
+    "pitchMin": -0.1,
+    "pitchMax": 1.25,
+    "followSpeed": 2.2,
+    "followDelay": 0.8,
+    "positionSmooth": 6,
+    "wallPadding": 0.5,
+    "maxPull": 1.5,
+    "lookUp": 0.2
+  },
   "plane": {
     "_comment": "Roadmap 2 S10: plane chase view (× types.<id>.camera of data/planes.json). The planes feature also pulls it back while flying high (data/planes.json → farView).",
     "distance": 13,
