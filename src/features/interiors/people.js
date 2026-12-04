@@ -3,10 +3,13 @@
 // data/pedestrians.json — every archetype there is an adult — or 'police' from data/police.json).
 // Drawn by the shared crowd renderer; they exist only while Shoumik is inside that room.
 // Low quality keeps only the ones marked `min` plus a share (data/interiors.json → peopleShare).
+// 2026-12-04 (owner): everybody in a room can be shot, punched and killed
+// (src/entities/people/shootable.js); when it happens the others duck for scareSeconds.
 
 import { Animator } from '../../entities/people/animator.js';
 import { buildLook } from '../../entities/people/looks.js';
 import { Rng } from '../../core/rng.js';
+import { Shootables } from '../../entities/people/shootable.js';
 
 const DEG = Math.PI / 180;
 
@@ -21,6 +24,9 @@ export class RoomPeople {
   constructor(game, crowd, room, share, seed) {
     this.crowd = crowd;
     this.people = [];
+    this.scared = 0;
+    this.scareSeconds = game.config.get('interiors').scareSeconds;
+    this.shots = new Shootables(game, { scare: () => this.scare() });
     const ped = game.config.get('pedestrians');
     const pol = game.config.get('police');
     const palettes = { ...ped.palettes, ...(pol.palettes || {}) };
@@ -36,15 +42,29 @@ export class RoomPeople {
       const p = room.toWorld(def.at[0], def.at[1]);
       Object.assign(person, { x: p.x, y: room.y, z: p.z, heading: room.angle + (def.face || 0) * DEG, groundY: room.y, far: false });
       if (def.sit) animator.play('sit');
-      this.people.push({ person, animator, def });
+      const shot = this.shots.add(person, animator, { police: def.archetype === 'police' });
+      this.people.push({ person, animator, def, shot });
     }
   }
 
   update(dt) {
     for (const p of this.people) p.animator.update(dt, { speed: 0 });
+    this.shots.update();
+    if (this.scared > 0) {
+      this.scared -= dt;
+      // The scare is over: the living stand up again (or sit back down).
+      if (this.scared <= 0) for (const p of this.people) if (!p.shot.dead) p.def.sit ? p.animator.play('sit') : p.animator.stop('cower');
+    }
+  }
+
+  /** Someone was shot or punched: everybody else alive ducks for a while. */
+  scare() {
+    this.scared = this.scareSeconds;
+    for (const p of this.people) if (!p.shot.dead && p.animator.current !== 'hit') p.animator.play('cower');
   }
 
   dispose() {
+    this.shots.dispose();
     for (const p of this.people) this.crowd.remove(p.person);
     this.people = [];
   }

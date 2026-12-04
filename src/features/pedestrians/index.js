@@ -212,6 +212,7 @@ function onDanger({ x, z, radius, source }) {
 
 /** Shoumik swung at something (fists, bat, machete): hit the nearest pedestrian in front of him. */
 function onPlayerAttack({ x, z, heading, range, arc, power = 1, damage = 0, weapon = 'fists' }) {
+  if (game.player?.indoor) return; // 2026-12-04: punching inside a room (under the city) never reaches the street
   let best = null;
   let bestD = range;
   // Fists only reach people who are standing — or finish off someone lying on the ground.

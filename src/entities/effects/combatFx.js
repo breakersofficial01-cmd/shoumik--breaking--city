@@ -4,8 +4,9 @@
 // game.combatFx and the Game updates it every frame).
 //
 //   fx.blood(x, y, z, dirX, dirZ)     a spray of drops (only when Blood is On)
-//   fx.pool(x, z, size?, rot?, stretch?)  a pool that spreads on the ground (only when Blood is On);
-//                                     stretch > 1 = a long smear along angle `rot` (atan2(dx, dz))
+//   fx.pool(x, z, size?, y?, rot?, stretch?)  a pool that spreads on the ground (only when Blood is On;
+//                                     y = floor height for rooms / venues, default the ground;
+//                                     stretch > 1 = a long smear along angle `rot` (atan2(dx, dz)))
 //   fx.gore                           run-over bleeding (2026-12-04, ./gore.js): gush, smear trails,
 //                                     bloody tyre tracks
 //   fx.tracer(ax, ay, az, bx, by, bz) a short bright line where a bullet flew
@@ -108,13 +109,13 @@ export class CombatFx {
     }
   }
 
-  pool(x, z, size = null, rot = null, stretch = 1) {
+  pool(x, z, size = null, y = null, rot = null, stretch = 1) {
     if (!this.bloodOn) return;
     const B = this.cfg.blood;
     const p = this.pools[this.poolNext];
     this.poolNext = (this.poolNext + 1) % this.pools.length;
     p.x = x; p.z = z;
-    p.y = this.game.world.heightAt(x, z) + 0.025;
+    p.y = (y ?? this.game.world.heightAt(x, z)) + 0.025;
     p.size = size ?? B.poolSize[0] + Math.random() * (B.poolSize[1] - B.poolSize[0]);
     p.rot = rot ?? Math.random() * Math.PI * 2;
     p.stretch = stretch;

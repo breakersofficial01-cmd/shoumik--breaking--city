@@ -5,6 +5,8 @@
 //
 // Dancers are drawn by the shared crowd (entities/people/crowd.js) and only exist while the
 // player is near a spot. The mat, boombox and neon posts are always there.
+// 2026-12-04 (owner): dancers can be shot, punched and killed (src/entities/people/shootable.js);
+// the dead lie still (d.shot.dead), the others duck.
 //
 // Events
 //   listens  input:action                      → start dancing when standing at a spot
@@ -24,6 +26,7 @@ import { validateHotspots } from '../../content/validators.js';
 import { Animator } from '../../entities/people/animator.js';
 import { buildLook } from '../../entities/people/looks.js';
 import { acquireCrowd } from '../../entities/people/crowd.js';
+import { Shootables } from '../../entities/people/shootable.js';
 import { buildHotspotProps } from './props.js';
 import { Boombox } from '../../audio/boombox.js'; // shared with the hotel bar (Roadmap 2 S4)
 
@@ -35,6 +38,7 @@ const SIDE = {
 };
 
 let game = null;
+let shots = null;    // 2026-12-04: the dancers as targets (shootable.js)
 let settings = null;
 let pedCfg = null;
 let crowd = null;
@@ -93,8 +97,9 @@ function wake(spot) {
     };
     d.person = crowd.add(look, animator.pose, animator);
     Object.assign(d.person, { x: d.x, y: d.y, z: d.z, heading: d.heading, groundY: spot.y });
-    d.start = () => animator.play(d.clap ? 'clap' : 'dance', { variant: d.variant, beat });
+    d.start = () => { if (!d.shot?.dead) animator.play(d.clap ? 'clap' : 'dance', { variant: d.variant, beat }); };
     d.start();
+    d.shot = shots.add(d.person, animator);
     game.world.collision.dynamic.add(d.circle);
     spot.dancers.push(d);
   }
@@ -103,10 +108,20 @@ function wake(spot) {
 function sleep(spot) {
   spot.live = false;
   for (const d of spot.dancers) {
+    shots.remove(d.shot);
     crowd.remove(d.person);
     game.world.collision.dynamic.delete(d.circle);
   }
   spot.dancers.length = 0;
+}
+
+/** Shooting, a blast or a dancer hit near (x, z): the living dancers duck for a few seconds. */
+function scare(x, z, radius = 16) {
+  for (const s of spots) {
+    if (!s.live || Math.hypot(s.x - x, s.z - z) > radius + s.length / 2) continue;
+    s.scared = 4;
+    for (const d of s.dancers) if (!d.shot?.dead) d.animator.play('cower');
+  }
 }
 
 function showPrompt() {
@@ -142,19 +157,14 @@ export default {
       spots.push(spot);
     }
     log.info('hotspots:', spots.map((s) => `${s.id} @ ${s.x.toFixed(0)},${s.z.toFixed(0)}`).join(' | '));
+    shots = new Shootables(g, { scare: (x, z) => scare(x, z) });
     g.hotspots = { get spots() { return spots; } }; // debug / test tools (Roadmap 3 C4: tools/c4-check.js)
     offs = [
       g.events.on('input:action', () => {
         if (inside && !dancing && game.player?.mode === 'onFoot') g.events.emit('player:action', { name: 'dance', beat: () => boombox.beat() });
       }),
       g.events.on('player:actionChanged', ({ name, on }) => { if (name === 'dance') { dancing = on; showPrompt(); } }),
-      g.events.on('danger:raised', ({ x, z, radius = 16 }) => {
-        for (const s of spots) {
-          if (!s.live || Math.hypot(s.x - x, s.z - z) > radius + s.length / 2) continue;
-          s.scared = 4;
-          for (const d of s.dancers) d.animator.play('cower');
-        }
-      }),
+      g.events.on('danger:raised', ({ x, z, radius = 16 }) => scare(x, z, radius)),
       g.events.on('game:paused', ({ paused }) => boombox.setPaused(paused)),
     ];
   },
@@ -179,7 +189,7 @@ export default {
       }
       const beat = boombox.beat();
       for (const d of s.dancers) {
-        if (s.scared <= 0 && !d.clap && beat > d.changeAt) {
+        if (s.scared <= 0 && !d.clap && !d.shot?.dead && beat > d.changeAt) {
           d.changeAt = beat + rng.int(settings.moveChangeBeats[0], settings.moveChangeBeats[1]);
           d.variant = (d.variant + rng.int(1, 2)) % 3;
           d.start();
@@ -188,6 +198,7 @@ export default {
         d.person.far = dist > lod;
       }
     }
+    shots.update(); // targets follow the dancers
     // Music: only the nearest spot is heard, quieter with distance.
     const a = settings.audio;
     const muted = game.save.data.settings.sound === false;
@@ -208,6 +219,8 @@ export default {
     offs = [];
     for (const s of spots) sleep(s);
     spots = [];
+    shots?.dispose();
+    shots = null;
     boombox?.dispose();
     root?.removeFromParent();
     game.hotspots = null;

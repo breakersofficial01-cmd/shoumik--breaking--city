@@ -254,9 +254,10 @@ export default {
     }
     const input = game.input;
     const gun = w.type === 'gun';
-    // Aim view, crosshair target and phone aim assist (./aiming.js). Indoors (S11) no fighting → no aim.
-    const ads = aiming.update(dt, w, onFoot && gun && !p.indoor);
-    const crosshair = onFoot && gun && !p.indoor && !aiming.lockOn;
+    // Aim view, crosshair target and phone aim assist (./aiming.js). 2026-12-04 (owner): guns work
+    // inside buildings too (S11 had switched fighting off indoors), so anyone anywhere can be shot.
+    const ads = aiming.update(dt, w, onFoot && gun);
+    const crosshair = onFoot && gun && !aiming.lockOn;
     hud.showCrosshair(crosshair, crosshair && aiming.onEnemy, crosshair ? aiming.spread(w) : 0, aiming.scopeZoom(w));
     // Touch controls: show নিশানা with a gun in hand, জুম while looking through a scope.
     const scopeBtn = aiming.scopeZoom(w) > 0 && w.scope.zoom.length > 1;
@@ -289,7 +290,10 @@ export default {
     } else if (lockTarget) { lockTarget = null; hud.showLock(null); }
 
     const wants = w.auto ? input.held.attack : input.pressed.attack;
-    if (!wants || cooldown > 0 || w.type === 'fists' || !p.grounded || p.indoor) return; // S11: no fighting inside buildings
+    if (!wants || cooldown > 0 || w.type === 'fists' || !p.grounded) return;
+    // 2026-12-04: guns and melee work inside buildings; molotovs and the grenade launcher stay
+    // outdoor-only (rooms sit under the city, so a fire or blast there would land on the street above).
+    if (p.indoor && (w.type === 'throw' || w.projectile)) return;
     cooldown = w.fireEvery;
     if (gun) fireGun(w);
     else if (w.type === 'melee') swing(w);

@@ -17,7 +17,8 @@
 // Police rule (owner's choice for S11): police WAIT AT THE DOOR. Inside, nobody can see, shoot,
 // punch or bust him and his stars do not fade (wanted:hold); officers gather at the door, so walking
 // out with stars means meeting them. Walking into Police HQ with stars = busted at once.
-// Inside he is safe (game.player.indoor: no damage, no punching, no shooting).
+// Inside he is safe (game.player.indoor: no damage). 2026-12-04 (owner): he can punch and shoot inside
+// and everybody in a room can be killed (./people.js, src/entities/people/shootable.js).
 //
 // Events  listens shops:placed { spots } (shops: rings that became doors + homes), home:owned,
 //                 input:action, class:closed, wanted:changed, bail:due { stars, bail, handled }

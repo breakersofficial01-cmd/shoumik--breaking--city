@@ -52,7 +52,7 @@ export class Gore {
     const every = this.R.smearEvery ?? 0.9;
     if (d < every) return;
     const [a, b] = this.R.smearSize || [0.6, 1];
-    this.fx.pool(g.x + dx / 2, g.z + dz / 2, a + Math.random() * (b - a), Math.atan2(dx, dz), (this.R.smearStretch ?? 2) * Math.min(2, d / every));
+    this.fx.pool(g.x + dx / 2, g.z + dz / 2, a + Math.random() * (b - a), null, Math.atan2(dx, dz), (this.R.smearStretch ?? 2) * Math.min(2, d / every));
     g.x = body.x; g.z = body.z;
     g.left -= d;
     if (g.left <= 0) body.gore = null;
@@ -83,7 +83,7 @@ export class Gore {
       const half = ((v.T?.size?.[1] ?? 1.8) / 2) * 0.75;
       const s = size * Math.max(0.35, w.t / T);
       for (const k of [-1, 1]) {
-        this.fx.pool(w.lx + dx / 2 + nx * half * k, w.lz + dz / 2 + nz * half * k, s, Math.atan2(dx, dz), (d / s) * 0.9);
+        this.fx.pool(w.lx + dx / 2 + nx * half * k, w.lz + dz / 2 + nz * half * k, s, null, Math.atan2(dx, dz), (d / s) * 0.9);
       }
       w.lx = v.x; w.lz = v.z;
     }

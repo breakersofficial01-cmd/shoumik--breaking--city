@@ -554,7 +554,7 @@ On foot:
 | Action | Phone | Computer |
 |---|---|---|
 | Move | left joystick (appears where you touch) | W A S D / arrows |
-| Camera | drag on the right side | click the game, then move the mouse (Esc frees it) |
+| Camera | drag on the right side (while aiming also the **upper half of the left side**; the lower half keeps the joystick) | click the game, then move the mouse (Esc frees it) |
 | Sprint | দৌড় | Shift |
 | Jump | লাফ | Space |
 | Punch / swing / shoot / throw | আঘাত (guns fire at the crosshair; light aim assist near it) | click (after clicking into the game); guns fire at the crosshair |
@@ -803,6 +803,22 @@ switches between the weapons he owns; the badge next to the minimap shows the we
   crosshair and in clear view is hit (red ring), and the look speed slows a little on it. All numbers
   in `data/weapons.json → aim` and `data/camera.json → aim`; `aim.touchMode: "lockOn"` brings back
   the old phone lock-on. Test: `node tools/aim-check.js --three <three dir> --out shots`.
+- **Everybody can be killed (2026-12-04, owner)**: not only street people and police — hotel,
+  club, bar and café people (waiter, bartender, receptionist, diners, dancers, the band), people in
+  rooms (shopkeepers, cashier, teacher, Police HQ officers, apartment guard and resident) and the
+  hotspot dancers. Same life as a pedestrian (`data/combat.json → people.life`, officers
+  `policeLife`); shot / punched / burnt they get hurt, at 0 they fall and lie still in a blood pool,
+  the others duck (`data/interiors.json → scareSeconds` in rooms). A kill is a murder (wanted stars)
+  like on the street. Bodies stay until the room / venue is unloaded; a dead waiter stops serving.
+  Passengers too (bus, MRT, train, launch, plane — `src/entities/transit/passengers.js`): a bullet
+  at a passenger goes through the bus window, the dead stay slumped in their seat (they don't get
+  off; taking that seat clears the body), and an exploding bus kills everyone inside. Blasts
+  (grenades, exploding vehicles) kill people within `people.explosionKillShare` of the radius in
+  venues, rooms and vehicles as on the street.
+  Code: `src/entities/people/shootable.js` (used by hotels, interiors, hotspots, transit passengers).
+- **Phone aiming split (2026-12-04, owner)**: while aiming (নিশানা on) the left side splits — the
+  lower part is still the joystick, the upper part turns the aim (`data/controls.json →
+  touch.aimLookTop`, 0.5 = upper half), so the right thumb stays on আঘাত.
 - Bullets stop at walls; vehicles take damage and explode; the guns are real 3D models in his hand
   (code-built bat, machete and bottle).
 - Settings → রক্ত (Blood) চালু / বন্ধ switches all blood off (pools and spray).
@@ -1165,7 +1181,9 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   leads back down to the stairwell.
 - **Police rule (S11 choice)**: the police **wait at the door**. Inside a building nobody can see,
   shoot, punch or arrest him, and his stars **do not fade**; officers gather at the door — walking out
-  with stars means meeting them. Inside he is safe (no damage) and cannot punch or shoot.
+  with stars means meeting them. Inside he is safe (no damage). **2026-12-04 (owner):** he CAN punch,
+  swing and shoot inside (guns, bat, machete; molotovs and the grenade launcher stay outdoor-only), and
+  everybody inside can be killed — see "Everybody can be killed" below.
 - **People inside** are adults only (pedestrian archetypes / police officers); no sexual, religious or
   political content. Low keeps the essential ones (shopkeeper, cashier, teacher, desk officer, guard)
   and half of the others.
