@@ -115,7 +115,8 @@ export class AnimalBrain {
     }
 
     // Pose.
-    a.legAmp = approach(a.legAmp, moving > 0.05 ? 1 : 0, dt * 8);
+    // Swimmers (the whale's tail) keep beating slowly even when they drift.
+    a.legAmp = approach(a.legAmp, moving > 0.05 ? 1 : m.swims ? 0.45 : 0, dt * 8);
     a.legPhase += dt * this.B.stepRate * (0.6 + moving / Math.max(0.2, k.size));
     a.lie = approach(a.lie, a.state === 'idle' && a.pose === 'lie' ? 1 : 0, dt * 2.5);
     const grazing = a.state === 'idle' && a.pose === 'graze';
@@ -123,10 +124,13 @@ export class AnimalBrain {
     a.look = (a.look || 0) + dt;
     a.headYaw = a.state === 'idle' && !grazing ? Math.sin(a.look * 0.7 + a.seed) * 0.5 : approach(a.headYaw, 0, dt * 4);
     a.pitch = 0;
+    // Waddle (penguins): a little side-to-side roll with every step.
+    a.roll = k.rig?.waddle ? Math.sin(a.legPhase) * k.rig.waddle * a.legAmp : 0;
     a.noLegs = !!m.swims;
     if (a.water) {
       a.y = S.waterY;
-      a.bob = Math.sin(a.look * 2.1 + a.seed) * 0.015 - 0.07;
+      // float = metres above / below the surface (data/animals.json); big swimmers rise and sink more.
+      a.bob = Math.sin(a.look * (a.water.sea ? 0.5 : 2.1) + a.seed) * (a.water.sea ? 0.35 : 0.015) + (k.float ?? -0.07);
     } else if (!a.perched) {
       const g = S.ground(a.x, a.z);
       a.hop = Math.max(0, (a.hop || 0) - dt);

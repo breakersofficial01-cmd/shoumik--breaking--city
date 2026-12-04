@@ -243,7 +243,8 @@ export class ChunkManager {
 
   /** Real tree models near the player, simple trees further away (Roadmap 2 G1). */
   treeDetail(c) {
-    const near = c.dist <= (this.world.props.tree.models?.nearDistance ?? 0);
+    // data/quality.json → realTreeDistance (per quality level) wins over the world default.
+    const near = c.dist <= (this.quality.realTreeDistance ?? this.world.props.tree.models?.nearDistance ?? 0);
     for (const o of c.node.children) {
       if (o.userData.nearTrees) o.visible = near;
       else if (o.userData.farTrees) o.visible = !near;

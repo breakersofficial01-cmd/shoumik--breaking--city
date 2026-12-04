@@ -1,0 +1,128 @@
+{
+ "_comment": "Animal models for assets/animals/animals.glb (tools/nature-kit/build.mjs --recipe animals). Sources (owner's Google Drive \u2192 Animals): animals = Animals.glb of 'collection-with-17-animals' (18 static scanned models, no skeleton), cow = the realistic cow GLB. id = the kind in data/animals.json. yaw = degrees to turn so the head points +z. ratio = share of the ~50,000 triangles kept (a few thousand stay: plenty at street distance). The game animates them in a vertex shader (src/features/animals/rig.js) because they have no bones.",
+ "out": "assets/animals/animals.glb",
+ "centre": "box",
+ "maxTexture": 512,
+ "quality": 80,
+ "ratio": 0.06,
+ "error": 0.01,
+ "kinds": [
+  {
+   "id": "rooster",
+   "src": "animals",
+   "node": "Rooster",
+   "yaw": -150
+  },
+  {
+   "id": "dog",
+   "src": "animals",
+   "node": "Dog",
+   "yaw": -70
+  },
+  {
+   "id": "elephant",
+   "src": "animals",
+   "node": "Elephant",
+   "yaw": -60
+  },
+  {
+   "id": "giraffe",
+   "src": "animals",
+   "node": "Giraffe",
+   "yaw": -60
+  },
+  {
+   "id": "horse",
+   "src": "animals",
+   "node": "Horse",
+   "yaw": -85
+  },
+  {
+   "id": "lion",
+   "src": "animals",
+   "node": "Lion",
+   "yaw": -125
+  },
+  {
+   "id": "ostrich",
+   "src": "animals",
+   "node": "Ostrich",
+   "yaw": 90
+  },
+  {
+   "id": "pony",
+   "src": "animals",
+   "node": "Horse.001",
+   "yaw": -60
+  },
+  {
+   "id": "parrot",
+   "src": "animals",
+   "node": "Parrot",
+   "yaw": -30
+  },
+  {
+   "id": "penguin",
+   "src": "animals",
+   "node": "Penguin",
+   "yaw": -20
+  },
+  {
+   "id": "pig",
+   "src": "animals",
+   "node": "Pig",
+   "yaw": -60
+  },
+  {
+   "id": "pigeon",
+   "src": "animals",
+   "node": "Pigeon",
+   "yaw": -30
+  },
+  {
+   "id": "raccoon",
+   "src": "animals",
+   "node": "Racoon",
+   "yaw": -90
+  },
+  {
+   "id": "seagull",
+   "src": "animals",
+   "node": "Seagull",
+   "yaw": -80
+  },
+  {
+   "id": "sparrow",
+   "src": "animals",
+   "node": "Sparrow",
+   "yaw": -35
+  },
+  {
+   "id": "tiger",
+   "src": "animals",
+   "node": "Tiger",
+   "yaw": -100
+  },
+  {
+   "id": "tit",
+   "src": "animals",
+   "node": "Tit",
+   "yaw": -35
+  },
+  {
+   "id": "whale",
+   "src": "animals",
+   "node": "Whale",
+   "yaw": 0
+  },
+  {
+   "id": "cow",
+   "src": "cow",
+   "node": "tripo_node_0c594c27-31ba-4729-8413-f547ef7e579d",
+   "yaw": 0,
+   "ratio": 0.16,
+   "error": 0.03
+  }
+ ],
+ "dropNormalMaps": true
+}

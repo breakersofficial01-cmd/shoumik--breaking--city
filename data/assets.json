@@ -352,6 +352,11 @@
       "type": "model",
       "url": "assets/nature/outskirts.glb"
     },
+    "model.animals": {
+      "_comment": "2026-12-04: the owner's animal packs (src/features/animals/, data/animals.json), packed by tools/nature-kit/build.mjs.",
+      "type": "model",
+      "url": "assets/animals/animals.glb"
+    },
     "model.nature.parks": {
       "type": "model",
       "url": "assets/nature/parks.glb"

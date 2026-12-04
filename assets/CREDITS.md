@@ -10,7 +10,12 @@ with real brand logos.
 | `assets/weapons/` | Ultimate Gun Pack | Quaternius | CC0 1.0 |
 | `assets/shoumik/shoumik.glb` | Owner's Shoumik model rigged and animated with Mixamo | owner / Adobe Mixamo | owner's files; Mixamo animations are free for games |
 | `assets/city/facades.jpg`, `assets/city/ground.jpg` (baked from kit pieces and textures) | Downtown City MegaKit (free Standard version) | Quaternius | CC0 1.0 |
-| `assets/nature/trees.glb` (oak, round, detailed, fat trees, three palms; recoloured) | Nature Kit, kenney.nl/assets/nature-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
+| `assets/nature/trees.glb` (27 summer trees and shrubs: pines, oak, beech, birch, plane, willow, cypress, bushes...) | "Gravel Rally tree pack" from the owner's Google Drive (2026-12-04), repacked by tools/nature-kit | unknown | **to be confirmed by the owner** |
+| `assets/nature/trees.glb` (maple) | "Maple tree", sketchfab.com/3d-models/maple-tree-4b27adcf92f644bdabf8ecc6c5bef399 (via the owner's Drive) | atrodler (sketchfab.com/atrodler) | CC BY 4.0 (credit required) |
+| `assets/nature/trees.glb` (coconut palm) | low-poly coconut palm (Tripo AI export) from the owner's Drive | unknown | **to be confirmed by the owner** |
+| `assets/nature/trees.glb` (low-poly oak, sakura, spruce x3 each) | "Nature Library 1087" from the owner's Drive | unknown | **to be confirmed by the owner** |
+| `assets/animals/animals.glb` (dog, raccoon, rooster, horse, pony, pig, elephant, giraffe, lion, tiger, ostrich, penguin, parrot, pigeon, sparrow, tit, seagull, whale) | "Collection with 17 animals" from the owner's Drive (2026-12-04) | unknown | **to be confirmed by the owner** |
+| `assets/animals/animals.glb` (cow) | realistic cow (Tripo AI export) from the owner's Drive | unknown | **to be confirmed by the owner** |
 | `assets/nature/outskirts.glb` (cacti, desert rocks, dry bush, paddy, corn, bamboo, bushes, grass, fence, logs, boulder, crag, pine, beach rock, canoe, tent; recoloured) | Nature Kit, kenney.nl/assets/nature-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/street/street-props.glb` (street lamps, park double lamps, cones, barriers, site fences, waste containers) | City Kit (Roads) 2.2, kenney.nl/assets/city-kit-roads (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
 | `assets/food/food.glb` (burger, pizza, fries, sandwich, noodle box, hot dog, maki, nigiri, salad, sundae, cake, doughnut, pancakes, skewer, tea cup, coffee cup, frappe, cocktail glass) | Food Kit 2.0, kenney.nl/assets/food-kit (downloaded 2026-11-21) | Kenney (www.kenney.nl) | CC0 1.0 |
