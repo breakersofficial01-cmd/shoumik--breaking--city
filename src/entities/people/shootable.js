@@ -9,15 +9,18 @@
 //   s.dead                                   // true once killed: skip your own animations for him
 //   shots.remove(s) / shots.clear() / shots.dispose()
 //
-// Bullets, fire and blasts reach them through game.targets (src/core/targets.js → onHit);
-// punches, bats and machetes through the player:attack event. Numbers: data/combat.json → people
+// Bullets and fire reach them through game.targets (src/core/targets.js → onHit); punches, bats
+// and machetes through the player:attack event; blasts (grenades, exploding vehicles — e.g. a bus
+// with its passengers) through the explosion event: inside people.explosionKillShare of the radius
+// they die, further out they flinch. Numbers: data/combat.json → people
 // (life / policeLife, bodyRadius, bodyHeight, fistLifeDamageWhenDown) — like a pedestrian.
 // Killing one: he falls ('down', lies still), a blood pool spreads under him, ped:killed and
 // crime:committed { murder } are sent (wanted stars like on the street); the rest of the room is
 // scared (opts.scare). The body stays until the room / venue is thrown away.
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-const REACH_Y = 2.5; // a punch only reaches people on the same floor (rooms sit under the city)
+const REACH_Y = 2.5;  // a punch only reaches people on the same floor (rooms sit under the city)
+const BLAST_Y = 4;    // a blast only reaches people this close in height (not a room under the street)
 
 export class Shootables {
   /**
@@ -30,7 +33,10 @@ export class Shootables {
     this.scare = opts.scare || null;
     this.cfg = game.config.get('combat').people;
     this.list = new Set();
-    this.off = game.events.on('player:attack', (e) => this.onMelee(e));
+    this.offs = [
+      game.events.on('player:attack', (e) => this.onMelee(e)),
+      game.events.on('explosion', (e) => this.onBlast(e)),
+    ];
   }
 
   /** Make a crowd person shootable. Returns the entry ({ dead, life, person, animator, target }). */
@@ -104,6 +110,22 @@ export class Shootables {
     this.game.events.emit('combat:hit', { kind: best.target.kind, by: 'player', police: best.police, killed });
   }
 
+  /** An explosion at (x, z): the near ones die, the others flinch. */
+  onBlast({ x, z, radius, by = null }) {
+    if (!(radius > 0)) return;
+    const y = this.game.world.heightAt(x, z);
+    for (const s of this.list) {
+      if (s.dead) continue;
+      const p = s.person;
+      if (Math.abs(p.y - y) > BLAST_Y) continue;
+      const d = Math.hypot(p.x - x, p.z - z);
+      if (d > radius) continue;
+      const dirX = (p.x - x) / (d || 1), dirZ = (p.z - z) / (d || 1);
+      if (d < radius * this.cfg.explosionKillShare) this.kill(s, { by, dirX, dirZ });
+      else this.hit(s, { damage: 0, kind: 'explosion', by, dirX, dirZ });
+    }
+  }
+
   remove(s) {
     if (!s) return;
     this.game.targets.remove(s.target);
@@ -117,7 +139,7 @@ export class Shootables {
 
   dispose() {
     this.clear();
-    this.off?.();
-    this.off = null;
+    this.offs?.forEach((off) => off());
+    this.offs = null;
   }
 }

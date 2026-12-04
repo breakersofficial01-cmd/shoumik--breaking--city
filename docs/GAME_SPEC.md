@@ -782,7 +782,12 @@ switches between the weapons he owns; the badge next to the minimap shows the we
   `policeLife`); shot / punched / burnt they get hurt, at 0 they fall and lie still in a blood pool,
   the others duck (`data/interiors.json → scareSeconds` in rooms). A kill is a murder (wanted stars)
   like on the street. Bodies stay until the room / venue is unloaded; a dead waiter stops serving.
-  Code: `src/entities/people/shootable.js` (used by hotels, interiors, hotspots).
+  Passengers too (bus, MRT, train, launch, plane — `src/entities/transit/passengers.js`): a bullet
+  at a passenger goes through the bus window, the dead stay slumped in their seat (they don't get
+  off; taking that seat clears the body), and an exploding bus kills everyone inside. Blasts
+  (grenades, exploding vehicles) kill people within `people.explosionKillShare` of the radius in
+  venues, rooms and vehicles as on the street.
+  Code: `src/entities/people/shootable.js` (used by hotels, interiors, hotspots, transit passengers).
 - **Phone aiming split (2026-12-04, owner)**: while aiming (নিশানা on) the left side splits — the
   lower part is still the joystick, the upper part turns the aim (`data/controls.json →
   touch.aimLookTop`, 0.5 = upper half), so the right thumb stays on আঘাত.

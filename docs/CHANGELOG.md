@@ -2158,4 +2158,20 @@ brings his health back to 100 %.
 - Tested headless (phone layout): zones split / restore, upper-left drag turns the aim without
   moving, lower-left drag walks; shop-room person, lounge / music café / hotel dancers, band,
   diners, waiters and hotspot dancers all die when shot; the gun fires indoors; no console errors.
-- Known: people in buses, the MRT, the launch and planes (seated passengers) still can't be shot.
+
+### Same day — passengers can be killed too (owner: "Yes do")
+- `src/entities/transit/passengers.js` (shared by buses, MRT, railway, launch, planes): every
+  passenger is a target. `target.inVehicle` = the bus he sits in, and `weapons/firing.js` lets a
+  bullet aimed at him pass that bus's body (shot through the window). The dead stay slumped in
+  their seat (never get off at a stop; Shoumik taking that seat clears the body); someone shot on
+  the way to / from a door lies there for `people.deadSeconds`.
+- `Shootables` now also listens to `explosion`: inside `people.explosionKillShare` of the radius
+  people die, further out they flinch; only people near the blast's height (a blast on the street
+  never reaches a room under it). So an exploding bus kills its passengers and a grenade in a club
+  kills the dancers near it.
+- Tested headless: a bus called to a stop, 5 passengers are targets, a bullet through the window
+  kills one, the body stays at the next stop, blowing up the bus kills all 5, a grenade in the
+  lounge kills dancers; `tools/ride-check.js` (bus, metro, train) still passes; no console errors.
+- Known: MRT, train, launch and plane passengers only exist while Shoumik rides that vehicle, and
+  he cannot shoot from a seat, so in practice only bus passengers (and the people at bus stops'
+  doors) can be shot from outside.

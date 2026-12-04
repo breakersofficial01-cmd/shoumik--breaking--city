@@ -14,10 +14,18 @@
 //   passengers.stop(unit, side)       a stop: people get off / on through the doors on `side`
 //   passengers.reserve(unit, seat)    Shoumik takes this seat (whoever sat there stands up)
 //   passengers.count(unit)            people inside (for tests)
+//
+// 2026-12-04 (owner: "anyone anywhere can be killed"): every passenger is a target
+// (src/entities/people/shootable.js) — shoot through a bus window, punch someone at a door, blow up
+// the bus. target.inVehicle = the bus (fleet vehicle) he sits in, so a bullet aimed at him passes
+// the bus body (src/features/weapons/firing.js). The dead stay slumped in their seat (they don't
+// get off; Shoumik taking that seat clears the body); one shot on the way to a door lies there for
+// data/combat.json → people.deadSeconds.
 
 import { Animator } from '../people/animator.js';
 import { buildLook } from '../people/looks.js';
 import { toWorld } from './cabin.js';
+import { Shootables } from '../people/shootable.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const _p = {};
@@ -32,6 +40,14 @@ export class Passengers {
     this.ped = game.config.get('pedestrians');
     this.units = new Map();   // unit → { unit, riders: [] }
     this.walkers = [];        // people walking to / from a door (outside the vehicle)
+    this.shots = new Shootables(game);
+    this.deadSeconds = game.config.get('combat').people.deadSeconds;
+  }
+
+  /** Take a person away for good (crowd + target list). */
+  drop(r) {
+    this.shots.remove(r.shot);
+    this.crowd.remove(r.person);
   }
 
   look() {
@@ -44,7 +60,9 @@ export class Passengers {
     const look = this.look();
     const animator = new Animator(look.dims, {});
     const person = this.crowd.add(look, animator.pose, animator);
-    return { look, animator, person, spot: null, seated: false };
+    const r = { look, animator, person, spot: null, seated: false, shot: null };
+    r.shot = this.shots.add(person, animator);
+    return r;
   }
 
   wanted(unit) {
@@ -68,6 +86,7 @@ export class Passengers {
   seat(entry, r, spot, seated) {
     r.spot = spot;
     r.seated = seated;
+    r.shot.target.inVehicle = entry.unit.vehicle || null; // a bullet at him passes the bus body
     if (seated) r.animator.play('sit');
     else r.animator.stop('sit');
     entry.riders.push(r);
@@ -88,12 +107,12 @@ export class Passengers {
   detach(unit) {
     const entry = this.units.get(unit);
     if (!entry) return;
-    for (const r of entry.riders) this.crowd.remove(r.person);
+    for (const r of entry.riders) this.drop(r);
     this.units.delete(unit);
     // People walking towards this vehicle simply go away too.
     this.walkers = this.walkers.filter((w) => {
       if (w.entry !== entry || w.dir !== 'in') return true;
-      this.crowd.remove(w.r.person);
+      this.drop(w.r);
       return false;
     });
   }
@@ -117,9 +136,10 @@ export class Passengers {
     const r = entry.riders.find((x) => x.spot === seat);
     if (!r) return;
     entry.riders.splice(entry.riders.indexOf(r), 1);
+    if (r.shot.dead) { this.drop(r); return; } // a body on that seat is cleared away
     const f = this.freeSpot(entry, true);
     if (f) this.seat(entry, r, f.spot, f.seated);
-    else this.crowd.remove(r.person);
+    else this.drop(r);
   }
 
   release(unit) {
@@ -144,9 +164,12 @@ export class Passengers {
     const entry = this.units.get(unit);
     if (!entry) return;
     const c = this.cfg;
-    const off = Math.min(entry.riders.length, this.rng.int(c.offPerStop[0], c.offPerStop[1]));
+    const alive = entry.riders.filter((r) => !r.shot.dead); // the dead stay in their seats
+    const off = Math.min(alive.length, this.rng.int(c.offPerStop[0], c.offPerStop[1]));
     for (let i = 0; i < off; i++) {
-      const r = entry.riders.splice(Math.floor(this.rng.next() * entry.riders.length), 1)[0];
+      const r = alive.splice(Math.floor(this.rng.next() * alive.length), 1)[0];
+      entry.riders.splice(entry.riders.indexOf(r), 1);
+      r.shot.target.inVehicle = null;
       r.animator.stop('sit');
       const door = this.doorOut(unit, side, {});
       const side2 = this.rng.chance(0.5) ? 1 : -1;
@@ -188,6 +211,13 @@ export class Passengers {
     }
     for (let i = this.walkers.length - 1; i >= 0; i--) {
       const w = this.walkers[i];
+      if (w.r.shot.dead) {
+        // Shot on the way to / from a door: lies where he fell, cleared after a while.
+        w.r.animator.update(dt, { speed: 0 });
+        w.deadT = (w.deadT || 0) + dt;
+        if (w.deadT > this.deadSeconds) { this.walkers.splice(i, 1); this.drop(w.r); }
+        continue;
+      }
       const t = w.path[0];
       let moving = 0;
       if (t) {
@@ -200,9 +230,10 @@ export class Passengers {
       Object.assign(w.r.person, { x: w.x, y: w.y, z: w.z, groundY: w.y, heading: w.heading });
       if (w.path.length) continue;
       this.walkers.splice(i, 1);
-      if (w.dir === 'out' || !this.units.has(w.entry.unit)) this.crowd.remove(w.r.person);
+      if (w.dir === 'out' || !this.units.has(w.entry.unit)) this.drop(w.r);
       else this.seat(w.entry, w.r, w.spot, w.seated);
     }
+    this.shots.update(); // targets follow the people (and their moving vehicles)
   }
 
   /** How many people are walking to / from doors (tests). */
@@ -210,7 +241,8 @@ export class Passengers {
 
   dispose() {
     for (const u of [...this.units.keys()]) this.detach(u);
-    for (const w of this.walkers) this.crowd.remove(w.r.person);
+    for (const w of this.walkers) this.drop(w.r);
     this.walkers = [];
+    this.shots.dispose();
   }
 }

@@ -61,9 +61,12 @@ export class Gunner {
     // People, police, helicopter.
     const hit = game.targets.raycast(ox, oy, oz, dx, dy, dz, best.dist, (t) => !t.isPlayer);
     if (hit && hit.dist > skipBefore) best = { dist: hit.dist, kind: 'target', target: hit.target };
-    // Vehicles: their collision circles, up to their roof.
+    // Vehicles: their collision circles, up to their roof. 2026-12-04: a passenger sitting in a
+    // vehicle (target.inVehicle, src/entities/transit/passengers.js) is shot through its window —
+    // that vehicle's body does not stop the bullet.
+    const through = best.kind === 'target' ? best.target.inVehicle : null;
     for (const v of game.fleet?.vehicles || []) {
-      if (v.removed || v === game.player.vehicle) continue;
+      if (v.removed || v === game.player.vehicle || v === through) continue;
       if (Math.abs(v.x - ox) > range + 6 || Math.abs(v.z - oz) > range + 6) continue;
       for (const c of v.circles) {
         const d = rayCircle(ox, oz, fx, fz, c.dyn.x, c.dyn.z, c.dyn.r) / flat;
