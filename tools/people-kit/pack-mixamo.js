@@ -26,6 +26,8 @@ const texSize = Number(arg('tex', 512));
 const only = (arg('only', '') || '').split(',').filter(Boolean);
 // Standing height in metres per file (default 1.75): --heights '{"medea.fbx":1.66}'
 const heights = JSON.parse(arg('heights', '{}'));
+// Textures by material name when the FBX points at missing files: --textures 'police_{mat}_diffuse.png'
+const texPattern = arg('textures', '');
 const MIME = { '.js': 'text/javascript' };
 
 const server = http.createServer((req, res) => {
@@ -56,10 +58,10 @@ const server = http.createServer((req, res) => {
   let files = fs.readdirSync(fbxDir).filter((f) => /\.fbx$/i.test(f)).sort();
   if (only.length) files = files.filter((f) => only.includes(f));
   for (const f of files) {
-    const r = await page.evaluate(async ({ name, mode, texSize, height }) => {
+    const r = await page.evaluate(async ({ name, mode, texSize, height, texPattern }) => {
       const mod = await import('/tool/mixamo-page.js');
-      return mod.run(name, mode, texSize, height);
-    }, { name: f, mode, texSize, height: heights[f] });
+      return mod.run(name, mode, texSize, height, texPattern);
+    }, { name: f, mode, texSize, height: heights[f], texPattern });
     console.log(f, JSON.stringify(r));
   }
   await browser.close();

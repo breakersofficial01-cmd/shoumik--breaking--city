@@ -30,12 +30,17 @@ const WHEEL_GAP = 0.06; // metres of empty road between two tyres = two separate
 export async function loadVehicleModels(game, cfg) {
   const out = new Map();
   const R = cfg.realModels;
-  if (!R?.useOn?.includes(game.qualityName)) return out;
-  setRecolorConfig(R.recolor);
+  const everywhere = R?.useOn?.includes(game.qualityName);
+  setRecolorConfig(R?.recolor);
   const jobs = [];
   for (const [typeId, T] of Object.entries(cfg.types)) {
+    // A type's own model.useOn (2026-12-04: the tank, on every quality) beats realModels.useOn.
+    if (!(T.model?.useOn ? T.model.useOn.includes(game.qualityName) : everywhere)) continue;
     const ids = (T.model?.assets || []).filter((id) => game.assets.url(id));
     if (!ids.length) continue;
+    // model.turret.asset (the tank): loaded with the hull, kept as '<type>#turret'.
+    const tid = T.model.turret?.asset;
+    if (tid && game.assets.url(tid)) jobs.push(game.assets.load(tid).then((m) => out.set(`${typeId}#turret`, [m]), () => null));
     // Remember which asset each template is (model.recolor is set per asset id).
     jobs.push(game.assets.loadMany(ids).then((models) => {
       models.forEach((m, i) => { if (m) m.userData.assetId = ids[i]; });

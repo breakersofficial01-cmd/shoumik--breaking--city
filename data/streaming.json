@@ -93,7 +93,7 @@
       "assets": ["model.nature.outskirts"]
     },
     {
-      "_comment": "Roadmap 2 S8: the cantonment (data/army.json) is built in code when Shoumik comes this near; the army truck model is already in the boot list (model.vehicle.*), the tank is code-built.",
+      "_comment": "Roadmap 2 S8: the cantonment (data/army.json) is built in code when Shoumik comes this near; the army truck model is already in the boot list (model.vehicle.*); the tank (owner's Drive model, 2026-12-04) too, and on Low it is loaded with the fleet (data/vehicles.json → types.tank.model.useOn).",
       "id": "cantonment",
       "at": [3, -10],
       "radius": 560,

@@ -139,7 +139,7 @@
   },
   "archetypes": {
     "_comment": "How soldiers look (same format as data/pedestrians.json archetypes). Plain olive greens, no badges.",
-    "soldier": { "realBodies": { "share": 0.7, "ids": ["soldier"] }, "sex": "m", "top": "shirt_long", "topColors": "armyShirt", "bottom": "cargo", "bottomColors": "armyPants", "head": { "cap": 1 }, "headColors": "armyCap", "shoes": "shoe", "shoeColors": "armyBoots", "extras": { "gun": 1, "vest": 1 }, "height": [1.70, 1.84], "build": [1.04, 1.16] }
+    "soldier": { "realBodies": { "share": 0.7, "ids": ["soldier"] }, "citizens": false, "sex": "m", "top": "shirt_long", "topColors": "armyShirt", "bottom": "cargo", "bottomColors": "armyPants", "head": { "cap": 1 }, "headColors": "armyCap", "shoes": "shoe", "shoeColors": "armyBoots", "extras": { "gun": 1, "vest": 1 }, "height": [1.70, 1.84], "build": [1.04, 1.16] }
   },
   "palettes": {
     "armyShirt": ["#556b2f", "#5b6b3a", "#4f5f2c"],

@@ -1,5 +1,5 @@
 // Low-poly bodies for the four-wheelers: car (sedan / SUV / sports), pickup (police),
-// van (ambulance), bus and leguna. PS2 style: a few boxes, flat colours, dark glass.
+// van (ambulance) and bus (the leguna was removed 2026-12-04 at the owner's request). PS2 style: a few boxes, flat colours, dark glass.
 // Each builder gets  vb (VBuilder), T (the type from data/vehicles.json), C (colours:
 // paint, second + the shared palette).  Vehicle space: +z forward, +x left.
 
@@ -98,23 +98,4 @@ export function buildBus(vb, T, C) {
   vb.box({ w: hw - 0.25, y0: H, y1: H + 0.16, z0: zb + 1.2, z1: zf - 2.4, c: C.chrome, skip: 'b' }); // roof rack
   vb.box({ w: hw - 0.5, y0: top - 0.02, y1: H - 0.08, z0: zf - 0.03, z1: zf + 0.015, c: second });  // destination board
   ends(vb, C, hw, zb, zf, gc + 0.05, sill - 0.6);
-}
-
-export function buildLeguna(vb, T, C) {
-  const [L, W, H] = T.size;
-  const hw = W / 2, zf = L / 2, zb = -L / 2;
-  const gc = 0.3, belt = 1.02, cabB = zf - 1.45;
-  const second = tint(C.paint, 0.72);
-  vb.box({ w: hw, y0: gc, y1: belt, z0: zb, z1: zf, c: C.paint });
-  // Cab with a flat nose.
-  vb.box({ w: hw - 0.03, tw: hw - 0.1, y0: belt, y1: H - 0.25, z0: cabB, z1: zf - 0.05, tz1: zf - 0.4, c: { side: C.glass, top: C.paint, back: C.paint } });
-  // Passenger box: roof on corner posts, open sides above a low wall, open back.
-  vb.box({ w: hw, y0: belt, y1: belt + 0.3, z0: zb, z1: cabB, c: second, skip: 'bk' });
-  vb.box({ w: hw - 0.04, y0: belt + 0.3, y1: H - 0.1, z0: zb + 0.06, z1: cabB, c: C.trim, skip: 'bt' }); // dark inside
-  vb.box({ w: hw + 0.03, y0: H - 0.1, y1: H, z0: zb - 0.05, z1: cabB + 0.1, c: C.paint, skip: '' });
-  for (const x of [-1, 1]) {
-    for (const z of [zb + 0.05, (zb + cabB) / 2]) vb.box({ x: x * (hw - 0.02), w: 0.035, y0: belt + 0.3, y1: H - 0.1, z0: z - 0.04, z1: z + 0.04, c: C.paint });
-  }
-  vb.box({ w: 0.45, y0: gc, y1: gc + 0.06, z0: zb - 0.3, z1: zb, c: C.chrome, skip: '' }); // back step
-  ends(vb, C, hw, zb, zf, gc + 0.04, belt - 0.32);
 }

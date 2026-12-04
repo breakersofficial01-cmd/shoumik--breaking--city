@@ -42,7 +42,7 @@ export class Units {
         attacked: () => ctx.onAttack(),
       },
     };
-    this.tankCtx = { game, cfg: this.cfg, rng: ctx.rng, base: ctx.base, material: ctx.material, hooks: { fire: (t, from, tgt) => shells.fire(t, from, tgt) } };
+    this.tankCtx = { game, cfg: this.cfg, rng: ctx.rng, base: ctx.base, material: ctx.material, fleet: ctx.fleet, hooks: { fire: (t, from, tgt) => shells.fire(t, from, tgt) } };
     this.truckCtx = { game, cfg: { car: this.cfg.truck }, rng: ctx.rng, hooks: { crewOut: (car, n) => this.crewOut(car, n) } };
   }
 

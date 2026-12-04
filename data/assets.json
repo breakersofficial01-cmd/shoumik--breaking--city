@@ -362,6 +362,8 @@
       "url": "assets/nature/parks.glb"
     },
     "model.vehicle.classicSedan": { "type": "model", "url": "assets/vehicles/classic-sedan.glb" },
+    "model.vehicle.tank": { "type": "model", "url": "assets/vehicles/tank.glb" },
+    "model.vehicle.tankTurret": { "type": "model", "url": "assets/vehicles/tank-turret.glb" },
     "model.vehicle.retroSports": { "type": "model", "url": "assets/vehicles/retro-sports.glb" },
     "model.vehicle.tpSedan": { "type": "model", "url": "assets/vehicles/tp-sedan.glb" },
     "model.vehicle.tpMuscle": { "type": "model", "url": "assets/vehicles/tp-muscle.glb" },
@@ -411,6 +413,22 @@
     "model.people.mixamo.doctor": { "type": "model", "url": "assets/people/mixamo/doctor.glb" },
     "model.people.mixamo.tee_boy": { "type": "model", "url": "assets/people/mixamo/tee_boy.glb" },
     "model.people.mixamo.eve": { "type": "model", "url": "assets/people/mixamo/eve.glb" },
-    "model.people.mixamo.peasant_girl": { "type": "model", "url": "assets/people/mixamo/peasant_girl.glb" }
+    "model.people.mixamo.peasant_girl": { "type": "model", "url": "assets/people/mixamo/peasant_girl.glb" },
+    "model.people.mixamo.citizen01": { "type": "model", "url": "assets/people/mixamo/citizen01.glb" },
+    "model.people.mixamo.citizen02": { "type": "model", "url": "assets/people/mixamo/citizen02.glb" },
+    "model.people.mixamo.citizen03": { "type": "model", "url": "assets/people/mixamo/citizen03.glb" },
+    "model.people.mixamo.citizen04": { "type": "model", "url": "assets/people/mixamo/citizen04.glb" },
+    "model.people.mixamo.citizen05": { "type": "model", "url": "assets/people/mixamo/citizen05.glb" },
+    "model.people.mixamo.citizen06": { "type": "model", "url": "assets/people/mixamo/citizen06.glb" },
+    "model.people.mixamo.citizen07": { "type": "model", "url": "assets/people/mixamo/citizen07.glb" },
+    "model.people.mixamo.citizen08": { "type": "model", "url": "assets/people/mixamo/citizen08.glb" },
+    "model.people.mixamo.citizen09": { "type": "model", "url": "assets/people/mixamo/citizen09.glb" },
+    "model.people.mixamo.citizen10": { "type": "model", "url": "assets/people/mixamo/citizen10.glb" },
+    "model.people.mixamo.citizen11": { "type": "model", "url": "assets/people/mixamo/citizen11.glb" },
+    "model.people.mixamo.citizen12": { "type": "model", "url": "assets/people/mixamo/citizen12.glb" },
+    "model.people.mixamo.citizen13": { "type": "model", "url": "assets/people/mixamo/citizen13.glb" },
+    "model.people.mixamo.citizen14": { "type": "model", "url": "assets/people/mixamo/citizen14.glb" },
+    "model.people.mixamo.police_man": { "type": "model", "url": "assets/people/mixamo/police_man.glb" },
+    "model.people.mixamo.police_woman": { "type": "model", "url": "assets/people/mixamo/police_woman.glb" }
   }
 }

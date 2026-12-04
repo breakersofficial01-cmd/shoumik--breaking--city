@@ -2134,6 +2134,27 @@ brings his health back to 100 %.
   `settings.healthQuiz: true` (old saves get it automatically). Styles in `src/ui/studyEscape.css`.
 - New test `tools/health-quiz-check.js` (all checks pass); `tools/escape-check.js` still passes.
 
+
+## 2026-12-04 — Citizens, new police, the Drive tank, no leguna (owner request)
+The owner added people, police and a tank to the Drive file "3D model".
+- **14 everyday citizens** (8 men, 6 women) from the citizen pack now walk the streets as real 3D
+  people: about 80 % of the 3D crowd (`data/people.json → mixamo.citizens`). They walk to work, stand,
+  sit, run away and drive the traffic like everyone else. The pack had no skeleton, so a new tool
+  rigs static models for Mixamo animations (`tools/people-kit/autorig.js` + `autorig.json`).
+- **Police**: every police officer and SWAT member is now the new police man or police woman
+  (`data/police.json`).
+- **Fewer code-built people**: more real 3D people (Medium 20 / High 30, farther out) and half as many
+  code-built walkers (`data/pedestrians.json`). Hawkers, rickshaw pullers, waiters and soldiers keep
+  their own look. People picked before their body loaded now switch to it.
+- **Tank**: the army tank is the owner's Drive model on every quality, hull + a separate turret that
+  turns and fires from the real gun tip (`assets/vehicles/tank*.glb`, `src/features/army/realTurret.js`).
+  The code-built tank is only a fallback if the file fails.
+- **Leguna removed** from the game (traffic, travel, sounds, effects, code builders).
+- Not used: the bikini models in the file (fan models of characters from existing anime/games — see
+  docs/NEXT.md).
+- Tests: `smoke-test.js` passes; `people-check.js` passes; `army-check.js` turret / shell / no-error
+  checks pass (its 4 star-count checks fail the same way on the code before this change).
+
 ## 2026-12-04 — Real trees and real animals from the owner's Drive (owner request)
 The owner asked to replace every tree with the models in the Drive file "trees" and every animal
 with the models in "animals" (all of them).

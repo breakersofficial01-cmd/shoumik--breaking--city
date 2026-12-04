@@ -183,6 +183,9 @@ export class RealPeople {
     for (const s of this.slots) if (s.person && !chosen.has(s.person)) this.release(s);
     this.painted = 0;
     for (const p of chosen) {
+      // A person drawn with the painted body while his Mixamo / citizen body was still
+      // streaming in swaps to it once it has arrived (2026-12-04; not while lying as a ragdoll).
+      if (p.real && p.real.kind === 'kenney' && !p.ragdoll && p.realBody && this.mix.bodies.get(p.realBody)) this.release(p.real);
       if (p.real) continue;
       const kind = this.mix.kindFor(p) || 'kenney';
       if (kind === 'kenney') {
