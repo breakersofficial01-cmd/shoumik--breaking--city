@@ -50,7 +50,7 @@
     "silentStyles": ["rickshaw", "bicycle"],
     "idleHz": 38,
     "topHz": 125,
-    "styles": { "cng": 1.5, "motorbike": 1.7, "leguna": 1.2, "bus": 0.7, "sports": 1.15 }
+    "styles": { "cng": 1.5, "motorbike": 1.7, "bus": 0.7, "sports": 1.15 }
   },
   "weaponSounds": {
     "_comment": "Which sound each weapon makes (weapon ids from data/weapons.json). police = police officers' guns.",

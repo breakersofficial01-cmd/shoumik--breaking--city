@@ -75,17 +75,21 @@ export class MixamoBodies {
     mesh.geometry.computeBoundingBox();
     const box = mesh.geometry.boundingBox;
     const sphere = new THREE.Sphere(box.getCenter(new THREE.Vector3()), box.getSize(new THREE.Vector3()).length() * 0.75);
+    // Auto-rigged bodies (citizens, police woman: tools/people-kit/autorig.js) have no finger
+    // bones: their clips drop those tracks (no binding warnings, less work per frame).
+    const boneNames = new Set();
+    rig.traverse((o) => { if (o.isBone) boneNames.add(o.name); });
     const clips = new Map();
     for (const [game, from] of Object.entries(this.cfg.clipMap)) {
       const c = this.source.get(from);
-      if (c) clips.set(game, this.fit(c, game, hipsScale));
+      if (c) clips.set(game, this.fit(c, game, hipsScale, boneNames));
     }
     return { rig, clips, material, sphere };
   }
 
   /** A copy of one of Shoumik's clips for a body: bone names without prefix, hips height scaled. */
-  fit(clip, name, hipsScale) {
-    const tracks = clip.tracks.map((t) => {
+  fit(clip, name, hipsScale, boneNames) {
+    const tracks = clip.tracks.filter((t) => !boneNames || boneNames.has(t.name.replace(PREFIX, '').split('.')[0])).map((t) => {
       const nt = t.clone();
       nt.name = t.name.replace(PREFIX, '');
       if (nt.name === 'Hips.position') for (let i = 0; i < nt.values.length; i++) nt.values[i] *= hipsScale;
@@ -102,9 +106,17 @@ export class MixamoBodies {
   kindFor(p) {
     if (!this.cfg?.enabled) return null;
     if (p.realBody === undefined) {
-      const rb = p.look.bodies;
-      const ok = rb && !p.carryObject && Math.random() < (rb.share ?? 0);
-      p.realBody = ok ? rb.ids[Math.floor(Math.random() * rb.ids.length)] : null;
+      const pick = (list) => list[Math.floor(Math.random() * list.length)];
+      // 2026-12-04: the owner's citizen pack draws most people (cfg.citizens.share of everyone
+      // whose archetype allows it), picked by sex; the rest keep their archetype's realBodies.
+      const C = this.cfg.citizens;
+      const list = C && p.look.citizens && !p.carryObject ? C[p.look.desc?.sex] || C.m : null;
+      if (list?.length && Math.random() < (C.share ?? 0)) p.realBody = pick(list);
+      else {
+        const rb = p.look.bodies;
+        const ok = rb && !p.carryObject && Math.random() < (rb.share ?? 0);
+        p.realBody = ok ? pick(rb.ids) : null;
+      }
     }
     const id = p.realBody;
     return id && this.bodies.get(id) ? id : null;

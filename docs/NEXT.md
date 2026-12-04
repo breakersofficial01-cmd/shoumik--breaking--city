@@ -444,3 +444,14 @@
 - Head-shots (more damage above the shoulders) once people have a head hit zone.
 - Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
 
+
+## Ideas noted 2026-12-04 (citizens / tank session)
+- Swimwear people for beaches / pools: the bikini models in the Drive "3D model" file were NOT used —
+  they are fan models of existing copyrighted characters (an anime character whose age is unclear,
+  and a game character). Needs original adult swimwear models from a licensed pack (e.g. Sketchfab
+  CC BY / a bought pack) before adding them.
+- Tank texture is a little smeared after the reduction; repack with more triangles (High only) or a
+  bigger atlas if the owner wants it sharper. Paint over the small markings on the hull.
+- Police woman's thighs stretch a little in the run clip; a hand-rigged version would fix it.
+- Show 3D people on Low too (a few, citizens only) once Low-phone fps allows it.
+- Visible drivers in closed cars (citizens at the wheel behind glass).

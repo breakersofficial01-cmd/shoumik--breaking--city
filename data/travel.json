@@ -12,7 +12,6 @@
   "fadeSeconds": 0.6,
   "carTypes": [
     "cng",
-    "leguna",
     "motorbike",
     "sedan",
     "taxi",
