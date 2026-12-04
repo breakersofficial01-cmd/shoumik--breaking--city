@@ -31,7 +31,7 @@
   "forgetDistance": 500,
   "minAim": 14,
   "tank": { "type": "tank", "turretTurn": 1.6, "reload": 2.2, "shellSpeed": 90, "range": 260, "blastRadius": 9, "blastDamage": 900, "turretColor": "#56622f", "barrelColor": "#3b4322", "shake": 0.35 },
-  "apache": { "type": "apache", "rocketEvery": 0.35, "pods": [[1.4, 1.2, 1.1], [-1.4, 1.2, 1.1]], "rocketSpeed": 70, "range": 320, "blastRadius": 7, "blastDamage": 700, "smoke": "#c9c4ba", "flame": "#ffb347", "shake": 0.12 },
+  "apache": { "type": "apache", "rocketEvery": 0.35, "pods": [[1.45, 1.0, 0.95], [-1.45, 1.0, 0.95]], "rocketSpeed": 70, "range": 320, "blastRadius": 7, "blastDamage": 700, "smoke": "#c9c4ba", "flame": "#ffb347", "shake": 0.12 },
   "crosshair": { "size": 34, "color": "#ffd23a" }
  },
  "safeHouse": { "_comment": "Owner 2026-12-01: walking into the villa clears ALL wanted stars (police and army stop chasing).", "clearWanted": true },

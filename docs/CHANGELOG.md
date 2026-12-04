@@ -2186,7 +2186,7 @@ fire, heat damage; a 5 m/s player car kills (was a knock-down), nobody dives, a 
 crushed, blood pools + tyre tracks. `tools/smoke-test.js` passes.
 
 Known issues
-- The tank and attack helicopter models are code-built (no real GLB yet).
+- (Fixed the same day: the villa tank and the attack helicopter now use real 3D models, see below.)
 - Helicopter roofs: water tanks / stair rooms on a roof can poke through a landed helicopter.
 - Fires are on ordinary buildings only (landmarks never burn); no fire brigade yet.
 - The rockets fly to the middle of the screen: aim the camera (drag) to aim.
@@ -2277,3 +2277,12 @@ with the models in "animals" (all of them).
 - Known: MRT, train, launch and plane passengers only exist while Shoumik rides that vehicle, and
   he cannot shoot from a seat, so in practice only bus passengers (and the people at bus stops'
   doors) can be shot from outside.
+
+## 2026-12-04 — Villa attack helicopter = the real Apache model (owner request)
+- The army attack helicopter on Shoumik Villa's roof is now drawn with the SAME real 3D model as
+  the 5-star police helicopter (`assets/helicopters/police.glb`, the "Apache AH-64" model), painted
+  olive (`data/helicopters.json → types.apache.model / seatGlb / colors`). The code-built gunship only
+  shows until the file has loaded, or if it fails. Shoumik sits in the cockpit (`seatGlb` [0, 0.95, 1.9]);
+  rockets leave from the model's wing pods (`data/villa.json → arsenal.apache.pods` [±1.45, 1.0, 0.95]).
+- The villa tank already uses the owner's Drive tank (hull + turning turret) since the merge with main.
+- Tested headless: the real model loads on the roof, enter (no crime), fly, rockets fire and explode.

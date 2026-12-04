@@ -99,7 +99,7 @@ will replace them with another model later):
 | File | Source | Author | Licence |
 |---|---|---|---|
 | `assets/helicopters/utility.glb` (the flyable Skybird / Executive / Orange Rescue helicopters) | "U.S. Marines UH-1N", CGTrader free model, https://www.cgtrader.com/free-3d-models/aircraft/military-aircraft/u-s-marines-uh-1n (files uploaded by the owner 2026-12-01) | CGTrader uploader (name not shown on the downloaded files) | CGTrader Royalty Free License (no AI) — NOT CC0 |
-| `assets/helicopters/police.glb` (the 5-star police helicopter) | "Apache AH-64" CGTrader free model (owner's link: https://www.cgtrader.com/items/4268591/download-page) | CGTrader uploader | CGTrader Royalty Free License (no AI) — NOT CC0 |
+| `assets/helicopters/police.glb` (the 5-star police helicopter; since 2026-12-04 also the army attack helicopter on Shoumik Villa's roof, painted olive) | "Apache AH-64" CGTrader free model (owner's link: https://www.cgtrader.com/items/4268591/download-page) | CGTrader uploader | CGTrader Royalty Free License (no AI) — NOT CC0 |
 
 Changed for the game by `tools/heli-kit/pack-heli.mjs` (recipes `tools/heli-kit/helis.json`): all textures
 removed (they carried real US Marines markings, the star roundel and serial numbers), plain role

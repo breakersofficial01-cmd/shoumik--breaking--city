@@ -46,11 +46,13 @@
       "camera": 1.1
     },
     "apache": {
-      "_comment": "Owner request 2026-12-04: Shoumik's army attack helicopter (a generic tandem two-seat gunship, plain olive, no real army markings) on the helipad on the roof of Shoumik Villa (villa below). Code-built (build 'attack', src/features/helicopters/model.js); its rockets and chin gun are fired by the arsenal feature (data/villa.json → arsenal.apache).",
+      "_comment": "Owner request 2026-12-04: Shoumik's army attack helicopter on the helipad on the roof of Shoumik Villa (villa below), plain olive, no real army markings. Owner 2026-12-04: drawn with the SAME real Apache model as the police helicopter (model.heli.police = assets/helicopters/police.glb, repainted with colors); seatGlb = the pilot's seat in that model. The code-built gunship (build 'attack', seat; src/features/helicopters/model.js) shows only until the file has loaded, or if it fails. Rockets: the arsenal feature (data/villa.json → arsenal.apache.pods = the model's rocket pod mouths).",
       "name": { "en": "Army Attack Helicopter", "bn": "আর্মি অ্যাটাক হেলিকপ্টার" },
+      "model": "model.heli.police",
+      "seatGlb": [0, 0.95, 1.9],
       "build": "attack",
       "seat": [0, 1.05, 0.75],
-      "colors": { "body": "#4b5530", "stripe": "#3c4426", "dark": "#1d2016", "glass": "#1a2a30", "rotor": "#141612" },
+      "colors": { "body": "#4b5530", "stripe": "#3c4426", "dark": "#1d2016", "glass": "#1a2a30", "rotor": "#141612", "metal": "#5a5e52", "interior": "#3a3d33", "red": "#c41010" },
       "speed": 1.3,
       "turn": 1.15,
       "climb": 1.2,

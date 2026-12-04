@@ -1105,7 +1105,8 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   Breaking School logo plate and name plate at the gate.
 - **Roof helipad + lift (2026-12-04)**: the steel **lift door** on the right side of the house (blue
   light, ring on the ground) → E → on the roof. Two H pads: pad 1 = his **Army Attack Helicopter**
-  (olive gunship, code-built, no markings; flying it is no crime; faster and 900 health); pad 2 =
+  (the same real Apache model as the police helicopter, painted olive, no markings — code-built only
+  until the file loads; flying it is no crime; faster and 900 health); pad 2 =
   where a helicopter he bought waits. The lift house on the roof takes him down. If the attack
   helicopter is destroyed or left far away it is back the next time he comes home.
   **Hold Attack while flying it = rockets** from the wing pods towards the middle of the screen

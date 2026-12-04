@@ -454,7 +454,7 @@
 - Fire brigade: a red fire engine drives to a burning building and sprays water (puts it out sooner).
 - Fire sound: crackling loop near a burning building (data/audio.json).
 - Attack helicopter chin gun (hold a second button) and a lock-on for rockets on Medium/High.
-- Real GLB models for the tank and the attack helicopter (owner's Drive), replacing the code-built ones.
+- (Done 2026-12-04: the villa tank = the Drive tank, the attack helicopter = the police Apache model.) A glass canopy material in police.glb so the pilot can be seen inside.
 - Garage door that rolls up when the tank comes near; a second garage spot for a bought car.
 - Upper floors of the villa walkable (a lift stop on each floor).
 
