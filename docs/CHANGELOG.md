@@ -2309,5 +2309,8 @@ with the models in "animals" (all of them).
   the HQ faded away inside and nobody came). Killing a room officer now counts as killing police
   (`police:killed`, police stats); shooting one is `assaultPolice` (`src/entities/people/shootable.js`).
 - New string `interior.hqAlarm`. Bullet tracers and blood pools are now also drawn inside rooms.
-- Tools: `tools/crime-check.js` (10 crimes = 1 star, no helicopter at 50, helicopter at 100),
+- Tools: `tools/crime-check.js` (10 crimes = 1 star, no helicopter at 50, helicopter at 100), `army-check.js`,
   `heli-check.js` / `airport-check.js` (thefts are crimes, no longer 2 stars).
+- Tested headless: crime-check, interior-check, army-check (attack), heli-check (steal, fly),
+  villa-check and smoke-test pass with no console errors. army-check "counts" (medium trucks 1/3)
+  also failed before this change: it is an older, separate issue.
