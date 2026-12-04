@@ -160,6 +160,13 @@
 #touch.size-large .touch-btn { font-size: 17px; }
 #touch.mirrored .touch-move { left: auto; right: 0; }
 #touch.mirrored .touch-look { right: auto; left: 0; }
+/* 2026-12-04 aiming on phones: while aiming, the joystick side splits — the lower part still moves,
+   the upper part (--aim-look-top of the screen height, data/controls.json → touch.aimLookTop) turns
+   the aim, so the right thumb stays free for the fire button. */
+.touch-aimlook { display: none; left: 0; width: 42%; }
+#touch.aiming .touch-aimlook { display: block; bottom: auto; height: var(--aim-look-top, 50%); }
+#touch.aiming .touch-move { top: var(--aim-look-top, 50%); }
+#touch.mirrored .touch-aimlook { left: auto; right: 0; }
 #touch.mirrored .joy-base { left: auto; right: calc(var(--safe-right) + var(--joy-left)); margin: calc(var(--joy-size) / -2) calc(var(--joy-size) / -2) 0 0; }
 #touch.mirrored .joy-base.active { right: auto; margin: calc(var(--joy-size) / -2) 0 0 calc(var(--joy-size) / -2); }
 

@@ -7,6 +7,8 @@
   "furnitureAsset": "model.furniture.kit",
   "furnitureOn": ["medium", "high"],
   "peopleShare": { "low": 0.5, "medium": 1, "high": 1 },
+  "_scareSeconds": "2026-12-04: when someone in a room is shot or punched, the other people there duck (cower) for this many seconds.",
+  "scareSeconds": 4,
   "door": {
     "_comment": "width/height of the glowing door frame (metres). enterRadius = E works this close; walkInRadius = walking INTO the door this close enters by itself. exitRadius = inside, this close to the doorway leaves. maxWallDistance = the door is moved onto a building wall this near its spot (else it stands free). buildDistance = the room is built (and the furniture file loaded) this near; dropDistance = a built room is thrown away this far. visibleDistance = the outside door is drawn this near. labelHeight/labelWidth = the floating name sign.",
     "width": 1.8,

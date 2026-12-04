@@ -2179,3 +2179,45 @@ with the models in "animals" (all of them).
 - Known: about 30 % more triangles near trees than before on Medium (High is heavier); trees pop at
   70 m; the procedural rig is approximate (small shards on the cow); the travel cut-scene still
   shows the abstract trees.
+
+## 2026-12-04 — Phone aiming split + everybody can be killed (owner requests)
+1. **Aiming on phones**: while aiming (নিশানা on), touching the **lower left** still moves Shoumik
+   (joystick), touching the **upper left** now turns the aim (like the right side), so the right
+   thumb can stay on আঘাত to shoot. Not aiming = the whole left side moves, as before. Each look area
+   follows its own finger. Setting: `data/controls.json → touch.aimLookTop` (0.5 = upper half).
+   Code: `src/features/touchControls/index.js`, `src/ui/vibe.css`.
+2. **Anyone anywhere can be killed** (the owner shot people in a music club and they did not die):
+   - Cause: the people in hotels / clubs / bars / cafés, in rooms and at hotspots were never on the
+     game's target list, so bullets went through them; and inside rooms (shops, schools, Police HQ,
+     apartments) fighting was switched off completely (S11 rule).
+   - New `src/entities/people/shootable.js` (`Shootables`): makes any crowd person a target with
+     life, hit / death animation, blood pool on the right floor, `ped:killed` + murder / assault
+     crimes, melee (punch, bat, machete) and the rest of the place ducking. Used by
+     `hotels/staff.js` (waiter, bartender, receptionist, diners, dancers, band), `interiors/people.js`
+     (everyone in a room) and `hotspots/index.js` (dancers).
+   - Weapons and punches now work inside rooms (`weapons/index.js`, `player/actions.js`); inside a
+     room bullets ignore the city walls above it (`weapons/firing.js`). Molotovs and the grenade
+     launcher stay outdoor-only (a room sits under the city, the blast would hit the street).
+     Punches from inside a room no longer reach street people / police / soldiers above it.
+     He is still safe from damage indoors and the police still wait at the door.
+   - `combatFx.pool(x, z, size, y)` takes a floor height. New data `data/interiors.json → scareSeconds`.
+- Tested headless (phone layout): zones split / restore, upper-left drag turns the aim without
+  moving, lower-left drag walks; shop-room person, lounge / music café / hotel dancers, band,
+  diners, waiters and hotspot dancers all die when shot; the gun fires indoors; no console errors.
+
+### Same day — passengers can be killed too (owner: "Yes do")
+- `src/entities/transit/passengers.js` (shared by buses, MRT, railway, launch, planes): every
+  passenger is a target. `target.inVehicle` = the bus he sits in, and `weapons/firing.js` lets a
+  bullet aimed at him pass that bus's body (shot through the window). The dead stay slumped in
+  their seat (never get off at a stop; Shoumik taking that seat clears the body); someone shot on
+  the way to / from a door lies there for `people.deadSeconds`.
+- `Shootables` now also listens to `explosion`: inside `people.explosionKillShare` of the radius
+  people die, further out they flinch; only people near the blast's height (a blast on the street
+  never reaches a room under it). So an exploding bus kills its passengers and a grenade in a club
+  kills the dancers near it.
+- Tested headless: a bus called to a stop, 5 passengers are targets, a bullet through the window
+  kills one, the body stays at the next stop, blowing up the bus kills all 5, a grenade in the
+  lounge kills dancers; `tools/ride-check.js` (bus, metro, train) still passes; no console errors.
+- Known: MRT, train, launch and plane passengers only exist while Shoumik rides that vehicle, and
+  he cannot shoot from a seat, so in practice only bus passengers (and the people at bus stops'
+  doors) can be shot from outside.

@@ -5,6 +5,9 @@
 // Session 7: Settings → control size / left-handed layout (applyLayout, settings:controls event);
 // buttons with drivingOnly (radio) are hidden on foot. 2026-12-03: gunOnly (নিশানা = aim) only with a
 // gun in hand on foot, scopeOnly (জুম) only while looking through a scope (event controls:gun).
+// 2026-12-04 (owner): while aiming, the left side splits — lower part = joystick (move), upper part
+// (data/controls.json → touch.aimLookTop) = drag to turn the aim, so the right thumb can hold আঘাত.
+// Each look zone tracks its own finger, so both thumbs can turn the camera at once.
 
 import { debug } from '../../core/debug.js';
 import { t } from '../../ui/i18n.js';
@@ -14,9 +17,6 @@ let cfg = null;
 let root = null;
 let offs = [];
 let stick = null; // { id, cx, cy } while a finger is on the joystick
-let lookId = null;
-let lookX = 0;
-let lookY = 0;
 let stickRadius = 58;
 
 function setKnob(dx, dy) {
@@ -70,7 +70,9 @@ function bindJoystick(zone) {
   zone.addEventListener('pointercancel', end);
 }
 
+/** A drag-to-look area (right side; upper left while aiming). One finger per zone. */
 function bindLook(zone) {
+  let lookId = null, lookX = 0, lookY = 0;
   zone.addEventListener('pointerdown', (e) => {
     if (lookId !== null) return;
     zone.setPointerCapture(e.pointerId);
@@ -87,6 +89,7 @@ function bindLook(zone) {
   const end = (e) => { if (e.pointerId === lookId) lookId = null; };
   zone.addEventListener('pointerup', end);
   zone.addEventListener('pointercancel', end);
+  zone.addEventListener('lostpointercapture', end); // the aim zone hides when aiming stops
 }
 
 /** Settings → control size and left-handed layout (save.data.settings.controlSize / controlLayout). */
@@ -155,6 +158,7 @@ export default {
     root.innerHTML = `
       <div class="touch-zone touch-move"></div>
       <div class="touch-zone touch-look"></div>
+      <div class="touch-zone touch-aimlook"></div>
       <div class="joy-base"><div class="joy-knob"></div></div>`;
     root.style.setProperty('--joy-size', `${j.radius * 2}px`);
     root.style.setProperty('--joy-knob', `${j.knob * 2}px`);
@@ -163,6 +167,8 @@ export default {
     g.ui.appendChild(root);
     bindJoystick(root.querySelector('.touch-move'));
     bindLook(root.querySelector('.touch-look'));
+    bindLook(root.querySelector('.touch-aimlook')); // upper left while aiming
+    root.style.setProperty('--aim-look-top', `${cfg.aimLookTop * 100}%`);
     makeButtons();
     applyLayout();
 

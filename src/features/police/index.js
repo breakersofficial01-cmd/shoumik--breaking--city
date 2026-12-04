@@ -191,6 +191,7 @@ let heliKiller = null;   // who shot the helicopter down (for the explosion it m
 
 /** Melee from Shoumik: the nearest officer in front of him takes the hit. */
 function onPlayerAttack({ x, z, heading, range, arc, power = 1, damage = 0, weapon = 'fists' }) {
+  if (game.player?.indoor) return; // 2026-12-04: punching inside a room (under the city) never reaches the street
   let best = null, bestD = range;
   for (const o of officers) {
     if (o.state === 'dead') continue;
