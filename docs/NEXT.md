@@ -443,4 +443,20 @@
   mobile shooters; optional "auto-fire when the crosshair is on an enemy" setting.
 - Head-shots (more damage above the shoulders) once people have a head hit zone.
 - Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
+- Trees: load `trees.glb` without blocking the world build; a billboard/impostor for far real trees
+  (no pop at 70 m); autumn/winter variants of the rally pack; shrubs and flowers from the nature
+  library in parks; real trees in the travel cut-scene.
+- Animals: a zoo landmark (lions, tigers, giraffes, elephants in enclosures); proper skinned models
+  later for smoother walks.
 
+
+## Ideas noted 2026-12-04 (citizens / tank session)
+- Swimwear people for beaches / pools: the bikini models in the Drive "3D model" file were NOT used —
+  they are fan models of existing copyrighted characters (an anime character whose age is unclear,
+  and a game character). Needs original adult swimwear models from a licensed pack (e.g. Sketchfab
+  CC BY / a bought pack) before adding them.
+- Tank texture is a little smeared after the reduction; repack with more triangles (High only) or a
+  bigger atlas if the owner wants it sharper. Paint over the small markings on the hull.
+- Police woman's thighs stretch a little in the run clip; a hand-rigged version would fix it.
+- Show 3D people on Low too (a few, citizens only) once Low-phone fps allows it.
+- Visible drivers in closed cars (citizens at the wheel behind glass).

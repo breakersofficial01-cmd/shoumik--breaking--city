@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { Rng, hashInts } from '../core/rng.js';
 import { GeoBuilder, hexToLinear, shade, WHITE } from './geoBuilder.js';
+import { treeMaterial } from './treeLibrary.js';
 
 /** Unit pole: `height` tall, with a cross-arm and a junction box. Kept very low-poly:
  *  there are thousands of these. */
@@ -82,7 +83,8 @@ function buildRealTrees(trees, M, shared, kerb, districtOf) {
   }
   const out = [];
   for (const [kind, list] of byKind) {
-    const mesh = new THREE.InstancedMesh(shared.treeModels.get(kind), shared.propMaterial, list.length);
+    const geo = shared.treeModels.get(kind);
+    const mesh = new THREE.InstancedMesh(geo, treeMaterial(geo, shared.propMaterial), list.length);
     list.forEach((p, i) => {
       q.setFromAxisAngle(up, p.rot);
       const h = p.h * (M.heightScale ?? 1);

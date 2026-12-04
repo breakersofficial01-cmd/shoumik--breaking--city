@@ -12,6 +12,7 @@
 
 import * as THREE from 'three';
 import { buildTurretGeometry } from '../../entities/vehicles/modelsMilitary.js';
+import { realTurret } from './realTurret.js';
 import { COLLIDE } from '../../world/collision.js';
 import { ArmyDriver } from './drive.js';
 
@@ -35,6 +36,20 @@ export class TankUnit extends ArmyDriver {
 
   addTurret() {
     const T = this.v.T, C = this.C;
+    // 2026-12-04: the owner's Drive tank (hull = the fleet's real model, turret = ./realTurret.js);
+    // the code-built turret below only if that model did not load.
+    const R = realTurret(this.ctx.fleet?.lib.real, T);
+    if (R) {
+      this.turret = new THREE.Group();
+      this.turret.name = 'tank-turret';
+      this.turret.position.set(0, 0, R.ringZ);
+      this.turret.add(new THREE.Mesh(R.geometry, R.material));
+      this.reach = R.muzzle.z;
+      this.muzzleY = R.muzzle.y;
+      this.ringZ = R.ringZ;
+      this.v.mesh.add(this.turret);
+      return;
+    }
     if (!turretGeo) turretGeo = buildTurretGeometry(T, C);
     const mat = this.ctx.material;
     const tr = T.turret || {};
@@ -46,18 +61,19 @@ export class TankUnit extends ArmyDriver {
     this.gun.position.set(0, turretGeo.height * 0.5, (tr.length || 3.4) - (tr.back ?? 1.5) - 0.5);
     this.turret.add(this.gun);
     this.v.mesh.add(this.turret);
+    this.reach = this.gun.position.z + turretGeo.muzzle;
+    this.muzzleY = (tr.y ?? T.size[2]) + turretGeo.height * 0.5;
+    this.ringZ = tr.z ?? 0;
   }
 
   /** World position of the muzzle (for the shell and the flash). */
   muzzle(out = {}) {
-    const v = this.v, T = v.T, tr = T.turret || {};
+    const v = this.v;
     const a = v.heading + this.yaw;
-    const ringZ = tr.z ?? 0;
-    const cx = v.x + Math.sin(v.heading) * ringZ, cz = v.z + Math.cos(v.heading) * ringZ;
-    const reach = this.gun.position.z + turretGeo.muzzle;
-    out.x = cx + Math.sin(a) * reach;
-    out.z = cz + Math.cos(a) * reach;
-    out.y = (v.y || 0) + (tr.y ?? T.size[2]) + turretGeo.height * 0.5;
+    const cx = v.x + Math.sin(v.heading) * this.ringZ, cz = v.z + Math.cos(v.heading) * this.ringZ;
+    out.x = cx + Math.sin(a) * this.reach;
+    out.z = cz + Math.cos(a) * this.reach;
+    out.y = (v.y || 0) + this.muzzleY;
     return out;
   }
 

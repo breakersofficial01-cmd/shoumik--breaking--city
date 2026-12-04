@@ -1,0 +1,195 @@
+{
+ "_comment": "Recipes for tools/people-kit/autorig.js (2026-12-04). Owner's Drive folder '3d model': citizen_npc_pack_1_character_lowpoly_mobile.glb (14 static citizens), police-007.zip \u2192 source/<glb> renamed police_woman.glb (simplified first: gltf-transform weld + simplify --ratio 0.06, resize 1024). joints = overrides (fractions of height, x = character's left).",
+ "items": [
+  {
+   "id": "citizen01",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_001",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen02",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_002",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "citizen03",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_003",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen04",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_004",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen05",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_005",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "citizen06",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_006",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen07",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_007",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "citizen08",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_008",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen09",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_009",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "citizen10",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_010",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen11",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_011",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen12",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_012",
+   "height": 1.74,
+   "sex": "m"
+  },
+  {
+   "id": "citizen13",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_013",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "citizen14",
+   "src": "citizen_npc_pack_1_character_lowpoly_mobile.glb",
+   "node": "Citizen 00amza_014",
+   "height": 1.62,
+   "sex": "f"
+  },
+  {
+   "id": "police_woman",
+   "src": "police_woman.glb",
+   "height": 1.7,
+   "sex": "f",
+   "texSize": 1024,
+   "joints": {
+    "_comment": "she was modelled mid-stride (RIGHT leg forward) holding a baton in her left hand: fitted by hand from front / side renders",
+    "Hips": [
+     0,
+     0.53,
+     -0.03
+    ],
+    "LeftUpLeg": [
+     0.06,
+     0.5,
+     -0.027
+    ],
+    "LeftLeg": [
+     0.05,
+     0.255,
+     -0.076
+    ],
+    "LeftFoot": [
+     0.02,
+     0.083,
+     -0.09
+    ],
+    "LeftToeBase": [
+     0.02,
+     0.02,
+     -0.04
+    ],
+    "LeftToe_End": [
+     0.02,
+     0.005,
+     -0.02
+    ],
+    "RightUpLeg": [
+     -0.06,
+     0.5,
+     -0.027
+    ],
+    "RightLeg": [
+     -0.02,
+     0.286,
+     0.015
+    ],
+    "RightFoot": [
+     -0.0,
+     0.085,
+     0.048
+    ],
+    "RightToeBase": [
+     -0.0,
+     0.02,
+     0.1
+    ],
+    "RightToe_End": [
+     -0.0,
+     0.005,
+     0.13
+    ],
+    "LeftArm": [
+     0.07,
+     0.776,
+     -0.017
+    ],
+    "LeftForeArm": [
+     0.107,
+     0.594,
+     0.025
+    ],
+    "LeftHand": [
+     0.118,
+     0.53,
+     0.06
+    ],
+    "LeftHandMiddle1": [
+     0.121,
+     0.5,
+     0.067
+    ],
+    "LeftHandTip": [
+     0.123,
+     0.47,
+     0.07
+    ]
+   },
+   "legs": "nearest",
+   "splitBelow": 0.43
+  }
+ ]
+}

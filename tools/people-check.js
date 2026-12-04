@@ -11,7 +11,8 @@
 //   police   – 2 stars: police on foot are real 3D people with their guns
 //   mixamo   – the owner's Mixamo characters (data/people.json → mixamo): one of each in a row,
 //              walking, then sitting / dancing / lying down; each must get its Mixamo body
-//   animals  – dogs, cats, crows, cows / goats (Old Dhaka), ducks on a lake: counts per quality,
+//   animals  – the owner's real animals (2026-12-04): street dogs / raccoons / roosters, birds on wires,
+//              Old Dhaka cows / horses / ponies, a seagull lake, the countryside zones and the sea: counts per quality,
 //              photos by day and night, a gunshot makes them run / fly away
 // and fails on any console error.
 //
@@ -412,8 +413,10 @@ const server = http.createServer((req, res) => {
           const t = await page.evaluate((kinds) => window.BC.animals.nearest(kinds), s.kinds);
           check(!!t, `${s.label}: ${s.kinds.join('/')} nearby (${tag})`);
           if (!t) break;
-          const d = t.kind === 'cow' ? 5 : t.kind === 'crow' ? 1.3 : t.kind === 'duck' || t.kind === 'cat' ? 2 : 3;
-          await camAt([t.x + d, t.y + d * 0.45 + 0.4, t.z + d], [t.x, t.y + 0.3, t.z]);
+          // Camera distance from the animal's real size (data/animals.json → kinds.<kind>.height / size).
+          const K = cfg.kinds[t.kind] || { height: 1, size: 1 };
+          const d = Math.max(1.2, Math.max(K.height, K.size * 0.6) * 1.8);
+          await camAt([t.x + d, t.y + d * 0.45 + K.height * 0.4, t.z + d], [t.x, t.y + K.height * 0.45, t.z]);
           await shot(`animals-${s.label}-${tag}`);
           await resume();
           console.log(`  ${s.label} ${tag}: ${t.kind}`);

@@ -19,6 +19,7 @@ import { FACADE } from '../../assets/proceduralTextures.js';
 import { markGlow } from '../../world/graphics/glow.js';
 import { fontStack, fontsReady } from '../../ui/fonts.js';
 import { COLLIDE } from '../../world/collision.js';
+import { treeMaterial } from '../../world/treeLibrary.js';
 
 /** Name board texture: Bangla on top, English below (canvas, after the fonts are ready). */
 async function paintBoard(name) {
@@ -279,7 +280,8 @@ export class CantonmentBase {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const col = this.game.world.collision;
     for (const [kind, list] of byKind) {
-      const mesh = new THREE.InstancedMesh(models.get(kind), shared.propMaterial, list.length);
+      const geo = models.get(kind);
+      const mesh = new THREE.InstancedMesh(geo, treeMaterial(geo, shared.propMaterial), list.length);
       mesh.name = `cantonment-trees-${kind}`;
       list.forEach(([x, z, i], n) => {
         const size = B.treeSize[0] + (((i * 37) % 10) / 10) * (B.treeSize[1] - B.treeSize[0]);

@@ -2134,6 +2134,52 @@ brings his health back to 100 %.
   `settings.healthQuiz: true` (old saves get it automatically). Styles in `src/ui/studyEscape.css`.
 - New test `tools/health-quiz-check.js` (all checks pass); `tools/escape-check.js` still passes.
 
+
+## 2026-12-04 — Citizens, new police, the Drive tank, no leguna (owner request)
+The owner added people, police and a tank to the Drive file "3D model".
+- **14 everyday citizens** (8 men, 6 women) from the citizen pack now walk the streets as real 3D
+  people: about 80 % of the 3D crowd (`data/people.json → mixamo.citizens`). They walk to work, stand,
+  sit, run away and drive the traffic like everyone else. The pack had no skeleton, so a new tool
+  rigs static models for Mixamo animations (`tools/people-kit/autorig.js` + `autorig.json`).
+- **Police**: every police officer and SWAT member is now the new police man or police woman
+  (`data/police.json`).
+- **Fewer code-built people**: more real 3D people (Medium 20 / High 30, farther out) and half as many
+  code-built walkers (`data/pedestrians.json`). Hawkers, rickshaw pullers, waiters and soldiers keep
+  their own look. People picked before their body loaded now switch to it.
+- **Tank**: the army tank is the owner's Drive model on every quality, hull + a separate turret that
+  turns and fires from the real gun tip (`assets/vehicles/tank*.glb`, `src/features/army/realTurret.js`).
+  The code-built tank is only a fallback if the file fails.
+- **Leguna removed** from the game (traffic, travel, sounds, effects, code builders).
+- Not used: the bikini models in the file (fan models of characters from existing anime/games — see
+  docs/NEXT.md).
+- Tests: `smoke-test.js` passes; `people-check.js` passes; `army-check.js` turret / shell / no-error
+  checks pass (its 4 star-count checks fail the same way on the code before this change).
+
+## 2026-12-04 — Real trees and real animals from the owner's Drive (owner request)
+The owner asked to replace every tree with the models in the Drive file "trees" and every animal
+with the models in "animals" (all of them).
+- **Trees**: new `assets/nature/trees.glb` (2.3 MB, was Kenney) with 40 kinds: the 27 summer trees
+  of the gravel-rally pack, a maple (CC BY 4.0, atrodler), a coconut palm and the low-poly oak,
+  sakura and spruce of "Nature Library 1087". Leaves alpha-cut, textures 512 px webp, leaf cards
+  thinned and meshes simplified so phones cope. Read by the new `src/world/treeLibrary.js` (one
+  instanced mesh per kind, a draw call per material) and used by city streets, the countryside and
+  the army base. New mixes in `data/world.json` (palms, plane, oak, fruit trees...; per district),
+  `data/terrain.json` (scrub and dead trees in the desert, pines on mountains, palms on the coast),
+  `data/army.json`. Real trees only within 70 m on Medium/High (`data/quality.json →
+  realTreeDistance`, `data/terrain.json → treeNearDistance`); further away the simple tree.
+- **Animals**: new `assets/animals/animals.glb` (2.2 MB, `model.animals`, streamed after the
+  start) with all 19 animals of the two packs (17-animal collection + realistic cow). New
+  `src/features/animals/rig.js` animates them in the vertex shader (no skeleton in the files).
+  New homes: whales in the sea (`spots.js` "sea"), seagulls on lakes, desert and coast animals.
+  The old code-built animals remain as the fallback. `data/animals.json` rewritten.
+- Tool: `tools/nature-kit/` (build.mjs + trees.json + animals.json recipes) to repack the packs.
+- Credits: `assets/CREDITS.md` (licences of the Drive packs still to be confirmed by the owner).
+- Tests: `tools/people-check.js --only animals` (19 models ready, every home found, animals flee a
+  gunshot), `tools/smoke-test.js` pass, no console errors.
+- Known: about 30 % more triangles near trees than before on Medium (High is heavier); trees pop at
+  70 m; the procedural rig is approximate (small shards on the cow); the travel cut-scene still
+  shows the abstract trees.
+
 ## 2026-12-04 — Phone aiming split + everybody can be killed (owner requests)
 1. **Aiming on phones**: while aiming (নিশানা on), touching the **lower left** still moves Shoumik
    (joystick), touching the **upper left** now turns the aim (like the right side), so the right

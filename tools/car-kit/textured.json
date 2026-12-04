@@ -1,5 +1,5 @@
 {
-  "_comment": "Recipe for tools/car-kit/pack-textured.js (2026-12-02): realistic Sketchfab cars (CC-BY, see assets/CREDITS.md) \u2192 assets/vehicles/<id>.glb with ONE textured body. Parts are matched by mesh name or material name (case-insensitive substring). drop = removed (brand badges, number plates, clear-coat shells, interior clutter); wheels = become the 'Wheel' mesh (the game reads its wheel positions and draws its own spinning wheels); paint = parts the game recolours per vehicle (white in the atlas, tinted by vertex colour); flat = parts drawn with one fixed colour (hex) instead of their texture. atlas = texture size in pixels. tris = triangle target after simplification.",
+  "_comment": "Recipe for tools/car-kit/pack-textured.js (2026-12-02): realistic Sketchfab cars (CC-BY, see assets/CREDITS.md) → assets/vehicles/<id>.glb with ONE textured body. Parts are matched by mesh name or material name (case-insensitive substring). drop = removed (brand badges, number plates, clear-coat shells, interior clutter); wheels = become the 'Wheel' mesh (the game reads its wheel positions and draws its own spinning wheels); paint = parts the game recolours per vehicle (white in the atlas, tinted by vertex colour); flat = parts drawn with one fixed colour (hex) instead of their texture. atlas = texture size in pixels. tris = triangle target after simplification.",
   "cars": {
     "classic-sedan": {
       "src": "oldsmobile.glb",
@@ -386,6 +386,30 @@
       "atlas": 1024,
       "tris": 18000,
       "turn": 1,
+      "sloppy": true
+    },
+    "tank": {
+      "_comment": "2026-12-04 owner's Drive tank (raam_segol_mbt.glb). Hull only: the turret (everything above split.y, file units) is the separate 'tank-turret' recipe so the game can turn it. dropAbove removes the whip antenna.",
+      "src": "raam_segol_mbt.glb",
+      "split": {
+        "part": "hull",
+        "y": 1.8,
+        "dropAbove": 3.15
+      },
+      "atlas": 1024,
+      "tris": 22000,
+      "sloppy": true
+    },
+    "tank-turret": {
+      "_comment": "Turret + gun of the owner's tank (see 'tank'). Same file units / origin as the hull; the game turns it round data/vehicles.json → tank.model.turret.ringZ.",
+      "src": "raam_segol_mbt.glb",
+      "split": {
+        "part": "turret",
+        "y": 1.8,
+        "dropAbove": 3.15
+      },
+      "atlas": 1024,
+      "tris": 16000,
       "sloppy": true
     }
   },

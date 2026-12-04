@@ -12,6 +12,10 @@
 import * as THREE from 'three';
 import { Rng, hashInts } from '../../core/rng.js';
 import { COLLIDE } from '../collision.js';
+import { treeMaterial } from '../treeLibrary.js';
+
+/** Kind name of the simple code-built tree drawn instead of real trees far away. */
+const FAR_TREE = 'tree-far';
 
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -60,6 +64,8 @@ export class TerrainProps {
     this.group.name = 'terrain-props';
     parent.add(this.group);
     this.material = new THREE.MeshLambertMaterial({ vertexColors: true });
+    this.realTrees = true;
+    this.farColors = cfg.props.farTreeColors || ['#3d6b2e'];
     this.geos = new Map();   // kind -> geometry (1 m tall, standing on 0)
     this.meshes = new Map(); // kind -> InstancedMesh
     this.planted = new Map(); // tile key -> [{ kind, x, y, z, rot, s, tint }]
@@ -70,8 +76,13 @@ export class TerrainProps {
     this.geos.set('umbrella', makeUmbrella());
   }
 
-  /** Models arrived (streamed): outskirts.glb children + the tree kinds from trees.glb. */
-  setModels(outskirts, treeModels) {
+  /**
+   * Models arrived (streamed): outskirts.glb children + the tree kinds from trees.glb.
+   * farTree = the simple code-built tree (world.shared.treeGeo): drawn instead of the real trees
+   * on tiles further than props.treeNearDistance, and everywhere on Low (no realTrees).
+   */
+  setModels(outskirts, treeModels, farTree) {
+    if (farTree) this.geos.set(FAR_TREE, farTree);
     if (outskirts) {
       outskirts.updateMatrixWorld(true);
       outskirts.traverse((o) => { if (o.isMesh && !o.name.endsWith('.glow')) this.geos.set(o.name, o.geometry.clone().applyMatrix4(o.matrixWorld)); });
@@ -84,12 +95,16 @@ export class TerrainProps {
   setQuality(quality) {
     const d = quality.propDensity ?? 1;
     if (d !== this.density) { this.density = d; this.planted.clear(); this.dirty = true; }
+    if (!!quality.realTrees !== this.realTrees) { this.realTrees = !!quality.realTrees; this.dirty = true; }
+    // data/quality.json → realTreeDistance: how far real trees reach on this quality level.
+    if (quality.realTreeDistance !== this.realTreeDistance) { this.realTreeDistance = quality.realTreeDistance; this.dirty = true; }
     this.treeShadows = !!quality.treeShadows;
     for (const [kind, m] of this.meshes) m.userData.noCastShadow = this.noShadow(kind);
   }
 
   noShadow(kind) {
-    if (kind.startsWith('tree:') || kind === 'pine') return !this.treeShadows;
+    if ((this.P.shrubs || []).includes(kind)) return true;
+    if (kind.startsWith('tree:') || kind === FAR_TREE || kind === 'pine') return !this.treeShadows;
     return ['paddy', 'grass', 'dryBush', 'bush', 'umbrella'].includes(kind);
   }
 
@@ -123,7 +138,7 @@ export class TerrainProps {
     if (!t.collided) {
       t.collided = true;
       for (const p of list) {
-        if (!this.P.colliders.some((c) => p.kind.startsWith(c))) continue;
+        if (!this.P.colliders.some((c) => p.kind.startsWith(c)) || (this.P.shrubs || []).includes(p.kind)) continue;
         const g = this.geos.get(p.kind);
         if (!g.boundingBox) g.computeBoundingBox();
         const bb = g.boundingBox;
@@ -141,11 +156,14 @@ export class TerrainProps {
   update(tiles) {
     if (!this.ready) return;
     const reach = this.P.nearDistance;
+    // Tiles this close get the real tree models; further ones the simple far tree (2026-12-04:
+    // the owner's trees are 1-10k triangles each, too many for a whole valley on a phone).
+    const treeReach = this.realTrees ? (this.realTreeDistance ?? this.P.treeNearDistance ?? reach) : -1;
     let changed = this.dirty;
-    const now = new Set();
-    for (const t of tiles) if (t.dist < reach) now.add(t);
-    if (now.size !== this.near.size) changed = true;
-    else for (const t of now) if (!this.near.has(t)) { changed = true; break; }
+    const now = new Set(), treesNear = new Set();
+    for (const t of tiles) if (t.dist < reach) { now.add(t); if (t.dist < treeReach) treesNear.add(t); }
+    if (now.size !== this.near.size || treesNear.size !== (this.treesNear?.size ?? -1)) changed = true;
+    else for (const t of now) if (!this.near.has(t) || treesNear.has(t) !== this.treesNear.has(t)) { changed = true; break; }
     if (!changed) return;
     // Plant at most two new tiles per frame (each takes a few ms); draw when all are ready.
     let fresh = 0;
@@ -155,13 +173,22 @@ export class TerrainProps {
       this.plant(t);
     }
     this.near = now;
+    this.treesNear = treesNear;
     this.dirty = false;
-    // Count + fill per kind.
+    // Count + fill per kind. Far tiles: trees become the simple far tree, shrubs are left out.
     const byKind = new Map();
+    const shrubs = this.P.shrubs || [];
+    const far = this.geos.has(FAR_TREE);
     for (const t of now) {
+      const real = treesNear.has(t);
       for (const p of this.plant(t)) {
-        let a = byKind.get(p.kind);
-        if (!a) byKind.set(p.kind, (a = []));
+        let kind = p.kind;
+        if (!real && kind.startsWith('tree:')) {
+          if (shrubs.includes(kind) || !far) continue;
+          kind = FAR_TREE;
+        }
+        let a = byKind.get(kind);
+        if (!a) byKind.set(kind, (a = []));
         a.push(p);
       }
     }
@@ -173,7 +200,8 @@ export class TerrainProps {
       let mesh = this.meshes.get(kind);
       if (!mesh || mesh.instanceMatrix.count < list.length) {
         if (mesh) { this.group.remove(mesh); mesh.dispose(); }
-        mesh = new THREE.InstancedMesh(this.geos.get(kind), this.material, Math.ceil(list.length * 1.4) + 8);
+        const geo = this.geos.get(kind);
+        mesh = new THREE.InstancedMesh(geo, treeMaterial(geo, this.material), Math.ceil(list.length * 1.4) + 8);
         mesh.name = `terrain-${kind}`;
         mesh.frustumCulled = false;
         mesh.userData.noCastShadow = this.noShadow(kind);
@@ -185,6 +213,7 @@ export class TerrainProps {
         _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(p.s, p.s, p.s));
         mesh.setMatrixAt(i, _m);
         if (kind === 'umbrella') _c.set(colors[p.tint % colors.length]);
+        else if (kind === FAR_TREE) _c.set(this.farColors[p.tint % this.farColors.length]);
         else _c.setScalar(0.88 + (p.tint / 7) * 0.2);
         mesh.setColorAt(i, _c);
       });

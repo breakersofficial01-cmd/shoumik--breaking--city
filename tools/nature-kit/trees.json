@@ -1,0 +1,238 @@
+{
+ "_comment": "Tree models for assets/nature/trees.glb (tools/nature-kit/build.mjs --recipe trees). Sources (owner's Google Drive \u2192 Trees): rally = gravel_rally_tree_pack.glb (27 trees, summer set used: Dhaka has no autumn), maple = maple_tree.glb, palm = the low-poly coconut palm GLB, nature = Nature_Library_1087.glb (low-poly oak / sakura / spruce, 3 of each). id = the kind name the game uses (data/world.json \u2192 props.tree.models, data/terrain.json props 'tree:<id>', data/army.json treeKinds). ratio = share of triangles kept of trunks / branches (simplified); leafKeep = share of the separate leaf cards kept (the kept ones grow so the crown stays full) \u2014 the phone budget: about 1,000-2,500 triangles a tree. alphaMaterials = leaf materials that get alpha-cut, double-sided.",
+ "out": "assets/nature/trees.glb",
+ "centre": "trunk",
+ "maxTexture": 512,
+ "quality": 82,
+ "error": 0.02,
+ "alphaMaterials": [
+  "leaves",
+  "needles",
+  "leaf"
+ ],
+ "kinds": [
+  {
+   "id": "tallBlackPine",
+   "src": "rally",
+   "node": "Tall black pine (summer)"
+  },
+  {
+   "id": "poplar",
+   "src": "rally",
+   "node": "Poplar (summer)"
+  },
+  {
+   "id": "plane",
+   "src": "rally",
+   "node": "Plane (summer)"
+  },
+  {
+   "id": "beech",
+   "src": "rally",
+   "node": "Beech (summer)"
+  },
+  {
+   "id": "birch",
+   "src": "rally",
+   "node": "Birch (summer)"
+  },
+  {
+   "id": "oak",
+   "src": "rally",
+   "node": "Oak (summer)"
+  },
+  {
+   "id": "locust",
+   "src": "rally",
+   "node": "Locust (summer)"
+  },
+  {
+   "id": "walnut",
+   "src": "rally",
+   "node": "Walnut (summer)"
+  },
+  {
+   "id": "cypress",
+   "src": "rally",
+   "node": "Cypress (summer)",
+   "leafKeep": 0.22
+  },
+  {
+   "id": "pine",
+   "src": "rally",
+   "node": "Pine (summer)"
+  },
+  {
+   "id": "blackPine",
+   "src": "rally",
+   "node": "Black pine (summer)"
+  },
+  {
+   "id": "plantationPine",
+   "src": "rally",
+   "node": "Plantation pine (summer)"
+  },
+  {
+   "id": "hedgeCypress",
+   "src": "rally",
+   "node": "Hedge cypress (summer)",
+   "leafKeep": 0.22
+  },
+  {
+   "id": "hornbeam",
+   "src": "rally",
+   "node": "Hornbeam (summer)"
+  },
+  {
+   "id": "willow",
+   "src": "rally",
+   "node": "Willow (summer)",
+   "leafKeep": 0.18
+  },
+  {
+   "id": "bareLocust",
+   "src": "rally",
+   "node": "Bare locust (summer)"
+  },
+  {
+   "id": "bareOak",
+   "src": "rally",
+   "node": "Bare oak (summer)"
+  },
+  {
+   "id": "deadPine",
+   "src": "rally",
+   "node": "Dead pine (summer)"
+  },
+  {
+   "id": "sapling",
+   "src": "rally",
+   "node": "Sapling (summer)"
+  },
+  {
+   "id": "fruitTree",
+   "src": "rally",
+   "node": "Fruit tree (summer)"
+  },
+  {
+   "id": "hazel",
+   "src": "rally",
+   "node": "Hazel (summer)"
+  },
+  {
+   "id": "thicket",
+   "src": "rally",
+   "node": "Thicket (summer)"
+  },
+  {
+   "id": "bush",
+   "src": "rally",
+   "node": "Bush (summer)"
+  },
+  {
+   "id": "juniper",
+   "src": "rally",
+   "node": "Juniper (summer)",
+   "leafKeep": 0.22
+  },
+  {
+   "id": "broom",
+   "src": "rally",
+   "node": "Broom (summer)"
+  },
+  {
+   "id": "scrub",
+   "src": "rally",
+   "node": "Scrub (summer)"
+  },
+  {
+   "id": "bramble",
+   "src": "rally",
+   "node": "Bramble (summer)"
+  },
+  {
+   "id": "maple",
+   "src": "maple",
+   "node": "instance_0",
+   "leafKeep": 0.22
+  },
+  {
+   "id": "coconutPalm",
+   "src": "palm",
+   "node": "Model",
+   "ratio": 0.3,
+   "error": 0.02,
+   "sloppy": true
+  },
+  {
+   "id": "lowpolyOak01",
+   "src": "nature",
+   "node": "tree_oak_01",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolyOak02",
+   "src": "nature",
+   "node": "tree_oak_02",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolyOak03",
+   "src": "nature",
+   "node": "tree_oak_03",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySakura01",
+   "src": "nature",
+   "node": "tree_sakura_01",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySakura02",
+   "src": "nature",
+   "node": "tree_sakura_02",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySakura03",
+   "src": "nature",
+   "node": "tree_sakura_03",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySpruce01",
+   "src": "nature",
+   "node": "tree_spruce_01",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySpruce02",
+   "src": "nature",
+   "node": "tree_spruce_02",
+   "leafKeep": 1,
+   "ratio": 1
+  },
+  {
+   "id": "lowpolySpruce03",
+   "src": "nature",
+   "node": "tree_spruce_03",
+   "leafKeep": 1,
+   "ratio": 1
+  }
+ ],
+ "dropNormalMaps": true,
+ "alphaCutoff": 0.3,
+ "keyBright": {
+  "sugar_maple_leaf": 120
+ },
+ "leafKeep": 0.3,
+ "ratio": 0.35
+}

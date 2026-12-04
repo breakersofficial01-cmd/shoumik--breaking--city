@@ -91,7 +91,7 @@
       "trunk": "#4a3524",
       "colliderSize": 0.5,
       "models": {
-        "_comment": "Roadmap 2 G1: real tree models (assets/nature/trees.glb, Kenney Nature Kit CC0) on quality levels with realTrees (data/quality.json), in chunks closer than nearDistance metres; simple trees further away and on Low. weights = how often each kind grows (kinds: oak, round, detailed, fat, palm, palmBend, palmDetailed); districts = other weights per district id (merged over weights). tints = slight colour variation per tree (white = the model's own colours). heightScale = model height x the tree's height.",
+        "_comment": "Real tree models (assets/nature/trees.glb = the owner's tree packs from Google Drive, 2026-12-04: gravel-rally tree pack, maple, coconut palm, low-poly oak/sakura/spruce; packed by tools/nature-kit/build.mjs, read by src/world/treeLibrary.js) on quality levels with realTrees (data/quality.json), in chunks closer than nearDistance metres; simple trees further away and on Low. weights = how often each kind grows on the city streets; districts = other weights per district id (merged over weights; 0 = never there). Kinds in the file: tallBlackPine poplar plane beech birch oak locust walnut cypress pine blackPine plantationPine hedgeCypress hornbeam willow bareLocust bareOak deadPine sapling fruitTree hazel thicket bush juniper broom scrub bramble maple coconutPalm lowpolyOak01-03 lowpolySakura01-03 lowpolySpruce01-03 (shrubs and pines are used in the countryside, data/terrain.json). tints = slight colour variation per tree (white = the model's own colours). heightScale = model height x the tree's height.",
         "nearDistance": 110,
         "heightScale": 1.0,
         "tints": [
@@ -100,46 +100,14 @@
           "#d9e8cc",
           "#f4f1dc"
         ],
-        "weights": {
-          "oak": 3,
-          "round": 3,
-          "fat": 2,
-          "detailed": 0.5,
-          "palm": 0.8,
-          "palmBend": 0.4,
-          "palmDetailed": 0.4
-        },
+        "weights": {"coconutPalm": 2.5, "plane": 2, "oak": 1.5, "fruitTree": 1.5, "beech": 1.2, "walnut": 1.2, "locust": 1, "hornbeam": 1, "maple": 1, "sapling": 0.5, "birch": 0.4, "poplar": 0.4, "cypress": 0.3, "willow": 0.3, "lowpolySakura01": 0.3, "lowpolySakura02": 0.3, "lowpolySakura03": 0.3},
         "districts": {
-          "gulshan-banani": {
-            "palm": 2.5,
-            "palmBend": 1,
-            "palmDetailed": 2
-          },
-          "dhanmondi-hatirjheel": {
-            "palm": 2,
-            "palmBend": 1.5,
-            "palmDetailed": 1
-          },
-          "old-dhaka": {
-            "palm": 0.3,
-            "palmBend": 0.2,
-            "palmDetailed": 0
-          },
-          "uttara": {
-            "palm": 1.5,
-            "palmBend": 0.6,
-            "palmDetailed": 1
-          },
-          "baridhara-badda": {
-            "palm": 2,
-            "palmBend": 0.8,
-            "palmDetailed": 1.5
-          },
-          "jatrabari": {
-            "palm": 0.3,
-            "palmBend": 0.3,
-            "palmDetailed": 0
-          }
+          "gulshan-banani": {"coconutPalm": 5, "poplar": 1, "cypress": 1, "hedgeCypress": 1, "lowpolySakura01": 0.6, "lowpolySakura02": 0.6, "lowpolySakura03": 0.6},
+          "dhanmondi-hatirjheel": {"coconutPalm": 3.5, "willow": 2.5, "maple": 1.5},
+          "old-dhaka": {"coconutPalm": 0.6, "fruitTree": 2.5, "locust": 1.5, "willow": 0},
+          "uttara": {"coconutPalm": 3, "poplar": 0.8},
+          "baridhara-badda": {"coconutPalm": 3.5, "hedgeCypress": 0.8},
+          "jatrabari": {"coconutPalm": 0.6, "fruitTree": 2.5, "willow": 0}
         }
       }
     }

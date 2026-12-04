@@ -82,7 +82,7 @@ export class Terrain {
     assets.registerDefault(TERRAIN_MODELS, () => new THREE.Group());
     let lib = null;
     try { lib = await assets.load(TERRAIN_MODELS); } catch (err) { log.warn('terrain: countryside models missing (bare land)', err); }
-    this.props.setModels(lib, this.world.shared.treeModels);
+    this.props.setModels(lib, this.world.shared.treeModels, this.world.shared.treeGeo);
     log.info('terrain: countryside props ready');
   }
 
