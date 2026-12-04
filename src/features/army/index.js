@@ -110,6 +110,7 @@ function endAlert() {
 
 // ---------------------------------------------------------------- what Shoumik does to the army
 function onPlayerAttack({ x, z, heading, range, arc, power = 1, damage = 0, weapon = 'fists' }) {
+  if (game.player?.indoor) return; // 2026-12-04: punching inside a room (under the city) never reaches the street
   if (!units) return;
   let best = null, bestD = range;
   for (const s of units.soldiers) {

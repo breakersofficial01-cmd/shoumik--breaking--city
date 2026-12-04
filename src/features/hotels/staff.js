@@ -6,11 +6,14 @@
 //   - dancers on the bar's dance floor (plain party dancing, adults only — CLAUDE.md)
 //   - Roadmap 3 C4: the band on a live-music stage (actions sing / guitar / keys / drums)
 // Everybody only exists while Shoumik is near the hotel (wake / sleep), like the hotspots.
+// 2026-12-04 (owner): everybody here can be shot, punched and killed (src/entities/people/shootable.js);
+// a dead person lies still (p.shot.dead) and a dead waiter stops serving (stand up with Jump).
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Animator } from '../../entities/people/animator.js';
 import { buildLook } from '../../entities/people/looks.js';
+import { Shootables } from '../../entities/people/shootable.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const _m = new THREE.Matrix4();
@@ -52,6 +55,7 @@ export class Server {
   update(dt) {
     const c = this.cfg;
     let speed = 0;
+    if (this.shot?.dead) { this.path.length = 0; this.onArrive = null; this.faceTo = null; } // killed: lies still
     if (this.path.length) {
       const t = this.path[0];
       const dx = t.x - this.x, dz = t.z - this.z;
@@ -79,6 +83,7 @@ export class Server {
   }
 
   sync() {
+    if (this.shot?.dead) { this.tray.visible = false; return; } // the body stays where it fell
     Object.assign(this.person, { x: this.x, y: this.y, z: this.z, heading: this.heading, groundY: this.y });
     const r = this.cfg.trayReach;
     this.tray.position.set(this.x + Math.sin(this.heading) * r, this.y + this.cfg.trayHeight, this.z + Math.cos(this.heading) * r);
@@ -96,7 +101,7 @@ function stayer(crowd, look, at, y, action = null, opts = {}) {
   const animator = new Animator(look.dims, { idle: opts.idle || 'idle' });
   const person = crowd.add(look, animator.pose, animator);
   Object.assign(person, { x: at.x, y, z: at.z, heading: at.heading, groundY: y });
-  const p = { person, animator, action, opts, start() { if (action) animator.play(action, opts); } };
+  const p = { person, animator, action, opts, shot: null, start() { if (action && !p.shot?.dead) animator.play(action, opts); } };
   p.start();
   return p;
 }
@@ -172,17 +177,22 @@ export class HotelPeople {
     for (const b of place.band || []) {
       this.people.push(stayer(this.crowd, this.look(b.archetype), b, this.y + place.stage.height, b.role, { beat }));
     }
+    // 2026-12-04: everybody can be shot / punched / killed; the rest duck when it happens.
+    this.shots = new Shootables(this.game, { scare: () => this.scare(4) });
+    for (const s of Object.values(this.servers)) if (s) s.shot = this.shots.add(s.person, s.animator);
+    for (const p of this.people) p.shot = this.shots.add(p.person, p.animator);
   }
 
   update(dt, far) {
     for (const s of Object.values(this.servers)) if (s) { s.update(dt); s.person.far = far; }
     for (const p of this.people) { p.animator.update(dt, { speed: 0 }); p.person.far = far; }
+    this.shots?.update();
   }
 
   /** People duck when there is shooting or an explosion nearby, then carry on. */
   scare(seconds) {
     this.scared = seconds;
-    for (const p of this.people) if (p.action !== 'sit') p.animator.play('cower');
+    for (const p of this.people) if (p.action !== 'sit' && !p.shot?.dead) p.animator.play('cower');
   }
 
   tick(dt) {
@@ -192,6 +202,8 @@ export class HotelPeople {
   }
 
   sleep() {
+    this.shots?.dispose();
+    this.shots = null;
     for (const s of Object.values(this.servers)) s?.dispose();
     this.servers = { waiter: null, bar: null };
     for (const p of this.people) this.crowd.remove(p.person);

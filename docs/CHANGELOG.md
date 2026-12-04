@@ -2134,3 +2134,28 @@ brings his health back to 100 %.
   `settings.healthQuiz: true` (old saves get it automatically). Styles in `src/ui/studyEscape.css`.
 - New test `tools/health-quiz-check.js` (all checks pass); `tools/escape-check.js` still passes.
 
+## 2026-12-04 — Phone aiming split + everybody can be killed (owner requests)
+1. **Aiming on phones**: while aiming (নিশানা on), touching the **lower left** still moves Shoumik
+   (joystick), touching the **upper left** now turns the aim (like the right side), so the right
+   thumb can stay on আঘাত to shoot. Not aiming = the whole left side moves, as before. Each look area
+   follows its own finger. Setting: `data/controls.json → touch.aimLookTop` (0.5 = upper half).
+   Code: `src/features/touchControls/index.js`, `src/ui/vibe.css`.
+2. **Anyone anywhere can be killed** (the owner shot people in a music club and they did not die):
+   - Cause: the people in hotels / clubs / bars / cafés, in rooms and at hotspots were never on the
+     game's target list, so bullets went through them; and inside rooms (shops, schools, Police HQ,
+     apartments) fighting was switched off completely (S11 rule).
+   - New `src/entities/people/shootable.js` (`Shootables`): makes any crowd person a target with
+     life, hit / death animation, blood pool on the right floor, `ped:killed` + murder / assault
+     crimes, melee (punch, bat, machete) and the rest of the place ducking. Used by
+     `hotels/staff.js` (waiter, bartender, receptionist, diners, dancers, band), `interiors/people.js`
+     (everyone in a room) and `hotspots/index.js` (dancers).
+   - Weapons and punches now work inside rooms (`weapons/index.js`, `player/actions.js`); inside a
+     room bullets ignore the city walls above it (`weapons/firing.js`). Molotovs and the grenade
+     launcher stay outdoor-only (a room sits under the city, the blast would hit the street).
+     Punches from inside a room no longer reach street people / police / soldiers above it.
+     He is still safe from damage indoors and the police still wait at the door.
+   - `combatFx.pool(x, z, size, y)` takes a floor height. New data `data/interiors.json → scareSeconds`.
+- Tested headless (phone layout): zones split / restore, upper-left drag turns the aim without
+  moving, lower-left drag walks; shop-room person, lounge / music café / hotel dancers, band,
+  diners, waiters and hotspot dancers all die when shot; the gun fires indoors; no console errors.
+- Known: people in buses, the MRT, the launch and planes (seated passengers) still can't be shot.

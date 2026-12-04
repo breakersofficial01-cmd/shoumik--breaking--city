@@ -48,8 +48,9 @@ export class Gunner {
     const flat = Math.hypot(dx, dz) || 1e-6;
     const fx = dx / flat, fz = dz / flat;
     let best = { dist: range, kind: 'none' };
-    // Walls (the grid works on the ground plane).
-    const wallFlat = game.world.collision.raycast(ox, oz, fx, fz, range * flat, COLLIDE.SOLID);
+    // Walls (the grid works on the ground plane). 2026-12-04: rooms of the interiors feature sit
+    // UNDER the city and are not in the collision grid, so inside one the city walls are skipped.
+    const wallFlat = game.player?.indoor ? Infinity : game.world.collision.raycast(ox, oz, fx, fz, range * flat, COLLIDE.SOLID);
     const wall = wallFlat / flat;
     if (wall < best.dist && wall > skipBefore) best = { dist: wall, kind: 'wall' };
     // Ground.

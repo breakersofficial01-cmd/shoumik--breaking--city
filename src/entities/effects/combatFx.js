@@ -4,7 +4,8 @@
 // game.combatFx and the Game updates it every frame).
 //
 //   fx.blood(x, y, z, dirX, dirZ)     a spray of drops (only when Blood is On)
-//   fx.pool(x, z, size?)              a pool that spreads on the ground (only when Blood is On)
+//   fx.pool(x, z, size?, y?)          a pool that spreads on the ground (only when Blood is On;
+//                                     y = floor height for rooms / venues, default the ground)
 //   fx.tracer(ax, ay, az, bx, by, bz) a short bright line where a bullet flew
 //   fx.flash(x, y, z)                 muzzle flash        fx.spark(x, y, z)   bullet hit a wall/car
 //   fx.fire(x, y, z, size)            one flame puff (molotov fires)
@@ -103,13 +104,13 @@ export class CombatFx {
     }
   }
 
-  pool(x, z, size = null) {
+  pool(x, z, size = null, y = null) {
     if (!this.bloodOn) return;
     const B = this.cfg.blood;
     const p = this.pools[this.poolNext];
     this.poolNext = (this.poolNext + 1) % this.pools.length;
     p.x = x; p.z = z;
-    p.y = this.game.world.heightAt(x, z) + 0.025;
+    p.y = (y ?? this.game.world.heightAt(x, z)) + 0.025;
     p.size = size ?? B.poolSize[0] + Math.random() * (B.poolSize[1] - B.poolSize[0]);
     p.rot = Math.random() * Math.PI * 2;
     p.t = 0;
