@@ -394,7 +394,7 @@ Sky: our own painted 360° sunset (`data/world.json → sky.painted`, `src/world
   horns and random rickshaw bells, crowd murmur (louder near people), distant traffic, hawkers'
   calls, crows by day, rain, thunder, police sirens, fire, generators, UI clicks and a reward chime.
   Any sound can be replaced by a real recording: `data/assets.json → "sound.<id>"`.
-- **Radio** (`data/radio.json`): in every vehicle with a radio — cars, CNGs, legunas, bikes, buses,
+- **Radio** (`data/radio.json`): in every vehicle with a radio — cars, CNGs, bikes, buses,
   boats, helicopters and planes (not rickshaws, bicycles or the rowing nouka; `noRadio` lists types or
   styles): ব্রেকিং এফএম ৯৯.৯ (real songs from `audio/radio/`), ঢাকা বিটস ১০১.৫ (pop), নদী এফএম ৯২.০
   (folk), নিয়ন নাইট ৮৮.৮ (synthwave). A station plays real song files when it lists `songs`
@@ -468,6 +468,14 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   Eve, peasant-dress woman; `assets/people/mixamo/`, 3.2 MB, Medium/High) — chosen per archetype by
   `realBodies` in `data/pedestrians.json` / `police.json` / `army.json`; they play Shoumik's own
   clips. Settings `data/people.json → mixamo`.
+- **Citizens + new police (2026-12-04, owner's Drive "3D model" file)**: 14 everyday Dhaka citizens
+  (8 men, 6 women, `citizen01–14`) and two police officers (`police_man`, `police_woman`). About 80 %
+  of the real 3D people are citizens (`data/people.json → mixamo.citizens.share` 0.85 of ordinary
+  walkers, picked by sex), every police officer and SWAT member is one of the two new police bodies
+  (`data/police.json`). Hawkers, rickshaw pullers, waiters and soldiers keep their own look
+  (`"citizens": false`). More real 3D people (Medium 20, High 30 within 56 / 66 m) and half as many
+  code-built people (`data/pedestrians.json` densities ×0.5). They walk to work, wait, sit, flee and
+  drive the traffic like the rest of the crowd.
 - **Animals (Roadmap 2 S5)**: stray dogs and cats on sidewalks; cows (Deshi, with the hump) and
   Black Bengal goats in Old Dhaka and the Northern Fields / Char Lands / coast / desert; house
   crows on wires and roof edges; ducks on city lakes, park ponds and village ponds. They wander,
@@ -481,7 +489,6 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
 | Rickshaw | 22 km/h | the owner's own 3D rickshaw (painted hood and seat); can be hired (৳20) |
 | Bicycle | 31 km/h | BMX or mountain bike |
 | CNG | 50 km/h | the owner's own 3D green CNG; can be hired (৳100) |
-| Leguna | 58 km/h | stops at bus stops; code-built (no model yet) |
 | Motorbike | 112 km/h | sport bike, leans into corners |
 | Sedan | 108 km/h | sedan or muscle car, repainted in many colours |
 | Yellow cab | 104 km/h | yellow sedan |
@@ -501,8 +508,9 @@ handlebar: `types.<id>.grips` in `data/vehicles.json`, arms solved by `entities/
 
 2026-12-03: every real 3D vehicle is one of the owner's Drive models (`assets/vehicles/`, 4.1 MB,
 licences in `assets/CREDITS.md`); the old Quaternius / Kenney cars are gone. They show on
-Medium/High (`data/vehicles.json → realModels.useOn`); Low and the leguna / tank use code-built
-bodies. Cars whose colour is baked into their texture are repainted in game
+Medium/High (`data/vehicles.json → realModels.useOn`); Low uses code-built bodies. 2026-12-04: the
+leguna is gone (owner) and the army tank is the owner's Drive model on every quality (hull + turning
+turret, `types.tank.model`). Cars whose colour is baked into their texture are repainted in game
 (`src/entities/vehicles/recolor.js`). The MRT Line 6 trains also use a real 3D model on
 Medium/High. Gun models are ready for Session 6 (`data/weapons.json`).
 
@@ -918,8 +926,9 @@ weapons (`data/economy.json → wasted`).
   trees and lamps that glow at night. Plain olive colours only — no real army insignia or crests.
 - **Army**: soldiers (3D people in olive uniforms with rifles; code-built on Low) guard the gate,
   stand inside and patrol. Trucks (the army truck) and tanks are parked in the yard; one truck
-  drives round the ring road and one tank round the parade ground. Tanks are code-built: tracked
-  hull + a turret that turns towards the target; Shoumik cannot get into a tank.
+  drives round the ring road and one tank round the parade ground. Tanks are the owner's Drive tank
+  model (2026-12-04; hull + a separate turret that turns towards the target, `src/entities/vehicles/realTurret.js`;
+  the code-built tank is only a fallback if the file fails); Shoumik cannot get into a tank.
 - **Visitor pass**: on foot at the guard-post window, E → ৳500 → 5 minutes inside without trouble.
 - **Rules**: near the gate / wall without a pass the guards shout a warning; inside for 3.5 s =
   **1 star** (trespassArmy) and the nearest guards come to arrest him (BUSTED as usual). Attacking

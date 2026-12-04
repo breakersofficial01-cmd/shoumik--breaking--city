@@ -28,6 +28,9 @@ with real brand logos.
 | `assets/vehicles/zis.glb` (classic) | "ZIS-101A Sport (1938)", sketchfab.com/3d-models/zis-101a-sport-1938-a361c0f7b7e041fc8f3437a5cbec681a | Comrade1280 (sketchfab.com/comrade1280) | CC BY 4.0 — changed: interior and ground plane removed, simplified 700k → 30k triangles |
 | `assets/vehicles/carrera.glb` (luxury) | "(FREE) Porsche 911 Carrera 4S", sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf | Karol Miklas (sketchfab.com/karolmiklas) | **CC BY-SA 4.0** — changed: shadow plane, plates, logo and clear-coat shell removed, simplified 475k → 17k triangles. ShareAlike: this changed file is shared under CC BY-SA 4.0 too. |
 | `assets/vehicles/bicycle.glb`, `bmx.glb` (bicycle) | "Bicycle m." (sketchfab.com/3d-models/bicycle-m-f927bdf50ecd4848b89a8f0961270bc1), "BMX" (sketchfab.com/3d-models/bmx-17219902f20d4536beaf383774aba844) | Milionna (sketchfab.com/milionna), Fortis (sketchfab.com/Fortis) | CC BY 4.0 — changed: simplified, textures combined |
+| `assets/people/mixamo/citizen01–14.glb` (the everyday city people) | "Citizen NPC Pack 1 Character Lowpoly Mobile", sketchfab.com/3d-models/citizen-npc-pack-1-character-lowpoly-mobile-711ee48bcf80426bbf98ad01e1b9da1c (owner's Drive file "3D model", 2026-12-04) | 00amza (sketchfab.com/00amza) | CC BY 4.0 — changed: split into 14 people, rigged for Mixamo animations (`tools/people-kit/autorig.js`), textures resized |
+| `assets/people/mixamo/police_man.glb`, `police_woman.glb` (every police officer) | The owner's Drive file "3D model" (2026-12-04); no licence file came with them — the owner supplied them as his own models. | — | Owner's models — changed: simplified, police woman rigged by `tools/people-kit/autorig.js` |
+| `assets/vehicles/tank.glb`, `tank-turret.glb` (the army tank) | "Ra'am Segol MBT", sketchfab.com/3d-models/raam-segol-mbt-55f0798fb6dc41c5bc23a673602d5f3c (owner's Drive file "3D model", 2026-12-04) | Jeyhun1985 (sketchfab.com/Jeyhun1985) | CC BY 4.0 — changed: cut into hull + turret, simplified to ~22k / 16k triangles, textures combined. Called only "tank" in the game |
 | `assets/vehicles/rickshaw.glb`, `cng.glb`, `humvee.glb` (police jeep), `ae86.glb` (hatchback), `temerario.glb` (luxury) | The owner's Drive folder "3d car for breaking city" (2026-12-03); no licence file came with them — the owner supplied them as his own models. | — | Owner's models — changed: simplified (rickshaw / CNG scans ~2M → 18k triangles), interior / badges removed, textures combined |
 | `assets/vehicles/classic-sedan.glb` (game type `classic`, "Classic sedan") | "Oldsmobile Cutlass Supreme Sedan '71", sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab (downloaded by the owner 2026-12-02) | Barbo (sketchfab.com/barbo-autos) | CC BY 4.0 — changed: simplified 70k → 16k triangles, badges / plate / screws removed, textures combined into one atlas (`tools/car-kit/pack-textured.js`) |
 | `assets/vehicles/retro-sports.glb` (game type `retro_sports`, "Retro sports car" — no brand name in the game) | "FREE 1975 Porsche 911 (930) Turbo", sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e (downloaded by the owner 2026-12-02) | Lionsharp Studios (sketchfab.com/lionsharp) | CC BY 4.0 — changed: simplified 241k → 23k triangles, stickers / plates / clear-coat shell / air freshener removed, textures combined into one atlas |
@@ -36,11 +39,11 @@ Vehicles (2026-12-03): the owner asked for ONLY the models in his Drive folders 
 "3d human for breaking city", "3d car for breaking city"); the Quaternius Cars / Public Transport
 packs and the Kenney Car Kit cars were removed. Not used on purpose: the two Asphalt 8 packs (taken
 from a game) and the "dakar-2-kawasaki-klr-650" (licence problem). All are packed by
-`tools/car-kit/pack-textured.js` (recipe `tools/car-kit/textured.json`). Leguna and tank stay
-code-built (no model in the folders). Army truck: plain olive, no insignia (CLAUDE.md / ROADMAP-2).
+`tools/car-kit/pack-textured.js` (recipe `tools/car-kit/textured.json`). 2026-12-04: the leguna was removed
+(owner) and the tank is the owner's Drive model (row above). Army truck: plain olive, no insignia (CLAUDE.md / ROADMAP-2).
 
 Cantonment and army (Roadmap 2 S8): no new files. The cantonment (walls, gate, barracks, office,
-parade ground, yard) and the tanks are built in code (`src/features/army/base.js`,
+parade ground, yard) are built in code (the tanks were too until 2026-12-04) (`src/features/army/base.js`,
 `src/entities/vehicles/modelsMilitary.js`); soldiers are the 3D people above in plain olive
 uniforms. No real Bangladesh Army insignia, crests, flags or logos. The Quaternius Tank Pack
 (CC0, quaternius.com/packs/animatedtanks.html) was tried on 2026-11-26 but Google Drive answered

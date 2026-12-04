@@ -4,7 +4,7 @@
 //
 // What a driver does: keeps left in his lane, takes junctions in a smooth curve, waits when
 // the junction is not his turn, keeps a gap to whatever is in front (vehicles, people,
-// Shoumik), honks when stuck, pulls up at bus stops (buses, legunas), backs off a wall after
+// Shoumik), honks when stuck, pulls up at bus stops (buses), backs off a wall after
 // a crash. Numbers: data/traffic.json → ai, signals.
 //
 //   driver.attach(vehicle, c, r, d, { u, route, stopU, cruise })   put a brain on a vehicle

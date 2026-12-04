@@ -452,3 +452,14 @@
 - Real GLB models for the tank and the attack helicopter (owner's Drive), replacing the code-built ones.
 - Garage door that rolls up when the tank comes near; a second garage spot for a bought car.
 - Upper floors of the villa walkable (a lift stop on each floor).
+
+## Ideas noted 2026-12-04 (citizens / tank session)
+- Swimwear people for beaches / pools: the bikini models in the Drive "3D model" file were NOT used —
+  they are fan models of existing copyrighted characters (an anime character whose age is unclear,
+  and a game character). Needs original adult swimwear models from a licensed pack (e.g. Sketchfab
+  CC BY / a bought pack) before adding them.
+- Tank texture is a little smeared after the reduction; repack with more triangles (High only) or a
+  bigger atlas if the owner wants it sharper. Paint over the small markings on the hull.
+- Police woman's thighs stretch a little in the run clip; a hand-rigged version would fix it.
+- Show 3D people on Low too (a few, citizens only) once Low-phone fps allows it.
+- Visible drivers in closed cars (citizens at the wheel behind glass).

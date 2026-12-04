@@ -19,14 +19,31 @@ async function waitTextures(meshes) {
   }
 }
 
+/**
+ * 2026-12-04: some FBX files point at textures on the author's PC (C:/Users/...). --textures
+ * "police_{mat}_diffuse.png" gives every material without a map the file named after it, from
+ * the FBX folder ({mat} = material name).
+ */
+async function loadNamedTextures(meshes, pattern) {
+  const L = new THREE.TextureLoader();
+  for (const m of meshes) {
+    for (const x of [].concat(m.material)) {
+      if (x.map?.image?.width) continue; // a map whose file 404'd has no pixels
+      const file = pattern.replace('{mat}', x.name);
+      try { x.map = await L.loadAsync('/fbx/' + encodeURIComponent(file)); x.map.colorSpace = THREE.SRGBColorSpace; x.color?.set(0xffffff); } catch { /* flat colour */ }
+    }
+  }
+}
+
 // Weapons and props some Mixamo characters carry: not wanted on city people.
 const DROP = /weapon|axe|cigar|sword|gun|shield/i;
 
-export async function run(name, mode, texSize, height) {
+export async function run(name, mode, texSize, height, texPattern) {
   const obj = await new FBXLoader().loadAsync('/fbx/' + encodeURIComponent(name));
   obj.updateMatrixWorld(true);
   const meshes = [];
   obj.traverse((o) => { if (o.isSkinnedMesh && !DROP.test(o.name)) meshes.push(o); });
+  if (texPattern) await loadNamedTextures(meshes, texPattern);
   await waitTextures(meshes);
   if (mode === 'info') {
     const box = new THREE.Box3().setFromObject(obj);
@@ -112,7 +129,7 @@ function unionSkeleton(meshes) {
  * Atlas: each source material gets a square cell (its texture resized, or its flat colour);
  * UVs are remapped into the cell (wrapped UVs are folded with fract first).
  */
-async function exportGlb(obj, meshes, base, texSize, height) {
+export async function exportGlb(obj, meshes, base, texSize, height) {
   const U = unionSkeleton(meshes);
   const skeleton = { bones: U.bones, boneInverses: U.inverses };
   // 1) collect (geometry, material) pieces

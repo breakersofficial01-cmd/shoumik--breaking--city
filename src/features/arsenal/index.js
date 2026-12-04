@@ -20,6 +20,7 @@ import * as THREE from 'three';
 import { log, debugLine } from '../../core/debug.js';
 import { acquireFleet } from '../../entities/vehicles/fleet.js';
 import { buildTurretGeometry } from '../../entities/vehicles/modelsMilitary.js';
+import { realTurret } from '../../entities/vehicles/realTurret.js';
 import { VILLA_GARAGE } from '../../world/landmarks/villa.js';
 import { Projectiles } from './projectiles.js';
 
@@ -59,10 +60,22 @@ function spawnTank() {
 
 function addTurret(v) {
   const T = cfg.tank;
-  const geo = buildTurretGeometry(v.T, { turretColor: T.turretColor, barrelColor: T.barrelColor });
-  const tr = v.T.turret || {};
   const group = new THREE.Group();
   group.name = 'villa-tank-turret';
+  // The owner's Drive tank: its hull has no turret, the turret is a separate model (shared helper).
+  const R = realTurret(fleet.lib.real, v.T);
+  if (R) {
+    group.position.set(0, 0, R.ringZ);
+    group.add(new THREE.Mesh(R.geometry, R.material));
+    group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    v.mesh.add(group);
+    // shared geometry / material (cached by realTurret): never disposed here
+    turret = { group, gun: null, geo: null, reach: R.muzzle.z, muzzleY: R.muzzle.y, ringZ: R.ringZ, yaw: 0, reload: 0, wrecked: false };
+    return;
+  }
+  // Fallback: the code-built turret (the Drive model did not load).
+  const geo = buildTurretGeometry(v.T, { turretColor: T.turretColor, barrelColor: T.barrelColor });
+  const tr = v.T.turret || {};
   group.position.set(0, tr.y ?? v.T.size[2], tr.z ?? 0);
   const mat = fleet.lib.material;
   group.add(new THREE.Mesh(geo.turret, mat));
@@ -71,14 +84,17 @@ function addTurret(v) {
   group.add(gun);
   group.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   v.mesh.add(group);
-  turret = { group, gun, geo, yaw: 0, reload: 0, wrecked: false };
+  turret = {
+    group, gun, geo, yaw: 0, reload: 0, wrecked: false,
+    reach: gun.position.z + geo.muzzle, muzzleY: (tr.y ?? v.T.size[2]) + geo.height * 0.5, ringZ: tr.z ?? 0,
+  };
 }
 
 function removeTank() {
   if (!tank) return;
   turret?.group.removeFromParent();
-  turret?.geo.turret.dispose();
-  turret?.geo.barrel.dispose();
+  turret?.geo?.turret.dispose();
+  turret?.geo?.barrel.dispose();
   if (!tank.removed) fleet.remove(tank);
   tank = null;
   turret = null;
@@ -135,14 +151,11 @@ function tankUpdate(dt) {
   if (turret.reload > 0) { game.events.emit('toast:show', { key: 'arsenal.reload', seconds: 1 }); return; }
   turret.reload = T.reload;
   // Muzzle: the end of the barrel, along the turret's direction.
-  const tr = v.T.turret || {};
   const a = v.heading + turret.yaw;
-  const ringZ = tr.z ?? 0;
-  const reach = turret.gun.position.z + turret.geo.muzzle;
   const from = {
-    x: v.x + Math.sin(v.heading) * ringZ + Math.sin(a) * reach,
-    z: v.z + Math.cos(v.heading) * ringZ + Math.cos(a) * reach,
-    y: (v.y || 0) + (tr.y ?? v.T.size[2]) + turret.geo.height * 0.5,
+    x: v.x + Math.sin(v.heading) * turret.ringZ + Math.sin(a) * turret.reach,
+    z: v.z + Math.cos(v.heading) * turret.ringZ + Math.cos(a) * turret.reach,
+    y: (v.y || 0) + turret.muzzleY,
   };
   // Fire straight along the turret, rising / falling to the aim point's height.
   const dist = Math.max(cfg.minAim, Math.hypot(aim.x - from.x, aim.z - from.z));

@@ -1616,6 +1616,27 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   hit-back), `entities/people/real/hipsFix.js` (crowd body's fall clip gets Shoumik's hips motion).
   Events: `vehicle:driverEjected` carries `vehicleId`; new `vehicle:pullOut { id, x, z }`.
 
+## 12z5. Citizens, new police, Drive tank, no leguna (2026-12-04)
+- **Auto-rig for static (unrigged) people**: `node tools/people-kit/autorig.js --three <three> --src <dir>
+  --out <dir> [--only id]`, recipes `tools/people-kit/autorig.json` (source file + node name, sex,
+  height, texSize, optional joint overrides in metres, `legs: "nearest"` + `splitBelow` for crossed
+  legs). The page (`autorig-page.js`) places Mixamo joints from Shoumik's proportions + mesh slices,
+  skins by distance to bone segments (1/d⁴, top 4) and exports with `mixamo-page.js → exportGlb`.
+  Then simplify / resize / webp / `tools/compress-models.js --only mixamo` as in §12w. Check every new
+  body with `tools/people-check.js` and a posed render.
+- `pack-mixamo.js --textures 'police_{mat}_diffuse.png'` = textures by material name when the FBX's own
+  texture paths are broken (the police man).
+- Game: `mixamoBodies.js → kindFor` picks a citizen first (`mixamo.citizens`, by `p.look.desc.sex`,
+  skipped when the archetype has `citizens: false`), then `realBodies`. `fit()` drops tracks for bones
+  a body lacks (auto-rigged bodies have no fingers). `realPeople.js` swaps a Kenney body for the
+  person's Mixamo body once it has streamed in.
+- Tank: `tools/car-kit/textured.json` recipes `tank` + `tank-turret` cut one Sketchfab model in two
+  (`split { part, y, dropAbove }`, `textured-page.js → splitPiece`). `realModels.js` loads
+  `model.turret.asset` as `'<type>#turret'`, per-type `model.useOn`; `src/entities/vehicles/realTurret.js`
+  fits the turret like the hull and puts its pivot at `ringZ`; `tank.js` falls back to the code turret.
+- Leguna removed from vehicles / traffic / travel / effects / audio and the code builders. Old saves
+  that own one simply don't spawn it (`spawnOwned` skips unknown types).
+
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).
 - **Session 5 is done** (notes below kept for reference).

@@ -1,8 +1,8 @@
 {
-  "_comment": "Everything about vehicles. Sizes in metres, speeds in metres per second (1 m/s = 3.6 km/h), mass in kg. TYPES: name, style (which model the code builds: car / pickup / van / bus / leguna / cng / rickshaw / bicycle / motorbike), size [length, width, height], wheel (radius, width, track = distance between left and right wheels, base = distance between front and rear wheels, layout '4' / '3' (one front wheel) / '2'), maxSpeed, acceleration, brake, handling 0-1 (1 = sharp steering and lots of grip, 0 = heavy and slidy), mass, health, colors (paint choices), seat [left/right, height, forward] where the driver's hips are, grips [left, height, forward] = where the LEFT hand holds the handlebar of an open vehicle (the right hand is mirrored; riders and Shoumik reach for it, src/entities/people/reach.js + src/entities/shoumik/armIk.js), closed (true = the driver is hidden inside), camera (how far the chase camera sits, 1 = normal), horn (sound kind), lane (which lane AI drivers use: inner / outer), cruise (AI driving speed). ride = this type can be hired as a taxi (fare in data/economy.json → rides). busStops = AI stops at bus stops. shape = proportions of car-like models (fractions of the length are measured from the middle). maxVehicles = the most vehicles that can exist at once (AI + parked + owned).",
+  "_comment": "Everything about vehicles. Sizes in metres, speeds in metres per second (1 m/s = 3.6 km/h), mass in kg. TYPES: name, style (which model the code builds: car / pickup / van / bus / cng / rickshaw / bicycle / motorbike), size [length, width, height], wheel (radius, width, track = distance between left and right wheels, base = distance between front and rear wheels, layout '4' / '3' (one front wheel) / '2'), maxSpeed, acceleration, brake, handling 0-1 (1 = sharp steering and lots of grip, 0 = heavy and slidy), mass, health, colors (paint choices), seat [left/right, height, forward] where the driver's hips are, grips [left, height, forward] = where the LEFT hand holds the handlebar of an open vehicle (the right hand is mirrored; riders and Shoumik reach for it, src/entities/people/reach.js + src/entities/shoumik/armIk.js), closed (true = the driver is hidden inside), camera (how far the chase camera sits, 1 = normal), horn (sound kind), lane (which lane AI drivers use: inner / outer), cruise (AI driving speed). ride = this type can be hired as a taxi (fare in data/economy.json → rides). busStops = AI stops at bus stops. shape = proportions of car-like models (fractions of the length are measured from the middle). maxVehicles = the most vehicles that can exist at once (AI + parked + owned).",
   "maxVehicles": 56,
   "realModels": {
-    "_comment": "Real 3D bodies (2026-12-03: ONLY the owner's Drive models — assets/vehicles/, packed by tools/car-kit/pack-textured.js, see assets/CREDITS.md) on these quality levels; code-built bodies otherwise, for leguna and tank, or if a file fails. Per type: model.assets (one picked per paint colour), textured: true (packed Body / Paint / Wheel meshes; a file without a Wheel mesh keeps its own wheels), recolor { asset id: body colour baked in its texture } = that texture is repainted in the vehicle's colour (src/entities/vehicles/recolor.js). The body is fitted to the type's size; wheel positions come from the model.",
+    "_comment": "Real 3D bodies (2026-12-03: ONLY the owner's Drive models — assets/vehicles/, packed by tools/car-kit/pack-textured.js, see assets/CREDITS.md) on these quality levels; code-built bodies otherwise, or if a file fails (2026-12-04 owner: the code-built leguna is gone; the tank is the owner's Drive model on every quality, see types.tank.model). Per type: model.assets (one picked per paint colour), textured: true (packed Body / Paint / Wheel meshes; a file without a Wheel mesh keeps its own wheels), recolor { asset id: body colour baked in its texture } = that texture is repainted in the vehicle's colour (src/entities/vehicles/recolor.js). The body is fitted to the type's size; wheel positions come from the model.",
     "useOn": ["medium", "high"],
     "recolor": {
       "_comment": "How close (hue 0–1) a texture pixel must be to the recolour key, and how colourful, to be repainted.",
@@ -93,26 +93,6 @@
       "cruise": 8,
       "ride": true,
       "model": { "assets": ["model.vehicle.cng"], "textured": true }
-    },
-    "leguna": {
-      "name": { "en": "Leguna", "bn": "লেগুনা" },
-      "style": "leguna",
-      "size": [4.1, 1.65, 2.05],
-      "wheel": { "radius": 0.3, "width": 0.2, "track": 1.4, "base": 2.5, "layout": "4" },
-      "maxSpeed": 16,
-      "acceleration": 4.2,
-      "brake": 10,
-      "handling": 0.45,
-      "mass": 1200,
-      "health": 190,
-      "colors": ["#1976d2", "#e53935", "#f4b400", "#00897b", "#f2f2f2"],
-      "seat": [-0.4, 0.95, 1.0],
-      "closed": true,
-      "camera": 1.1,
-      "horn": "beep",
-      "lane": "outer",
-      "cruise": 8.5,
-      "busStops": true
     },
     "motorbike": {
       "name": { "en": "Motorbike", "bn": "মোটরবাইক" },
@@ -565,10 +545,11 @@
       }
     },
     "tank": {
-      "_comment": "Roadmap 2 S8: army tank, code-built (src/entities/vehicles/modelsMilitary.js; plain olive, no markings). The hull is a normal fleet vehicle; turret = size of the turning turret (metres; back = how far it reaches behind the ring, y = ring height, z = ring position along the hull). Driven only by the army (src/features/army/tank.js): Shoumik cannot get in (tags.noBoard). Wheels are hidden inside the tracks.",
+      "_comment": "Roadmap 2 S8: army tank. 2026-12-04 (owner): drawn with the owner's Drive tank on EVERY quality (model.useOn): hull = assets/vehicles/tank.glb, turret + gun = tank-turret.glb (tools/car-kit/textured.json recipes 'tank' / 'tank-turret'; src/features/army/realTurret.js fits the turret like the hull and turns it round model.turret.ringZ = file units along the hull from its centre). The code-built hull / turret (src/entities/vehicles/modelsMilitary.js; style, turret below) are only the fallback if the files fail. The hull is a normal fleet vehicle; turret = size of the code-built turret (metres; back = how far it reaches behind the ring, y = ring height, z = ring position along the hull). Driven only by the army (src/features/army/tank.js): Shoumik cannot get in (tags.noBoard). Wheels are hidden inside the tracks.",
       "name": { "en": "Tank", "bn": "ট্যাংক" },
       "style": "tank",
-      "size": [7.4, 3.5, 1.75],
+      "model": { "assets": ["model.vehicle.tank"], "textured": true, "useOn": ["low", "medium", "high"], "turret": { "asset": "model.vehicle.tankTurret", "ringZ": -0.5 } },
+      "size": [7.6, 3.7, 1.75],
       "trackWidth": 0.66,
       "trackHeight": 0.95,
       "turret": { "width": 2.6, "length": 3.6, "height": 0.95, "back": 1.6, "y": 1.75, "z": -0.2, "gunLength": 4.8 },

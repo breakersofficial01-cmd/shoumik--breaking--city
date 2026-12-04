@@ -17,6 +17,28 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const match = (n, k) => (k.startsWith('^') ? n.startsWith(k.slice(1).toLowerCase()) : n.includes(k.toLowerCase()));
 const has = (list, ...names) => (list || []).some((k) => names.some((n) => match((n || '').toLowerCase(), k)));
 
+/**
+ * split (2026-12-04, the owner's tank): keep only the triangles of one part of the model, by the
+ * height of their centre in the file's units after `turn`: part "turret" = above split.y, "hull" =
+ * at or below it; anything above split.dropAbove (a whip antenna) is dropped from both.
+ */
+function splitPiece(piece, S) {
+  const p = piece.attributes.position, keep = [];
+  for (let t = 0; t < p.count; t += 3) {
+    const y = (p.getY(t) + p.getY(t + 1) + p.getY(t + 2)) / 3;
+    if (S.dropAbove !== undefined && y > S.dropAbove) continue;
+    if ((S.part === 'turret') === (y > S.y)) keep.push(t);
+  }
+  if (keep.length * 3 === p.count) return piece;
+  const out = new THREE.BufferGeometry();
+  for (const [name, a] of Object.entries(piece.attributes)) {
+    const n = a.itemSize, arr = new a.array.constructor(keep.length * 3 * n);
+    keep.forEach((t, i) => arr.set(a.array.subarray(t * n, (t + 3) * n), i * 3 * n));
+    out.setAttribute(name, new THREE.BufferAttribute(arr, n));
+  }
+  return out;
+}
+
 /** Split every mesh into one piece per material, sorted into body / paint / wheel. */
 function collect(scene, R, stats) {
   const parts = { body: [], paint: [], wheel: [] };
@@ -32,12 +54,16 @@ function collect(scene, R, stats) {
       if (R.keep && !has(R.keep, o.name, m.name)) continue;
       if (has(R.drop, o.name, m.name)) { stats.dropped += gr.count / 3; continue; }
       const cut = (a) => new THREE.BufferAttribute(a.array.slice(gr.start * a.itemSize, (gr.start + gr.count) * a.itemSize), a.itemSize);
-      const piece = new THREE.BufferGeometry();
+      let piece = new THREE.BufferGeometry();
       piece.setAttribute('position', cut(g.attributes.position));
       if (g.attributes.normal) piece.setAttribute('normal', cut(g.attributes.normal));
       else piece.computeVertexNormals();
       piece.setAttribute('uv', g.attributes.uv ? cut(g.attributes.uv) : new THREE.BufferAttribute(new Float32Array(gr.count * 2), 2));
-      stats.kept += gr.count / 3;
+      if (R.split) {
+        piece = splitPiece(piece, R.split);
+        if (!piece.attributes.position.count) continue;
+      }
+      stats.kept += piece.attributes.position.count / 3;
       if (has(R.wheels, o.name, m.name)) parts.wheel.push(piece);
       else if (has(R.paint, o.name, m.name)) parts.paint.push({ g: piece, m });
       else parts.body.push({ g: piece, m, flat: Object.entries(R.flat || {}).find(([k]) => has([k], o.name, m.name))?.[1] });
