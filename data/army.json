@@ -39,7 +39,7 @@
       [-100, 40], [-100, 10], [-70, 50], [-30, 52], [10, 52], [60, 30], [100, 40], [100, 80],
       [-60, 110], [-20, 108], [20, 110], [-110, 110], [100, -90], [70, -60]
     ],
-    "treeKinds": ["round", "oak", "palm"],
+    "treeKinds": ["plane", "oak", "coconutPalm", "walnut", "hornbeam"],
     "treeSize": [6, 10],
     "lamps": { "every": 32, "height": 6, "color": "#3b3b38", "glow": "#ffe2a8" }
   },

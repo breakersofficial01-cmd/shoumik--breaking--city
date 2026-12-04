@@ -1,9 +1,14 @@
-// Feature: animals (Roadmap 2 S5). Stray dogs and cats on the sidewalks, cows and goats in Old
-// Dhaka's lanes and the countryside fields, crows on wires and rooftops, ducks on the lakes and
-// ponds. They live around Shoumik like the pedestrians: appear out of view, disappear far away.
-//   - models.js  code-built low-poly bodies (no download, nothing to stream)
-//   - render.js  a few InstancedMeshes per kind (body, head, legs, wings)
-//   - spots.js   where each kind may be (sidewalk, lane, field, wire, roof, water)
+// Feature: animals (Roadmap 2 S5; 2026-12-04 the owner's 19 real animal models). Dogs, raccoons
+// and roosters on the sidewalks; cows, horses and ponies in Old Dhaka's lanes and the fields with
+// pigs and elephants; lions, giraffes and ostriches in the golden desert; tigers and penguins on
+// the coconut coast; pigeons, sparrows, tits and parrots on wires and rooftops; seagulls on the
+// lakes; whales in the Bay. They live around Shoumik like the pedestrians: appear out of view,
+// disappear far away. Nothing walks until assets/animals/animals.glb has loaded.
+//   - rig.js     the real models: one InstancedMesh per kind, legs / head / wings / tail moved
+//                in the vertex shader (the scans have no skeleton)
+//   - models.js + render.js  the old code-built bodies: only a fallback if animals.glb fails
+//                (each kind's `fallback` in data/animals.json)
+//   - spots.js   where each kind may be (sidewalk, lane, field, wire, roof, water, sea)
 //   - brain.js   wander / lie down / graze / swim / perch, flee, fly away
 // Gunshots, explosions and `danger:raised` scare them (birds fly off); a car driving at them
 // makes them jump away — animals are never hurt (no gore, CLAUDE.md / owner). Numbers and
@@ -18,6 +23,9 @@ import { KIND } from '../../world/layout.js';
 import { SidewalkNav } from '../pedestrians/navigation.js';
 import { MODELS } from './models.js';
 import { AnimalRenderer } from './render.js';
+import { RigRenderer } from './rig.js';
+import * as THREE from 'three';
+import { log } from '../../core/debug.js';
 import { AnimalSpots } from './spots.js';
 import { AnimalBrain } from './brain.js';
 import { hexToLinear } from '../../world/geoBuilder.js';
@@ -53,17 +61,18 @@ function populate() {
   const p = game.player.position;
   const cam = game.camera.position;
   const fwd = game.cameraRig.forward();
-  const kinds = Object.keys(cfg.kinds).filter((k) => (q[k] || 0) > count(k));
+  const kinds = Object.keys(cfg.kinds).filter((k) => models[k] && (q[k] || 0) > count(k));
   if (!kinds.length) return;
   for (let t = warm ? S.warmTries : S.tries; t > 0; t--) {
     const name = rng.pick(kinds);
     const k = cfg.kinds[name];
     const ang = rng.range(0, Math.PI * 2);
-    const d = rng.range(warm ? 6 : S.minDistance, S.maxDistance);
+    const maxD = k.where === 'sea' ? S.seaDistance : S.maxDistance;
+    const d = rng.range(warm ? 6 : S.minDistance, maxD);
     const s = spots.find(name, k, p.x + Math.sin(ang) * d, p.z + Math.cos(ang) * d, rng);
     if (!s) continue;
     const dist = Math.hypot(s.x - p.x, s.z - p.z);
-    if (dist > S.maxDistance || dist < (warm ? 4 : S.minDistance)) continue;
+    if (dist > maxD || dist < (warm ? 4 : S.minDistance)) continue;
     if (!warm && dist < S.minDistanceInView) {
       const cx = s.x - cam.x, cz = s.z - cam.z;
       if ((cx * fwd.x + cz * fwd.z) / (Math.hypot(cx, cz) || 1) > 0.25) continue;
@@ -86,6 +95,38 @@ function add(name, k, s) {
   };
   brain.idle(a);
   animals.push(a);
+}
+
+/**
+ * The real models (assets/animals/animals.glb, one node per kind, 1 unit tall). If they cannot
+ * load, the old code-built bodies stand in (data/animals.json → kinds.<kind>.fallback).
+ */
+async function loadModels(g, capacity) {
+  const assets = g.assets;
+  assets.registerDefault('model.animals', () => null);
+  let lib = null;
+  try { lib = await assets.load('model.animals'); } catch (err) { log.warn('animals: real models missing, code-built fallback', err); }
+  if (!cfg || game !== g) return; // the feature was switched off meanwhile
+  if (lib) {
+    // Bake each kind's node transform (meshopt keeps a scale there) into its geometry.
+    lib.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(lib.matrixWorld).invert();
+    const meshes = new Map();
+    for (const node of lib.children) {
+      node.traverse((o) => {
+        if (!o.isMesh || meshes.has(node.name)) return;
+        const geo = o.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+        meshes.set(node.name, { geometry: geo, material: o.material });
+      });
+    }
+    for (const name of Object.keys(cfg.kinds)) if (meshes.has(name)) models[name] = RigRenderer.describe(cfg.kinds[name]);
+    renderer = new RigRenderer(g.scene, capacity, meshes, cfg.kinds);
+    log.info(`animals: ${meshes.size} real models ready`);
+    return;
+  }
+  const modelOf = (name) => cfg.kinds[name]?.fallback;
+  for (const name of Object.keys(cfg.kinds)) if (MODELS[modelOf(name)]) models[name] = MODELS[modelOf(name)]();
+  renderer = new AnimalRenderer(g.scene, capacity, modelOf);
 }
 
 /** After the quality went down: remove the farthest animal of a kind that has too many. */
@@ -138,9 +179,10 @@ export default {
     const capacity = {};
     for (const name of Object.keys(cfg.kinds)) {
       capacity[name] = Math.max(...Object.values(cfg.quality).map((q) => q[name] || 0));
-      if (MODELS[name]) models[name] = MODELS[name]();
     }
-    renderer = new AnimalRenderer(g.scene, capacity);
+    renderer = null;
+    for (const name of Object.keys(models)) delete models[name];
+    loadModels(g, capacity);
     spots = new AnimalSpots(g, cfg, new SidewalkNav(g.world.layout));
     brain = new AnimalBrain({ game: g, cfg, spots, rng });
     animals = [];
@@ -175,7 +217,7 @@ export default {
   },
 
   update(dt) {
-    if (!game.player) return;
+    if (!game.player || !renderer) return; // models still loading
     const p = game.player.position;
     // A teleport (jail, tests, the map) starts a fresh fill around the new place.
     if (last && Math.hypot(p.x - last.x, p.z - last.z) > 60) warm = true;
@@ -213,30 +255,43 @@ export default {
 function testSpots() {
   const L = game.world.layout;
   const p = game.player.position;
-  const out = [{ label: 'street', kinds: ['dog', 'cat'], x: p.x, z: p.z }, { label: 'crows', kinds: ['crow'], x: p.x, z: p.z }];
+  const out = [{ label: 'street', kinds: ['dog', 'raccoon', 'rooster'], x: p.x, z: p.z }, { label: 'birds', kinds: ['pigeon', 'sparrow', 'tit', 'parrot'], x: p.x, z: p.z }];
   // The Old Dhaka block nearest the middle of Old Dhaka (not one at the edge of the city).
   const olds = L.pieces.filter((q) => q.kind === KIND.BLOCK && L.districts[q.district]?.id === 'old-dhaka' && !q.area);
   if (olds.length) {
     const mx = olds.reduce((s, q) => s + q.x, 0) / olds.length, mz = olds.reduce((s, q) => s + q.z, 0) / olds.length;
     const old = olds.reduce((b, q) => (Math.hypot(q.x - mx, q.z - mz) < Math.hypot(b.x - mx, b.z - mz) ? q : b));
-    out.push({ label: 'old-dhaka', kinds: ['cow', 'goat'], x: old.x - 3, z: old.z + old.d / 2 });
+    out.push({ label: 'old-dhaka', kinds: ['cow', 'horse', 'pony'], x: old.x - 3, z: old.z + old.d / 2 });
   }
   const lake = L.pieces.find((q) => q.kind === KIND.WATER && q.w > 40);
-  if (lake) out.push({ label: 'lake', kinds: ['duck'], x: lake.x - 4, z: lake.z + lake.d / 2 });
+  if (lake) out.push({ label: 'lake', kinds: ['seagull'], x: lake.x - 4, z: lake.z + lake.d / 2 });
   const T = game.world.terrain;
   if (T) {
-    const zones = cfg.kinds.cow.zones;
+    // One dry, open spot per countryside zone with its animals.
+    const zoneKinds = [
+      ['northern-fields', ['cow', 'pig', 'elephant', 'horse', 'pony']],
+      ['golden-desert', ['lion', 'giraffe', 'ostrich']],
+      ['coconut-coast', ['tiger', 'penguin']],
+    ];
     const cx = (L.minX + L.maxX) / 2, cz = (L.minZ + L.maxZ) / 2;
-    search: for (let r = 400; r < 2400; r += 120) {
-      for (let k = 0; k < 24; k++) {
-        const a = (k / 24) * Math.PI * 2;
-        const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r;
-        const zone = T.zoneAt(x, z);
-        if (zone && zones.includes(zone.id) && game.world.heightAt(x, z) > game.config.get('world').water.level + 0.5 && !game.world.collision.isBlocked(x, z, 2)) {
-          out.push({ label: 'fields', kinds: ['cow', 'goat'], x, z });
-          break search;
+    for (const [zoneId, kinds] of zoneKinds) {
+      search: for (let r = 400; r < 3200; r += 120) {
+        for (let k = 0; k < 24; k++) {
+          const a = (k / 24) * Math.PI * 2;
+          const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r;
+          const zone = T.zoneAt(x, z);
+          if (zone?.id === zoneId && game.world.heightAt(x, z) > game.config.get('world').water.level + 0.5 && !game.world.collision.isBlocked(x, z, 2)) {
+            out.push({ label: zoneId, kinds, x, z });
+            break search;
+          }
         }
       }
+    }
+    // The beach, for whales out in the Bay.
+    const f = T.field;
+    if (f?.sea) {
+      const z = cz, x = f.shoreX(z) - 10;
+      out.push({ label: 'sea', kinds: ['whale'], x, z });
     }
   }
   return out;

@@ -443,6 +443,11 @@
   mobile shooters; optional "auto-fire when the crosshair is on an enemy" setting.
 - Head-shots (more damage above the shoulders) once people have a head hit zone.
 - Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
+- Trees: load `trees.glb` without blocking the world build; a billboard/impostor for far real trees
+  (no pop at 70 m); autumn/winter variants of the rally pack; shrubs and flowers from the nature
+  library in parks; real trees in the travel cut-scene.
+- Animals: a zoo landmark (lions, tigers, giraffes, elephants in enclosures); proper skinned models
+  later for smoother walks.
 
 
 ## Ideas from 2026-12-04 (fires, run-overs, villa arsenal)

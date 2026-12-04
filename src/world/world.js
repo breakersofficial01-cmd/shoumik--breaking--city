@@ -28,6 +28,7 @@ import { Sky } from './sky.js';
 import { RoadNet } from './roads.js';
 import { Ramps } from './ramps.js';
 import { makePoleGeometry, makeTankGeometry, makeTreeGeometry } from './props.js';
+import { readTreeLibrary } from './treeLibrary.js';
 import { Landmarks, landmarkBlocks } from './landmarks/index.js';
 import { HeroBuildings } from './hero/index.js';
 import { KitBuildings } from './kitBuildings/index.js';
@@ -76,13 +77,12 @@ export class World {
       'geometry.pole', 'geometry.tank', 'geometry.tree',
     ]);
 
-    // Roadmap 2 G1: real tree models (one GLB, a child mesh per kind; empty if it fails).
+    // Real tree models (one GLB, a node per kind; empty if it fails). 2026-12-04: the owner's
+    // tree packs (textured bark + alpha-cut leaves) — see src/world/treeLibrary.js.
     assets.registerDefault('model.nature.trees', () => new THREE.Group());
-    const treeModels = new Map();
+    let treeModels = new Map();
     try {
-      const lib = await assets.load('model.nature.trees');
-      lib.updateMatrixWorld(true);
-      lib.traverse((o) => { if (o.isMesh) treeModels.set(o.name, o.geometry.clone().applyMatrix4(o.matrixWorld)); });
+      treeModels = readTreeLibrary(await assets.load('model.nature.trees'));
     } catch (err) { log.warn('trees: real models missing, simple trees everywhere', err); }
 
     // Shared materials: the whole static city uses just these.

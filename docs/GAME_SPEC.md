@@ -476,12 +476,25 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   (`"citizens": false`). More real 3D people (Medium 20, High 30 within 56 / 66 m) and half as many
   code-built people (`data/pedestrians.json` densities ×0.5). They walk to work, wait, sit, flee and
   drive the traffic like the rest of the crowd.
-- **Animals (Roadmap 2 S5)**: stray dogs and cats on sidewalks; cows (Deshi, with the hump) and
-  Black Bengal goats in Old Dhaka and the Northern Fields / Char Lands / coast / desert; house
-  crows on wires and roof edges; ducks on city lakes, park ponds and village ponds. They wander,
-  lie down, graze, swim; gunshots / explosions / crashes make them run or fly off; cars make them
-  jump aside (never hurt — no gore for animals). At most 9 / 18 / 28 (Low / Medium / High),
-  code-built and instanced (no download). Settings `data/animals.json`.
+- **Animals (real models, 2026-12-04; first added Roadmap 2 S5)**: 19 real 3D animals from the
+  owner's packs (`assets/animals/animals.glb`, 2.2 MB, loaded after the start). Street: stray dogs,
+  raccoons and roosters. Herds: cows (Old Dhaka, Jatrabari, fields), horses and ponies (Old Dhaka,
+  Mirpur, fields), pigs and elephants (Northern Fields), giraffes, lions and ostriches (Golden
+  Desert), tigers and penguins (Coconut Coast). Birds on wires and roofs that fly off: pigeons,
+  sparrows, tits, parrots. Seagulls on the lakes, **whales** in the sea. The models have no
+  skeleton, so a procedural vertex-shader rig moves them (legs trot, heads graze and look, they lie
+  down, wings flap, the whale's tail beats; `src/features/animals/rig.js`). Gunshots / explosions /
+  crashes make them run or fly; cars make them jump aside (never hurt — no gore for animals). At
+  most 10 / 22 / 32 (Low / Medium / High), one draw call per kind. If the file fails to load, the
+  old code-built animals appear instead. Settings `data/animals.json` (per kind: size, speed,
+  homes, rig numbers).
+- **Trees (real models, 2026-12-04)**: `assets/nature/trees.glb` (2.3 MB) holds 40 kinds from the
+  owner's tree packs: 27 summer trees and shrubs (pines, oak, beech, birch, plane, willow, cypress,
+  bushes, brambles, dead trees...), a maple, a coconut palm and low-poly oak / sakura / spruce.
+  Medium/High: real trees within 70 m (`data/quality.json → realTreeDistance`), the simple
+  code-built tree further away; Low: code-built only. City mix and per-district mixes in
+  `data/world.json → props.tree.models`; the countryside (fields, desert, coast, beach, mountains,
+  oasis) in `data/terrain.json → props`. Packed by `tools/nature-kit/build.mjs`.
 
 ## 5c. Vehicles and traffic
 | Vehicle | Top speed | Notes |

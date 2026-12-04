@@ -5,6 +5,8 @@
 //   perch  – a point on an overhead wire span or a rooftop edge (crows)
 //   water  – a point on a city lake, a park pond or a countryside pond (ducks); the animal
 //            remembers its water body so it only swims inside it
+//   sea    – a point in the Bay east of the beach, spawn.seaMargin metres off the shore (whales);
+//            the 'water body' is a disc around it that never reaches the shore
 // Every function returns { x, y, z, ...extra } or null. rng = src/core/rng.js.
 
 import { KIND } from '../../world/layout.js';
@@ -101,6 +103,7 @@ export class AnimalSpots {
 
   /** Is (x, z) inside water body w (with a margin)? */
   inside(w, x, z) {
+    if (w.sea && !this.inSea(x, z)) return false;
     if (w.rect) return x > w.rect[0] && x < w.rect[2] && z > w.rect[1] && z < w.rect[3];
     return Math.hypot(x - w.disc[0], z - w.disc[1]) < w.disc[2];
   }
@@ -112,6 +115,22 @@ export class AnimalSpots {
     return { ...this.inWater(w, rng), water: w };
   }
 
+  /** Open sea at (x, z): east of the shore line by spawn.seaMargin, inside the playable land. */
+  inSea(x, z) {
+    const f = this.world.terrain?.field;
+    if (!f?.sea || !f.inBounds(x, z)) return false;
+    return x > f.shoreX(z) + this.cfg.spawn.seaMargin;
+  }
+
+  sea(x, z, rng) {
+    const f = this.world.terrain?.field;
+    if (!f?.sea) return null;
+    // Straight out to sea from (x, z), at least seaMargin off the shore.
+    const sx = Math.max(x, f.shoreX(z) + this.cfg.spawn.seaMargin + rng.range(5, 40));
+    if (!this.inSea(sx, z)) return null;
+    return { x: sx, z, y: this.waterY, water: { sea: true, disc: [sx, z, 70] } };
+  }
+
   /** Spot for kind (name, cfg) near (x, z), or null. */
   find(name, kind, x, z, rng) {
     switch (kind.where) {
@@ -119,6 +138,7 @@ export class AnimalSpots {
       case 'herd': return this.herd(x, z, rng, kind);
       case 'perch': return this.perch(x, z, rng);
       case 'water': return this.water(x, z, rng);
+      case 'sea': return this.sea(x, z, rng);
       default: return null;
     }
   }

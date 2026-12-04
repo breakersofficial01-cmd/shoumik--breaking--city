@@ -20,16 +20,17 @@ export class AnimalRenderer {
   /**
    * @param {THREE.Object3D} parent
    * @param {Record<string, number>} capacity  most animals of each kind at once
+   * @param {(kind: string) => string} modelOf  code-built model (models.js) drawn for a kind
    */
-  constructor(parent, capacity) {
+  constructor(parent, capacity, modelOf = (n) => n) {
     this.group = new THREE.Group();
     this.group.name = 'animals';
     parent.add(this.group);
     this.material = new THREE.MeshLambertMaterial({ vertexColors: true });
     this.kinds = {};
     for (const [name, cap] of Object.entries(capacity)) {
-      if (!(cap > 0) || !MODELS[name]) continue;
-      const m = MODELS[name]();
+      if (!(cap > 0) || !MODELS[modelOf(name)]) continue;
+      const m = MODELS[modelOf(name)]();
       const mk = (geo, n, label) => {
         const mesh = new THREE.InstancedMesh(geo, this.material, n);
         mesh.name = `animal-${name}-${label}`;

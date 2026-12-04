@@ -32,6 +32,10 @@
   ],
   "afterStart": [
     {
+      "_comment": "2026-12-04: the real animals (data/animals.json); none walk around until they have loaded.",
+      "id": "model.animals"
+    },
+    {
       "id": "model.boats"
     },
     {
