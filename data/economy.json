@@ -213,7 +213,8 @@
       "stealHelicopter": 120,
       "stealPlane": 120,
       "trespassArmy": 30,
-      "attackArmy": 1000
+      "attackArmy": 1000,
+      "arson": 120
     }
   },
   "studyEscape": {

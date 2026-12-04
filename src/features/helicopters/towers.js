@@ -8,11 +8,14 @@
 //             deck { x0, z0, x1, z1, y, exit: {x, z} }   walkable roof (game.player.deck)
 //             pads [{ x, z, heading }]                   [0] resident, [1] his own helicopter
 //             liftStreet { x, z, heading }  liftRoof { x, z, heading }   (E = up / down) }
+// 2026-12-04: Shoumik Villa's roof is a helipad too (own: true — the helicopter waiting there is
+// HIS army attack helicopter, residentType, so taking it is no crime). Layout: VILLA_ROOF.
 // Also builds the two glowing lift-door rings per tower (one InstancedMesh-free group, tiny).
 
 import * as THREE from 'three';
 import { markGlow } from '../../world/graphics/glow.js';
 import { TOWER, towerHeight } from '../../world/landmarks/heliTower.js';
+import { VILLA_SHELL, VILLA_ROOF, villaRoofHeight } from '../../world/landmarks/villa.js';
 
 /** All heliTower landmarks → tower records (empty when there are none). */
 export function planTowers(world, cfg, landmarkCfg) {
@@ -23,6 +26,7 @@ export function planTowers(world, cfg, landmarkCfg) {
   const h = towerHeight(C);
   const out = [];
   for (const site of L.sites) {
+    if (site.type === 'shoumikVilla') { out.push(villaPad(L, site, cfg)); continue; }
     if (site.type !== 'heliTower') continue;
     const W = (x, z) => L.toWorld(site, x, z);
     const box = (x0, z0, x1, z1) => {
@@ -49,6 +53,34 @@ export function planTowers(world, cfg, landmarkCfg) {
     });
   }
   return out;
+}
+
+/** Shoumik Villa's roof helipad, as a tower record (owner request 2026-12-04). */
+function villaPad(L, site, cfg) {
+  const W = (x, z) => L.toWorld(site, x, z);
+  const box = (x0, z0, x1, z1) => {
+    const a = W(x0, z0), b = W(x1, z1);
+    return { x0: Math.min(a.x, b.x), z0: Math.min(a.z, b.z), x1: Math.max(a.x, b.x), z1: Math.max(a.z, b.z) };
+  };
+  const R = VILLA_ROOF, S = VILLA_SHELL;
+  const roofY = site.y + villaRoofHeight();
+  const front = site.angle;
+  const at = ([x, z], heading = front) => ({ ...W(x, z), heading });
+  const street = at(R.liftStreet, front - Math.PI / 2);   // facing the lift door (local −x)
+  return {
+    id: site.id,
+    name: site.place.name,
+    site,
+    roofY,
+    own: true,
+    residentType: cfg.villa?.residentType || 'apache',
+    footprint: { ...box(S.x0, S.z0, S.x1, S.z1), roofY },
+    deck: { ...box(...R.deck), y: roofY, exit: { x: street.x, z: street.z }, solids: [box(...R.liftRoom)] },
+    pads: R.pads.map((p) => at(p, front)),
+    liftStreet: street,
+    liftRoof: at(R.liftRoof, front),                       // facing the pads
+    cx: site.cx, cz: site.cz,
+  };
 }
 
 /** Glowing rings at both lift doors of every tower. */

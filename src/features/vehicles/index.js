@@ -81,7 +81,8 @@ function spawnOwned(entry, index) {
 /** Move every owned vehicle nobody is using to the (new) garage. */
 function reparkOwned() {
   for (const v of [...fleet.vehicles]) {
-    if (v.tags.owned && !v.driver && v !== boarding.vehicle) fleet.remove(v);
+    // (2026-12-04: the villa tank stays in the villa garage — the arsenal feature owns it.)
+    if (v.tags.owned && !v.tags.villaTank && !v.driver && v !== boarding.vehicle) fleet.remove(v);
   }
   game.save.data.owned.vehicles.forEach((entry, i) => entry && spawnOwned(entry, i));
 }

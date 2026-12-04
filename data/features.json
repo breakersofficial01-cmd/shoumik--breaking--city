@@ -48,5 +48,7 @@
   "effects": true,
   "travel": true,
   "studyEscape": true,
-  "healthQuiz": true
+  "healthQuiz": true,
+  "buildingFire": true,
+  "arsenal": true
 }

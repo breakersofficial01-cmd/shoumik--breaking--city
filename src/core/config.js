@@ -26,6 +26,7 @@ const FILES = [
   'ground', // Roadmap 2 G3
   'effects', // Roadmap 2 G4
   'villa',
+  'fire', // 2026-12-04: buildings catch fire (src/features/buildingFire/)
   'testing',
   'cities', 'travel', // Roadmap 3 (C1, C2)
 ];

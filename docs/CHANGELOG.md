@@ -2134,3 +2134,59 @@ brings his health back to 100 %.
   `settings.healthQuiz: true` (old saves get it automatically). Styles in `src/ui/studyEscape.css`.
 - New test `tools/health-quiz-check.js` (all checks pass); `tools/escape-check.js` still passes.
 
+
+## 2026-12-04 — Run people over, buildings on fire, roof landings, villa tower + tank + attack helicopter (owner request)
+The owner asked for: running people over with heavy bleeding (no dodging), buildings that catch fire
+from grenades / molotovs / gunfire, helicopters landing on any roof, and Shoumik Villa as a big
+multi-storey building with a garage + tank and an army attack helicopter on the roof.
+
+Run over (pedestrians, police, army)
+- Shoumik's vehicle now **kills anyone it hits** at any real speed (`data/combat.json → runOver.
+  playerKillSpeed` 3.2 m/s; AI traffic still needs 14 m/s) and people **no longer jump out of his
+  way** (`dodgePlayer: false`; they still dodge AI cars). Driving over someone lying on the road
+  (knocked down / getting up / dead) **crushes** him (`roadSense.checkLying`, new event `ped:crushed`).
+- **Heavy bleeding** — new `src/entities/effects/gore.js` (part of the shared combat effects,
+  `fx.gore`): blood bursts, a big pool + splashes where the body stops, smears while it slides, red
+  tyre tracks behind the car for 2.5 s. `fx.pool()` can now draw long smears (rotation + stretch);
+  blood decals 24 → 96. Bodies of run-over people lie 30 s (was 9). Blood Off hides all of it.
+- Police officers and soldiers use the same kill speed and bleed the same way.
+
+Buildings on fire — new feature `buildingFire` (`src/features/buildingFire/`, `data/fire.json`)
+- Explosions (grenade, launcher, tank shell, rocket, car), molotovs (new event `molotov:burst`) and
+  25 bullets into a wall (new event `bullet:wall` from `weapons/firing.js`) set an ordinary city
+  building alight. Flames from 6–12 window / roof hot spots that spread as it grows, a black smoke
+  column, a soot shell that blackens it, spreading to the next building, heat damage next to it,
+  people flee. New crime `arson` (120 heat). Its own particle system (2 draw calls). `BC.fires`.
+
+Helicopters land on any roof
+- `obstacles.roofExtra` 2.5 → 0.3 so a helicopter sits ON a flat roof; E there steps out onto the
+  roof (`roofUnder()` makes a walkable deck from the building box); E on the roof away from the
+  helicopter = stairs down (new prompt `heli.roofDown`). `enter.roofTolerance` in data.
+
+Shoumik Villa: tower, helipad, lift, garage, tank, attack helicopter
+- `src/world/landmarks/villa.js`: 7 more floors (8 in all, ~28 m) with floor bands; roof helipad
+  with two H pads, corner lights, lift house + water tank; a lift door on the right wall; a garage
+  in the right of the yard and a wide side gate in the boundary wall (`VILLA_TOWER`, `VILLA_ROOF`,
+  `VILLA_GARAGE`, `VILLA_YARD.sideGate`). New colours in `data/landmarks.json → types.shoumikVilla`.
+- The villa roof is a helipad for the helicopters feature (`towers.js → villaPad`, `own: true`): pad 1
+  = his **Army Attack Helicopter** (new type `apache` in `data/helicopters.json`, code-built gunship
+  in `helicopters/model.js` build `attack`; no crime to fly it; returns home if lost), pad 2 = a
+  bought helicopter.
+- New feature `arsenal` (`src/features/arsenal/`, `data/villa.json → arsenal`): the **tank** in the
+  garage (fleet vehicle, owned, boardable; turret follows the camera; Attack = shell) and the attack
+  helicopter's **rockets** (hold Attack). Shots: `arsenal/projectiles.js`. Crosshair while armed;
+  event `controls:armed` shows the touch Attack button in the helicopter (`vibe.css`).
+- `vehicles/index.js`: the villa tank is not moved to the street garage (`tags.villaTank`).
+
+Tests (headless Chromium, swiftshader): villa outside / roof / garage photos, lift up, Apache spawned
+on the roof → enter (no crime) → climb → rockets fired and exploded; tank spawned → entered →
+armed → drove out through the side gate → shell fired and exploded; helicopter landed on an ordinary
+roof → stepped out on the roof → stairs down to a free street spot; 25 bullets → fire, explosion →
+fire, heat damage; a 5 m/s player car kills (was a knock-down), nobody dives, a lying person is
+crushed, blood pools + tyre tracks. `tools/smoke-test.js` passes.
+
+Known issues
+- The tank and attack helicopter models are code-built (no real GLB yet).
+- Helicopter roofs: water tanks / stair rooms on a roof can poke through a landed helicopter.
+- Fires are on ordinary buildings only (landmarks never burn); no fire brigade yet.
+- The rockets fly to the middle of the screen: aim the camera (drag) to aim.

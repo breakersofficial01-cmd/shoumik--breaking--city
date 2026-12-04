@@ -221,11 +221,18 @@ function onExplosion({ x, z, radius, by = null }) {
 function runOver() {
   const v = game.player.mode !== 'onFoot' ? game.player.vehicle : null;
   if (!v || v.speed < 3.2) return;
-  const killSpeed = game.config.get('combat').people.runOverKillSpeed;
+  // Owner request 2026-12-04: any real speed kills (data/combat.json → runOver), with heavy bleeding.
+  const killSpeed = game.config.get('combat').runOver?.playerKillSpeed ?? game.config.get('combat').people.runOverKillSpeed;
+  const gore = ctx.fx.gore;
   for (const o of officers) {
     if (o.state !== 'chase' && o.state !== 'retreat') continue;
     if (v.distanceTo(o.x, o.z) > 0.5) continue;
-    if (v.speed >= killSpeed) o.die('player', v.vx / v.speed, v.vz / v.speed);
+    if (v.speed >= killSpeed) {
+      o.die('player', v.vx / v.speed, v.vz / v.speed);
+      gore.gush(o.x, 1, o.z, v.vx / v.speed, v.vz / v.speed);
+      gore.bigPool(o.x + v.vx / v.speed, o.z + v.vz / v.speed);
+      gore.tyres(v);
+    }
     else o.knockDown();
     game.events.emit('combat:hit', { kind: 'police', by: 'player', police: true, killed: o.state === 'dead' });
   }

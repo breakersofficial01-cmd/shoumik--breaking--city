@@ -5,7 +5,7 @@
     "policeLife": 120,
     "swatLife": 180,
     "deadSeconds": 35,
-    "vehicleDeadSeconds": 9,
+    "vehicleDeadSeconds": 30,
     "fadeSeconds": 1.5,
     "sinkDepth": 0.5,
     "runOverKillSpeed": 14,
@@ -13,6 +13,29 @@
     "bodyHeight": 1.75,
     "bodyRadius": 0.38,
     "fistLifeDamageWhenDown": 30
+  },
+  "runOver": {
+    "_comment": "Owner request 2026-12-04: running people over. A vehicle Shoumik drives kills anyone it hits at playerKillSpeed m/s or faster (any real driving speed; other drivers still need people.runOverKillSpeed), and people do NOT jump out of his way (dodgePlayer false; AI cars are still dodged). Driving over someone lying on the road (knocked down or dead) at overBodySpeed or faster crushes him (a body only bleeds again after crushCooldown s). Bleeding (src/entities/effects/gore.js, only with Blood On): sprays = blood bursts at the hit, poolSize = the big pool where the body stops (m) plus `splashes` small ones, the sliding body smears the road (smearEvery m, smearSize m, smearStretch = how long a smear is) for trailMetres, and the vehicle leaves two red tyre tracks for tyreSeconds (a mark every tyreEvery m, tyreSize m wide).",
+    "playerKillSpeed": 3.2,
+    "dodgePlayer": false,
+    "overBodySpeed": 2.0,
+    "crushCooldown": 0.8,
+    "sprays": 5,
+    "poolSize": [
+      2.4,
+      3.4
+    ],
+    "splashes": 3,
+    "trailMetres": 16,
+    "smearEvery": 0.8,
+    "smearSize": [
+      0.7,
+      1.1
+    ],
+    "smearStretch": 2.2,
+    "tyreSeconds": 2.5,
+    "tyreEvery": 2.0,
+    "tyreSize": 0.32
   },
   "player": {
     "armourMax": 100,
@@ -24,7 +47,7 @@
     "bustedSeconds": 2.4
   },
   "blood": {
-    "decals": 24,
+    "decals": 96,
     "poolSeconds": 40,
     "poolSize": [
       0.9,

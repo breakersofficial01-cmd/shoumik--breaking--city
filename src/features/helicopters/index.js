@@ -9,7 +9,12 @@
 //            'stealHelicopter' (2 stars), like carjacking.
 //   fly      stick / W-S = forward / back, A-D = turn, ▲ / Space = up, ▼ / Shift / Ctrl = down
 //            (heli.js); hitting a building hard damages it; at 0 health it burns, then explodes.
-//   get out  E — only when landed on the ground or a helipad (any other roof: "land on the ground…")
+//   get out  E — when landed on the ground, a helipad or (2026-12-04) the flat roof of ANY ordinary
+//            city building: he steps out onto the roof (a walkable deck); E on that roof away from
+//            the helicopter = take the stairs down to the street (short fade)
+//   villa    (owner request 2026-12-04) Shoumik Villa's roof is a helipad too: his army attack
+//            helicopter (type 'apache', no crime to fly it) waits there; its lift door is on the
+//            right side of the house. The Apache's rockets are fired by the arsenal feature.
 //   far view flying high pulls the camera back, the view distance grows and far chunks are simple
 //            (world.setViewBoost, data/helicopters.json → farView)
 //
@@ -66,6 +71,7 @@ function spawn(type, at, tags = {}) {
   if (!T) return null;
   const h = new Helicopter(nextId++, type, T, cfg.physics, buildHeliModel(type, T));
   h.tags = { ...tags };
+  if (T.seat) h.seat = T.seat;   // code-built only types (2026-12-04: the Apache)
   h.place(at.x, at.y, at.z, at.heading);
   h.grounded = at.y <= top(at.x, at.z) + 0.1; // placed in the air: it sinks down (no pilot)
   root.add(h.mesh);
@@ -108,12 +114,14 @@ function tidy() {
     if (d < nearestD) { nearestD = d; nearest = tw; }
     if (d < show && !tw.residentGone && !tw.resident && padFree(tw.pads[0])) {
       const list = cfg.residents;
-      const type = list[towers.indexOf(tw) % list.length];
-      tw.resident = spawn(type, { ...tw.pads[0], y: tw.roofY }, { tower: tw, resident: true });
+      const type = tw.residentType || list[towers.indexOf(tw) % list.length];
+      tw.resident = spawn(type, { ...tw.pads[0], y: tw.roofY }, { tower: tw, resident: true, own: !!tw.own });
     } else if (d > show * 1.4 && tw.resident && !tw.resident.tags.moved && tw.resident !== driving) {
       remove(tw.resident);
       tw.resident = null;
     }
+    // His own (villa) helicopter comes back home while he is far away (2026-12-04).
+    if (tw.own && tw.residentGone && !tw.resident && d > show * 1.4) tw.residentGone = false;
   }
   const owned = game.save.data.owned.helicopters || [];
   if (nearest && owned.length) {
@@ -145,7 +153,7 @@ function nearbyHeli() {
 
 function enter(h) {
   const g = game, p = g.player;
-  const stolen = !!h.tags.resident && !h.tags.stolen;
+  const stolen = !!h.tags.resident && !h.tags.own && !h.tags.stolen;
   if (stolen) {
     h.tags.stolen = true;
     g.events.emit('crime:committed', { type: 'stealHelicopter', x: h.x, z: h.z });
@@ -191,10 +199,10 @@ function towerUnder(h) {
   }) || null;
 }
 
-/** A free spot on the street near (x, z) (spiral search). */
-function freeSpot(x, z) {
+/** A free spot on the street near (x, z) (spiral search out to maxR metres). */
+function freeSpot(x, z, maxR = 40) {
   const col = game.world.collision;
-  for (let r = 0; r <= 40; r += 2) {
+  for (let r = 0; r <= maxR; r += 2) {
     for (let k = 0; k < 12; k++) {
       const a = (k / 12) * Math.PI * 2;
       const px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
@@ -205,13 +213,32 @@ function freeSpot(x, z) {
   return { x, z };
 }
 
-/** Where he steps out: beside the cabin on a helipad roof or on the ground; null = not here. */
+/**
+ * 2026-12-04: the ordinary city building whose flat roof the helicopter stands on, as a walkable
+ * deck { x0, z0, x1, z1, y, exit (street spot below), roof: true }; null = not on a roof.
+ * (Buildings: world.layout piece content, the same boxes the city and makeTop() use.)
+ */
+function roofUnder(h) {
+  const p = game.world.layout.pieceAt(h.x, h.z);
+  for (const b of p?.content?.buildings || []) {
+    if (h.x < b.x0 || h.x > b.x1 || h.z < b.z0 || h.z > b.z1) continue;
+    const y = (p.y || 0) + b.h;
+    if (Math.abs(h.y - (y + cfg.obstacles.roofExtra)) > cfg.enter.roofTolerance) continue;
+    const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
+    const exit = freeSpot(cx, cz, Math.max(b.x1 - b.x0, b.z1 - b.z0) / 2 + 30);
+    return { x0: b.x0, z0: b.z0, x1: b.x1, z1: b.z1, y, exit, roof: true };
+  }
+  return null;
+}
+
+/** Where he steps out: beside the cabin on a helipad / building roof or on the ground; null = not here. */
 function exitSpot(h) {
   const tw = towerUnder(h);
   const side = h.localToWorld([-2.8, 0, 0.5], _s);
-  if (tw) {
-    const d = tw.deck;
-    return { x: clamp(side.x, d.x0 + 1, d.x1 - 1), z: clamp(side.z, d.z0 + 1, d.z1 - 1), heading: h.heading, deck: d };
+  const deck = tw ? tw.deck : roofUnder(h);
+  if (deck) {
+    const m = Math.min(1, (deck.x1 - deck.x0) / 2 - 0.1, (deck.z1 - deck.z0) / 2 - 0.1);
+    return { x: clamp(side.x, deck.x0 + m, deck.x1 - m), z: clamp(side.z, deck.z0 + m, deck.z1 - m), heading: h.heading, deck };
   }
   if (Math.abs(h.y - game.world.heightAt(h.x, h.z)) > cfg.enter.groundTolerance) return null;
   return { ...freeSpot(side.x, side.z), heading: h.heading };
@@ -246,6 +273,12 @@ function onAction() {
     return;
   }
   if (g.player.mode !== 'onFoot' || g.ride) return;
+  const roof = g.player.deck?.roof ? g.player.deck : null;
+  if (roof && !nearbyHeli()) {
+    // 2026-12-04: on an ordinary building's roof — take the stairs down to the street.
+    rider.fadeThen(() => g.events.emit('player:teleport', { x: roof.exit.x, z: roof.exit.z, heading: g.player.heading }));
+    return;
+  }
   const lift = liftAt(towers, g.player.position, cfg.towers.liftRange);
   if (lift) {
     const tw = lift.tower;
@@ -411,7 +444,8 @@ export default {
       const lift = liftAt(towers, game.player.position, cfg.towers.liftRange);
       const h = lift ? null : nearbyHeli();
       if (lift) setPrompt(lift.up ? 'heli.liftUp' : 'heli.liftDown');
-      else if (h) setPrompt(h.tags.resident && !h.tags.stolen ? 'heli.steal' : 'heli.enter', { heli: pickName(h.T.name) });
+      else if (h) setPrompt(h.tags.resident && !h.tags.own && !h.tags.stolen ? 'heli.steal' : 'heli.enter', { heli: pickName(h.T.name) });
+      else if (game.player.deck?.roof) setPrompt('heli.roofDown');   // 2026-12-04: stairs down
       else setPrompt(null);
     } else setPrompt(null);
     updateHud(dt);

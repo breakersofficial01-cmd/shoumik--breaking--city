@@ -7,7 +7,8 @@
 //   launcher → a flatter, faster shell that explodes as soon as it hits anything (fuse 0)
 // An explosion sends `explosion { x, z, radius, power, by: 'player' }` (people, police and
 // Shoumik react to it), hurts and throws vehicles (fleet.blast) and is a crime ('explosion').
-// Other events: danger:raised, crime:committed { type: 'molotov' | 'explosion' }, combat:hit.
+// Other events: danger:raised, crime:committed { type: 'molotov' | 'explosion' }, combat:hit,
+// molotov:burst { x, y, z, radius } (2026-12-04: the buildingFire feature sets buildings alight).
 
 const GRAVITY = 16;
 const TICK = 0.25;          // fire damage is dealt this often (seconds)
@@ -58,6 +59,7 @@ export class Molotovs {
     for (let i = 0; i < 14; i++) this.fx.fire(b.x, game.world.heightAt(b.x, b.z) + 0.2, b.z, w.fireRadius * 0.8);
     game.events.emit('danger:raised', { x: b.x, z: b.z, radius: w.noise, source: 'player' });
     game.events.emit('crime:committed', { type: 'molotov', x: b.x, z: b.z });
+    game.events.emit('molotov:burst', { x: b.x, y: b.y, z: b.z, radius: w.fireRadius }); // 2026-12-04: buildings catch fire
   }
 
   /** Grenade / shell: one big explosion. */

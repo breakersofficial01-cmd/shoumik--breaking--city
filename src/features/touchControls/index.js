@@ -175,6 +175,8 @@ export default {
       g.events.on('settings:controls', applyLayout),
       g.events.on('radio:available', ({ on }) => root.classList.toggle('radio', !!on)), // রেডিও button
       // 2026-12-03 (weapons feature): নিশানা with a gun in hand, জুম while looking through a scope.
+      // 2026-12-04 (arsenal feature): in his tank / attack helicopter the Attack button fires (also while flying).
+      g.events.on('controls:armed', ({ on }) => root.classList.toggle('armed', !!on)),
       g.events.on('controls:gun', ({ on, scope, aiming }) => {
         root.classList.toggle('gun', !!on);
         root.classList.toggle('scope', !!scope);

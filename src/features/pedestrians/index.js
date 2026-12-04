@@ -140,6 +140,7 @@ function spawn(ped, spot, district, archetype = null) {
     walkSpeed: rng.range(arch.speed[0], arch.speed[1]),
     fighter: rng.chance(arch.brave), fleeFrom: null, hitIn: -1,
     fly: null, airborne: false, getUpAfter: false, hitByCar: false, poolPending: false, // car hits (./impact.js)
+    gore: null, crushIn: 0,                                                              // run-over blood
     angry: false, carId: null, carArch: null, pulled: false, stumble: 0,                  // hit back / car owner
   });
   ped.hp = ped.fighter ? cfg.behaviour.fighterHealth : cfg.behaviour.health;
@@ -323,7 +324,7 @@ export default {
       reclaim: (ped, dt) => carOwner.update(ped, dt),
     });
     carOwner = new CarOwner({ game: g, cfg: cfg.behaviour, fleet, brain, shout });
-    roadSense = new RoadSense({ game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, brain, rng, shout, killSpeed: combat.runOverKillSpeed, kill });
+    roadSense = new RoadSense({ game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, brain, rng, shout, killSpeed: combat.runOverKillSpeed, runOver: g.config.get('combat').runOver || {}, gore: fx.gore, kill });
     impact = { game: g, cfg: cfg.behaviour, radius: cfg.spawn.radius, fx, combat };
     const most = Math.max(...Object.values(g.config.get('quality').levels).map((q) => q.pedestrians || 0));
     peds = Array.from({ length: most }, makePed);
@@ -350,12 +351,15 @@ export default {
       const dist = Math.hypot(ped.x - p.x, ped.z - p.z);
       if (dist > s.despawnDistance || (ped.state === 'dead' && ped.timer <= 0)) { despawn(ped); continue; }
       const near = dist < s.collideDistance;
-      if (traffic && near && ped.state !== 'down' && ped.state !== 'dive' && ped.state !== 'dead' && ped.state !== 'getup') roadSense.check(ped);
+      const lying = ped.state === 'down' || ped.state === 'dead' || ped.state === 'getup';
+      if (traffic && near && !lying && ped.state !== 'dive') roadSense.check(ped);
+      else if (traffic && near && lying) roadSense.checkLying(ped, dt); // owner 2026-12-04: crushed
       const flying = updateImpact(impact, ped, dt); // thrown by a car: arc / ragdoll / fade (./impact.js)
       brain.update(ped, dt, near);
       if (ped.boarded) { ped.boarded = false; despawn(ped); continue; } // back in his car (./carOwner.js)
       const ground = game.world.heightAt(ped.x, ped.z);
       if (!flying) ped.y += (ground - ped.y) * Math.min(1, 14 * dt);
+      if (ped.gore) fx.gore.drag(ped, ground);      // run over: the sliding body smears the road
       ped.circle.x = ped.x;
       ped.circle.z = ped.z;
       ped.circle.r = ped.state === 'down' || ped.state === 'dead' ? 0 : s.radius;

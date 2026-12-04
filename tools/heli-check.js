@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
   });
   const look = (o) => page.evaluate((o) => { window.BC.cameraRig.lookOverride = o; }, o);
   const events = (n) => page.evaluate((n) => window.__ev.filter((e) => e.n === n).map((e) => e.p), n);
-  const T = await page.evaluate(() => window.BC.helicopters.towers.map((t) => ({ id: t.id, cx: t.cx, cz: t.cz, roofY: t.roofY, street: t.liftStreet, roof: t.liftRoof, pads: t.pads, deck: t.deck })));
+  const T = await page.evaluate(() => window.BC.helicopters.towers.map((t) => ({ id: t.id, cx: t.cx, cz: t.cz, roofY: t.roofY, own: !!t.own, street: t.liftStreet, roof: t.liftRoof, pads: t.pads, deck: t.deck })));
   const goTower = async (i) => { const t = T[i]; await ev('player:teleport', { x: t.street.x, z: t.street.z, heading: t.street.heading }); await sleep(600); };
   const pressE = async () => { await key('KeyE', 120); await sleep(1600); }; // + the lift / get-in fade
   const spawnAndBoard = async (type) => {
@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
   if (only.includes('towers')) {
     console.log('--- towers');
     check(T.length >= 3, `${T.length} helipad towers (${T.map((t) => t.id).join(', ')})`);
-    check(T.every((t) => t.pads.length === 2 && t.roofY > 60), 'two pads on every roof, roofs above 60 m');
+    check(T.every((t) => t.pads.length === 2 && (t.own || t.roofY > 60)), 'two pads on every roof, roofs above 60 m (the villa roof is lower)');
     await goTower(0);
     check(await wait(() => window.BC.helicopters.list.some((h) => h.tags.resident), null, 30000), 'a resident helicopter waits on the pad');
     const blip = await page.evaluate(() => window.BC.features.get('minimap')?.blips?.get('helipads')?.length || 0);

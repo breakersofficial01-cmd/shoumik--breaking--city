@@ -25,6 +25,15 @@
  },
  "rest": { "_comment": "Health (of 100) gained per second while sitting on the sofa or the bed.", "healPerSecond": 4 },
  "sleep": { "_comment": "Sleeping in the bed: the clock jumps `hours` ahead, health and armour are not touched except health = full, the game is saved and the villa becomes the place he wakes up after a restart.", "hours": 8, "fadeSeconds": 2.6 },
+ "arsenal": {
+  "_comment": "Owner request 2026-12-04 (src/features/arsenal/): Shoumik's own war machines at Shoumik Villa. tank = a tank in the villa garage (VILLA_GARAGE in src/world/landmarks/villa.js) that he can drive like any vehicle (no crime, it is his): the turret turns towards where the camera looks (turretTurn rad/s) and Attack fires a shell every reload seconds at shellSpeed m/s that explodes like a grenade (blastRadius m, blastDamage to vehicles) where it hits, up to range m. It appears when he is within spawnDistance m of the villa; left somewhere (or destroyed) it is back in the garage after he has been forgetDistance m away from it. apache = the army attack helicopter on the villa roof (data/helicopters.json → types.apache, villa): Attack (held) fires rockets from the wing pods (pods = their mouths, local [left, up, forward] of the model; one every rocketEvery s, alternating sides) towards the middle of the screen; aim = how far the aim point is looked for (m). minAim = shots never land closer than this to the vehicle (m). A shell or rocket also sets buildings alight (data/fire.json) and is the crime 'explosion' (data/economy.json).",
+  "spawnDistance": 220,
+  "forgetDistance": 500,
+  "minAim": 14,
+  "tank": { "type": "tank", "turretTurn": 1.6, "reload": 2.2, "shellSpeed": 90, "range": 260, "blastRadius": 9, "blastDamage": 900, "turretColor": "#56622f", "barrelColor": "#3b4322", "shake": 0.35 },
+  "apache": { "type": "apache", "rocketEvery": 0.35, "pods": [[1.4, 1.2, 1.1], [-1.4, 1.2, 1.1]], "rocketSpeed": 70, "range": 320, "blastRadius": 7, "blastDamage": 700, "smoke": "#c9c4ba", "flame": "#ffb347", "shake": 0.12 },
+  "crosshair": { "size": 34, "color": "#ffd23a" }
+ },
  "safeHouse": { "_comment": "Owner 2026-12-01: walking into the villa clears ALL wanted stars (police and army stop chasing).", "clearWanted": true },
  "logoPlate": { "_comment": "Breaking School logo plate on the boundary wall left of the gate (local metres).", "x": -7.2, "y": 1.15, "width": 3.6, "image": "image.brand.horizontalAmber", "background": "#121417" },
  "tv": {

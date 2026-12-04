@@ -146,7 +146,7 @@
 #touch:not(.driving) .driving-only { display: none; }
 /* Roadmap 2 S9: helicopter buttons */
 #touch:not(.flying) .flying-only { display: none; }
-#touch.flying .touch-attack, #touch.flying .touch-sprint, #touch.flying .touch-jump, #touch.flying .touch-weapon { display: none; }
+#touch.flying:not(.armed) .touch-attack, #touch.flying .touch-sprint, #touch.flying .touch-jump, #touch.flying .touch-weapon { display: none; }
 #touch .touch-up, #touch .touch-down { border-color: #ffd23a; font-size: 20px; }
 #touch:not(.radio) .touch-radio { display: none; } /* only in vehicles with a radio */
 /* 2026-12-03 aiming: নিশানা only with a gun in hand, জুম only through a scope */

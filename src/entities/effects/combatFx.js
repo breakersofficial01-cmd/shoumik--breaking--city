@@ -4,7 +4,10 @@
 // game.combatFx and the Game updates it every frame).
 //
 //   fx.blood(x, y, z, dirX, dirZ)     a spray of drops (only when Blood is On)
-//   fx.pool(x, z, size?)              a pool that spreads on the ground (only when Blood is On)
+//   fx.pool(x, z, size?, rot?, stretch?)  a pool that spreads on the ground (only when Blood is On);
+//                                     stretch > 1 = a long smear along angle `rot` (atan2(dx, dz))
+//   fx.gore                           run-over bleeding (2026-12-04, ./gore.js): gush, smear trails,
+//                                     bloody tyre tracks
 //   fx.tracer(ax, ay, az, bx, by, bz) a short bright line where a bullet flew
 //   fx.flash(x, y, z)                 muzzle flash        fx.spark(x, y, z)   bullet hit a wall/car
 //   fx.fire(x, y, z, size)            one flame puff (molotov fires)
@@ -15,6 +18,7 @@
 import * as THREE from 'three';
 import { Particles } from './particles.js';
 import { markGlow } from '../../world/graphics/glow.js';
+import { Gore } from './gore.js';
 
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -75,9 +79,10 @@ export class CombatFx {
     this.poolMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     for (let i = 0; i < B.decals; i++) {
       this.poolMesh.setMatrixAt(i, _hide);
-      this.pools.push({ t: 0, life: 0, x: 0, y: 0, z: 0, size: 0, rot: 0 });
+      this.pools.push({ t: 0, life: 0, x: 0, y: 0, z: 0, size: 0, rot: 0, stretch: 1 });
     }
     game.scene.add(this.poolMesh);
+    this.gore = new Gore(this, this.cfg.runOver || {});
 
     // Tracers: one stretched box per bullet, glowing.
     this.tracers = [];
@@ -103,7 +108,7 @@ export class CombatFx {
     }
   }
 
-  pool(x, z, size = null) {
+  pool(x, z, size = null, rot = null, stretch = 1) {
     if (!this.bloodOn) return;
     const B = this.cfg.blood;
     const p = this.pools[this.poolNext];
@@ -111,7 +116,8 @@ export class CombatFx {
     p.x = x; p.z = z;
     p.y = this.game.world.heightAt(x, z) + 0.025;
     p.size = size ?? B.poolSize[0] + Math.random() * (B.poolSize[1] - B.poolSize[0]);
-    p.rot = Math.random() * Math.PI * 2;
+    p.rot = rot ?? Math.random() * Math.PI * 2;
+    p.stretch = stretch;
     p.t = 0;
     p.life = B.poolSeconds;
   }
@@ -148,6 +154,7 @@ export class CombatFx {
 
   update(dt, camera) {
     this.particles.update(dt, camera);
+    this.gore.update(dt);
     // Pools spread out over growSeconds, then shrink away at the very end of their life.
     const B = this.cfg.blood;
     let dirty = false;
@@ -163,7 +170,7 @@ export class CombatFx {
       const fade = p.life - p.t < 3 ? Math.max(0, (p.life - p.t) / 3) : 1;
       const s = p.size * (0.25 + 0.75 * Math.sqrt(grow)) * fade;
       _q.setFromAxisAngle(_p.set(0, 1, 0), p.rot);
-      _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(s, 1, s));
+      _m.compose(_p.set(p.x, p.y, p.z), _q, _s.set(s, 1, s * p.stretch));
       this.poolMesh.setMatrixAt(i, _m);
       p.shown = true;
       dirty = true;

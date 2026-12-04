@@ -118,6 +118,8 @@ export class Gunner {
       return false;
     }
     if (hit.kind === 'wall' || hit.kind === 'ground') this.fx.spark(ex, ey, ez);
+    // 2026-12-04: a wall hit is heard by the buildingFire feature (enough bullets set a building alight).
+    if (hit.kind === 'wall') game.events.emit('bullet:wall', { x: ex, y: ey, z: ez, dirX: dx / flat, dirZ: dz / flat, weapon: w.id });
     return false;
   }
 }

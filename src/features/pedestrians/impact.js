@@ -82,7 +82,7 @@ export function updateImpact(ctx, ped, dt) {
   } else {
     ped.airborne = false;
   }
-  if (ped.poolPending && !ped.airborne) { fx?.pool(ped.x, ped.z); ped.poolPending = false; }
+  if (ped.poolPending && !ped.airborne) { fx?.gore.bigPool(ped.x, ped.z); ped.poolPending = false; } // 2026-12-04: big pool
   // The dead of a car hit fade out at the end (3D bodies; code-built ones sink into the road).
   if (person && ped.state === 'dead' && ped.hitByCar) {
     const a = clamp01(ped.timer / combat.fadeSeconds);

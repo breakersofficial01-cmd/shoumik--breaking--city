@@ -44,7 +44,23 @@
       "climb": 1.05,
       "health": 420,
       "camera": 1.1
+    },
+    "apache": {
+      "_comment": "Owner request 2026-12-04: Shoumik's army attack helicopter (a generic tandem two-seat gunship, plain olive, no real army markings) on the helipad on the roof of Shoumik Villa (villa below). Code-built (build 'attack', src/features/helicopters/model.js); its rockets and chin gun are fired by the arsenal feature (data/villa.json → arsenal.apache).",
+      "name": { "en": "Army Attack Helicopter", "bn": "আর্মি অ্যাটাক হেলিকপ্টার" },
+      "build": "attack",
+      "seat": [0, 1.05, 0.75],
+      "colors": { "body": "#4b5530", "stripe": "#3c4426", "dark": "#1d2016", "glass": "#1a2a30", "rotor": "#141612" },
+      "speed": 1.3,
+      "turn": 1.15,
+      "climb": 1.2,
+      "health": 900,
+      "camera": 1.15
     }
+  },
+  "villa": {
+    "_comment": "2026-12-04: the helipad on Shoumik Villa's roof (layout: VILLA_ROOF in src/world/landmarks/villa.js). residentType = the helicopter waiting on its first pad — his own, so flying it is no crime; if it is destroyed or left far away it is back the next time he comes home.",
+    "residentType": "apache"
   },
   "residents": ["skybird", "executive", "rescue"],
   "physics": {
@@ -79,15 +95,17 @@
     "rotorSpin": 32
   },
   "obstacles": {
-    "_comment": "landmark = height of any other landmark building (no exact roof data); prop = trees, poles, lamps, pillars (anything solid in the city that is not a building); roofExtra = stair rooms and water tanks on ordinary roofs.",
+    "_comment": "landmark = height of any other landmark building (no exact roof data); prop = trees, poles, lamps, pillars (anything solid in the city that is not a building); roofExtra = how high above an ordinary flat roof a helicopter stands (2026-12-04: lowered from 2.5 so it lands ON any roof and he can step out onto it).",
     "landmark": 32,
     "prop": 9,
-    "roofExtra": 2.5
+    "roofExtra": 0.3
   },
   "enter": {
     "range": 6,
     "exitMaxSpeed": 2,
-    "groundTolerance": 0.8
+    "groundTolerance": 0.8,
+    "_roofTolerance": "2026-12-04: landed on an ordinary building's roof = within this many metres of its height + obstacles.roofExtra; he steps out onto the roof (E away from the helicopter = stairs down).",
+    "roofTolerance": 1.2
   },
   "farView": {
     "minAltitude": 25,

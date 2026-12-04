@@ -444,3 +444,11 @@
 - Head-shots (more damage above the shoulders) once people have a head hit zone.
 - Shoumik's arms raising the gun to the cheek while aiming (an aim-down-sights pose).
 
+
+## Ideas from 2026-12-04 (fires, run-overs, villa arsenal)
+- Fire brigade: a red fire engine drives to a burning building and sprays water (puts it out sooner).
+- Fire sound: crackling loop near a burning building (data/audio.json).
+- Attack helicopter chin gun (hold a second button) and a lock-on for rockets on Medium/High.
+- Real GLB models for the tank and the attack helicopter (owner's Drive), replacing the code-built ones.
+- Garage door that rolls up when the tank comes near; a second garage spot for a bought car.
+- Upper floors of the villa walkable (a lift stop on each floor).

@@ -60,6 +60,10 @@ const LOADERS = {
   army: () => import('./army/index.js'),
   // Jolt Physics extras (owner-approved 2026-12-01): debris, flying wrecks, thrown people (Medium/High).
   physicsFx: () => import('./physicsFx/index.js'),
+  // Owner request 2026-12-04: buildings catch fire (explosions, molotovs, shooting a wall a lot).
+  buildingFire: () => import('./buildingFire/index.js'),
+  // Owner request 2026-12-04: his tank in the villa garage + the attack helicopter on the villa roof.
+  arsenal: () => import('./arsenal/index.js'),
   jail: () => import('./jail/index.js'),
   // Session 7: time of day + load-shedding, monsoon rain, all sounds, radio, profile card,
   // reward codes, screenshots, the 17+ age screen.

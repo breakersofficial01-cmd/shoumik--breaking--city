@@ -30,6 +30,13 @@ Money only comes from answering lesson questions. YouTube links open outside the
   second Breaking Biology campus (Uttara), a second Breaking School campus (Banasree), a coaching
   centre (Jatrabari) where Lesson Check / Quiz Class open, and two mosques as scenery (Mirpur,
   Jatrabari). Section 10t.
+- **War machines, fires and run-overs (owner request 2026-12-04):** Shoumik Villa is now an
+  8-floor tower with a **roof helipad** (lift on the right side of the house) where his **army attack
+  helicopter** waits (hold Attack = rockets), and a **garage with his tank** (drive it out of the
+  side gate; the turret follows the camera, Attack = shell). Helicopters can land on **any flat city
+  roof** and he can step out (stairs down with E). **Buildings catch fire** from grenades, molotovs,
+  shells, rockets or ~25 bullets. Shoumik's car **kills anyone it runs over** (people no longer jump
+  out of his way) with heavy bleeding. Sections 10l, 10n, 10p, 10u.
 - **Shoumik Villa (2026-12-01):** his own house by Dhanmondi Lake (🏡 on the map). Walk in = safe
   (all wanted stars cleared). Sit on the sofa or bed to heal; sleep in the bed (+8 h, full health,
   saved, wake up here). **Watch TV**: a YouTube app inside the game on the TV — Breaking School /
@@ -959,6 +966,14 @@ collisions do not use Jolt. Numbers: `data/physics.json`.
 - Numbers: `data/pedestrians.json → behaviour.vehicles.impact`, `data/physics.json →
   ragdoll.vehicleHit / max`, `data/combat.json → people.vehicleDeadSeconds / fadeSeconds`,
   `data/camera.json → shake`, `data/audio.json → sounds.carHit`.
+- **Running people over (owner request 2026-12-04)**: the vehicle **Shoumik** drives kills anyone it
+  hits at any real speed (≥ 3.2 m/s ≈ 12 km/h; other drivers still need 50 km/h), and people do NOT
+  jump out of his way (they still dodge AI cars). Driving over someone lying on the road (knocked
+  down, getting up or dead) crushes him. Police officers and soldiers die the same way. **Heavy
+  bleeding**: blood bursts at the hit, a big pool (plus splashes) where the body stops, a smear
+  along the road while it slides, and his tyres leave two red tracks for a few seconds. Bodies lie
+  30 s. Blood: Off in Settings hides all of it. Numbers: `data/combat.json → runOver`, code
+  `src/entities/effects/gore.js`, `src/features/pedestrians/roadSense.js`.
 
 ## 10m. Camera near fade (2026-12-01)
 Tree crowns, lamp posts, poles, lamp heads, benches and other street props are not drawn closer
@@ -989,8 +1004,11 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   ▼ sink, gentle hover bob, tilts into the move and the turn, max ~120 km/h (Executive ~150),
   ceiling 260 m above the ground. Buildings have their real height: flying into one stops the
   helicopter, bounces it back and costs health (a hard landing too). Smoke below 35 % health; at 0
-  it burns for a few seconds and explodes (he is thrown out first). It can be shot. Get out only
-  when landed on the ground or a helipad roof (other roofs: "land on the ground or a helipad").
+  it burns for a few seconds and explodes (he is thrown out first). It can be shot. Get out when
+  landed on the ground, a helipad roof or (2026-12-04) **the flat roof of any ordinary city
+  building**: he steps out onto the roof (can walk on it, cannot fall off); E on that roof away from
+  the helicopter = "take the stairs down" (fade, he is on the street next to the building).
+  Landmark roofs (except helipads and the villa) are not landable.
 - **Far view**: from 25 m to 90 m above the ground the camera pulls back (up to 1.8×) and the view
   distance grows (Low ×1.45 → 305 m, Medium ×1.75 → 525 m, High ×2 → 860 m); city chunks beyond the
   normal view are drawn simple (ground + walls only) and get full detail when he comes near again.
@@ -1044,8 +1062,22 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
 ## 10p. Shoumik Villa — home, rest, sleep, YouTube TV (2026-12-01)
 - **Where**: block 2,7 in Dhanmondi between the two arms of Dhanmondi Lake (place `shoumik-villa`,
   landmark type `shoumikVilla`, gate facing north). Free — it is always his.
-- **Outside**: two-storey cream house, balcony, water tank, dish, lit windows, garden (lamps, flowers,
-  bushes, gazebo, parking), boundary wall + gate, Breaking School logo plate and name plate at the gate.
+- **Outside** (2026-12-04: now a big **8-floor** building, ~28 m): cream tower with white floor
+  bands, balcony, lit windows, garden (lamps, flowers, bushes, gazebo, parking), boundary wall + gate,
+  Breaking School logo plate and name plate at the gate.
+- **Roof helipad + lift (2026-12-04)**: the steel **lift door** on the right side of the house (blue
+  light, ring on the ground) → E → on the roof. Two H pads: pad 1 = his **Army Attack Helicopter**
+  (olive gunship, code-built, no markings; flying it is no crime; faster and 900 health); pad 2 =
+  where a helicopter he bought waits. The lift house on the roof takes him down. If the attack
+  helicopter is destroyed or left far away it is back the next time he comes home.
+  **Hold Attack while flying it = rockets** from the wing pods towards the middle of the screen
+  (crosshair; the touch Attack button shows in it).
+- **Garage + tank (2026-12-04)**: a garage in the right of the yard opens to a wide **side gate** in
+  the boundary wall. His **tank** waits inside (appears when he is within 220 m; left somewhere or
+  destroyed → back in the garage once he has been 500 m away). Get in like any vehicle (no crime).
+  The turret turns to where the camera looks (drag to look around); **Attack = shell** (2.2 s
+  reload). Shells and rockets explode like grenades, set buildings alight and count as the crime
+  "explosion".
 - **Inside** (ground floor): living + dining, bedroom, study. Upstairs is not enterable yet.
 - **Walking in** clears all wanted stars ("Safe at home — the police lost you!").
 - **Sofa / bed**: E to sit; +4 health per second while sitting; bar: Watch TV · Sleep (bed) · Stand up.
@@ -1061,8 +1093,21 @@ closest mesh in front of the camera every frame (`?camprops=0` turns the fade of
   last 7 days, Bangladesh, safe search strict) = 100 units, cached 24 h per phone and only loaded when
   its tab is opened (~100 players a day can open it on the free quota); out of quota → "this tab is
   resting" message, the other tabs keep working.
-- Settings: `data/villa.json` (seats, TVs, heal, sleep hours, safe house, TV rows / key / limits),
-  colours `data/landmarks.json → types.shoumikVilla`, strings `villa.*`, `tv.*`.
+- Settings: `data/villa.json` (seats, TVs, heal, sleep hours, safe house, TV rows / key / limits,
+  `arsenal` = tank + attack helicopter weapons), colours `data/landmarks.json → types.shoumikVilla`,
+  sizes `VILLA_TOWER / VILLA_ROOF / VILLA_GARAGE` in `src/world/landmarks/villa.js`, the attack
+  helicopter `data/helicopters.json → types.apache, villa`, strings `villa.*`, `tv.*`, `arsenal.*`.
+
+## 10u. Buildings on fire (owner request 2026-12-04)
+- What sets an **ordinary city building** alight: a grenade, launcher shell, tank shell, attack
+  helicopter rocket or exploding car next to its wall; a molotov breaking next to it; or about
+  **25 bullets** into its walls (it starts smoking after 10).
+- The fire grows for ~18 s (flames out of more and more windows and the roof), burns 2.5 minutes
+  with a tall black smoke column, can jump to a building next door, then smoulders a minute and goes
+  out. The building goes black (soot) and stays black until he is 700 m away. At most 6 burn at once.
+- Standing right next to a burning wall hurts. People nearby run away.
+- Setting a building alight = crime **arson** (120 heat ≈ 2 stars). Landmarks never burn.
+- Numbers: `data/fire.json`; code `src/features/buildingFire/`; `BC.fires` in the console.
 
 ## 10p. Walking into buildings (Roadmap 2, Session 11)
 - **Doors**: a glowing door frame with a pulsing coloured panel, an awning, an arrow on the ground and

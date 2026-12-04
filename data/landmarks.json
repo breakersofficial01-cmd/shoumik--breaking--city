@@ -132,12 +132,13 @@
       "door": "#ffe2a0", "canopy": "#5a3a1a", "forecourt": "#b8a88c", "step": "#d8ccb4", "signBack": "#2a1606", "beacon": "#ff2a2a", "lamp": "#fff1c4", "plant": "#2f7d3a", "pot": "#8a5a3a"
     },
     "shoumikVilla": {
-      "_comment": "Owner request 2026-12-01: Shoumik's own house (src/world/landmarks/villa.js outside, src/features/villa/ inside). Cream walls, white trim, garden with a gazebo, a boundary wall with a gate.",
+      "_comment": "Owner request 2026-12-01: Shoumik's own house (src/world/landmarks/villa.js outside, src/features/villa/ inside). Cream walls, white trim, garden with a gazebo, a boundary wall with a gate. 2026-12-04: a tall multi-storey building with a roof helipad (pad, padRing, padMark), a lift (liftDoor) and a garage (garage, garageFloor) for his tank — sizes in VILLA_TOWER / VILLA_ROOF / VILLA_GARAGE in villa.js.",
       "ground": "plaza",
       "wall": "#efe4cf", "wall2": "#e9dcc2", "trim": "#fbf8f1", "roof": "#b9b2a6", "window": "#ffd890", "rail": "#2c2f33",
       "tank": "#1b1c1f", "lamp": "#fff1c4", "step": "#cfc6b4", "lawn": "#4f9a3e", "path": "#c9bba2", "bedEdge": "#8a6a4a",
       "flowers": ["#ff5fa2", "#ffd35a", "#ff7a3a", "#ffffff"], "bush": "#2f7d3a", "roofTile": "#9a3b25",
       "yardWall": "#f1e7d3", "pillar": "#fbf8f1", "signBack": "#121417",
+      "pad": "#3b3f45", "padRing": "#ffd23a", "padMark": "#ffffff", "liftDoor": "#9aa3ad", "garage": "#e4d8c0", "garageFloor": "#8d8a84",
       "trees": [[-31, 4], [-31, -12], [31, 4], [31, 18], [-18, -31], [6, -31], [26, -28], [-10, 30], [12, 30]]
     },
     "bengaliHeritage": {

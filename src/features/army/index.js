@@ -143,11 +143,18 @@ function onExplosion({ x, z, radius, by = null }) {
 function runOver() {
   const v = game.player.mode !== 'onFoot' ? game.player.vehicle : null;
   if (!v || !(v.speed >= 3.2) || !units) return;
-  const killSpeed = game.config.get('combat').people.runOverKillSpeed;
+  // Owner request 2026-12-04: any real speed kills (data/combat.json → runOver), with heavy bleeding.
+  const killSpeed = game.config.get('combat').runOver?.playerKillSpeed ?? game.config.get('combat').people.runOverKillSpeed;
+  const gore = ctx.fx.gore;
   for (const s of units.soldiers) {
     if (s.state === 'dead' || s.state === 'down') continue;
     if (v.distanceTo(s.x, s.z) > 0.5) continue;
-    if (v.speed >= killSpeed) s.die('player', v.vx / v.speed, v.vz / v.speed);
+    if (v.speed >= killSpeed) {
+      s.die('player', v.vx / v.speed, v.vz / v.speed);
+      gore.gush(s.x, 1, s.z, v.vx / v.speed, v.vz / v.speed);
+      gore.bigPool(s.x + v.vx / v.speed, s.z + v.vz / v.speed);
+      gore.tyres(v);
+    }
     else s.knockDown();
     onAttack();
   }
