@@ -1,5 +1,5 @@
 {
-  "_comment": "Animals (Roadmap 2 S5; 2026-12-04 the owner's animal packs from Google Drive: 18 animals of 'collection-with-17-animals' + the realistic cow, packed into assets/animals/animals.glb by tools/nature-kit/build.mjs and animated without bones by src/features/animals/rig.js). quality = how many of each kind live around Shoumik at once (total = the most of all kinds together; most kinds only live in one part of the map, so few are ever out at once). spawn = metres around Shoumik where animals appear / disappear (minDistanceInView: not right in front of the camera; seaDistance = whales appear this far, seaMargin = metres off the shore). kinds: height = metres tall (the model is scaled to it), size = body length (metres; walking distances, room needed), speed = walking speed range, run = running speed, colours = a slight tint per animal (white = the model's own colours), where = street (sidewalks), herd (the listed city districts' lanes + the listed countryside zones of data/terrain.json), perch (wires, rooftops), water (lakes, ponds), sea (the Bay, east of the beach); idle = share of the time spent standing / grazing / lying; fly = birds: flying speed, climb speed and how far away they are removed; float = metres above (minus = below) the water surface for swimmers; fallback = the old code-built model (src/features/animals/models.js) used only if animals.glb cannot load. rig = how the model moves (src/features/animals/rig.js): type quad (4 legs, diagonal pairs) | biped (2 legs) | swim (tail beat); legTop = where the legs start (share of the height); swing = how far legs swing; graze = how far the head dips when grazing / pecking (radians); lie = can lie down; neck = [height, forward] of the neck pivot in model units (1 = the animal's height; left out = on the chest); waddle = side-to-side roll while walking (penguin). Animals are never hurt (no gore, owner rule); lions and tigers only roam and run off like the rest. behaviour: scareRadius = a gunshot / explosion / danger this close makes them run (birds fly off); carRadius + carSpeed = a vehicle this close and fast makes them jump away; fleeSeconds = how long they run; playerRadius = they step away from Shoumik walking into them.",
+  "_comment": "Animals (Roadmap 2 S5; 2026-12-04 the owner's animal packs from Google Drive: 18 animals of 'collection-with-17-animals' + the realistic cow, packed into assets/animals/animals.glb by tools/nature-kit/build.mjs and animated without bones by src/features/animals/rig.js). quality = how many of each kind live around Shoumik at once (total = the most of all kinds together; most kinds only live in one part of the map, so few are ever out at once). spawn = metres around Shoumik where animals appear / disappear (minDistanceInView: not right in front of the camera; seaDistance = whales appear this far, seaMargin = metres off the shore). kinds: height = metres tall (the model is scaled to it), size = body length (metres; walking distances, room needed), speed = walking speed range, run = running speed, colours = a slight tint per animal (white = the model's own colours), where = street (sidewalks), herd (the listed city districts' lanes + the listed countryside zones of data/terrain.json), perch (wires, rooftops), water (lakes, ponds), sea (the Bay, east of the beach); idle = share of the time spent standing / grazing / lying; fly = birds: flying speed, climb speed and how far away they are removed; float = metres above (minus = below) the water surface for swimmers; fallback = the old code-built model (src/features/animals/models.js) used only if animals.glb cannot load. rig = how the model moves (src/features/animals/rig.js): type quad (4 legs, diagonal pairs) | biped (2 legs) | swim (tail beat); legTop = where the legs start (share of the height); swing = how far legs swing; graze = how far the head dips when grazing / pecking (radians); lie = can lie down; neck = [height, forward] of the neck pivot in model units (1 = the animal's height; left out = on the chest); waddle = side-to-side roll while walking (penguin). Owner request 2026-12-04: animals can be hurt and killed (src/features/animals/combat.js); lions and tigers still only roam and run off, they never attack. combat: life = life points, height × lifePerMetre kept between minLife and maxLife (a kind can set its own `life`); target radius = size × radiusShare kept between minRadius and maxRadius; aimPriority below 0 = aim lock prefers people; bleedSeconds = how long a hurt animal leaves drips of blood (one every dripEvery s, dripSize m); deadSeconds = how long a body lies (the last fadeSeconds it sinks away); deadRoll = how far it tips on its side (radians), fallSpeed = how fast, sideLift = how far the body rests above the ground lying on its side (share of its height); gravity = shot birds falling; poolPerMetre × size kept inside poolSize = the blood pool (m); panicRadius = other animals this close run off; fistDamage = the least damage a punch does; explosionKillShare / explosionDamage = like people; runOverSpeed = Shoumik's vehicle this fast (m/s) kills an animal it hits. Killing animals is not a crime. behaviour: scareRadius = a gunshot / explosion / danger this close makes them run (birds fly off); carRadius + carSpeed = a vehicle this close and fast makes them jump away; fleeSeconds = how long they run; playerRadius = they step away from Shoumik walking into them.",
   "quality": {
     "low": { "total": 10, "dog": 3, "raccoon": 1, "rooster": 1, "cow": 1, "horse": 1, "pony": 0, "pig": 1, "elephant": 1, "giraffe": 1, "lion": 1, "ostrich": 1, "tiger": 1, "penguin": 1, "pigeon": 3, "sparrow": 1, "tit": 0, "parrot": 1, "seagull": 2, "whale": 1 },
     "medium": { "total": 22, "dog": 4, "raccoon": 2, "rooster": 2, "cow": 3, "horse": 2, "pony": 2, "pig": 2, "elephant": 2, "giraffe": 3, "lion": 2, "ostrich": 3, "tiger": 2, "penguin": 3, "pigeon": 5, "sparrow": 2, "tit": 2, "parrot": 2, "seagull": 4, "whale": 1 },
@@ -36,6 +36,31 @@
     "parrot": { "height": 0.36, "size": 0.4, "speed": [0.3, 0.5], "run": 1.2, "colours": ["#ffffff", "#f2eee6", "#e6e0d4"], "where": "perch", "idle": 0.9, "fly": { "speed": 7, "climb": 3.5, "gone": 45 }, "fallback": "crow", "rig": { "type": "biped", "legTop": 0.2, "swing": 0.5 } },
     "seagull": { "height": 0.4, "size": 0.45, "speed": [0.25, 0.5], "run": 1.6, "colours": ["#ffffff", "#f2eee6", "#e6e0d4"], "where": "water", "idle": 0.4, "fly": { "speed": 6.5, "climb": 2.5, "gone": 45 }, "float": -0.12, "fallback": "duck", "rig": { "type": "biped", "legTop": 0.3, "swing": 0.5 } },
     "whale": { "height": 3.0, "size": 11.0, "speed": [1.0, 2.0], "run": 3.0, "colours": ["#ffffff", "#f2eee6", "#e6e0d4"], "where": "sea", "idle": 0.2, "float": -2.0, "rig": { "type": "swim", "swing": 0.25 } }
+  },
+  "combat": {
+    "lifePerMetre": 50,
+    "minLife": 15,
+    "maxLife": 300,
+    "radiusShare": 0.4,
+    "minRadius": 0.15,
+    "maxRadius": 4.5,
+    "aimPriority": -0.3,
+    "bleedSeconds": 8,
+    "dripEvery": 0.7,
+    "dripSize": [0.18, 0.35],
+    "deadSeconds": 40,
+    "fadeSeconds": 2,
+    "deadRoll": 1.45,
+    "fallSpeed": 5,
+    "sideLift": 0.18,
+    "gravity": 14,
+    "poolPerMetre": 1.1,
+    "poolSize": [0.5, 4.0],
+    "panicRadius": 20,
+    "fistDamage": 10,
+    "explosionKillShare": 0.6,
+    "explosionDamage": 120,
+    "runOverSpeed": 3.2
   },
   "behaviour": {
     "scareRadius": 28,

@@ -10,11 +10,13 @@
 //                (each kind's `fallback` in data/animals.json)
 //   - spots.js   where each kind may be (sidewalk, lane, field, wire, roof, water, sea)
 //   - brain.js   wander / lie down / graze / swim / perch, flee, fly away
+//   - combat.js  (owner request 2026-12-04) they can be shot, stabbed, blown up and run over:
+//                they bleed, die, fall on their side in a blood pool (game.targets, kind 'animal')
 // Gunshots, explosions and `danger:raised` scare them (birds fly off); a car driving at them
-// makes them jump away — animals are never hurt (no gore, CLAUDE.md / owner). Numbers and
-// counts per quality: data/animals.json.
+// makes them jump away (Shoumik's own car at speed kills them). Numbers and counts per quality:
+// data/animals.json.
 //
-// Listens: weapon:fired, police:fired, explosion, danger:raised, vehicle:crashed.
+// Listens: weapon:fired, police:fired, explosion, danger:raised, vehicle:crashed, player:attack.
 // Debug / tests: BC.animals.report(), .nearest(kinds), .testSpots()
 
 import { Rng } from '../../core/rng.js';
@@ -29,12 +31,15 @@ import { log } from '../../core/debug.js';
 import { AnimalSpots } from './spots.js';
 import { AnimalBrain } from './brain.js';
 import { hexToLinear } from '../../world/geoBuilder.js';
+import { AnimalCombat } from './combat.js';
+import { acquireCombatFx } from '../../entities/effects/combatFx.js';
 
 let game = null;
 let cfg = null;
 let rng = null;
 let spots = null;
 let brain = null;
+let combat = null;  // ./combat.js: hurting, bleeding, dying
 let renderer = null;
 let animals = [];
 let offs = [];
@@ -94,6 +99,7 @@ function add(name, k, s) {
     perched: k.where === 'perch', water: s.water || null, visible: true,
   };
   brain.idle(a);
+  combat.attach(a);
   animals.push(a);
 }
 
@@ -141,13 +147,19 @@ function trim() {
     const d = Math.hypot(a.x - p.x, a.z - p.z);
     if (d > fd) { fd = d; far = i; }
   });
-  if (far >= 0) animals.splice(far, 1);
+  if (far >= 0) removeAt(far);
+}
+
+/** Take animal i out of the world (and out of game.targets). */
+function removeAt(i) {
+  combat.detach(animals[i]);
+  animals.splice(i, 1);
 }
 
 /** Everything within `radius` of (x, z) runs or flies off. */
 function scareAt(x, z, radius) {
   for (const a of animals) {
-    if (Math.hypot(a.x - x, a.z - z) < radius) brain.scare(a, x, z, true);
+    if (a.state !== 'dead' && Math.hypot(a.x - x, a.z - z) < radius) brain.scare(a, x, z, true);
   }
 }
 
@@ -160,9 +172,11 @@ function checkCars() {
     const sp = Math.abs(v.speed || 0);
     if (sp < B.carSpeed) continue;
     for (const a of animals) {
-      if (a.state === 'flee' || a.state === 'fly' || a.perched || a.water) continue;
+      if (a.state === 'dead' || a.state === 'fly' || a.perched || a.water) continue;
       const d = Math.hypot(a.x - v.x, a.z - v.z);
       if (d > B.carRadius) continue;
+      if (d < 1.4 + (a.target?.r || 0) && combat.runOver(a, v)) continue;
+      if (a.state === 'flee') continue;
       if (d < 1.4) brain.bump(a, v.vx || 0, v.vz || 0);
       else brain.scare(a, v.x, v.z, true);
     }
@@ -185,13 +199,19 @@ export default {
     loadModels(g, capacity);
     spots = new AnimalSpots(g, cfg, new SidewalkNav(g.world.layout));
     brain = new AnimalBrain({ game: g, cfg, spots, rng });
+    combat = new AnimalCombat({ game: g, cfg, fx: null, brain, spots, scareAt });
+    acquireCombatFx(g).then((fx) => { if (combat) combat.fx = fx; }); // blood (Settings → Blood On/Off)
     animals = [];
     warm = true;
     const near = (radius) => ({ x, z }) => scareAt(x, z, radius);
     offs = [
       g.events.on('weapon:fired', near(cfg.behaviour.scareRadius)),
       g.events.on('police:fired', near(cfg.behaviour.scareRadius)),
-      g.events.on('explosion', ({ x, z, radius = 6 }) => scareAt(x, z, Math.max(cfg.behaviour.scareRadius, radius * 3))),
+      g.events.on('explosion', (e) => {
+        combat.explosion(e, animals);
+        scareAt(e.x, e.z, Math.max(cfg.behaviour.scareRadius, (e.radius || 6) * 3));
+      }),
+      g.events.on('player:attack', (e) => combat.melee(e, animals)),
       g.events.on('danger:raised', ({ x, z, radius = 12 }) => scareAt(x, z, radius)),
       g.events.on('vehicle:crashed', near(cfg.behaviour.scareRadius * 0.5)),
     ];
@@ -200,7 +220,7 @@ export default {
       report: () => {
         const byKind = {};
         for (const a of animals) byKind[a.kind] = (byKind[a.kind] || 0) + 1;
-        return { total: animals.length, byKind, fleeing: animals.filter((a) => a.state === 'flee' || a.state === 'fly').length };
+        return { total: animals.length, byKind, fleeing: animals.filter((a) => a.state === 'flee' || a.state === 'fly').length, dead: animals.filter((a) => a.state === 'dead').length };
       },
       nearest: (kinds) => {
         const p = game.player.position;
@@ -210,7 +230,7 @@ export default {
           const d = Math.hypot(a.x - p.x, a.z - p.z);
           if (d < bd) { bd = d; best = a; }
         }
-        return best && { kind: best.kind, x: best.x, y: best.y, z: best.z, state: best.state };
+        return best && { kind: best.kind, x: best.x, y: best.y, z: best.z, state: best.state, life: best.life };
       },
       testSpots,
     };
@@ -233,9 +253,14 @@ export default {
       const a = animals[i];
       const d = Math.hypot(a.x - p.x, a.z - p.z);
       const gone = a.state === 'fly' && (d > a.k.fly.gone || a.timer <= 0);
-      if (d > S.despawnDistance || gone) { animals.splice(i, 1); continue; }
+      if (d > S.despawnDistance || gone) { removeAt(i); continue; }
+      if (a.state === 'dead') {
+        if (combat.updateDead(a, dt)) removeAt(i);
+        continue;
+      }
       if (d < B.playerRadius && a.state === 'idle') brain.scare(a, p.x, p.z, false);
       brain.update(a, dt);
+      combat.update(a, dt);
     }
     renderer.draw(animals);
     debugLine('animals', `animals ${animals.length}`);
@@ -246,6 +271,8 @@ export default {
     offs = [];
     renderer?.dispose();
     renderer = null;
+    for (const a of animals) combat?.detach(a);
+    combat = null;
     animals = [];
     if (game) game.animals = null;
   },
