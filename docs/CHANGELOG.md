@@ -2327,3 +2327,13 @@ with the models in "animals" (all of them).
 - Tested headless: crime-check, interior-check, army-check (attack), heli-check (steal, fly),
   villa-check and smoke-test pass with no console errors. army-check "counts" (medium trucks 1/3)
   also failed before this change: it is an older, separate issue.
+
+## 2026-12-05 — Fix: stacked / sunken tyres on real car models (owner report)
+- Some cars (muscle car, supercar, SUV, school bus, garbage / army truck) showed 3-5 thin tyres
+  merged into each wheel arch, too small, so the car looked sunk half into the road.
+- Cause: `src/entities/vehicles/realModels.js → wheelsFrom()` cut a model's Wheel mesh at every
+  6 cm gap between vertices, which sliced low-poly tyres into slices (up to 20 "wheels" per car).
+- Now tyre triangles that touch are one piece, and pieces that overlap along the car are one wheel
+  (tyre + rim, dual tyres). Every car gets 4 wheels at the model's real tyre size; the 3-axle
+  truck 6. Tested headless: all 28 models checked, side-on photos, vehicle + smoke tests pass,
+  no console errors.
