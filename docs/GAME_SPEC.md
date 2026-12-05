@@ -484,7 +484,13 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   sparrows, tits, parrots. Seagulls on the lakes, **whales** in the sea. The models have no
   skeleton, so a procedural vertex-shader rig moves them (legs trot, heads graze and look, they lie
   down, wings flap, the whale's tail beats; `src/features/animals/rig.js`). Gunshots / explosions /
-  crashes make them run or fly; cars make them jump aside (never hurt — no gore for animals). At
+  crashes make them run or fly; cars make them jump aside. **Owner request 2026-12-04: animals can
+  be killed** (`src/features/animals/combat.js`): every animal is a target (`kind: 'animal'`), guns,
+  melee, fire, explosions and Shoumik's own car at speed hurt them; hit = blood spray (Blood On) and
+  it runs off dripping blood, dead = falls on its side in a blood pool (birds drop from the sky /
+  wire, whales float), the body sinks away after 40 s. Life grows with size (a dog ≈ 1 pistol
+  shot, an elephant ≈ 5). Not a crime (no stars); aim lock prefers people. Numbers:
+  `data/animals.json → combat`. At
   most 10 / 22 / 32 (Low / Medium / High), one draw call per kind. If the file fails to load, the
   old code-built animals appear instead. Settings `data/animals.json` (per kind: size, speed,
   homes, rig numbers).

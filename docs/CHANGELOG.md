@@ -2287,6 +2287,19 @@ with the models in "animals" (all of them).
 - The villa tank already uses the owner's Drive tank (hull + turning turret) since the merge with main.
 - Tested headless: the real model loads on the roof, enter (no crime), fly, rockets fire and explode.
 
+## 2026-12-04 — Animals can be killed and bleed (owner request)
+- New `src/features/animals/combat.js`: every animal is in `game.targets` (kind `animal`), so
+  bullets, fire, thrown bottles and rockets hit it. Punches / bats / machetes (`player:attack`),
+  explosions and Shoumik's vehicle at `runOverSpeed` or faster also hurt / kill animals.
+- Hit: blood spray (only with Settings → Blood On), the animal runs off and leaves small blood
+  drips for `bleedSeconds`. Killed: it tips onto its side in a blood pool sized to the animal;
+  birds fall out of the sky or off their wire first; swimmers float. Bodies sink away after
+  `deadSeconds`. Other animals within `panicRadius` flee.
+- Life = height × `lifePerMetre` (15–300): a dog ≈ one pistol shot, a cow 3, an elephant 5.
+- Killing animals is not a crime (no wanted stars). Aim lock prefers people over animals
+  (`aimPriority`). Sends `animal:killed { kind, x, z, by }`.
+- All numbers: `data/animals.json → combat` (the old "animals are never hurt" note is replaced).
+
 ## 2026-12-04 — Wanted stars by crime count, Apache camera + aim, Police HQ fight (owner request)
 - **Wanted stars = number of crimes** (owner rule). Every crime now counts once
   (`data/economy.json → wanted.crimes`, almost all 1): 10 crimes = ★, 20 = ★★, 30 = ★★★, 40 = ★★★★,
