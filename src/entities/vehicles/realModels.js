@@ -24,7 +24,7 @@ import { recolorKey, recolorMap, setRecolorConfig } from './recolor.js';
 
 const WHEEL = /wheel/i;
 const WHITE = new THREE.Color(1, 1, 1);
-const WHEEL_GAP = 0.06; // metres of empty road between two tyres = two separate wheels
+const WHEEL_GAP = 0.02; // metres: wheel pieces closer than this along the car are one wheel
 
 /** Load every model the active quality level needs. @returns {Promise<Map<string, THREE.Object3D[]>>} */
 export async function loadVehicleModels(game, cfg) {
@@ -91,39 +91,60 @@ function orient(geos, M, T, head) {
 }
 
 /**
- * Wheels from the model's wheel geometry (already in game metres). Points are split by side
- * (x sign; a two-wheeler has one column) and then along the length wherever there is a gap, so
- * a truck with two rear axles gets two wheels per side, and dual rear tyres stay one wheel.
+ * Wheels from the model's wheel geometry (already in game metres, non-indexed triangles).
+ * 2026-12-05 fix: the old version cut each side at every small gap between vertices, which
+ * sliced low-poly tyres into 3-5 thin "wheels" (muscle car / supercar got 20, the SUV 12:
+ * stacked, too-small tyres that made the car look sunk into the road). Now:
+ *  1. triangles that share a corner are one piece (union-find on rounded positions);
+ *  2. pieces are split by side (x sign; a two-wheeler has one column);
+ *  3. pieces on a side whose length ranges overlap are one wheel (tyre + rim + nuts, dual tyres).
+ * So a truck with two rear axles still gets two wheels per side (their tyres do not overlap).
  */
 function wheelsFrom(geo, T) {
   if (!geo) return null;
   const p = geo.attributes.position;
   const one = T.wheel.layout === '2';
-  const sides = new Map();
+  // 1. Connected pieces.
+  const parent = new Int32Array(p.count).map((_, i) => i);
+  const find = (i) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+  const join = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[a] = b; };
+  const seen = new Map(); // rounded position -> first vertex there
+  const q = (n) => Math.round(n * 1000); // 1 mm
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), key = one ? 'c' : x >= 0 ? 'r' : 'l';
-    if (!sides.has(key)) sides.set(key, []);
-    sides.get(key).push(i);
+    const key = `${q(p.getX(i))},${q(p.getY(i))},${q(p.getZ(i))}`;
+    const first = seen.get(key);
+    if (first === undefined) seen.set(key, i); else join(i, first);
+    if (i % 3) join(i, i - 1); // the corners of one triangle
   }
-  const wheels = [];
+  const pieces = new Map();
   const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    const root = find(i);
+    if (!pieces.has(root)) pieces.set(root, new THREE.Box3());
+    pieces.get(root).expandByPoint(v.fromBufferAttribute(p, i));
+  }
+  // 2. By side.
+  const sides = new Map();
+  for (const box of pieces.values()) {
+    const cx = (box.min.x + box.max.x) / 2, key = one ? 'c' : cx >= 0 ? 'r' : 'l';
+    if (!sides.has(key)) sides.set(key, []);
+    sides.get(key).push(box);
+  }
+  // 3. Merge pieces whose length ranges overlap.
+  const wheels = [];
   for (const list of sides.values()) {
-    list.sort((a, b) => p.getZ(a) - p.getZ(b));
-    let box = new THREE.Box3(), lastZ = -Infinity;
-    const flush = () => {
-      if (box.isEmpty()) return;
-      const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
-      const r = s.y / 2;
-      if (r >= 0.05) wheels.push({ x: one ? 0 : c.x, y: r, z: c.z, r, w: Math.max(0.08, s.x), front: c.z > 0 });
-      box = new THREE.Box3();
-    };
-    for (const i of list) {
-      v.fromBufferAttribute(p, i);
-      if (v.z - lastZ > WHEEL_GAP) flush();
-      box.expandByPoint(v);
-      lastZ = v.z;
+    list.sort((a, b) => a.min.z - b.min.z);
+    const groups = [];
+    for (const box of list) {
+      const last = groups[groups.length - 1];
+      if (last && box.min.z <= last.max.z + WHEEL_GAP) last.union(box);
+      else groups.push(box.clone());
     }
-    flush();
+    for (const box of groups) {
+      const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+      const r = Math.max(s.y, s.z) / 2; // a wheel is round: the bigger of its height / length
+      if (r >= 0.05) wheels.push({ x: one ? 0 : c.x, y: r, z: c.z, r, w: Math.max(0.08, s.x), front: c.z > 0 });
+    }
   }
   // Fall back to the type's layout if the model's wheels could not be read.
   return wheels.length >= 2 ? wheels : null;
