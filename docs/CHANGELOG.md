@@ -2337,3 +2337,13 @@ with the models in "animals" (all of them).
   (tyre + rim, dual tyres). Every car gets 4 wheels at the model's real tyre size; the 3-axle
   truck 6. Tested headless: all 28 models checked, side-on photos, vehicle + smoke tests pass,
   no console errors.
+
+## 2026-12-05 — Police woman removed (owner report)
+- The female police officer's legs looked broken: her model was sculpted mid-stride, so every
+  animation (idle, walk, sit) stretched her thighs into a web. A clean fix would need her legs
+  re-modelled, so she is removed as the owner allowed: every officer and SWAT member is now the
+  police man (`data/police.json`, `data/people.json → mixamo.ids`, `data/assets.json`;
+  `assets/people/mixamo/police_woman.glb` deleted, 350 KB less to download).
+- `tools/people-check.js`: `--ids a,b` photographs only those bodies, `--dist` = camera distance,
+  plus an idle row.
+- Tested headless: people-check (mixamo, police) and smoke-test pass with no console errors.

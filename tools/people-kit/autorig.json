@@ -1,5 +1,5 @@
 {
- "_comment": "Recipes for tools/people-kit/autorig.js (2026-12-04). Owner's Drive folder '3d model': citizen_npc_pack_1_character_lowpoly_mobile.glb (14 static citizens), police-007.zip \u2192 source/<glb> renamed police_woman.glb (simplified first: gltf-transform weld + simplify --ratio 0.06, resize 1024). joints = overrides (fractions of height, x = character's left).",
+ "_comment": "Recipes for tools/people-kit/autorig.js (2026-12-04). Owner's Drive folder '3d model': citizen_npc_pack_1_character_lowpoly_mobile.glb (14 static citizens), police-007.zip \u2192 source/<glb> renamed police_woman.glb (REMOVED from the game 2026-12-05: modelled mid-stride, her legs tore in every clip; recipe kept for reference) (simplified first: gltf-transform weld + simplify --ratio 0.06, resize 1024). joints = overrides (fractions of height, x = character's left).",
  "items": [
   {
    "id": "citizen01",

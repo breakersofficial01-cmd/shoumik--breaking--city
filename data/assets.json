@@ -428,7 +428,6 @@
     "model.people.mixamo.citizen12": { "type": "model", "url": "assets/people/mixamo/citizen12.glb" },
     "model.people.mixamo.citizen13": { "type": "model", "url": "assets/people/mixamo/citizen13.glb" },
     "model.people.mixamo.citizen14": { "type": "model", "url": "assets/people/mixamo/citizen14.glb" },
-    "model.people.mixamo.police_man": { "type": "model", "url": "assets/people/mixamo/police_man.glb" },
-    "model.people.mixamo.police_woman": { "type": "model", "url": "assets/people/mixamo/police_woman.glb" }
+    "model.people.mixamo.police_man": { "type": "model", "url": "assets/people/mixamo/police_man.glb" }
   }
 }

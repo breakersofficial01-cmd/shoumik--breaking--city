@@ -55,7 +55,7 @@
     "enabled": true,
     "ids": ["remy", "boss", "brute", "worker", "swat", "soldier", "wrestler", "arissa", "kachujin", "medea", "sweater_girl", "hoodie_boy", "office_woman", "doctor", "tee_boy", "eve", "peasant_girl",
       "citizen01", "citizen02", "citizen03", "citizen04", "citizen05", "citizen06", "citizen07", "citizen08", "citizen09", "citizen10", "citizen11", "citizen12", "citizen13", "citizen14",
-      "police_man", "police_woman"],
+      "police_man"],
     "citizens": {
       "_comment": "2026-12-04 (owner): the citizen pack from the owner's Drive (14 low-poly men and women, auto-rigged by tools/people-kit/autorig.js) draws `share` of every person whose archetype does not say \"citizens\": false (police, soldiers, waiters, hawkers and rickshaw pullers keep their own look), picked by sex (m / f). The rest keep their archetype's realBodies or the painted body. 0.85 of the allowed people is about 80% of everyone.",
       "share": 0.85,

@@ -178,7 +178,7 @@ const server = http.createServer((req, res) => {
   }, list);
   const clearLine = () => page.evaluate(() => { (window.__line || []).forEach((x) => window.BC.crowd.remove(x.person)); window.__line = []; });
   const photoLine = async (name, at, n) => {
-    const d = Math.max(4.2, n * 0.72);
+    const d = Math.max(Number(arg('dist', 4.2)), n * 0.72);
     await camAt([at.x + 0.8, at.y + 1.5, at.z + 7 - d], [at.x, at.y + 0.9, at.z + 7]);
     await shot(name);
     await resume();
@@ -226,6 +226,9 @@ const server = http.createServer((req, res) => {
   if (only.includes('mixamo') && quality !== 'low') {
     console.log('--- mixamo');
     const mx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/people.json'), 'utf8')).mixamo;
+    // --ids a,b = photograph only these bodies (close-up rows), e.g. --ids police_man,police_woman
+    const onlyIds = arg('ids', '').split(',').filter(Boolean);
+    if (onlyIds.length) mx.ids = mx.ids.filter((i) => onlyIds.includes(i));
     await page.evaluate((ids) => { for (const id of ['model.player.glb', ...ids.map((i) => `model.people.mixamo.${i}`)]) window.BC.streamer.start(id); }, mx.ids);
     const all = await wait((n) => (window.BC.crowd.real?.mix.report().bodies.length || 0) >= n, mx.ids.length, 90000);
     check(all, `all ${mx.ids.length} Mixamo bodies loaded`);
@@ -234,12 +237,13 @@ const server = http.createServer((req, res) => {
     await page.waitForTimeout(1500);
     const female = new Set(['arissa', 'kachujin', 'medea']);
     const rows = [
+      { name: 'idle', extra: { speed: 0 } },
       { name: 'walk', extra: { speed: 1.4 } },
       { name: 'sit', extra: { action: 'sit' } },
       { name: 'dance', extra: { action: 'dance' } },
       { name: 'down', extra: { action: 'down' } },
     ];
-    for (const half of [mx.ids.slice(0, 5), mx.ids.slice(5)]) {
+    for (const half of [mx.ids.slice(0, 5), mx.ids.slice(5)].filter((h) => h.length)) {
       for (const row of rows) {
         const part = half.map((id) => ({ arch: id === 'swat' ? 'swat' : female.has(id) ? 'genz_tee_girl' : 'shirt_pant_man', body: id, ...row.extra }));
         const at = await lineup(part);

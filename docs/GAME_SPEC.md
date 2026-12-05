@@ -469,9 +469,10 @@ dance, dance2, talk, dismiss, wave, victory. Which clip plays for each game acti
   `realBodies` in `data/pedestrians.json` / `police.json` / `army.json`; they play Shoumik's own
   clips. Settings `data/people.json → mixamo`.
 - **Citizens + new police (2026-12-04, owner's Drive "3D model" file)**: 14 everyday Dhaka citizens
-  (8 men, 6 women, `citizen01–14`) and two police officers (`police_man`, `police_woman`). About 80 %
+  (8 men, 6 women, `citizen01–14`) and a police officer (`police_man`; the police woman was removed
+  2026-12-05 because her legs broke in every animation). About 80 %
   of the real 3D people are citizens (`data/people.json → mixamo.citizens.share` 0.85 of ordinary
-  walkers, picked by sex), every police officer and SWAT member is one of the two new police bodies
+  walkers, picked by sex), every police officer and SWAT member is the new police body
   (`data/police.json`). Hawkers, rickshaw pullers, waiters and soldiers keep their own look
   (`"citizens": false`). More real 3D people (Medium 20, High 30 within 56 / 66 m) and half as many
   code-built people (`data/pedestrians.json` densities ×0.5). They walk to work, wait, sit, flee and

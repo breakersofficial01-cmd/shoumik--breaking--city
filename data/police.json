@@ -81,9 +81,9 @@
     "spotlightColor": "#fff4c8"
   },
   "archetypes": {
-    "_comment": "How officers look (same format as data/pedestrians.json archetypes; colour lists are in palettes below or in pedestrians.json). extras: gun = a pistol / rifle in the hand, vest = a black protective vest. 2026-12-04 (owner): every officer (also the black-uniform unit) is drawn in 3D as the owner's police man or police woman (assets/people/mixamo/police_man / police_woman); far away and on Low they stay code-built.",
-    "police": { "realBodies": { "share": 1.0, "ids": ["police_man", "police_woman"] }, "citizens": false, "sex": "m", "top": "shirt_long", "topColors": "policeShirt", "bottom": "pants", "bottomColors": "policePants", "head": { "cap": 1 }, "headColors": "policeCap", "shoes": "shoe", "shoeColors": "policeShoes", "extras": { "gun": 1 }, "height": [1.68, 1.82], "build": [1.0, 1.12] },
-    "swat": { "realBodies": { "share": 1.0, "ids": ["police_man", "police_woman"] }, "citizens": false, "sex": "m", "top": "shirt_long", "topColors": "swat", "bottom": "cargo", "bottomColors": "swat", "head": { "cap": 1 }, "headColors": "swat", "shoes": "shoe", "shoeColors": "policeShoes", "extras": { "gun": 1, "vest": 1 }, "height": [1.72, 1.86], "build": [1.08, 1.2] }
+    "_comment": "How officers look (same format as data/pedestrians.json archetypes; colour lists are in palettes below or in pedestrians.json). extras: gun = a pistol / rifle in the hand, vest = a black protective vest. 2026-12-04 (owner): every officer (also the black-uniform unit) is drawn in 3D as the owner's police man (assets/people/mixamo/police_man; the police woman was removed 2026-12-05: her legs were modelled mid-stride and broke in every animation); far away and on Low they stay code-built.",
+    "police": { "realBodies": { "share": 1.0, "ids": ["police_man"] }, "citizens": false, "sex": "m", "top": "shirt_long", "topColors": "policeShirt", "bottom": "pants", "bottomColors": "policePants", "head": { "cap": 1 }, "headColors": "policeCap", "shoes": "shoe", "shoeColors": "policeShoes", "extras": { "gun": 1 }, "height": [1.68, 1.82], "build": [1.0, 1.12] },
+    "swat": { "realBodies": { "share": 1.0, "ids": ["police_man"] }, "citizens": false, "sex": "m", "top": "shirt_long", "topColors": "swat", "bottom": "cargo", "bottomColors": "swat", "head": { "cap": 1 }, "headColors": "swat", "shoes": "shoe", "shoeColors": "policeShoes", "extras": { "gun": 1, "vest": 1 }, "height": [1.72, 1.86], "build": [1.08, 1.2] }
   },
   "palettes": {
     "policeShirt": ["#3e5a7a", "#405d80"],
