@@ -2371,3 +2371,12 @@ with the models in "animals" (all of them).
   a scratch check confirmed a police car jacked from traffic = 1 star + chasing officer, and 6 police
   shots at Shoumik in a tank left his health at 100. One crime-check run failed late because a
   molotov's building fire happened to burn Shoumik (random; the re-run passed).
+
+## 2026-12-09 — Fix: police drag Shoumik out of the vehicle before arresting him (owner report)
+- Before, an officer standing next to a stopped car or tank showed BUSTED with Shoumik still sitting
+  inside. Now the officer grabs the door (`officer.bustSeconds`), shouts (`police.shouts.pullOut`, new
+  strings `police.shout.out / outCar`) and drags him out with the get-out animation
+  (`vehicle:pullOut { police: true }`, no shove); the normal on-foot arrest follows. Works for every
+  vehicle the vehicles feature seats him in, the tank included; anything else (boat, helicopter) throws
+  him out after `officer.pullOutSeconds` (1.5 s). Code: `src/features/police/index.js → checkBust`,
+  `src/features/vehicles/index.js` (pullOut). On-foot arrest is unchanged.

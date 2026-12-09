@@ -239,6 +239,8 @@
     "police.shout.stop": { "en": "Stop! Police!", "bn": "থামো! পুলিশ!" },
     "police.shout.freeze": { "en": "Don't move!", "bn": "নড়বে না!" },
     "police.shout.hands": { "en": "Hands up!", "bn": "হাত তোলো!" },
+    "police.shout.out": { "en": "Get out of the vehicle!", "bn": "গাড়ি থেকে নামো!" },
+    "police.shout.outCar": { "en": "Out! You're under arrest!", "bn": "নামো! তুমি গ্রেপ্তার!" },
     "army.shout.halt": { "en": "Halt! Who goes there?", "bn": "থামো! কে ওখানে?" },
     "army.shout.restricted": { "en": "Restricted area! Turn back!", "bn": "সংরক্ষিত এলাকা! ফিরে যাও!" },
     "army.shout.stop": { "en": "Stop! Army!", "bn": "থামো! সেনাবাহিনী!" },

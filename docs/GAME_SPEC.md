@@ -858,6 +858,11 @@ old saved heat into the same stars; save v9 multiplies a saved count by 3 (same 
 | ★★★★★ | everything; the **helicopter** (spotlight + gunner, can be shot down) comes only after **150 more crimes** at 5 stars (`wanted.helicopterAfter`) — not with the 5th star |
 
 Counts are scaled by quality (`data/quality.json → police`: Low 0.6, Medium 0.85, High 1).
+- **Arrest in a vehicle (2026-12-09)**: an officer next to a stopped vehicle (car, tank, rickshaw…) grabs
+  the door for `officer.bustSeconds`, shouts "গাড়ি থেকে নামো!" and drags Shoumik out (the get-out
+  animation); then the normal on-foot arrest follows (BUSTED after `bustSeconds` near an officer). He can
+  drive off while the officer grabs the door. Boats / helicopters / planes he is still in after
+  `officer.pullOutSeconds` throw him out. On foot nothing changed.
 No real police names, crests or logos.
 
 **BUSTED** (an officer holds him for 1.3 s while he is slow on foot, or his vehicle has stopped):

@@ -51,6 +51,7 @@ let spawnIn = 0;
 let sightIn = 0;
 let seen = null;          // last police:sight sent (null = send the next one whatever it is)
 let bust = 0;
+let pullWait = -1;      // 2026-12-09: seconds since an officer dragged him out of a vehicle (-1 = none)
 let offs = [];
 
 const level = () => (stars > 0 ? cfg.levels[Math.min(stars, cfg.levels.length) - 1] : null);
@@ -264,23 +265,44 @@ function checkSight() {
   }
 }
 
-/** Arrest check: an officer holding him (on foot and slow, or in a stopped vehicle). */
+/**
+ * Arrest check. On foot: an officer close by while he is slow = BUSTED after bustSeconds.
+ * In a vehicle (owner 2026-12-09, any vehicle, the tank too): an officer at a stopped vehicle grabs
+ * the door for bustSeconds and DRAGS HIM OUT (vehicle:pullOut { police: true }, the same get-out
+ * animation as a car owner taking his car back); then the normal on-foot arrest follows. A vehicle
+ * the vehicles feature does not seat him in (boat, helicopter, plane) is left with vehicle:forceExit
+ * if he is still inside pullOutSeconds later.
+ */
 function checkBust(dt) {
   const p = game.player;
   const O = cfg.officer;
+  if (pullWait >= 0) {
+    pullWait += dt;
+    if (p.mode === 'onFoot' || p.dead) pullWait = -1;
+    else if (pullWait > (O.pullOutSeconds ?? 1.5)) { pullWait = -1; game.events.emit('vehicle:forceExit', {}); }
+  }
   if (stars === 0 || p.dead || p.frozen || p.indoor) { bust = 0; return; } // S11: no arrest through a wall
-  let holding = false;
+  let holder = null;
   for (const o of officers) {
     if (o.state !== 'chase') continue;
     if (p.mode === 'onFoot') {
-      if (o.dist < O.arrestReach && p.speed < O.bustMaxSpeed && p.grounded) holding = true;
-    } else if (p.vehicle && p.vehicle.speed < O.bustVehicleSpeed && p.vehicle.distanceTo(o.x, o.z) < O.bustVehicleReach) holding = true;
+      if (o.dist < O.arrestReach && p.speed < O.bustMaxSpeed && p.grounded) holder = o;
+    } else if (p.vehicle && p.vehicle.speed < O.bustVehicleSpeed && p.vehicle.distanceTo(o.x, o.z) < O.bustVehicleReach) holder = o;
   }
-  bust = holding ? bust + dt : Math.max(0, bust - dt * 2);
-  if (bust >= O.bustSeconds) {
-    bust = 0;
-    game.events.emit('player:busted', { stars });
+  bust = holder ? bust + dt : Math.max(0, bust - dt * 2);
+  if (holder && p.mode !== 'onFoot' && pullWait < 0) {
+    // He grabs the door handle and pulls (the punch swing reads as a grab, like carOwner.js).
+    if (holder.animator.current !== 'punch') holder.animator.play('punch', { side: 1 });
+    holder.speed = 0;
+    holder.heading = Math.atan2(p.vehicle.x - holder.x, p.vehicle.z - holder.z);
   }
+  if (bust < O.bustSeconds) return;
+  bust = 0;
+  if (p.mode === 'onFoot') { game.events.emit('player:busted', { stars }); return; }
+  if (pullWait >= 0) return; // already being dragged out
+  pullWait = 0;
+  hooks.say(holder, 'pullOut');
+  game.events.emit('vehicle:pullOut', { id: p.vehicle.id, x: holder.x, z: holder.z, police: true });
 }
 
 /**
@@ -299,6 +321,7 @@ function standDown() {
   stars = 0;
   heliAllowed = false;
   bust = 0;
+  pullWait = -1;
   spawnIn = cfg.spawn.every;
   blipsShown = true; // so the next map update removes the dots
   blipIn = 0;

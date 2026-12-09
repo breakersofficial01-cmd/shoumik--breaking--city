@@ -18,7 +18,7 @@
     "triesPerSpawn": 10
   },
   "officer": {
-    "_comment": "Officers on foot. speeds in m/s. arrestReach = how close an officer must be to arrest; bustSeconds = how long he must hold Shoumik (on foot and slower than bustMaxSpeed, or in a vehicle slower than bustVehicleSpeed) for BUSTED. sightRange = how far officers can see him (walls block). shootRange, fireEvery (s, random range), accuracy = chance a shot hits at 10 m (less further away and when he sprints), damage = health per hit, swatDamage for the black-uniform unit. meleeEvery / meleePower = baton hits. downSeconds = time on the ground after a punch or car hit.",
+    "_comment": "Officers on foot. speeds in m/s. arrestReach = how close an officer must be to arrest; bustSeconds = how long he must hold Shoumik (on foot and slower than bustMaxSpeed, or in a vehicle slower than bustVehicleSpeed) for BUSTED (in a vehicle: for dragging him out first — owner 2026-12-09 — then the on-foot arrest; pullOutSeconds = a vehicle he cannot be dragged out of (boat, helicopter) throws him out after this long). sightRange = how far officers can see him (walls block). shootRange, fireEvery (s, random range), accuracy = chance a shot hits at 10 m (less further away and when he sprints), damage = health per hit, swatDamage for the black-uniform unit. meleeEvery / meleePower = baton hits. downSeconds = time on the ground after a punch or car hit.",
     "runSpeed": 5.6,
     "walkSpeed": 1.6,
     "arrestReach": 1.35,
@@ -26,6 +26,7 @@
     "bustMaxSpeed": 2.6,
     "bustVehicleSpeed": 1.6,
     "bustVehicleReach": 3.2,
+    "pullOutSeconds": 1.5,
     "sightRange": 70,
     "shootRange": 32,
     "keepDistance": 7,
@@ -95,6 +96,7 @@
   "shouts": {
     "_comment": "Speech bubbles (keys in data/strings.json).",
     "chase": ["police.shout.stop", "police.shout.freeze", "police.shout.hands"],
-    "pain": ["ped.shout.pain1", "ped.shout.pain2"]
+    "pain": ["ped.shout.pain1", "ped.shout.pain2"],
+    "pullOut": ["police.shout.out", "police.shout.outCar"]
   }
 }
