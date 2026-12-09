@@ -1,0 +1,6 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/features.json — City 2 has no army base (cantonment) and Shoumik Villa stays in Breaking City.",
+  "army": false,
+  "villa": false,
+  "arsenal": false
+}

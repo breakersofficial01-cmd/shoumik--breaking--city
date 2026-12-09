@@ -1,0 +1,358 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/landmarks.json. types.statue = the harbour statue (src/world/landmarks/statue.js; sizes in metres, colours); heliTower is taller here (the Midtown skyline). viaducts = the Skyline Elevated Line (rideable like the MRT: src/features/metro); railways = the line to Central Station (travel counter) out to Northfield; lakes = boats + lamps on the Reservoir. Everything else comes from the shared file.",
+  "types": {
+    "statue": {
+      "ground": "plaza",
+      "scale": 1.0,
+      "islandRadius": 44,
+      "islandHeight": 1.6,
+      "baseRadius": 21,
+      "baseHeight": 6.5,
+      "rock": "#7d776c",
+      "grass": "#5f8a4a",
+      "walk": "#c9c2b2",
+      "base": "#b8ad98",
+      "baseTop": "#d6cdb8",
+      "door": "#ffe2a8",
+      "pedestal": "#a99f8c",
+      "pedestalTop": "#c8bea8",
+      "light": "#fff0c8",
+      "copper": "#5fa38a",
+      "copperDark": "#4b8a74",
+      "gold": "#e0b84a",
+      "book": "#fff1b0",
+      "scroll": "#d9d2b8",
+      "jetty": "#6b5a46",
+      "board": "#2f3a3a",
+      "bigSign": {
+        "background": [
+          "#0b2a2a",
+          "#06161a"
+        ],
+        "text": "#ffffff",
+        "accent": "#7dffcf"
+      }
+    },
+    "heliTower": {
+      "floors": 38
+    }
+  },
+  "lakes": {
+    "park-reservoir": {
+      "boats": 5,
+      "boatColors": [
+        "#ffffff",
+        "#6fd3ff",
+        "#ffd84a"
+      ],
+      "boatDeck": "#e8e2d0",
+      "canopy": "#2f7fd0",
+      "style": "lamps",
+      "lampSpacing": 22,
+      "lampHeight": 4.4,
+      "lampPost": "#2a2d32",
+      "lamp": "#fff1c4",
+      "lights": [
+        "#fff1c4",
+        "#ffd84a"
+      ]
+    }
+  },
+  "viaducts": [
+    {
+      "id": "skyline-elevated",
+      "kind": "rail",
+      "name": {
+        "en": "Skyline Elevated Line",
+        "bn": "স্কাইলাইন এলিভেটেড লাইন"
+      },
+      "path": [
+        [
+          10,
+          0.45
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          1.5,
+          12
+        ]
+      ],
+      "cornerRadius": 20,
+      "deckY": 8.2,
+      "deckWidth": 8.6,
+      "deckThickness": 1.2,
+      "parapet": 1.0,
+      "step": 8,
+      "sectionLength": 128,
+      "mastEvery": 4,
+      "pillar": {
+        "width": 0.9,
+        "length": 1.7,
+        "head": 1.5,
+        "collider": 0.7,
+        "perBlock": 4,
+        "fromJunction": 12
+      },
+      "station": {
+        "length": 58,
+        "platform": 3.2,
+        "roofHeight": 5.6,
+        "roofRise": 2.3,
+        "legOffset": 8.6
+      },
+      "stations": [
+        {
+          "id": "el-uptown",
+          "name": {
+            "en": "Uptown 2nd Street Station",
+            "bn": "আপটাউন সেকেন্ড স্ট্রিট স্টেশন"
+          },
+          "at": [
+            10,
+            1.5
+          ]
+        },
+        {
+          "id": "el-park-east",
+          "name": {
+            "en": "Park East Station",
+            "bn": "পার্ক ইস্ট স্টেশন"
+          },
+          "at": [
+            10,
+            5.5
+          ]
+        },
+        {
+          "id": "el-midtown",
+          "name": {
+            "en": "Midtown Station",
+            "bn": "মিডটাউন স্টেশন"
+          },
+          "at": [
+            10,
+            10.5
+          ]
+        },
+        {
+          "id": "el-neon-square",
+          "name": {
+            "en": "Neon Square Station",
+            "bn": "নিয়ন স্কয়ার স্টেশন"
+          },
+          "at": [
+            6.5,
+            12
+          ]
+        },
+        {
+          "id": "el-breaking-school",
+          "name": {
+            "en": "Breaking School Station",
+            "bn": "ব্রেকিং স্কুল স্টেশন"
+          },
+          "at": [
+            2.6,
+            12
+          ]
+        }
+      ],
+      "train": {
+        "_comment": "count = trains (each shuttles up and down its own track). Speeds in metres per second.",
+        "count": 2,
+        "cars": 4,
+        "carLength": 15.5,
+        "carWidth": 2.9,
+        "carHeight": 3.5,
+        "gap": 0.7,
+        "trackOffset": 1.9,
+        "speed": 17,
+        "acceleration": 2.4,
+        "stopSeconds": 7,
+        "visibleDistance": 420,
+        "body": "#c9ced4",
+        "stripeA": "#2f4f9e",
+        "stripeB": "#f2a81d",
+        "window": "#1d2a36",
+        "roof": "#8c9096",
+        "under": "#2b2b2e",
+        "headlight": "#fff3c4",
+        "model": {
+          "_comment": "Real 3D cars on these quality levels (asset ids in data/assets.json); the code-built car is used otherwise. Fronts at both ends, wagons between. Model materials are recoloured with this train's colours. noseAt = which end of the model is the nose (+x/-x). heightScale = height stretch relative to width.",
+          "useOn": [
+            "medium",
+            "high"
+          ],
+          "front": "model.train.highSpeedFront",
+          "wagon": "model.train.highSpeedWagon",
+          "noseAt": "+x",
+          "heightScale": 1.15,
+          "roughness": 0.4,
+          "metalness": 0.3,
+          "recolor": {
+            "White": "body",
+            "Blue": "stripeB",
+            "DarkBlue": "stripeA",
+            "Black": "window",
+            "Grey": "roof",
+            "Wheels": "under"
+          }
+        }
+      }
+    }
+  ],
+  "railways": [
+    {
+      "_comment": "Roadmap 2 S6: a ground railway from Kamalapur (east edge of the city) along the coast fields to Sobujpur in the northern paddy fields. path/at in junction units [col, row] (may be outside the city, see data/terrain.json). track sizes in metres (gauge 1.676 = Bangladesh broad gauge). station: length/edge/width/height of the walkable platform (edge = metres from the track centre), canopy roof, station house. stations[].platformSide: +1 = the platform is on the LEFT of the direction from the first path point to the last, -1 = right. roof 'waves' = Kamalapur-style umbrella roof. train = like the MRT train (data/landmarks.json → viaducts[].train): one train shuttles up and down; model = real cars from the Quaternius Train Pack on Medium/High (front + wagons recoloured with these colours).",
+      "id": "shoumik-railway",
+      "kind": "railway",
+      "name": {
+        "en": "Shoumik City Railway",
+        "bn": "সৌমিক সিটি রেলপথ"
+      },
+      "path": [
+        [
+          14.55,
+          13.3
+        ],
+        [
+          14.55,
+          9.4
+        ],
+        [
+          15.4,
+          8.4
+        ],
+        [
+          15.4,
+          -4.6
+        ],
+        [
+          14.4,
+          -5.5
+        ],
+        [
+          9.4,
+          -5.5
+        ]
+      ],
+      "cornerRadius": 45,
+      "sectionLength": 192,
+      "track": {
+        "gauge": 1.676,
+        "railHeight": 0.16,
+        "sleeper": 0.14,
+        "sleeperLength": 2.7,
+        "sleeperEvery": 0.9,
+        "bed": 0.3,
+        "bedWidth": 3.6,
+        "smooth": 6,
+        "minGround": 0
+      },
+      "station": {
+        "length": 74,
+        "edge": 1.8,
+        "width": 5,
+        "height": 0.8,
+        "roofHeight": 3.6,
+        "columnEvery": 9,
+        "waveLength": 6,
+        "waveRise": 1.4,
+        "houseDepth": 7,
+        "houseLength": 26,
+        "houseHeight": 6
+      },
+      "stations": [
+        {
+          "id": "rail-central",
+          "name": {
+            "en": "Shoumik City Central Station",
+            "bn": "সৌমিক সিটি সেন্ট্রাল স্টেশন"
+          },
+          "at": [
+            14.55,
+            11.4
+          ],
+          "platformSide": 1,
+          "roof": "waves"
+        },
+        {
+          "id": "rail-bayside",
+          "name": {
+            "en": "Bayside Station",
+            "bn": "বেসাইড স্টেশন"
+          },
+          "at": [
+            15.4,
+            3.5
+          ],
+          "platformSide": 1,
+          "roof": "gable"
+        },
+        {
+          "id": "rail-northfield",
+          "name": {
+            "en": "Northfield Station",
+            "bn": "নর্থফিল্ড স্টেশন"
+          },
+          "at": [
+            11.4,
+            -5.5
+          ],
+          "platformSide": 1,
+          "roof": "gable"
+        }
+      ],
+      "train": {
+        "_comment": "count = trains on the line (single track: keep 1). Speeds in metres per second.",
+        "count": 1,
+        "cars": 4,
+        "carLength": 15.5,
+        "carWidth": 3.0,
+        "carHeight": 3.7,
+        "gap": 0.8,
+        "trackOffset": 0,
+        "speed": 20,
+        "acceleration": 1.1,
+        "stopSeconds": 14,
+        "visibleDistance": 520,
+        "body": "#3a4a6a",
+        "stripeA": "#f2c230",
+        "stripeB": "#c62828",
+        "window": "#1d2a36",
+        "roof": "#9aa0a6",
+        "under": "#2b2b2e",
+        "headlight": "#fff3c4",
+        "model": {
+          "_comment": "Real cars on these qualities: the front is the Quaternius high-speed front recoloured as a diesel engine, the coaches are the Quaternius passenger wagon.",
+          "useOn": [
+            "medium",
+            "high"
+          ],
+          "front": "model.train.highSpeedFront",
+          "wagon": "model.train.locomotivePassengerWagon",
+          "noseAt": "+x",
+          "heightScale": 1.1,
+          "roughness": 0.55,
+          "metalness": 0.2,
+          "recolor": {
+            "White": "body",
+            "Blue": "stripeA",
+            "DarkBlue": "stripeB",
+            "Black": "under",
+            "Grey": "roof",
+            "Green": "body",
+            "DarkGreen": "stripeB",
+            "Red": "stripeA",
+            "Windows": "window",
+            "LightWood": "stripeA",
+            "Wheels": "under"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/player.json — the first-visit start crossing (Midtown, by Breaking School and Neon Square). Arriving by a trip puts him at the travel counter instead.",
+  "spawn": {
+    "col": 5,
+    "row": 12,
+    "heading": 2.36
+  }
+}

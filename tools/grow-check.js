@@ -253,8 +253,9 @@ function snapshot() {
       await shot('big-map');
       await page.evaluate(() => { const d = document.getElementById('debug-panel'); if (d) d.style.visibility = ''; });
       await page.keyboard.press('Escape');
-      const ver = await page.evaluate(async () => (await import('./src/core/save.js')).save.data.version);
-      check(ver === 7, `save version ${ver}`);
+      // The current version (src/core/save.js → SAVE_VERSION), so this check does not go stale.
+      const { ver, want } = await page.evaluate(async () => { const m = await import('./src/core/save.js'); return { ver: m.save.data.version, want: m.SAVE_VERSION }; });
+      check(ver === want, `save version ${ver}`);
 
       // Old saves (v6): a spot in the old countryside (north of the first city, now Uttara) is
       // dropped → he starts at the spawn corner; a spot inside the first city is kept to the cm.
@@ -273,7 +274,7 @@ function snapshot() {
           return { v: save.data.version, x: p.x, z: p.z, cash: save.data.cash, free: !window.BC.world.collision.isBlocked(p.x, p.z, 0.3), inCity: !!window.BC.world.layout.pieceAt(p.x, p.z) };
         });
         const at = Math.hypot(st.x - spot.x, st.z - spot.z) < 0.1;
-        check(st.v === 7 && st.cash === 777 && st.free && st.inCity && at === keep,
+        check(st.v === want && st.cash === 777 && st.free && st.inCity && at === keep,
           `v6 save in ${label}: v${st.v}, cash ${st.cash}, starts at ${st.x.toFixed(1)}, ${st.z.toFixed(1)} (${keep ? 'kept' : 'moved to a safe spot'}, free ${st.free})`);
       }
     }

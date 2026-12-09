@@ -164,6 +164,9 @@ export function generateLandmarkBlock(layout, piece, district, rng, ground) {
 function addTanks(tanks, b, district, world, rng) {
   if (!rng.chance(district.tankChance)) return;
   const t = world.props.tank;
+  // Roadmap 3 C5: a wooden water tower on stilts (data/world.json → props.tank.style "tower")
+  // only on buildings with at least props.tank.minFloors floors.
+  if (t.style === 'tower' && b.floors < (t.minFloors ?? 0)) return;
   const n = (b.x1 - b.x0) * (b.z1 - b.z0) > 250 && rng.chance(0.5) ? 2 : 1;
   const margin = t.radius + 0.5;
   const nearX = rng.chance(0.5) ? b.x0 + margin : b.x1 - margin;
@@ -220,10 +223,14 @@ function addStreetFurniture(out, layout, piece, district, rng) {
       const t = (k + 0.5) / n;
       const x = e.ax + (e.bx - e.ax) * t;
       const z = e.az + (e.bz - e.az) * t;
-      out.poles.push({ x, z, rot: e.rot });
-      ring.push([x, top, z]);
+      // Roadmap 3 C5: district.poles === false (Shoumik City) = no poles and no overhead wires;
+      // the street trees below still grow. Missing = poles, as in Breaking City.
+      if (district.poles !== false) {
+        out.poles.push({ x, z, rot: e.rot });
+        ring.push([x, top, z]);
+      }
       // Sometimes a wire also crosses the main road to the block on the other side.
-      if (across && across.kind === piece.kind && rng.chance(0.3)) {
+      if (district.poles !== false && across && across.kind === piece.kind && rng.chance(0.3)) {
         const reach = layout.W + pole.inset * 2;
         out.wires.push({ a: [x, top - 0.3, z], b: [x + e.di * reach, top - 0.3, z + e.dj * reach], strands: 2 });
       }

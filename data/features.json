@@ -29,6 +29,7 @@
   "ageGate": true,
   "autoQuality": true,
   "healthPacks": true,
+  "streetExtras": true,
   "earn": true,
   "streetLights": true,
   "streaming": true,

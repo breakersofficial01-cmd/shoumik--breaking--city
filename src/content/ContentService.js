@@ -43,10 +43,12 @@ class ContentService {
    * Call before loadAll().
    */
   setCity(cityId, types = []) {
+    // Roadmap 3 C5: remembered, so types a feature registers later (hotspots, posters) also
+    // read the city's file (see registerType).
+    this.cityPaths = new Map(types.map((type) => [type, `data/cities/${cityId}/${type}.json`]));
     for (const type of types) {
       const def = this.types.get(type);
-      if (!def) { log.warn(`city ${cityId}: unknown content type "${type}"`); continue; }
-      def.localPath = `data/cities/${cityId}/${type}.json`;
+      if (def) def.localPath = this.cityPaths.get(type);
     }
   }
 
@@ -61,7 +63,8 @@ class ContentService {
 
   /** @param {string} name  @param {{localPath:string, validate:(raw:any)=>{items:any[],defaults?:object,skipped:any[]}}} def */
   registerType(name, def) {
-    this.types.set(name, { name, ...def });
+    const cityPath = this.cityPaths?.get(name);
+    this.types.set(name, { name, ...def, ...(cityPath ? { localPath: cityPath } : {}) });
   }
 
   readCache(type) {

@@ -70,7 +70,7 @@ export class World {
 
     // Placeholder prop shapes go through the asset registry so real models can replace them.
     assets.registerDefault('geometry.pole', () => makePoleGeometry(this.cfg));
-    assets.registerDefault('geometry.tank', () => makeTankGeometry());
+    assets.registerDefault('geometry.tank', () => makeTankGeometry(this.cfg));
     assets.registerDefault('geometry.tree', () => makeTreeGeometry(this.cfg));
     const [facades, ground, water, glow, poleGeo, tankGeo, treeGeo] = await assets.loadMany([
       'texture.facades', 'texture.ground', 'texture.water', 'texture.glow',

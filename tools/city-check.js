@@ -24,13 +24,16 @@ const arg = (name, fallback) => {
 const threeDir = arg('three', null);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 const SUB = '/shoumik--breaking--city';
+// The current save version (src/core/save.js → SAVE_VERSION), so this check does not go stale.
+const SAVE_VERSION = Number(/SAVE_VERSION = (\d+)/.exec(fs.readFileSync(path.join(ROOT, 'src/core/save.js'), 'utf8'))[1]);
 const SAVE_KEY = 'breakingCity.save.01700000000'; // the test account of ?autostart=1 (data/accounts.json)
 
 // The test city: Breaking City's world with another seed.
 const world = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8'));
 const testWorld = { ...world, seed: world.seed + 7 };
 const cities = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cities.json'), 'utf8'));
-const testCities = { ...cities, cities: cities.cities.map((c) => (c.id === 'city2' ? { ...c, files: ['world'] } : c)) };
+// C5: the real City 2 has its own files; this check swaps them for just the test world.json.
+const testCities = { ...cities, cities: cities.cities.map((c) => (c.id === 'city2' ? { ...c, files: ['world'], patches: [], content: [] } : c)) };
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
@@ -87,7 +90,7 @@ const server = http.createServer((req, res) => {
     }, [SAVE_KEY, home]);
     await open('');
     let s = await state();
-    check(s.version === 7, `old save migrated to version ${s.version}`);
+    check(s.version === SAVE_VERSION, `old save migrated to version ${s.version}`);
     check(s.city === 'breaking' && s.cityId === 'breaking' && s.worldCity === 'breaking', `plays Breaking City (save ${s.city}, game ${s.cityId}, world ${s.worldCity})`);
     check(s.cash === 4321 && s.home?.id === home.id, `cash ${s.cash} and home ${s.home?.id} kept`);
     check(s.seed === world.seed, `shared world.json used (seed ${s.seed})`);

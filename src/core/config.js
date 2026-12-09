@@ -29,9 +29,27 @@ const FILES = [
   'fire', // 2026-12-04: buildings catch fire (src/features/buildingFire/)
   'testing',
   'cities', 'travel', // Roadmap 3 (C1, C2)
+  'streetExtras', // Roadmap 3 C5: subway entrances + street steam (a city turns them on)
 ];
 
 const store = new Map();
+
+/**
+ * Roadmap 3 C5: lay a city's patch over a shared data object (returns a new object; the
+ * shared one is not changed). Plain objects merge key by key, everything else (lists,
+ * numbers, text) replaces; a null value deletes the key. Keys starting with "_" (comments)
+ * are merged like the rest.
+ */
+export function mergePatch(base, patch) {
+  const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+  if (!isObj(base) || !isObj(patch)) return patch;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null) delete out[k];
+    else out[k] = isObj(v) && isObj(out[k]) ? mergePatch(out[k], v) : v;
+  }
+  return out;
+}
 
 async function fetchJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -75,6 +93,19 @@ export const config = {
         replaced.push(name);
       } catch (err) {
         log.warn(`city ${cityId}: ${name}.json not loaded, using the shared file`, err.message);
+      }
+    }));
+    // Roadmap 3 C5: `patches` = files the city only CHANGES. data/cities/<id>/<name>.json is
+    // merged into the shared file (mergePatch: objects merge key by key, lists and plain
+    // values replace, null removes a key), so the city keeps every shared number it does
+    // not mention. Patched names are returned too (callers treat them as the city's own).
+    await Promise.all((city?.patches || []).map(async (name) => {
+      try {
+        const patch = await fetchJson(`data/cities/${cityId}/${name}.json`);
+        store.set(name, mergePatch(store.has(name) ? store.get(name) : {}, patch));
+        replaced.push(name);
+      } catch (err) {
+        log.warn(`city ${cityId}: patch ${name}.json not loaded, using the shared file`, err.message);
       }
     }));
     this.cityId = cityId;

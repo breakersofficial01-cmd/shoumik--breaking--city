@@ -714,10 +714,11 @@ Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, 
 ## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
 The game has room for **three cities**, one loaded at a time (`data/cities.json`):
 **Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, সৌমিক সিটি, New York look)
-and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Both are not built yet
-(`ready: false`). Renaming = change the name in `data/cities.json` only.
+and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Shoumik City is built (C5, 2026-12-09);
+White Mountain City is not yet (`ready: false`). Renaming = change the name in `data/cities.json` only.
 - A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in
-  its `files` / `content`; see `data/cities/README.md`). Rules, prices, lessons and quizzes are shared.
+  its `files` / `content`), or only change parts of it (`patches`: merged over the shared file); see
+  `data/cities/README.md`. Rules, prices, lessons and quizzes are shared.
 - Money, weapons, outfits, vehicles owned and lesson progress travel with Shoumik. His home,
   garage and position belong to the city they are in.
 - Prices (Taka; Products tab of the Google Sheet, or `data/economy.json`):
@@ -742,6 +743,30 @@ and **White Mountain City** (`city3`, হোয়াইট মাউন্ট�
   its after-start files are loaded (`maxWaitSeconds` = 75 s at most), then "Tap to continue".
 - **Arriving**: at the new city's counter of the same kind; by car he drives a copy of his car just
   past that city's toll plaza. Settings: `data/travel.json` (a city may have its own copy).
+
+
+### Shoumik City (City 2, Roadmap 3 C5 — 2026-12-09)
+An original New-York-style city (no real names, logos or brands), 14 × 16 blocks like the first
+Breaking City, all data in `data/cities/city2/` (it downloads only on the first trip there, ~90 KB).
+- **Districts**: Uptown (brick walk-ups with wooden water towers on the roofs), West Side, East Side
+  (along the Grand Green Park), Midtown (glass towers, Neon Square), Financial District by the harbour.
+  Long straight avenues, no electric poles or tangled wires, cooler night-neon colour grade.
+- **Landmarks**: Grand Green Park (with a reservoir), the **Statue of Learning** on its own island in
+  Shoumik Harbour (a robed graduate raising a glowing open book; code-built), Neon Square (Gen-Z
+  dancers at night), the Skyline Elevated train (5 stations), the Shoumik Railway, Skyline Hotel and
+  the Harbour Jazz Kitchen (live band), three helipad towers, the Harbour Ferry.
+- **Breaking School** and **Breaking Biology Institution**: same classrooms and Class Mode (Bangla)
+  as in Breaking City; the lessons, money (once per lesson) and progress are shared.
+- **Streets**: yellow cabs (no company name) are most of the traffic and the hired rides (৳150 to any
+  place; no rickshaws or CNGs here), English shop signs, subway entrances on the sidewalks
+  (scenery + map icon 🚇), steam rising from street vents and striped stacks. The UI stays Bangla.
+- **Posters**: `data/posters.json → cities` ('all' or a list of city ids); today's three posters show
+  in every city.
+- **Travel**: airport, Central Station, Harbour Ferry Terminal, Financial Heliport tower and a toll
+  plaza on the Northern Turnpike (`data/cities.json → arrival`).
+- **Homes**: Uptown walk-up ৳15,000, Harbour loft ৳90,000, Park penthouse ৳250,000.
+- **Mission spots** (data only, for Roadmap 4): Grand Avenue (race), Grand Green Park (chase on foot),
+  Harbour Ferry Terminal (boat chase), Financial Heliport (helicopter pickup) — `missionSpot` in places.
 
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson

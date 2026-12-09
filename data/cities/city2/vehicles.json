@@ -1,0 +1,84 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/vehicles.json — which empty cars stand at the kerbs in City 2 (many yellow cabs), and the hired rides are yellow cabs (no rickshaws or CNGs here): taxi gets ride + a back seat, standsPerPlace = taxi.",
+  "parked": {
+    "mix": {
+      "uptown": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 0.3,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "west-side": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 0.3,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "park-side": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 0.3,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "east-side": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 1,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "midtown": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 1,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "financial": {
+        "taxi": 4,
+        "sedan": 3,
+        "suv": 2,
+        "hatchback": 1,
+        "luxury": 1,
+        "sports": 0.6,
+        "motorbike": 1
+      },
+      "default": {
+        "taxi": 3,
+        "sedan": 4,
+        "motorbike": 2,
+        "bicycle": 1,
+        "suv": 1,
+        "cng": 0
+      }
+    }
+  },
+  "types": {
+    "taxi": {
+      "ride": true,
+      "passengerSeat": [
+        0.38,
+        0.62,
+        -0.85
+      ]
+    }
+  },
+  "rides": {
+    "standsPerPlace": [
+      "taxi"
+    ]
+  }
+}

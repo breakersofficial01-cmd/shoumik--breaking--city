@@ -1,0 +1,119 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/interiors.json — the doors of City 2 (shops, the two Breaking classrooms, Police HQ, apartments). Rooms and furniture are shared.",
+  "doors": [
+    {
+      "id": "weapon-shop",
+      "rooms": [
+        "gunShop"
+      ],
+      "shop": "weapon-shop",
+      "kind": "weapons"
+    },
+    {
+      "id": "gun-financial",
+      "rooms": [
+        "gunShop"
+      ],
+      "shop": "gun-financial",
+      "kind": "weapons"
+    },
+    {
+      "id": "clothes-shop",
+      "rooms": [
+        "clothesShop"
+      ],
+      "shop": "clothes-shop",
+      "kind": "outfits"
+    },
+    {
+      "id": "rest-diner",
+      "rooms": [
+        "restaurant"
+      ],
+      "shop": "rest-diner",
+      "kind": "food"
+    },
+    {
+      "id": "rest-curry",
+      "rooms": [
+        "restaurant"
+      ],
+      "shop": "rest-curry",
+      "kind": "food"
+    },
+    {
+      "id": "breaking-school",
+      "rooms": [
+        "classroom"
+      ],
+      "entrance": "breaking-school",
+      "kind": "school",
+      "icon": "🎓",
+      "brand": [
+        "#ff4fb0",
+        "#36e6ff",
+        "#2a0a4a"
+      ]
+    },
+    {
+      "id": "breaking-biology",
+      "rooms": [
+        "classroom"
+      ],
+      "entrance": "breaking-biology",
+      "kind": "school",
+      "icon": "🧬",
+      "brand": [
+        "#5ccf2e",
+        "#ffc81e",
+        "#06231f"
+      ]
+    },
+    {
+      "id": "police-hq",
+      "rooms": [
+        "policeLobby"
+      ],
+      "place": "police-hq",
+      "corner": "SE",
+      "kind": "police",
+      "icon": "🚓",
+      "name": {
+        "en": "Police HQ",
+        "bn": "পুলিশ সদর দপ্তর"
+      }
+    },
+    {
+      "id": "apt-parkview",
+      "rooms": [
+        "stairwell",
+        "flat"
+      ],
+      "col": 3,
+      "row": 5,
+      "corner": "NE",
+      "kind": "apartment",
+      "icon": "🏢",
+      "name": {
+        "en": "Park View Apartments",
+        "bn": "পার্ক ভিউ অ্যাপার্টমেন্টস"
+      }
+    },
+    {
+      "id": "apt-harbour",
+      "rooms": [
+        "stairwell",
+        "flat"
+      ],
+      "col": 12,
+      "row": 15,
+      "corner": "NW",
+      "kind": "apartment",
+      "icon": "🏢",
+      "name": {
+        "en": "Harbour Towers",
+        "bn": "হারবার টাওয়ার্স"
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/hotels.json — the hotels / restaurants of City 2: Skyline Hotel (lobby, restaurant, bar + dance lounge; soft drinks only) and Harbour Jazz Kitchen (live band on a stage). Same rules and menus as Breaking City.",
+  "hotels": [
+    {
+      "id": "skyline-hotel",
+      "place": "skyline-hotel",
+      "icon": "🏨",
+      "waiter": "waitress",
+      "menu": [
+        "burger",
+        "pizza",
+        "fried_chicken",
+        "fries",
+        "sandwich",
+        "noodles",
+        "fried_rice",
+        "pasta",
+        "hotdog",
+        "sushi",
+        "steak",
+        "salad",
+        "ice_cream",
+        "cake",
+        "doughnut",
+        "pancakes",
+        "cola",
+        "lemon_soda",
+        "orange_soda",
+        "mint_mojito",
+        "blue_lagoon",
+        "fruit_punch",
+        "milkshake_chocolate",
+        "milkshake_strawberry",
+        "cold_coffee",
+        "coffee",
+        "orange_juice",
+        "lemonade",
+        "water"
+      ],
+      "colors": {
+        "floor": "#6a6088",
+        "floor2": "#524a6e",
+        "lobbyFloor": "#9a94ae",
+        "wall": "#a89ec0",
+        "wall2": "#3b3452",
+        "ceiling": "#c8c0d8",
+        "wood": "#4a3a5a",
+        "cloth": "#f6f2fa",
+        "chair": "#ff4fb0",
+        "accent": "#ff4fb0",
+        "accent2": "#36e6ff",
+        "sofa": "#5a3a8a",
+        "desk": "#2a2440",
+        "plant": "#2f7d3a",
+        "pot": "#d9d2c4",
+        "lamp": "#fff1c4"
+      },
+      "tables": {
+        "xs": [
+          -24,
+          -16,
+          -8,
+          0
+        ],
+        "zs": [
+          -24,
+          -16,
+          -8,
+          -1
+        ]
+      },
+      "kitchen": {
+        "x": -12
+      },
+      "bar": {
+        "x0": 8,
+        "x1": 29.5,
+        "menu": [
+          "mint_mojito",
+          "blue_lagoon",
+          "fruit_punch",
+          "cola",
+          "lemon_soda",
+          "orange_soda",
+          "milkshake_chocolate",
+          "milkshake_strawberry",
+          "cold_coffee",
+          "mango_juice",
+          "orange_juice",
+          "lemonade",
+          "water",
+          "fries",
+          "hotdog"
+        ],
+        "server": "waiter"
+      }
+    },
+    {
+      "id": "harbour-jazz-kitchen",
+      "place": "harbour-jazz-kitchen",
+      "icon": "🎸",
+      "waiter": "waiter",
+      "menu": [
+        "burger",
+        "pizza",
+        "fried_chicken",
+        "fries",
+        "sandwich",
+        "noodles",
+        "fried_rice",
+        "pasta",
+        "kacchi",
+        "kabab",
+        "chicken_roast",
+        "fuchka",
+        "ice_cream",
+        "cake",
+        "cola",
+        "lemon_soda",
+        "mint_mojito",
+        "fruit_punch",
+        "milkshake_chocolate",
+        "cold_coffee",
+        "coffee",
+        "lassi",
+        "borhani",
+        "water"
+      ],
+      "colors": {
+        "floor": "#2a3a48",
+        "floor2": "#1e2c38",
+        "lobbyFloor": "#8a9aa8",
+        "wall": "#a8bcc8",
+        "wall2": "#1f3a4a",
+        "ceiling": "#c8d4dc",
+        "wood": "#3a2a1e",
+        "cloth": "#fffaf0",
+        "chair": "#36e6ff",
+        "accent": "#36e6ff",
+        "accent2": "#ffd35a",
+        "sofa": "#1f3a4a",
+        "desk": "#16242e",
+        "plant": "#2f7d3a",
+        "pot": "#8a5a3a",
+        "lamp": "#fff1c4"
+      },
+      "tables": {
+        "xs": [
+          -24,
+          -16,
+          -8,
+          0
+        ],
+        "zs": [
+          -24,
+          -16,
+          -8,
+          -1
+        ]
+      },
+      "kitchen": {
+        "x": -12
+      },
+      "stage": {
+        "x0": 8,
+        "song": "pop",
+        "bpm": 120,
+        "dancers": 6,
+        "guitar": "#e83a3a",
+        "band": [
+          "genz_tee_girl",
+          "genz_jacket_boy",
+          "student_girl",
+          "genz_oversized"
+        ]
+      }
+    }
+  ]
+}

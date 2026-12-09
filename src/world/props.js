@@ -22,9 +22,22 @@ export function makePoleGeometry(world) {
   return gb.build();
 }
 
-/** Unit tank: radius 1, height 1 (scaled per instance). White so instance colour tints it. */
-export function makeTankGeometry() {
+/**
+ * Unit tank: radius 1, height 1 (scaled per instance). White so instance colour tints it.
+ * Roadmap 3 C5: world.props.tank.style "tower" = a wooden water tower on four steel legs with
+ * a pointed roof (Shoumik City's roofs); otherwise the black plastic Dhaka tank.
+ */
+export function makeTankGeometry(world) {
   const gb = new GeoBuilder();
+  if (world?.props?.tank?.style === 'tower') {
+    const leg = shade(WHITE, 0.35);
+    for (const [x, z] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) gb.prism(x, z, 0, 0.36, 0.07, 0.07, 4, leg, leg);
+    gb.prism(0, 0, 0.34, 0.38, 1.05, 1.05, 10, leg, leg, true);              // platform
+    gb.prism(0, 0, 0.38, 0.82, 1, 1, 12, shade(WHITE, 0.7), WHITE);         // wooden barrel
+    for (const y of [0.48, 0.62, 0.76]) gb.prism(0, 0, y, y + 0.02, 1.02, 1.02, 12, leg, leg); // hoops
+    gb.prism(0, 0, 0.82, 1, 1.06, 0.05, 12, shade(WHITE, 0.55), shade(WHITE, 0.8), true); // roof cone
+    return gb.build();
+  }
   gb.prism(0, 0, 0, 0.82, 1, 1, 6, shade(WHITE, 0.75), WHITE);
   gb.prism(0, 0, 0.82, 1, 1, 0.4, 6, WHITE, shade(WHITE, 1.15), true);
   return gb.build();

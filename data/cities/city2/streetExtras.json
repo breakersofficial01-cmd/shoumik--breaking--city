@@ -1,0 +1,88 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/streetExtras.json — subway entrances (scenery) and steam from the street vents (src/features/streetExtras/).",
+  "subways": {
+    "list": [
+      {
+        "col": 3,
+        "row": 4,
+        "corner": "SE",
+        "side": "ns"
+      },
+      {
+        "col": 8,
+        "row": 3,
+        "corner": "SW",
+        "side": "ew"
+      },
+      {
+        "col": 12,
+        "row": 4,
+        "corner": "NW",
+        "side": "ns"
+      },
+      {
+        "col": 2,
+        "row": 9,
+        "corner": "NE",
+        "side": "ns"
+      },
+      {
+        "col": 5,
+        "row": 10,
+        "corner": "SE",
+        "side": "ew"
+      },
+      {
+        "col": 8,
+        "row": 11,
+        "corner": "NE",
+        "side": "ns"
+      },
+      {
+        "col": 5,
+        "row": 13,
+        "corner": "NW",
+        "side": "ew"
+      },
+      {
+        "col": 11,
+        "row": 12,
+        "corner": "SE",
+        "side": "ns"
+      },
+      {
+        "col": 3,
+        "row": 14,
+        "corner": "NE",
+        "side": "ew"
+      },
+      {
+        "col": 9,
+        "row": 15,
+        "corner": "SW",
+        "side": "ns"
+      },
+      {
+        "col": 12,
+        "row": 15,
+        "corner": "NW",
+        "side": "ew"
+      },
+      {
+        "col": 1,
+        "row": 2,
+        "corner": "SE",
+        "side": "ns"
+      },
+      {
+        "col": 12,
+        "row": 1,
+        "corner": "SW",
+        "side": "ew"
+      }
+    ]
+  },
+  "steam": {
+    "count": 46
+  }
+}

@@ -47,6 +47,8 @@ const LOADERS = {
   shops: () => import('./shops/index.js'),
   // Session 9: health packs on the streets; the earn offer + class landing page.
   healthPacks: () => import('./healthPacks/index.js'),
+  // Roadmap 3 C5: subway entrances + steam from street vents (only cities whose data lists them).
+  streetExtras: () => import('./streetExtras/index.js'),
   earn: () => import('./earn/index.js'),
   // Owner request 2026-12-02: a chase offers a class; finishing one with a right answer = police leave.
   studyEscape: () => import('./studyEscape/index.js'),

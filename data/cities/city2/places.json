@@ -1,0 +1,327 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): the places of City 2 (replaces data/places.json while this city is loaded; data/cities.json → content). col/row = the road junction of the ride stand / GPS target; landmark = what stands there (block [col,row] = a city block, or at [col,row] = a free spot, e.g. the statue's island in the harbour). breaking-school / breaking-biology keep the same ids as in Breaking City, so their classroom doors (data/cities/city2/interiors.json) and Class Mode work the same. missionSpot (data only, for Roadmap 4 missions later): race = a long straight avenue, boatChase = the harbour, footChase = the park, heliPickup = a rooftop helipad. Never tag religious places. Names: original, no real brands.",
+  "source": {
+    "type": "local"
+  },
+  "places": [
+    {
+      "id": "breaking-school",
+      "name": {
+        "en": "Breaking School",
+        "bn": "ব্রেকিং স্কুল"
+      },
+      "col": 2,
+      "row": 12,
+      "ride": true,
+      "landmark": {
+        "type": "breakingSchool",
+        "block": [
+          2,
+          12
+        ],
+        "facing": "N"
+      }
+    },
+    {
+      "id": "breaking-biology",
+      "name": {
+        "en": "Breaking Biology Institution",
+        "bn": "ব্রেকিং বায়োলজি ইনস্টিটিউশন"
+      },
+      "col": 11,
+      "row": 6,
+      "ride": true,
+      "landmark": {
+        "type": "breakingBiology",
+        "block": [
+          11,
+          6
+        ],
+        "facing": "W"
+      }
+    },
+    {
+      "id": "statue-of-learning",
+      "name": {
+        "en": "Statue of Learning",
+        "bn": "স্ট্যাচু অব লার্নিং"
+      },
+      "col": 6,
+      "row": 16,
+      "ride": true,
+      "landmark": {
+        "type": "statue",
+        "at": [
+          6.5,
+          18.4
+        ],
+        "facing": "N",
+        "half": 46
+      }
+    },
+    {
+      "id": "neon-square",
+      "name": {
+        "en": "Neon Square",
+        "bn": "নিয়ন স্কয়ার"
+      },
+      "col": 6,
+      "row": 12,
+      "ride": true,
+      "landmark": {
+        "type": "hangoutPlaza",
+        "block": [
+          6,
+          11
+        ],
+        "facing": "S"
+      }
+    },
+    {
+      "id": "grand-green-park",
+      "name": {
+        "en": "Grand Green Park",
+        "bn": "গ্র্যান্ড গ্রিন পার্ক"
+      },
+      "col": 7,
+      "row": 4,
+      "ride": true,
+      "missionSpot": true,
+      "missionKinds": [
+        "footChase"
+      ]
+    },
+    {
+      "id": "grand-avenue",
+      "name": {
+        "en": "Grand Avenue (the long avenue)",
+        "bn": "গ্র্যান্ড অ্যাভিনিউ"
+      },
+      "col": 10,
+      "row": 0,
+      "ride": true,
+      "missionSpot": true,
+      "missionKinds": [
+        "race"
+      ],
+      "missionRoute": [
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "harbour-ferry-terminal",
+      "name": {
+        "en": "Harbour Ferry Terminal",
+        "bn": "হারবার ফেরি টার্মিনাল"
+      },
+      "col": 9,
+      "row": 16,
+      "ride": true,
+      "missionSpot": true,
+      "missionKinds": [
+        "boatChase"
+      ]
+    },
+    {
+      "id": "skyline-hotel",
+      "name": {
+        "en": "Skyline Hotel",
+        "bn": "স্কাইলাইন হোটেল"
+      },
+      "col": 9,
+      "row": 11,
+      "ride": true,
+      "landmark": {
+        "type": "breakingHotel",
+        "block": [
+          9,
+          11
+        ],
+        "facing": "N"
+      }
+    },
+    {
+      "id": "harbour-jazz-kitchen",
+      "name": {
+        "en": "Harbour Jazz Kitchen",
+        "bn": "হারবার জ্যাজ কিচেন"
+      },
+      "col": 10,
+      "row": 16,
+      "ride": true,
+      "landmark": {
+        "type": "liveKitchen",
+        "block": [
+          10,
+          15
+        ],
+        "facing": "S"
+      }
+    },
+    {
+      "id": "midtown-heliport",
+      "name": {
+        "en": "Midtown Heliport Tower",
+        "bn": "মিডটাউন হেলিপোর্ট টাওয়ার"
+      },
+      "col": 4,
+      "row": 11,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "block": [
+          4,
+          11
+        ],
+        "facing": "N"
+      }
+    },
+    {
+      "id": "financial-heliport",
+      "name": {
+        "en": "Financial Heliport Tower",
+        "bn": "ফিনান্সিয়াল হেলিপোর্ট টাওয়ার"
+      },
+      "col": 12,
+      "row": 14,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "block": [
+          12,
+          13
+        ],
+        "facing": "S"
+      },
+      "missionSpot": true,
+      "missionKinds": [
+        "heliPickup"
+      ]
+    },
+    {
+      "id": "uptown-sky-tower",
+      "name": {
+        "en": "Uptown Sky Tower",
+        "bn": "আপটাউন স্কাই টাওয়ার"
+      },
+      "col": 10,
+      "row": 2,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "block": [
+          10,
+          2
+        ],
+        "facing": "N"
+      }
+    },
+    {
+      "id": "police-hq",
+      "name": {
+        "en": "City Police Headquarters",
+        "bn": "সিটি পুলিশ হেডকোয়ার্টার্স"
+      },
+      "col": 8,
+      "row": 13,
+      "ride": true
+    },
+    {
+      "id": "city-hospital",
+      "name": {
+        "en": "City General Hospital",
+        "bn": "সিটি জেনারেল হাসপাতাল"
+      },
+      "col": 12,
+      "row": 10,
+      "ride": true
+    },
+    {
+      "id": "museum-mile",
+      "name": {
+        "en": "Museum Mile",
+        "bn": "মিউজিয়াম মাইল"
+      },
+      "col": 8,
+      "row": 10,
+      "ride": true
+    },
+    {
+      "id": "central-station",
+      "name": {
+        "en": "Shoumik City Central Station",
+        "bn": "সৌমিক সিটি সেন্ট্রাল স্টেশন"
+      },
+      "col": 14,
+      "row": 11,
+      "ride": true
+    },
+    {
+      "id": "harbour-bridge",
+      "name": {
+        "en": "Harbour Bridge",
+        "bn": "হারবার ব্রিজ"
+      },
+      "col": 3,
+      "row": 16,
+      "ride": true
+    },
+    {
+      "id": "northern-turnpike",
+      "name": {
+        "en": "Northern Turnpike (to the airport)",
+        "bn": "নর্দার্ন টার্নপাইক (বিমানবন্দরের পথে)"
+      },
+      "col": 7,
+      "row": 0,
+      "ride": true
+    },
+    {
+      "id": "beach-road",
+      "name": {
+        "en": "Beach Road (to the sea)",
+        "bn": "বিচ রোড (সমুদ্রের পথে)"
+      },
+      "col": 14,
+      "row": 6,
+      "ride": true
+    },
+    {
+      "id": "uptown",
+      "name": {
+        "en": "Uptown Heights",
+        "bn": "আপটাউন হাইটস"
+      },
+      "col": 5,
+      "row": 2,
+      "ride": true
+    },
+    {
+      "id": "west-side",
+      "name": {
+        "en": "West Side",
+        "bn": "ওয়েস্ট সাইড"
+      },
+      "col": 2,
+      "row": 7,
+      "ride": true
+    },
+    {
+      "id": "east-side",
+      "name": {
+        "en": "East Side",
+        "bn": "ইস্ট সাইড"
+      },
+      "col": 12,
+      "row": 7,
+      "ride": true
+    }
+  ]
+}

@@ -88,7 +88,8 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   **bars**, **mosques** (scenery), extra **class buildings** (a second Breaking School /
   Breaking Biology campus, coaching centres), more posters and billboards, on the map and with
   rides.
-- [ ] **C5 — Shoumik City (City 2, New York look).** Long straight avenues, tall glass and brick skyscrapers,
+- [x] **C5 — Shoumik City (City 2, New York look).** (done 2026-12-09, see CHANGELOG; data in
+  `data/cities/city2/`, statue `landmarks/statue.js`, subways + steam `features/streetExtras/`, check `tools/city2-check.js`) Long straight avenues, tall glass and brick skyscrapers,
   water towers on roofs, a big central park, yellow taxis (no branding), elevated train and
   subway entrances, a harbour with a large statue landmark, steam from street vents, night neon.
   Breaking School + Breaking Biology buildings, posters. Its airport, station, port, helipads

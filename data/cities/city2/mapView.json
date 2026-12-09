@@ -1,0 +1,10 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/mapView.json — the map pins the hangout plaza and the statue as sights.",
+  "placePins": {
+    "statue": {
+      "group": "sights",
+      "icon": "🗽",
+      "color": "#7dffcf"
+    }
+  }
+}

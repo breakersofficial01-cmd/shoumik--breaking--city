@@ -90,6 +90,13 @@ time. Quick map of this file:
   slots; mosques scenery only; hangout dancers; campus / coaching centre → Class Mode with the right
   institute; the band, its music and the dance floor in the live-music restaurants; photos (see §12z3).
   Ordering food in the new venues is `tools/hotel-check.js` (it runs every hotel of data/hotels.json).
+- **Shoumik City (Roadmap 3 C5)**: `node tools/city2-check.js --three <dir> --out <folder>` — Breaking City
+  downloads none of City 2's files; City 2's own seed / grid / districts; every landmark built; mission
+  spots tagged, none religious; subway entrances, steam, water towers, cab-heavy traffic with no
+  rickshaws; poster `cities` filter; the five travel counters = `arrival`; both classrooms → Class Mode
+  in Bangla; photos (skyline, park, school, statue at dusk, Neon Square / subway / steam at night).
+  Breaking City unchanged = `grow-check.js --baseline` with a snapshot of main (§12z3). Trips there
+  and back = `travel-check.js`.
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -1636,6 +1643,44 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   fits the turret like the hull and puts its pivot at `ringZ`; `tank.js` falls back to the code turret.
 - Leguna removed from vehicles / traffic / travel / effects / audio and the code builders. Old saves
   that own one simply don't spawn it (`spawnOwned` skips unknown types).
+
+## 12z6. Shoumik City — City 2, New York look (Roadmap 3, C5)
+- **Data**: `data/cities/city2/` (~90 KB, fetched only when City 2 is loaded = on the first trip).
+  `data/cities.json → city2`: `files` [districts, terrain] (whole files), `content` [places, hotspots],
+  `patches` [world, landmarks, boats, airport, travel, streaming, kitBuildings, heroBuildings,
+  graphics, features, player, economy, dayNight, signboards, posterSlots, hotels, traffic,
+  pedestrians, vehicles, ground, streetExtras, shops, interiors, mapView] and `arrival`
+  (travel mode → counter id). Grid 14 × 16, anchor 14 × 16 (jx(0) = −672, jz(16) = +768), seed 20261209.
+- **Patches** (`src/core/config.js → mergePatch`, used by `applyCity`): objects merge key by key,
+  lists / values replace, `null` deletes. Watch out: a weight table merges, so to remove a shared
+  type write it with weight 0 (City 2's `traffic.mix.default` has `rickshaw: 0, cng: 0`).
+- **Content Service**: `setCity` keeps `cityPaths`, and `registerType` uses them, so content types
+  registered later by features (hotspots, posters) also read the city's file. A city's hotspots
+  file must carry the `settings` block too (it replaces the whole file).
+- **Places**: a landmark may stand OFF the grid: `landmark.at: [col, row]` (junction units, may be
+  fractional / outside the city) + `half` (`validators.js`, `landmarks/index.js` → site at jx/jz).
+  The statue uses it: island at [6.5, 18.4] in the harbour; `boats.json → blocked` keeps boats off it.
+  `missionSpot: true` + `missionKinds` (+ optional `missionRoute`) = data for Roadmap 4; NO code
+  reads it yet. Never tag religious places.
+- **Statue of Learning**: `src/world/landmarks/statue.js` (type `statue`, settings
+  `data/landmarks.json → types.statue`, colours/sizes overridden in City 2's landmarks patch).
+- **Street extras**: feature `src/features/streetExtras/` (+ shared `data/streetExtras.json`, off by
+  default: empty subway list, steam count 0). Subway entrances = `subways.list` ([col, row, corner]
+  via `shops/markers.js → cornerPoint`), merged meshes, collision, map blips id `subways`. Steam =
+  seeded vents in road pieces near junctions (some striped stacks), one sprite pool per quality,
+  only the `active` nearest vents puff. Debug: `BC.features.get('streetExtras').entrances / vents / puffs`.
+- **Look switches** used by City 2: `world.props.tank.style: "tower"` (wooden water towers on roofs
+  of buildings with ≥ `minFloors`; `props.js → makeTankGeometry`), `districts[].poles: false` (no
+  electric poles or wires; `blockgen.js`), tree weights without palms, English-only signboard names
+  (`signboards.js`: a name with no `bn` is painted in the English font).
+- **Rides**: in City 2 the hire vehicle is the yellow cab (`vehicles.rides.standsPerPlace: [taxi]`,
+  `types.taxi.ride + passengerSeat`, `economy.rides.taxi` ৳150).
+- **Posters**: `posters.json → cities` ('all' | list | "a,b"), `posters/schedule.js → inCity()`;
+  `BC.posters.live` = today's posters of this city.
+- **Homes**: `shops.json` patch (uptown-walkup, harbour-loft, park-penthouse); prices in the shared
+  `economy.json → prices.homes` (Breaking City's shop list doesn't show them).
+- **Checks**: `tools/city2-check.js` (below). `city-check.js` swaps City 2's files for its test world;
+  `city-check` / `grow-check` read the save version from `save.js` now (they said 7, the save is 8).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

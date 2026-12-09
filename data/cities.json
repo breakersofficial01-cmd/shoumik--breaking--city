@@ -1,5 +1,5 @@
 {
-  "_comment": "Roadmap 3: the cities of the game. Only ONE city is loaded at a time (src/core/city.js). id = never change it after release (it is stored in players' saves). name = shown in the travel menu and on the HUD; the owner can rename freely. look = the style the city is built in (breaking = compressed Dhaka, newyork, london). ready = false hides the city from the travel menu until its build session is done (C5 / C6). files = data files this city REPLACES: for each name, data/cities/<id>/<name>.json is loaded instead of data/<name>.json (see data/cities/README.md). content = the same for content files of the Content Service (e.g. places). Unlock prices: data/economy.json → cityUnlock, or the Products tab of the Google Sheet (kind city, product_id = city id). defaultCity = where a new player starts and where old saves are.",
+  "_comment": "Roadmap 3: the cities of the game. Only ONE city is loaded at a time (src/core/city.js). id = never change it after release (it is stored in players' saves). name = shown in the travel menu and on the HUD; the owner can rename freely. look = the style the city is built in (breaking = compressed Dhaka, newyork, london). ready = false hides the city from the travel menu until its build session is done (C5 / C6). files = data files this city REPLACES (whole file): for each name, data/cities/<id>/<name>.json is loaded instead of data/<name>.json (see data/cities/README.md). content = the same for content files of the Content Service (e.g. places). Unlock prices: data/economy.json → cityUnlock, or the Products tab of the Google Sheet (kind city, product_id = city id). defaultCity = where a new player starts and where old saves are. Roadmap 3 C5: patches = data files the city only CHANGES (data/cities/<id>/<name>.json is merged over data/<name>.json: objects key by key, lists replace, see src/core/config.js → mergePatch). arrival = which travel counter (data/cities/<id>/travel.json → counters) each travel mode arrives at.",
   "defaultCity": "breaking",
   "cities": [
     {
@@ -14,9 +14,18 @@
       "id": "city2",
       "name": { "en": "Shoumik City", "bn": "সৌমিক সিটি" },
       "look": "newyork",
-      "ready": false,
-      "files": [],
-      "content": []
+      "ready": true,
+      "files": ["districts", "terrain"],
+      "content": ["places", "hotspots"],
+      "patches": ["world", "landmarks", "boats", "airport", "travel", "streaming", "kitBuildings", "heroBuildings", "graphics", "features", "player", "economy", "dayNight", "signboards", "posterSlots", "hotels", "traffic", "pedestrians", "vehicles", "ground", "streetExtras", "shops", "interiors", "mapView"],
+      "arrival": {
+        "_comment": "Where a trip to this city ends, per travel mode (the travel counters of data/cities/city2/travel.json).",
+        "plane": "airport",
+        "train": "central-station",
+        "ship": "ferry-terminal",
+        "heli": "financial-heliport",
+        "car": "toll-north"
+      }
     },
     {
       "id": "city3",
