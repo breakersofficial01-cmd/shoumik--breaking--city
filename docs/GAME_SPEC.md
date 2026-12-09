@@ -21,7 +21,12 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 > study (Lesson Check / Quiz Class) → earn Taka → buy vehicles, homes, weapons, clothes →
 > cause trouble → wanted stars → busted → pay bail, or study in jail to earn it.
 
-Money only comes from answering lesson questions. YouTube links open outside the game.
+Money mainly comes from answering lesson questions. YouTube links open outside the game.
+
+**Missions (rule added 2026-12-09, not built yet):** optional story missions (a Shoumik campaign
+with cutscenes) and storyboard missions (template side jobs), unlocked by passing lessons, paying
+small Taka plus unique items. No political, religious, emotional or romantic content; mosques are
+kept out of missions. Rules: `/CLAUDE.md → Missions`; plan: `docs/ROADMAP-4.md`.
 
 ## 2. What you can do today (after Roadmap 2 · Session 10, 2026-12-01)
 - **Roadmap 3 C4 — things to do in the new districts (2026-12-02):** two live-music restaurants

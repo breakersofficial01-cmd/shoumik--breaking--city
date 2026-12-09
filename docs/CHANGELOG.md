@@ -2347,3 +2347,13 @@ with the models in "animals" (all of them).
 - `tools/people-check.js`: `--ids a,b` photographs only those bodies, `--dist` = camera distance,
   plus an idle row.
 - Tested headless: people-check (mixamo, police) and smoke-test pass with no console errors.
+
+## 2026-12-09 — Missions allowed (rules only, no code)
+- Owner approved missions. `CLAUDE.md`: "Free-roam, no missions" replaced by optional missions,
+  and a new "Missions" rules section: story missions (campaign + cutscenes) and storyboard
+  missions (template side jobs) built from the same step templates in `data/missions.json`;
+  unlocked by lessons; small Taka + unique rewards so studying stays the main income; no
+  political, religious, emotional or romantic content; mosques kept out of missions completely;
+  real institutions never attack targets; all mission text in Bangla by default.
+- New plan `docs/ROADMAP-4.md` (sessions M1–M7). `GAME_SPEC.md`, `SESSIONS.md`, `NEXT.md` point to it.
+- No game code changed; the game plays exactly as before.
