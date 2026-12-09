@@ -5,7 +5,8 @@
  * web-app URL into data/sheet.json → apiUrl. Steps with pictures: tools/sheets/README.md.
  *
  * What it does:
- *   GET  ?action=content            → { ok, products, classes, questions }  (never the Players tab)
+ *   GET  ?action=content            → { ok, products, classes, questions, posters }  (never the Players tab;
+ *                                     posters = the optional Posters tab, Roadmap 3 C7)
  *   POST {action:'signup', phone, name, classLevel, pin, save}  → { ok, token, profile }
  *   POST {action:'signin', phone, pin}                          → { ok, token, profile, save }
  *   POST {action:'save',   phone, token, save, summary}         → { ok }
@@ -23,7 +24,7 @@
 var SHEET_ID = '1fIEDXo3xX3RwOJR04mcujVnXGp9Iw8fmHygVqw6Q0lE';
 function book_() { return SpreadsheetApp.openById(SHEET_ID); }
 
-var TABS = { products: 'Products', classes: 'Classes', questions: 'Questions', players: 'Players' };
+var TABS = { products: 'Products', classes: 'Classes', questions: 'Questions', posters: 'Posters', players: 'Players' };
 var PLAYER_COLS = ['phone', 'name', 'class_level', 'cash', 'health', 'vehicles', 'weapons', 'homes',
   'lessons_done', 'created_at', 'last_seen', 'pin_salt', 'pin_hash', 'token_hash', 'failed_logins', 'save_json'];
 var MAX_FAILS = 5;
@@ -50,7 +51,7 @@ function tabRows_(name) {
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || 'content';
   if (action !== 'content') return json_({ ok: false, error: 'unknownAction' });
-  return json_({ ok: true, products: tabRows_(TABS.products), classes: tabRows_(TABS.classes), questions: tabRows_(TABS.questions), at: Date.now() });
+  return json_({ ok: true, products: tabRows_(TABS.products), classes: tabRows_(TABS.classes), questions: tabRows_(TABS.questions), posters: tabRows_(TABS.posters), at: Date.now() });
 }
 
 function doPost(e) {

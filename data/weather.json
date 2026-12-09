@@ -5,6 +5,8 @@
   "rainMinutes": [1.5, 3.5],
   "fadeSeconds": 14,
   "startRaining": false,
+  "_clearHours": "Roadmap 3 C7: clearHours = a dry, clearer spell every game morning: { from, to } in game hours, fadeHours = how long it eases in and out, fogFactor = how much farther you see (1.5 = 50 % farther). null = none (Breaking City). White Mountain City sets one in data/cities/city3/weather.json.",
+  "clearHours": null,
   "drops": {
     "_comment": "Rain drops: count per quality (low / medium / high), box = metres around the camera (width, height), speed m/s, length m, colour and opacity.",
     "count": { "low": 900, "medium": 2200, "high": 4000 },

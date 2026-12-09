@@ -6,6 +6,7 @@
 // Used only by ./index.js.
 
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _box = new THREE.Box3();
 const _size = new THREE.Vector3();
@@ -81,6 +82,46 @@ const BUILDERS = {
   },
 };
 
+/**
+ * Roadmap 3 C7 (perf pass): a gun from the pack is made of dozens of small meshes, and each one
+ * was a draw call (+ one in the shadow pass) every frame, in every city. Parts that share a
+ * material are merged into one mesh, so a gun costs a handful of draw calls. Skinned / odd parts
+ * are left as they are.
+ */
+function mergeByMaterial(root) {
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const byMat = new Map();
+  root.traverse((o) => {
+    if (!o.isMesh || o.isSkinnedMesh || Array.isArray(o.material)) return;
+    (byMat.get(o.material) || byMat.set(o.material, []).get(o.material)).push(o);
+  });
+  const out = new THREE.Group();
+  const m4 = new THREE.Matrix4();
+  for (const [material, meshes] of byMat) {
+    const uv = meshes.every((m) => m.geometry.attributes.uv);
+    const parts = meshes.map((m) => {
+      const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      const clean = new THREE.BufferGeometry();
+      clean.setAttribute('position', g.attributes.position);
+      if (g.attributes.normal) clean.setAttribute('normal', g.attributes.normal);
+      if (uv) clean.setAttribute('uv', g.attributes.uv);
+      clean.applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld));
+      return clean;
+    });
+    if (!parts.every((p) => !!p.attributes.normal === !!parts[0].attributes.normal)) return root;
+    const geo = parts.length === 1 ? parts[0] : mergeGeometries(parts, false);
+    if (!geo) return root; // attributes did not match: keep the model as it was
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    out.add(new THREE.Mesh(geo, material));
+  }
+  // Keep anything that was not merged (skinned or multi-material parts).
+  const rest = [];
+  root.traverse((o) => { if (o.isMesh && (o.isSkinnedMesh || Array.isArray(o.material))) rest.push(o); });
+  if (rest.length) return root;
+  return out.children.length ? out : root;
+}
+
 /** Scale an object so its longest side is `length` metres. */
 function fit(obj, length) {
   _box.setFromObject(obj);
@@ -112,7 +153,7 @@ export class WeaponModels {
       if (w.build && BUILDERS[w.build]) return fit(BUILDERS[w.build](this.cfg.builds[w.build] || {}), w.length);
       if (w.asset) {
         await this.game.assets.load(w.asset);
-        return fit(this.game.assets.instance(w.asset), w.length);
+        return fit(mergeByMaterial(this.game.assets.instance(w.asset)), w.length);
       }
     } catch (err) {
       console.warn(`weapon model "${w.id}" not available`, err?.message);

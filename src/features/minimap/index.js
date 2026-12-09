@@ -81,15 +81,18 @@ function countrysideBlips() {
   const color = '#9bd46a';
   const points = [];
   const add = (id, x, z, icon, label) => points.push({ id, x, z, color, icon, label, group: 'outskirts', routeable: true });
-  const icons = { fields: '🌾', desert: '🏜️', coast: '🌴' };
+  // Roadmap 3 C7: names / icons / the hills pin come from data/mapView.json → countryside (per city patch).
+  const C = mv.countryside || {};
+  const icons = C.icons || { fields: '🌾', desert: '🏜️', coast: '🌴' };
   for (const z of f.zones) add(z.id, (z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, icons[z.type] || '📍', z.name);
   const S = terrain.cfg.sea;
   const beachZ = f.Z(6);
   add('beach', f.shoreX(beachZ) - S.beach / 2, beachZ, '🏖️', S.name);
   if (f.bridge) add(f.bridge.id, f.bridge.x, (f.bridge.z0 + f.bridge.landZ) / 2, '🌉', f.bridge.name);
   const oasis = f.ponds.find((p) => p.id === 'oasis');
-  if (oasis) add('oasis', oasis.x, oasis.z, '🌴', { en: 'Oasis', bn: 'মরূদ্যান' });
-  if (terrain.cfg.mountains.name) add('hills', f.X(-11.5), f.Z(-10.5), '⛰️', terrain.cfg.mountains.name);
+  if (oasis && C.oasis) add('oasis', oasis.x, oasis.z, C.oasis.icon || '🌴', C.oasis.name);
+  const hillsAt = C.hillsAt || [-11.5, -10.5];
+  if (terrain.cfg.mountains.name) add('hills', f.X(hillsAt[0]), f.Z(hillsAt[1]), C.hillsIcon || '⛰️', terrain.cfg.mountains.name);
   blips.set('countryside', points);
 }
 

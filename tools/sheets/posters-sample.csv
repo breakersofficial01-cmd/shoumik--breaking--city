@@ -1,0 +1,9 @@
+id,image,shape,link,start_date,end_date,districts,cities,weight,active
+school-everywhere,posters/breaking-school-wide.jpg,wide,,2026-11-01,2027-12-31,all,all,3,TRUE
+biology-city2,posters/breaking-biology-tall.jpg,tall,https://youtu.be/n9wUkCiCyD8,2026-11-01,2027-12-31,all,city2,2,TRUE
+led-city2-city3,posters/breaking-city-led.jpg,16:9,,2026-11-01,2027-12-31,all,"city2, city3",2,TRUE
+school-city3-breaking,posters/breaking-school-wide.jpg,wide,,,,all,CITY3; breaking,1,yes
+old-one,posters/breaking-school-wide.jpg,wide,,2026-01-01,2026-01-31,all,all,1,TRUE
+switched-off,posters/breaking-school-wide.jpg,wide,,,,all,city2,1,FALSE
+bad-cities,posters/breaking-school-wide.jpg,wide,,,,all," ; ",1,TRUE
+bad-shape,posters/breaking-school-wide.jpg,square,,,,all,all,1,TRUE

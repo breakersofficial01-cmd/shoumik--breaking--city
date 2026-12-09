@@ -155,6 +155,15 @@ export const SYNTH = {
     return 0.8;
   },
 
+  /** Roadmap 3 C7: "new city unlocked" fanfare — a quick rising run, then a held major chord. */
+  fanfare(audio, t, out) {
+    const ctx = audio.ctx;
+    [392, 523, 659, 784].forEach((f, i) => tone(ctx, 'square', f, f, t + i * 0.11, 0.16, 0.22, out));
+    for (const f of [523, 659, 784, 1047]) tone(ctx, 'triangle', f, f * 1.003, t + 0.48, 1.3, 0.32, out);
+    tone(ctx, 'sine', 131, 131, t + 0.48, 1.3, 0.5, out);
+    return 1.9;
+  },
+
   /** Camera shutter: two clicks. */
   shutter(audio, t, out) {
     const ctx = audio.ctx;

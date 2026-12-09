@@ -42,6 +42,8 @@ const LOADERS = {
   // Roadmap 3 C2: travel to another city (counters at the airport, station, ghat, helipad and a
   // toll plaza). After vehicles / railway / ferry / helicopters / airport: it stands next to them.
   travel: () => import('./travel/index.js'),
+  // Roadmap 3 C7: the "New city unlocked!" celebration (postcard, confetti, fanfare), once per city.
+  cityUnlock: () => import('./cityUnlock/index.js'),
   entrances: () => import('./entrances/index.js'),
   classes: () => import('./classes/index.js'),
   shops: () => import('./shops/index.js'),

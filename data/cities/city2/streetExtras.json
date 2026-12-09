@@ -1,5 +1,5 @@
 {
-  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/streetExtras.json — subway entrances (scenery) and steam from the street vents (src/features/streetExtras/).",
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/streetExtras.json — subway entrances (scenery) and steam from the street vents (src/features/streetExtras/). C7 perf pass: one steam puff per active vent on Low (each puff is a draw call).",
   "subways": {
     "list": [
       {
@@ -83,6 +83,11 @@
     ]
   },
   "steam": {
-    "count": 46
+    "count": 46,
+    "puffs": {
+      "low": 1,
+      "medium": 6,
+      "high": 9
+    }
   }
 }

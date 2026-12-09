@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v25, after Roadmap 3 · C6 — White Mountain City, City 3)
+# Handoff — how Breaking City is built (v26, after Roadmap 3 · C7 — Polish + release; Roadmap 3 complete)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -26,7 +26,8 @@ time. Quick map of this file:
 - **S11 walk into buildings: homes, shops, classrooms, Police HQ (bail desk), apartments → §12t**
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
-- **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts) → §12z2 · C4 new places (live-music restaurants, lounge, hangouts, campuses, mosques) → §12z3**
+- **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts) → §12z2 · C4 new places (live-music restaurants, lounge, hangouts, campuses, mosques) → §12z3 · C5 Shoumik City → §12z6 · C6 White Mountain City → §12z7 · C7 polish (map per city, trip variants, unlock moment, poster sheet, perf) → §12z8**
+- **Next: Roadmap 4 (missions), session M1 — `docs/ROADMAP-4.md`, Breaking City only.**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -1733,6 +1734,56 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   phone boxes, underground, drizzle, mission spots, travel counters, classrooms, draw calls compared
   with Breaking City, photos). `travel-check` step 6 unlocks City 3 from City 2 and makes trips
   City 2 ↔ City 3 and Breaking City ↔ City 3.
+
+## 12z8. Polish + release (Roadmap 3, C7)
+- **Map per city** (`src/features/minimap/`): the map was already painted from the running city's
+  layout + terrain, and every pin comes from that city's features. New: the big map's title names the
+  city (`map.title` = "{city} — ম্যাপ", `game.city.name`), and the countryside pins read
+  `data/mapView.json → countryside` (zone icons, `oasis` name, `hillsAt` [col, row]) instead of code,
+  so a city's mapView patch can change them. City 3's terrain had City 2's bridge id
+  (`harbour-bridge` → `reach-bridge`) and City 2's "Northfield Farms" name (→ "Kingsmead Farms").
+  `c7-check → maps` fails if a pin carries another city's place / land name or lies outside the land.
+- **Trip variants** (`src/ui/travelScene/variants.js`, `data/travel.json → scene.variants`): each trip
+  picks one variant allowed for its mode (`modes`, none = all), never the previous one
+  (localStorage `breakingCity.travelScene.last`); `?tripScene=<id>` forces one. A variant sets sky,
+  fog, sun [colour, strength] + `sunAt`, `hemi`, `night` (+ `stars`: one Points cloud; craft windows
+  and lamps become unlit `lights`-coloured materials, `crafts.js → glassMat`), `biomes` and `land`
+  colour overrides. New biome types in `scenery.js`: `mountains` (instanced rock + snow cones, kept
+  clear of the flight path), `sea` (a coast on the left for road / rail; ships see islands shaped by
+  the biome), `city` (instanced towers; at night one shared canvas window texture as map + emissive
+  map). All per 150 m chunk, ~15–105 draw calls. `TravelScene.variant` /
+  `#travel-scene[data-variant]` tell tools which one shows.
+- **Unlock moment** (feature `src/features/cityUnlock/`, `src/ui/cityUnlock.css`): on
+  `city:unlocked { id, price }` a full-screen layer (z-index 70, `pointer-events: none` except the
+  Skip button, so the menu under it still works and the game is never paused) shows a Bangla title,
+  the city name, an animated 2D-canvas postcard (`postcard.js`: zoom/pan drift, far + near skyline
+  with twinkling windows, landmark silhouettes `statue | spire | clockTower | wheel | bridge`, water
+  with the sun's reflection), confetti per quality and the synth `fanfare` (`data/audio.json →
+  cityUnlock`). Settings `data/cities.json → unlockMoment`, picture `cities[].postcard`. Seen ids in
+  `save.data.flags.cityCelebrated` (no save-version change). `?celebrate=<id>` replays it at start
+  (for the owner's screen recordings). Debug: `BC.features.get('cityUnlock').show('city3', { force: true })`.
+- **Posters from the sheet**: `src/content/posterRows.js → mapPosterRows` (column names any case,
+  `cities` / `districts` as "all" or "a, b" / "a; b", `active` TRUE/FALSE) used by
+  `GoogleSheetCsvAdapter` (`source.googleSheet.postersCsvUrl`) and `SheetApiAdapter` (the Apps Script
+  answer's `posters`; `tools/sheets/Code.gs` now sends the optional **Posters** tab). The validator
+  takes `cities` case-insensitively, `;` too, and skips a row whose `cities` lists nothing.
+  `data/posters.json → source` is now `sheetApi`: with no tab / an old script it falls back to the
+  local file with one warning. Sample tab: `tools/sheets/posters-sample.csv`. The owner must redeploy
+  Code.gs (CONTENT_GUIDE §2a).
+- **City 3 clear morning**: `weather.json → clearHours` (shared null). City 3: 6:30–8:30 game time is
+  dry (the rain clock waits) and `game.weather.fogBoost` (1 → `fogFactor` 1.5, eased over
+  `fadeHours`) multiplies the view distance used for the fog in `dayNight → apply`. Drizzle fog is a
+  bit lighter (`wet.fogFactor` 0.88, `fogMix` 0.6).
+- **Perf pass**: `data/performance.json → spots` (3 busy places per city). `c7-check → perf` boots
+  every city on Low / Medium / High at 19:00, stands at the start + each spot, and writes a table
+  (draw calls, triangles, frame ms, geometries, textures) to `<out>/perf.md`. The sandbox GPU is
+  software: only calls / triangles are meaningful. Results and fixes: CHANGELOG 2026-12-09 C7.
+  Fixes made: `weapons/models.js → mergeByMaterial` merges a GLB gun into one mesh per material
+  (47 → 5 calls); `data/cities/city2/quality.json` (a city patch over `data/quality.json`, Low:
+  posterDistance 45, viewDistance 165); City 2 `streetExtras.steam.puffs.low` 1. Busiest spot
+  now: Low 128 / 124 / 122, Medium 398 / 355 / 315, High 527 / 477 / 435 (Breaking / City 2 / City 3).
+- **Check**: `node tools/c7-check.js --three <dir> --out <dir> [--only travel,maps,posters,unlock,fog,perf]`
+  (sections in `tools/c7-check/sections.mjs`; `C7_QUALITIES=low` env narrows the perf run).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

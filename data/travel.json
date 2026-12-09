@@ -226,7 +226,316 @@
       "roadLine": "#e8e2c8",
       "ballast": "#8b8275",
       "rail": "#5b5f66",
-      "pole": "#6d6d6d"
-    }
+      "pole": "#6d6d6d",
+      "_c7": "Roadmap 3 C7: buildings = boxes per 150 m chunk in a 'city' biome, mountains = big peaks per chunk in a 'mountains' biome, building / windows / snow colours.",
+      "buildings": 26,
+      "mountains": 4,
+      "building": "#4a5060",
+      "buildingAlt": "#6a6458",
+      "windows": "#ffd98a",
+      "snow": "#f4f6fa",
+      "beach": "#e6cf9a"
+    },
+    "_variants": "Roadmap 3 C7: travel-scene variety. Each trip picks ONE variant at random from those whose 'modes' include the trip's mode (no 'modes' = every mode), never the same as the previous trip (remembered on this device). A variant overrides the scene: time (label only), sky = [top, horizon], fog, sun = [colour, strength], sunAt = [x, y, z] direction, hemi = [sky colour, ground colour, strength], night = true adds stars and lit windows and turns on the craft lights, stars = how many, biomes = the land in turn (types: fields, river, desert, hills, mountains, sea, city), land = colour changes (e.g. a darker sea at night). Ship trips always sail on the sea: their biomes only decide the islands and shores they pass (mountains, desert, city lights). Test one: ?tripScene=<id>.",
+    "variants": [
+      {
+        "id": "fields-dawn",
+        "time": "dawn",
+        "sky": [
+          "#5f7fc8",
+          "#ffb48c"
+        ],
+        "fog": "#f1c3a8",
+        "sun": [
+          "#ffd0a0",
+          1.8
+        ],
+        "sunAt": [
+          -500,
+          140,
+          -300
+        ],
+        "hemi": [
+          "#ffe2cc",
+          "#5a4a38",
+          1.3
+        ],
+        "biomes": [
+          {
+            "type": "fields",
+            "length": 900,
+            "ground": "#6fae3f",
+            "alt": "#8cc152"
+          },
+          {
+            "type": "river",
+            "length": 260,
+            "ground": "#6fae3f",
+            "alt": "#3f8fc9"
+          },
+          {
+            "type": "fields",
+            "length": 700,
+            "ground": "#79b347",
+            "alt": "#a3c95a"
+          }
+        ]
+      },
+      {
+        "id": "desert-noon",
+        "time": "noon",
+        "sky": [
+          "#2f7de0",
+          "#d6ecff"
+        ],
+        "fog": "#eadfc8",
+        "sun": [
+          "#fff8ea",
+          2.7
+        ],
+        "sunAt": [
+          -100,
+          600,
+          -80
+        ],
+        "hemi": [
+          "#dcefff",
+          "#8a6a40",
+          1.8
+        ],
+        "biomes": [
+          {
+            "type": "desert",
+            "length": 900,
+            "ground": "#e0b872",
+            "alt": "#d39e55"
+          },
+          {
+            "type": "hills",
+            "length": 500,
+            "ground": "#c9a46a",
+            "alt": "#b08a55"
+          },
+          {
+            "type": "desert",
+            "length": 800,
+            "ground": "#e6c07c",
+            "alt": "#d8a862"
+          }
+        ],
+        "land": {
+          "rock": "#a8865a",
+          "hill": "#b8945e",
+          "tree": "#6a7a3a"
+        }
+      },
+      {
+        "id": "sea-sunset",
+        "time": "sunset",
+        "sky": [
+          "#34408f",
+          "#ff8a4c"
+        ],
+        "fog": "#ef9f72",
+        "sun": [
+          "#ffb070",
+          2.0
+        ],
+        "sunAt": [
+          -600,
+          90,
+          -500
+        ],
+        "hemi": [
+          "#ffc8a0",
+          "#4a3a48",
+          1.2
+        ],
+        "biomes": [
+          {
+            "type": "sea",
+            "length": 900,
+            "ground": "#e6cf9a",
+            "alt": "#d8bd80"
+          },
+          {
+            "type": "fields",
+            "length": 500,
+            "ground": "#6a9e3e",
+            "alt": "#86b24c"
+          },
+          {
+            "type": "sea",
+            "length": 700,
+            "ground": "#e6cf9a",
+            "alt": "#d8bd80"
+          }
+        ],
+        "land": {
+          "sea": "#2f5f9a",
+          "water": "#3a6fa8"
+        }
+      },
+      {
+        "id": "mountains-day",
+        "time": "day",
+        "sky": [
+          "#3a78d4",
+          "#dcecff"
+        ],
+        "fog": "#d2dfea",
+        "sun": [
+          "#fff4e0",
+          2.3
+        ],
+        "sunAt": [
+          -300,
+          420,
+          -200
+        ],
+        "hemi": [
+          "#d8ecff",
+          "#5a6a50",
+          1.6
+        ],
+        "biomes": [
+          {
+            "type": "hills",
+            "length": 500,
+            "ground": "#5d9a46",
+            "alt": "#7a8f5a"
+          },
+          {
+            "type": "mountains",
+            "length": 1200,
+            "ground": "#5a8a44",
+            "alt": "#6f8a5c"
+          },
+          {
+            "type": "river",
+            "length": 260,
+            "ground": "#5d9a46",
+            "alt": "#3f8fc9"
+          },
+          {
+            "type": "mountains",
+            "length": 900,
+            "ground": "#5a8a44",
+            "alt": "#6f8a5c"
+          }
+        ]
+      },
+      {
+        "id": "river-dusk",
+        "time": "dusk",
+        "sky": [
+          "#2a2e6a",
+          "#e88a6a"
+        ],
+        "fog": "#b87e7a",
+        "sun": [
+          "#ff9a6a",
+          1.3
+        ],
+        "sunAt": [
+          -600,
+          60,
+          -400
+        ],
+        "hemi": [
+          "#c8a0b0",
+          "#3a3040",
+          1.0
+        ],
+        "biomes": [
+          {
+            "type": "river",
+            "length": 300,
+            "ground": "#4f8a38",
+            "alt": "#3f7fb5"
+          },
+          {
+            "type": "fields",
+            "length": 600,
+            "ground": "#4f8a38",
+            "alt": "#6a9a44"
+          },
+          {
+            "type": "river",
+            "length": 300,
+            "ground": "#4f8a38",
+            "alt": "#3f7fb5"
+          },
+          {
+            "type": "hills",
+            "length": 600,
+            "ground": "#4a7d3a",
+            "alt": "#5f7a4a"
+          }
+        ],
+        "land": {
+          "water": "#4a6fa0",
+          "sea": "#2a4a78"
+        }
+      },
+      {
+        "id": "city-night",
+        "time": "night",
+        "night": true,
+        "stars": 700,
+        "sky": [
+          "#050a1e",
+          "#26335e"
+        ],
+        "fog": "#18203c",
+        "sun": [
+          "#a8b8ff",
+          0.55
+        ],
+        "sunAt": [
+          300,
+          500,
+          -200
+        ],
+        "hemi": [
+          "#4a5a9a",
+          "#141826",
+          0.7
+        ],
+        "biomes": [
+          {
+            "type": "city",
+            "length": 900,
+            "ground": "#2a2a30",
+            "alt": "#34343c"
+          },
+          {
+            "type": "river",
+            "length": 260,
+            "ground": "#1f3a22",
+            "alt": "#1c3a5e"
+          },
+          {
+            "type": "fields",
+            "length": 300,
+            "ground": "#1f3a22",
+            "alt": "#28472a"
+          },
+          {
+            "type": "city",
+            "length": 700,
+            "ground": "#2a2a30",
+            "alt": "#34343c"
+          }
+        ],
+        "land": {
+          "water": "#1c3a5e",
+          "sea": "#12284a",
+          "cloud": "#8a94b8",
+          "cloudGlow": "#20283e",
+          "road": "#2a2a2e"
+        }
+      }
+    ]
   }
 }

@@ -2,6 +2,9 @@
 // ahead of the craft and thrown away behind it: fields with trees and village houses, a river,
 // desert dunes, green hills — in turn (data/travel.json → scene.biomes). The car drives on a
 // highway, the train runs on a track, the ship sails on open sea with islands, planes pass clouds.
+// Roadmap 3 C7: more biome types for the trip variants (./variants.js): mountains (snowy peaks),
+// sea (a coast: water on the left, beach on the right; ships pass the open sea) and city (blocks
+// of buildings whose windows light up on night trips). Everything stays instanced per chunk.
 // Forward = -z; the craft is at z = -distance.
 //
 //   const land = new Scenery(scene, sceneCfg, mode, seed)
@@ -35,7 +38,10 @@ export class Scenery {
       hill: new THREE.ConeGeometry(1, 1, 7),
       cloud: new THREE.IcosahedronGeometry(1, 1),
       box: new THREE.BoxGeometry(1, 1, 1),
+      tower: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0),
     };
+    this.night = !!cfg.night;
+    this.windowsTex = null;
     this.disposables = [];
     if (mode === 'ship') this.makeSea();
   }
@@ -104,12 +110,24 @@ export class Scenery {
       w.position.set(0, 0.12, zc);
       group.add(w);
     }
+    if (biome.type === 'sea' && ground) {
+      // A coast: open water on the left, from just past the road / track to the horizon.
+      const edge = clear + 18, w = new THREE.Mesh(this.geo.box, this.mat(L.sea));
+      w.scale.set(this.width / 2 - edge, 0.2, C + 0.5);
+      w.position.set(-(edge + this.width / 2) / 2, 0.14, zc);
+      group.add(w);
+    }
+    if (biome.type === 'mountains') this.mountains(group, rng, rz, ground ? clear + 120 : 0, spread);
+    if (biome.type === 'city') this.buildings(group, rng, rz, clear + 8, ground ? spread * 0.55 : spread * 0.7);
+    if (this.mode === 'ship' && biome.type === 'city' && rng.next() < 0.5) this.buildings(group, rng, rz, 260, 640);
 
     const trees = [], houses = [], roofs = [], dunes = [], hills = [];
-    if (ground && (biome.type === 'fields' || biome.type === 'river' || biome.type === 'hills')) {
-      for (let k = 0; k < L.trees; k++) {
+    if (ground && (biome.type === 'fields' || biome.type === 'river' || biome.type === 'hills' || biome.type === 'sea')) {
+      const count = biome.type === 'sea' ? L.trees / 3 : L.trees;
+      for (let k = 0; k < count; k++) {
         const x = this.sideX(rng, clear + 4, spread), z = rz(), s = rng.range(0.7, 1.4);
         if (biome.type === 'river' && Math.abs(z - zc) < C * 0.36) continue;
+        if (biome.type === 'sea' && x < 0) continue; // the sea side
         trees.push([x, 5 * s, z, s, s, s]);
       }
       for (let k = 0; k < L.houses && biome.type === 'fields'; k++) {
@@ -128,15 +146,16 @@ export class Scenery {
       }
     }
     if (this.mode === 'ship' && rng.next() < 0.5) {
-      const s = rng.range(40, 120);
-      hills.push([this.sideX(rng, 180, 700), s * 0.2, rz(), s, s * 0.5, s]);
+      const s = rng.range(40, 120), tall = biome.type === 'mountains' ? 1.6 : biome.type === 'desert' ? 0.25 : 0.5;
+      hills.push([this.sideX(rng, 180, 700), s * tall * 0.4, rz(), s, s * tall, s]);
     }
     this.instances(group, this.geo.trunk, this.mat(L.trunk), trees.map(([x, y, z, s]) => [x, 1.2 * s, z, s, s, s]));
     this.instances(group, this.geo.crown, this.mat(biome.type === 'hills' ? L.hill : L.tree), trees);
     this.instances(group, this.geo.house, this.mat(L.house), houses);
     this.instances(group, this.geo.roof, this.mat(L.roof), roofs);
     this.instances(group, this.geo.dune, this.mat(L.dune), dunes);
-    this.instances(group, this.geo.hill, this.mat(this.mode === 'ship' ? L.hill : biome.type === 'hills' ? L.hill : L.rock), hills);
+    const islandColor = biome.type === 'desert' ? L.dune : L.hill;
+    this.instances(group, this.geo.hill, this.mat(this.mode === 'ship' ? islandColor : biome.type === 'hills' ? L.hill : L.rock), hills);
 
     if (this.mode === 'car') this.road(group, z0, zc, biome);
     if (this.mode === 'train') this.track(group, z0, zc, biome);
@@ -151,6 +170,53 @@ export class Scenery {
     }
     this.scene.add(group);
     return group;
+  }
+
+  /** Big peaks with snow caps (two instanced cones per chunk). */
+  mountains(group, rng, rz, clear, spread) {
+    const L = this.L, rock = [], snow = [];
+    for (let k = 0; k < (L.mountains ?? 4); k++) {
+      const h = rng.range(140, 320), r = h * rng.range(0.7, 1.1);
+      const x = this.sideX(rng, Math.max(clear, r + 40), Math.max(spread, r + 60)), z = rz(), ry = rng.range(0, 3);
+      rock.push([x, h / 2, z, r, h, r, ry]);
+      snow.push([x, h * 0.86, z, r * 0.3, h * 0.29, r * 0.3, ry]);
+    }
+    this.instances(group, this.geo.hill, this.mat(L.rock), rock);
+    this.instances(group, this.geo.hill, this.mat(L.snow), snow);
+  }
+
+  /** Blocks of buildings (instanced boxes); at night their windows glow (one shared texture). */
+  buildings(group, rng, rz, clear, spread) {
+    const L = this.L, a = [], b = [];
+    for (let k = 0; k < (L.buildings ?? 26); k++) {
+      const w = rng.range(14, 30), h = rng.range(18, 90), d = rng.range(14, 30);
+      (rng.next() < 0.5 ? a : b).push([this.sideX(rng, clear + w / 2, spread), 0, rz(), w, h, d]);
+    }
+    const tex = this.night ? this.windows() : null;
+    const mat = (color) => this.mat(color, tex ? { emissive: '#ffffff', emissiveMap: tex, map: tex } : {});
+    this.instances(group, this.geo.tower, mat(L.building), a);
+    this.instances(group, this.geo.tower, mat(L.buildingAlt), b);
+  }
+
+  /** A small canvas of lit and dark windows, stretched over each building (made once per trip). */
+  windows() {
+    if (this.windowsTex) return this.windowsTex;
+    const c = document.createElement('canvas');
+    c.width = 32; c.height = 64;
+    const x = c.getContext('2d');
+    x.fillStyle = '#0d0f16';
+    x.fillRect(0, 0, 32, 64);
+    const rng = new Rng(this.seed + 17);
+    for (let j = 2; j < 62; j += 4) for (let i = 2; i < 30; i += 4) {
+      if (rng.next() < 0.45) continue;
+      x.fillStyle = rng.next() < 0.8 ? this.L.windows : '#9fd0ff';
+      x.fillRect(i, j, 2, 2);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.NearestFilter;
+    this.disposables.push(tex);
+    return (this.windowsTex = tex);
   }
 
   road(group, z0, zc, biome) {

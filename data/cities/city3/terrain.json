@@ -22,8 +22,8 @@
       "id": "northern-fields",
       "type": "fields",
       "name": {
-        "en": "Northfield Farms",
-        "bn": "নর্থফিল্ড খামার"
+        "en": "Kingsmead Farms",
+        "bn": "কিংসমিড খামার"
       },
       "rect": {
         "col0": -2,
@@ -395,7 +395,7 @@
     ]
   },
   "bridge": {
-    "id": "harbour-bridge",
+    "id": "reach-bridge",
     "name": {
       "en": "Reach Bridge",
       "bn": "রিচ ব্রিজ"

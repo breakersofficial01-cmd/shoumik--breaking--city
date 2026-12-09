@@ -1,5 +1,5 @@
 {
-  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/weather.json — frequent light DRIZZLE: short dry spells, long soft showers, fine slow drops, fog closing in and greying, hardly any thunder. A first visit starts in the drizzle.",
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/weather.json — frequent light DRIZZLE: short dry spells, long soft showers, fine slow drops, fog closing in and greying, hardly any thunder. A first visit starts in the drizzle. Roadmap 3 C7: the drizzle fog is a little lighter (wet.fogFactor / fogMix) and every morning from 6:30 to 8:30 is dry and clearer (clearHours), so the clock tower and the wheel stand out for screenshots.",
   "dryMinutes": [
     1,
     2.5
@@ -27,9 +27,9 @@
   },
   "wet": {
     "darken": 0.3,
-    "fogFactor": 0.8,
+    "fogFactor": 0.88,
     "fogColor": "#8e96a2",
-    "fogMix": 0.7,
+    "fogMix": 0.6,
     "sunFactor": 0.5,
     "skyTint": "#9aa2ae",
     "skyMix": 0.6,
@@ -41,5 +41,11 @@
       1800
     ],
     "flash": 0.6
+  },
+  "clearHours": {
+    "from": 6.5,
+    "to": 8.5,
+    "fadeHours": 0.3,
+    "fogFactor": 1.5
   }
 }

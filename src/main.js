@@ -127,7 +127,7 @@ async function boot() {
   let tripScene = null;
   if (trip) {
     try {
-      tripScene = new TravelScene({ cfg: config.get('travel'), mode: trip.mode, toName: pickName(cityEntry(citiesCfg, cityId)?.name), carColor: trip.vehicle?.color, autoContinue: debug.flag('autostart') === '1' });
+      tripScene = new TravelScene({ cfg: config.get('travel'), mode: trip.mode, toName: pickName(cityEntry(citiesCfg, cityId)?.name), carColor: trip.vehicle?.color, autoContinue: debug.flag('autostart') === '1', variant: debug.flag('tripScene') });
     } catch (err) {
       log.warn('trip scene could not start; using the loading screen', err);
     }

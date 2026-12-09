@@ -99,9 +99,49 @@ included, empty = no limit), `districts` (`"all"` or a list of district ids), `w
 Posters only appear in slots of their own shape; empty slots show the default poster of that
 shape (`settings.defaults`). Bad rows are skipped and logged.
 
-Later as a Google Sheet tab "Posters" with the same column names (one row per poster);
-`districts` as a comma-separated list. (The sheet adapter for posters is not written yet —
-lessons first.)
+`cities` (Roadmap 3): `"all"` = the poster shows in every city, or a list of city ids =
+only there. City ids: `breaking` (Breaking City), `city2` (Shoumik City), `city3` (White
+Mountain City).
+
+### 2a. Posters from the Google Sheet (Roadmap 3 C7)
+You can manage posters from the game's Google Sheet instead of editing `data/posters.json`.
+
+**One-time setup (5 minutes):**
+1. In the Google Sheet "Breaking City — Game Data", add a new tab and name it exactly **Posters**.
+2. Put these column names in the first row (any order):
+   `id, image, shape, link, start_date, end_date, districts, cities, weight, active`
+   (A ready example is in `tools/sheets/posters-sample.csv` — File → Import → Upload it.)
+3. Open Extensions → Apps Script, paste the new `tools/sheets/Code.gs` over the old one, then
+   Deploy → Manage deployments → ✏️ Edit → Version: **New version** → Deploy. The web-app link
+   stays the same, so nothing else changes.
+
+**One row = one poster:**
+| column | what to write | example |
+|---|---|---|
+| id | a short unique name, no spaces | `biology-winter-batch` |
+| image | the picture file in the `posters/` folder | `posters/breaking-biology-tall.jpg` |
+| shape | `wide`, `16:9` or `tall` | `tall` |
+| link | where a tap goes (or empty) | `https://youtu.be/...` |
+| start_date / end_date | `2026-12-31` style dates, empty = no limit | `2026-12-01` |
+| districts | `all`, or district ids with commas | `all` |
+| **cities** | **`all`** = every city, or city ids with commas | `city2, city3` |
+| weight | bigger = shown more often (1–5) | `2` |
+| active | `TRUE` or `FALSE` (FALSE hides it) | `TRUE` |
+
+**The `cities` column in simple words:** write `all` to show the poster in all three cities.
+Write `breaking` to show it only in Breaking City, `city2` only in Shoumik City, `city3` only in
+White Mountain City, or several with commas: `breaking, city3`. Capital letters and extra
+spaces are fine. An empty `cities` cell counts as `all`.
+
+**Good to know:**
+- When the Posters tab has at least one good row, the game uses the tab and ignores the
+  posters in `data/posters.json`. Without the tab (or with no internet) the file is used.
+- Rows with a mistake (unknown shape, a wrong date, a `cities` cell with only commas) are skipped;
+  the other rows still work. Open the game with `?debug=1` to see why a row was skipped.
+- Changes show up within about 30 minutes (`data/sheet.json → refreshMinutes`), or at once
+  after reopening the game.
+- The picture itself must still be uploaded to the `posters/` folder of the website
+  (`posters/README.md` has the sizes).
 
 ## 2b. Reward codes — `data/rewards.json` (Session 7)
 Codes players unlock by finishing lessons (shown in Shoumik's profile card with a Copy button).

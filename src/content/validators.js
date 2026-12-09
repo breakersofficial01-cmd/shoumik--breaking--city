@@ -190,6 +190,17 @@ export function validatePlaces(raw) {
 }
 
 export const POSTER_SHAPES = ['wide', '16:9', 'tall'];
+
+/** 'all' / '' / missing → 'all'; ['a', 'b'] or "a, b" / "a; b" → ['a', 'b'] (lowercase when `lower`). */
+function idsOrAll(v, lower = false) {
+  const fix = (x) => (lower ? x.trim().toLowerCase() : x.trim());
+  if (Array.isArray(v)) {
+    const list = v.filter(isText).map(fix);
+    return list.length === 1 && list[0].toLowerCase() === 'all' ? 'all' : list;
+  }
+  if (!isText(v) || v.trim().toLowerCase() === 'all') return 'all';
+  return v.split(/[,;]/).map(fix).filter(Boolean);
+}
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -214,19 +225,17 @@ export function validatePosters(raw) {
     const link = isText(p.link) ? p.link.trim() : '';
     if (link && !isHttpUrl(link)) return skip('link is not a valid http(s) address');
     for (const key of ['startDate', 'endDate']) if (isText(p[key]) && !DATE.test(p[key].trim())) return skip(`${key} must look like 2026-12-31`);
-    let districts = 'all';
-    if (Array.isArray(p.districts)) districts = p.districts.filter(isText).map((d) => d.trim());
-    else if (isText(p.districts) && p.districts.trim() !== 'all') districts = p.districts.split(',').map((d) => d.trim()).filter(Boolean);
-    // Roadmap 3 C5: cities = 'all' (default) or city ids (list or "breaking,city2").
-    let cities = 'all';
-    if (Array.isArray(p.cities)) cities = p.cities.filter(isText).map((c) => c.trim());
-    else if (isText(p.cities) && p.cities.trim() !== 'all') cities = p.cities.split(',').map((c) => c.trim()).filter(Boolean);
+    // districts / cities: 'all' (default, any letter case, or empty) or a list of ids — a JSON list
+    // or text "a, b" / "a; b" (Roadmap 3 C5 cities; C7: from the sheet's Posters tab too).
+    const districts = idsOrAll(p.districts);
+    const cities = idsOrAll(p.cities, true);
+    if (cities !== 'all' && cities.length === 0) return skip('cities is empty: write all, or city ids like city2, city3');
     const weight = Number(p.weight);
     seen.add(p.id);
     items.push({
       id: p.id.trim(), image: p.image.trim(), shape, link,
       startDate: isText(p.startDate) ? p.startDate.trim() : '', endDate: isText(p.endDate) ? p.endDate.trim() : '',
-      districts, cities, weight: Number.isFinite(weight) && weight > 0 ? weight : 1, active: p.active !== false,
+      districts, cities, weight: Number.isFinite(weight) && weight > 0 ? weight : 1, active: p.active !== false && !/^(false|0|no|off)$/i.test(String(p.active ?? '').trim()),
     });
   });
   return { items, defaults: raw?.settings || {}, skipped };

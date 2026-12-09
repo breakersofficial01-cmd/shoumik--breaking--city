@@ -11,7 +11,35 @@
       "look": "breaking",
       "ready": true,
       "files": [],
-      "content": []
+      "content": [],
+      "postcard": {
+        "sky": [
+          "#ff6a3d",
+          "#ffd08a"
+        ],
+        "sun": "#fff1b8",
+        "water": "#2e6aa8",
+        "skyline": {
+          "color": "#3a2340",
+          "windows": "#ffe08a",
+          "count": 22,
+          "minH": 0.16,
+          "maxH": 0.42
+        },
+        "landmarks": [
+          {
+            "type": "spire",
+            "x": 0.3,
+            "h": 0.5
+          },
+          {
+            "type": "bridge",
+            "x": 0.72,
+            "h": 0.22
+          }
+        ],
+        "icons": "🛺 🚌 🍵"
+      }
     },
     {
       "id": "city2",
@@ -53,7 +81,8 @@
         "streetExtras",
         "shops",
         "interiors",
-        "mapView"
+        "mapView",
+        "quality"
       ],
       "arrival": {
         "_comment": "Where a trip to this city ends, per travel mode (the travel counters of data/cities/city2/travel.json).",
@@ -62,6 +91,39 @@
         "ship": "ferry-terminal",
         "heli": "financial-heliport",
         "car": "toll-north"
+      },
+      "postcard": {
+        "sky": [
+          "#1c2a6e",
+          "#ff8a5c"
+        ],
+        "sun": "#ffd27a",
+        "water": "#1d3c6e",
+        "skyline": {
+          "color": "#141a2e",
+          "windows": "#ffd98a",
+          "count": 30,
+          "minH": 0.22,
+          "maxH": 0.7
+        },
+        "landmarks": [
+          {
+            "type": "statue",
+            "x": 0.16,
+            "h": 0.62
+          },
+          {
+            "type": "spire",
+            "x": 0.58,
+            "h": 0.86
+          },
+          {
+            "type": "bridge",
+            "x": 0.86,
+            "h": 0.26
+          }
+        ],
+        "icons": "🗽 🚕 🌃"
       }
     },
     {
@@ -114,7 +176,59 @@
         "ship": "docklands-pier",
         "heli": "docklands-heliport",
         "car": "toll-north"
+      },
+      "postcard": {
+        "sky": [
+          "#4a5a7a",
+          "#f2b48a"
+        ],
+        "sun": "#ffe6c0",
+        "water": "#3a5878",
+        "skyline": {
+          "color": "#2a2c38",
+          "windows": "#ffe2a0",
+          "count": 24,
+          "minH": 0.14,
+          "maxH": 0.4
+        },
+        "landmarks": [
+          {
+            "type": "clockTower",
+            "x": 0.3,
+            "h": 0.72
+          },
+          {
+            "type": "wheel",
+            "x": 0.74,
+            "h": 0.58
+          },
+          {
+            "type": "bridge",
+            "x": 0.52,
+            "h": 0.2
+          }
+        ],
+        "icons": "🕰️ 🎡 🚌"
       }
     }
-  ]
+  ],
+  "_unlockMoment": "Roadmap 3 C7: the 'New city unlocked' celebration (src/features/cityUnlock/), shown ONCE per city right after it is unlocked (save.data.cityCelebrated). It never pauses the game and closes by itself after `seconds` or with the Skip button. confetti = pieces per quality, colors = confetti colours, sound = data/audio.json sound id, pan = how much the postcard camera drifts (0..0.3). Each city's `postcard` draws its picture: sky = [top, horizon], sun, water (empty = none), skyline = rows of buildings (color, windows, count, height 0..1 of the card), landmarks = [{ type: statue | clockTower | wheel | spire | bridge, x: 0..1 across, h: 0..1 tall }], icons = emoji under the name. Owner: open the game with ?celebrate=city2 (or city3) to replay it for a screen recording.",
+  "unlockMoment": {
+    "seconds": 8,
+    "confetti": {
+      "low": 70,
+      "medium": 140,
+      "high": 220
+    },
+    "colors": [
+      "#ff4fb0",
+      "#ffd23a",
+      "#5dffb1",
+      "#5db8ff",
+      "#ff7a3d",
+      "#ffffff"
+    ],
+    "sound": "cityUnlock",
+    "pan": 0.12
+  }
 }

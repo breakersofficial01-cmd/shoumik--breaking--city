@@ -4,7 +4,10 @@
 // lightning flashes with thunder in heavy rain. The sky/fog/light changes are done by the
 // dayNight feature, which listens to weather:changed.
 //
-// Shares:  game.weather = { rain, wet }  (read-only)
+// Roadmap 3 C7: `clearHours` { from, to, fadeHours, fogFactor } (a city's weather patch, e.g. City 3)
+// = a dry, clearer spell every game morning: no rain from `from` to `to` (game hours) and the fog
+// pushed back by `fogFactor` (dayNight reads game.weather.fogBoost), so landmarks stand out.
+// Shares:  game.weather = { rain, wet, clear, fogBoost }  (read-only)
 // Sends:   weather:changed { rain }  (0..1, when it changes)
 // Listens: weather:set { rain: true|false }  (debug / tools),  quality:changed
 // Debug:   ?rain=1 starts raining;  BC.events.emit('weather:set', { rain: true })
@@ -27,6 +30,15 @@ let thunderIn = 0;
 let flash = 0;
 let lastSent = -1;
 let elapsed = 0;
+let clear = 0;         // Roadmap 3 C7: 0..1 inside the morning clear spell (cfg.clearHours)
+
+/** 0..1: how deep the game hour is inside the clear spell (ramps over fadeHours at both ends). */
+function clearAt(hour) {
+  const C = cfg.clearHours;
+  if (!C || !Number.isFinite(hour) || hour < C.from || hour >= C.to) return 0;
+  const f = Math.max(0.01, C.fadeHours ?? 0.25);
+  return Math.min(1, (hour - C.from) / f, (C.to - hour) / f);
+}
 
 const rand = ([a, b]) => a + Math.random() * (b - a);
 
@@ -99,7 +111,13 @@ export default {
     flashLight = new THREE.HemisphereLight('#dfe6ff', '#8890a8', 0);
     g.scene.add(flashLight);
     rainLoop = g.audio?.loop('rain');
-    g.weather = { get rain() { return rain; }, get wet() { return wetness; } }; // read-only for others
+    g.weather = {
+      get rain() { return rain; },
+      get wet() { return wetness; },
+      get clear() { return clear; },
+      /** Fog distance multiplier for the clear spell (1 = normal). */
+      get fogBoost() { return 1 + clear * ((cfg.clearHours?.fogFactor ?? 1) - 1); },
+    }; // read-only for others
     const forced = debug.flag('rain');
     setRaining(forced === '1' || (forced !== '0' && cfg.startRaining));
     if (target === 1 && forced === '1') rain = wetness = 1;
@@ -115,7 +133,9 @@ export default {
 
   update(dt) {
     elapsed += dt;
-    if (cfg.enabled) {
+    clear = clearAt(game.clock?.hour);
+    if (clear > 0) target = 0;          // the morning clear spell: dry, the rain clock waits
+    else if (cfg.enabled) {
       phaseLeft -= dt;
       if (phaseLeft <= 0) setRaining(target === 0);
     }

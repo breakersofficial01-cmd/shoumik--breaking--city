@@ -1,0 +1,9 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C7 perf pass): a PATCH over data/quality.json. On Low the tall avenues are seen to 165 m (210 in Breaking City; the fog follows) and small posters (pillars, bus stops) are drawn within 45 m (billboards and LED screens still from far), so City 2 stays below Breaking City in draw calls on Low.",
+  "levels": {
+    "low": {
+      "posterDistance": 45,
+      "viewDistance": 165
+    }
+  }
+}
