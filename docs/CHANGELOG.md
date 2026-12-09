@@ -2565,3 +2565,9 @@ with the models in "animals" (all of them).
   rows, guards, every side job played to MISSION PASSED with fake cars, every new fail rule) and
   part B2 (`missions-check/browser-m2.js`: map with all pins, a race against 2 AI rickshaws, the
   chase, the photo button, the area warning, the takedown, with screenshots).
+- Tested headless: `missions-check` 250 checks pass (Node parts A / A2 / A3 + browser parts B / B2).
+  smoke-test, city-check, travel-check, grow-check (baseline from main before M1: nothing moved),
+  c4-check, city2-check and city3-check give exactly the same results as on M1. The only failure in
+  every tool is the console error from the sandbox blocking Google Fonts (not a game error).
+- Known issues: rival racers start behind Shoumik, so they are off camera at the start. Gang cars
+  don't fight back yet. The passenger disappears when he gets in (no seated figure on rickshaws / CNGs).
