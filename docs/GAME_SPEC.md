@@ -45,7 +45,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
   the fields north-east of the city (Airport Road leads from the Northern Highway to its gate): a
   544 m runway (09 / 27) with markings and edge lights, a taxiway, the apron, a glass terminal with
   its name board, a control tower, three hangars, a windsock, a fence with a gate. Planes wait by
-  the hangars — taking one is a crime (1 crime; 10 crimes = 1 star) — or buy your own at **Breaking Air Planes** by the
+  the hangars — taking one is a crime (1 crime; 30 crimes = 1 star) — or buy your own at **Breaking Air Planes** by the
   hangars (Sparrow ৳5,50,000, Falcon ৳9,50,000). Arcade flying: ▲ / ▼ = throttle, stick = nose up /
   down + bank, take off from the runway, land gently, stall when too slow. **Passenger flight**:
   the ring in front of the terminal → ticket ৳১,২০০ → sit in the airliner with other passengers →
@@ -54,7 +54,7 @@ Money only comes from answering lesson questions. YouTube links open outside the
   on the roof — **Banani Sky Tower**, **Gulshan Heliport Tower** (next to Breaking Hotel),
   **Hatirjheel Sky Tower** (next to Shoumik's Culinary) and **Motijheel Trade Tower** (🚁 on the
   map). The yellow ring at the lobby is the lift: E → up on the roof (and back down). A helicopter
-  waits on every tower — taking it is a crime (1 crime; 10 crimes = 1 star) — or buy your own at **Banani Sky
+  waits on every tower — taking it is a crime (1 crime; 30 crimes = 1 star) — or buy your own at **Banani Sky
   Helicopters** (Skybird ৳3,00,000, Orange Rescue ৳4,20,000, Executive ৳7,00,000); it then waits on
   the second pad of whichever tower you go up. Arcade flying (stick = forward / back + turn, ▲ / ▼
   buttons = up / down), crash damage, get out only on the ground or a helipad. Flying high pulls the
@@ -831,15 +831,23 @@ switches between the weapons he owns; the badge next to the minimap shows the we
 - Settings → রক্ত (Blood) চালু / বন্ধ switches all blood off (pools and spray).
 
 ## 10e. Wanted stars and police (Session 6)
-**Owner rule (2026-12-04): stars come from the NUMBER of crimes.** Every crime counts once
+**Owner rule (2026-12-09, was 10 per star): stars come from the NUMBER of crimes, 30 per star.** Every crime counts once
 (`data/economy.json → wanted.crimes`, 1 each: punching or shooting someone, hitting someone with a
 vehicle, carjacking, shots fired (at most once every 3 s), murder, molotov, explosion, destroying a
 vehicle, attacking / killing police, destroying / stealing a police vehicle, stealing a helicopter or a
-plane, arson). **10 crimes = ★, 20 = ★★, 30 = ★★★, 40 = ★★★★, 50 = ★★★★★** (`wanted.starAt`).
-Kept as special rules: entering the cantonment without a pass = 10 (★ at once), attacking the army =
-50 (★★★★★ at once, section 10j), attacking an officer inside Police HQ = 10 (★ at once + the HQ fight,
-section 11). When no police unit has seen him for 14 s the stars blink and one star fades (the count
-drops back to the start of the star below). Save v8 turned old saved heat into the same stars.
+plane, arson). **30 crimes = ★, 60 = ★★, 90 = ★★★, 120 = ★★★★, 150 = ★★★★★** (`wanted.starAt`).
+Special rules (`wanted.minStars`: at least that many stars at once, the count jumps to that star):
+**taking a police car or dragging its officer out = ★ at once and the police chase him** (2026-12-09),
+entering the cantonment without a pass = ★, attacking the army = ★★★★★ (section 10j), attacking an
+officer inside Police HQ = ★ + the HQ fight (section 11). When no police unit has seen him for 14 s the
+stars blink and one star fades (the count drops back to the start of the star below). Save v8 turned
+old saved heat into the same stars; save v9 multiplies a saved count by 3 (same stars at 30 per star).
+- **Police cars (2026-12-09)**: only police officers drive police pickups / jeeps
+  (`data/traffic.json → policeDriven`). Dragging the officer out = `stealPolice`: ★ at once, the officer
+  falls, gets up and chases him with the other units. A police driver who jumps out of a burning car
+  just walks away (no chase when he is not wanted).
+- **Tank (2026-12-09)**: police and army bullets only spark on a tank (`data/vehicles.json → tank.bulletproof`):
+  Shoumik inside loses no health and the tank takes no bullet damage (rockets / explosions still hurt it).
 
 | Stars | Police (`data/police.json → levels`) |
 |---|---|
@@ -847,7 +855,7 @@ drops back to the start of the star below). Save v8 turned old saved heat into t
 | ★★ | 4 officers with pistols |
 | ★★★ | + 2 police pickups that chase and ram; the crew jumps out when he is on foot |
 | ★★★★ | + the black-uniform unit with rifles, black pickups, road blocks ahead of him while he drives |
-| ★★★★★ | everything; the **helicopter** (spotlight + gunner, can be shot down) comes only after **50 more crimes** at 5 stars (`wanted.helicopterAfter`) — not with the 5th star |
+| ★★★★★ | everything; the **helicopter** (spotlight + gunner, can be shot down) comes only after **150 more crimes** at 5 stars (`wanted.helicopterAfter`) — not with the 5th star |
 
 Counts are scaled by quality (`data/quality.json → police`: Low 0.6, Medium 0.85, High 1).
 No real police names, crests or logos.
@@ -980,7 +988,7 @@ weapons (`data/economy.json → wasted`).
 - **Counts** (`data/army.json → quality`): Low 3 soldiers, 1 tank (alert: +2 soldiers, 1 truck,
   1 tank); Medium 5 soldiers, 2 tanks, 3 trucks; High 8 soldiers, 3 tanks, 4 trucks.
 - Numbers: `data/army.json` (base layout, routes, posts, rules, soldier, truck, tank), crimes
-  `data/economy.json → wanted.crimes` (trespassArmy 10 = 1 star, attackArmy 50 = 5 stars; crime counts since 2026-12-04), the tank type
+  `data/economy.json → wanted.crimes` (wanted.minStars: trespassArmy = 1 star, attackArmy = 5 stars; 30 crimes per star since 2026-12-09), the tank type
   `data/vehicles.json → types.tank`, strings `army.*`.
 
 ## 10k. Jolt Physics extras (2026-12-01)
@@ -1320,6 +1328,11 @@ rainSplashes, wetReflections, carLights, carSpotLights, birds`.
   Finishing any Lesson Check or Quiz Class round while wanted with ≥ `studyEscape.minCorrect` (1) right
   answers = all police and the army leave, stars 0, no new stars for `studyEscape.freeSeconds` (60 s).
   Feature `studyEscape`, settings `data/economy.json → studyEscape`.
+- **One class, one reward (2026-12-09)**: when he is wanted AND his health is at or below 50 % the police
+  card first asks "পুলিশ থেকে মুক্তি" (lose the police) or "স্বাস্থ্য ফেরত" (health back) (desktop Y / T / N),
+  then the institute. Only the chosen reward is given: a health class does not stop the chase, a police
+  class does not heal. The green health card is not shown while wanted (it asks the police card to show
+  the choice: `rescue:choice`). The reward travels as `class:open { institute, reward }`.
 - **Study to heal (2026-12-03)**: when health falls to 50 % (lost half) and again at 25 % (lost 75 %) a
   green card offers a class (institute buttons / "না, দরকার নেই" / 12 s = no; desktop T / X). Each level
   offers once on the way down and again after he heals above it. Finishing the Lesson Check or Quiz

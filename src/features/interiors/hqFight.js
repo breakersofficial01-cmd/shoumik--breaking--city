@@ -3,7 +3,7 @@
 //
 // Inside Police HQ the officers normally just stand guard. The first time Shoumik hurts or kills
 // one of them the ALARM goes off:
-//   - crime 'policeHqAttack' (data/economy.json → wanted.crimes, 10 = at least 1 star at once),
+//   - crime 'policeHqAttack' (data/economy.json → wanted.minStars: at least 1 star at once),
 //     so the street police come and wait for him at the HQ door (interiors rule: police wait outside)
 //   - every officer still alive in the lobby draws his gun, turns to Shoumik and shoots
 //     (the player feature lets this damage through indoors: player:damage { indoor: true })

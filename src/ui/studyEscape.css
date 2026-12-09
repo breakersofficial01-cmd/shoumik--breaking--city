@@ -41,3 +41,5 @@
 .health-offer { box-shadow: 0 0 0 2px #2fbf71, 0 0 18px rgba(47, 191, 113, 0.55); }
 .health-offer h3 { color: #7dffb0; }
 .health-offer.stacked { top: calc(var(--safe-top) + 250px); }
+/* Police-or-health choice (2026-12-09): the health button is red-pink, the police one green. */
+.escape-heal { background: linear-gradient(180deg, #ff5c8a, #c2335e); }

@@ -1,8 +1,10 @@
 // Feature: crime (Session 6). Turns crimes into wanted stars and keeps Shoumik's crime stats.
 //
-// Wanted level (OWNER RULE 2026-12-04): stars come from the NUMBER of crimes. `heat` is the crime
-// count: every crime adds wanted.crimes[type] (data/economy.json; 1 for almost every crime) and the
-// number of stars is how many wanted.starAt values it has passed (10 → 1 star, 20, 30, 40, 50 → 5).
+// Wanted level (OWNER RULE 2026-12-09, was 10 per star): stars come from the NUMBER of crimes. `heat`
+// is the crime count: every crime adds wanted.crimes[type] (data/economy.json; 1 each) and the number
+// of stars is how many wanted.starAt values it has passed (30 → 1 star, 60, 90, 120, 150 → 5).
+// wanted.minStars[type] = a crime that brings at least that many stars at once (stealing a police
+// car = 1 star; attacking the army = 5): the count jumps up to that star's starAt.
 // The police helicopter is NOT sent with the 5th star: only after wanted.helicopterAfter MORE crimes
 // while he has 5 stars (wanted:changed { helicopter: true }; the police feature sends it then). While stars are up and
 // no police unit can see him (police:sight { seen: false }) for wanted.fadeSeconds, one star
@@ -107,7 +109,10 @@ function onCrime({ type }) {
   if (amnesty > 0) return; // he has just paid for his crimes: stay free
   grace = W.seenGraceSeconds;
   unseen = 0;
-  setHeat(heat + points);
+  let next = heat + points;
+  const least = W.minStars?.[type];
+  if (least > 0) next = Math.max(next, W.starAt[Math.min(least, W.starAt.length) - 1]);
+  setHeat(next);
 }
 
 function clear() {

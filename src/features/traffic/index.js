@@ -11,7 +11,8 @@
 //   listens  traffic:adopt { id }        somebody hands us a vehicle with a driver to look after
 //            (a vehicle the player takes simply stops being ours: its driver is no longer 'ai')
 //            vehicle:burning { id }      the driver jumps out
-//   sends    vehicle:driverEjected { x, z, heading, archetype, angry, flee }   (pedestrians make him a person)
+//   sends    vehicle:driverEjected { x, z, heading, archetype, angry, flee, police }   (pedestrians make him a person;
+//            police = a police car's driver: the police feature makes him an officer)
 //            vehicle:horn { id, x, z, kind, ai }
 
 import { debugLine } from '../../core/debug.js';
@@ -55,6 +56,7 @@ function bail(v, flee) {
   game.events.emit('vehicle:driverEjected', {
     x: v.x - left.x * side, z: v.z - left.z * side, heading: v.heading,
     archetype: v.tags.riderArchetype || null, angry: false, flee,
+    police: !!v.tags.police, // a police driver: the police feature makes him an officer (who walks away if not wanted)
   });
   v.driver = null;
   v.brain = null;
@@ -97,6 +99,8 @@ function trySpawn() {
   const v = fleet.create(type, { x, z, heading: lane.heading });
   if (!v) return false;
   v.driver = 'ai';
+  // Owner 2026-12-09: police cars are driven only by police officers (data/traffic.json → policeDriven).
+  if (cfg.policeDriven?.types?.includes(type)) v.tags.police = true;
   driver.attach(v, c, r, d);
   const slow = roads.jamAt(x, z);
   v.launch(v.T.cruise * (slow ? slow.speedFactor : 1) * 0.8);

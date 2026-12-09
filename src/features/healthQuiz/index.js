@@ -8,17 +8,22 @@
 //    the first institute, keys.no closes it.
 //    Each threshold offers once on the way down. It is re-armed when health climbs back above it
 //    (health pack, clinic, rest, revive), so the next fall offers again.
-// 2. THE HEAL. Finishing a Lesson Check or Quiz Class round (class:finished) that he opened from
-//    this card, with at least minCorrect right answers, sets health to 100 % (player:heal { full }).
+// 2. THE HEAL. Finishing a Lesson Check or Quiz Class round (class:finished) that was opened FOR
+//    HEALTH (class:open { reward: 'heal' } — from this card or the police card's choice), with at
+//    least minCorrect right answers, sets health to 100 % (player:heal { full }).
 //    Too few right answers: no heal (a toast says so once Class Mode closes).
+//    WANTED (owner 2026-12-09): one class gives ONE reward. While he has wanted stars this card is
+//    not shown: rescue:choice asks the studyEscape card to offer the choice "lose the police OR get
+//    health back"; a class chosen for the police does not heal.
 // 3. THE SETTING. Settings → "Health class offer" On / Off (save.data.settings.healthQuiz, default
 //    On). Off = no card; data healthQuiz.enabled:false switches it off for everybody.
 // The card's text is Bangla (CLAUDE.md quiz rule: data/ui.json → questionLanguage).
 // Card styles: src/ui/studyEscape.css (.escape-offer shared with the police card, .health-offer).
 //
-// Events  listens health:changed { value, max, delta }, class:finished { correct }, class:closed,
-//                 player:died, player:busted, settings:healthQuiz { on }
-//         sends   class:open { institute }, player:heal { full }, toast:show { key }
+// Events  listens health:changed { value, max, delta }, class:open { reward }, class:finished { correct },
+//                 class:closed, wanted:changed { stars }, player:died, player:busted, settings:healthQuiz { on }
+//         sends   class:open { institute, reward: 'heal' }, player:heal { full }, toast:show { key },
+//                 rescue:choice { pct } (wanted: the police card asks police-or-health instead)
 
 import { tl, numIn, pickName } from '../../ui/i18n.js';
 import { esc } from '../../ui/overlay.js';
@@ -29,13 +34,17 @@ let card = null;          // the offer card element (null = not built yet)
 let left = 0;             // seconds before an unanswered offer closes by itself
 let pct = 100;            // health % shown on the card
 let fired = new Set();    // thresholds already offered on this way down
-let pending = false;      // true while a class opened from this card is running
+let pending = false;      // true while a class opened for health (reward 'heal') is running
+let stars = 0;            // last known wanted level (wanted: the police card asks the choice)
 let afterClass = null;    // toast key to show once Class Mode closes ('healthQuiz.healed' | 'healthQuiz.failed')
 let offs = [];
 
 const C = () => game.config.get('economy').healthQuiz || {};
 const L = () => game.config.get('ui').questionLanguage || 'bn';
 const on = () => C().enabled !== false && game.save.data.settings.healthQuiz !== false;
+/** The police card is there to ask "police or health?" while wanted. */
+const escapeOn = () => game.config.get('features').studyEscape !== false
+  && game.config.get('economy').studyEscape?.enabled !== false;
 const thresholds = () => (C().thresholds || [0.5, 0.25]).slice().sort((a, b) => b - a);
 /** Institutes to offer: the configured ones that have at least one active question. */
 const ready = () => {
@@ -96,8 +105,7 @@ function hide() {
 
 function accept(institute) {
   hide();
-  pending = true;
-  game.events.emit('class:open', { institute });
+  game.events.emit('class:open', { institute, reward: 'heal' }); // → pending (class:open listener)
 }
 
 /** Mark thresholds at or above the current share as already passed (no offer for them). */
@@ -118,7 +126,10 @@ function onHealth({ value = 0, max = 100, delta = 0 } = {}) {
   if (!crossed.length) return;
   crossed.forEach((t) => fired.add(t));
   pct = Math.round(share * 100);
-  if (on() && !game.paused && !pending) offer();
+  if (!on() || game.paused || pending) return;
+  // Wanted: one class = one reward, so the police card asks "police or health?" instead.
+  if (stars > 0 && escapeOn()) { hide(); game.events.emit('rescue:choice', { pct }); return; }
+  offer();
 }
 
 function onFinished({ correct = 0 } = {}) {
@@ -149,7 +160,13 @@ export default {
     window.addEventListener('keydown', onKey);
     offs = [
       g.events.on('health:changed', onHealth),
+      g.events.on('class:open', ({ reward = null } = {}) => { pending = reward === 'heal'; }),
       g.events.on('class:finished', onFinished),
+      // Wanted now: the police card takes over (it asks police-or-health while health is low).
+      g.events.on('wanted:changed', ({ stars: n = 0 } = {}) => {
+        if (n > stars && escapeOn()) hide();
+        stars = n;
+      }),
       // The toast is shown once Class Mode closes (it would be hidden under the class screen).
       g.events.on('class:closed', () => {
         if (afterClass) g.events.emit('toast:show', { key: afterClass, seconds: 5 });
@@ -181,5 +198,6 @@ export default {
     card = null;
     fired = new Set();
     pending = false;
+    stars = 0;
   },
 };

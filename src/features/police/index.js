@@ -154,6 +154,7 @@ function shootFrom(x, y, z, accuracy, damage) {
     game.events.emit('player:damage', { amount: damage, by: 'police', x, z });
   } else if (p.vehicle) {
     ctx.fx.spark(t.x, ty, t.z);
+    if (p.vehicle.T?.bulletproof) return; // 2026-12-09: inside a tank bullets cannot hurt him
     ctx.fleet.damage(p.vehicle, damage * 2);
     game.events.emit('player:damage', { amount: damage * game.config.get('combat').player.vehicleBulletShare, by: 'police', x, z });
   }
@@ -361,7 +362,14 @@ export default {
       g.events.on('police:standDown', standDown),
       g.events.on('player:attack', onPlayerAttack),
       g.events.on('explosion', onExplosion),
-      g.events.on('vehicle:driverEjected', ({ x, z, police }) => { if (police) spawnOfficer(level()?.swat ? 'swat' : 'police', x, z, !!level()?.armed); }),
+      // A police driver out of his car becomes an officer: he chases Shoumik if he is wanted
+      // (taking a police car = 1 star), else he just walks away (his car caught fire).
+      g.events.on('vehicle:driverEjected', ({ x, z, police }) => {
+        if (!police) return;
+        const o = spawnOfficer(level()?.swat ? 'swat' : 'police', x, z, !!level()?.armed);
+        if (stars === 0) o.retreat();
+        else o.knockDown(); // thrown to the ground: he gets up and chases (no arrest at the car door)
+      }),
       g.events.on('vehicle:entered', ({ id, jacked }) => {
         const v = fleet.vehicles.find((x) => x.id === id);
         cars = cars.filter((c) => c.v !== v);

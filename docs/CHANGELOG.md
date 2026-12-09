@@ -2347,3 +2347,27 @@ with the models in "animals" (all of them).
 - `tools/people-check.js`: `--ids a,b` photographs only those bodies, `--dist` = camera distance,
   plus an idle row.
 - Tested headless: people-check (mixamo, police) and smoke-test pass with no console errors.
+
+## 2026-12-09 — Fixes: police cars, 30 crimes per star, bulletproof tank, police-or-health choice (owner report)
+- **Police cars are driven only by police** (`data/traffic.json → policeDriven`, `src/features/traffic/`):
+  police pickups / jeeps in traffic now carry a police officer (tags.police). Dragging him out is
+  `stealPolice` = **1 star at once** and the police chase Shoumik; the officer falls down for 2-4 s
+  (`src/features/police/index.js`, so he is not arrested at the car door), gets up and chases. The
+  crime is now sent before the driver is thrown out (`src/features/vehicles/boarding.js`). A police
+  driver jumping out of a burning car walks away when Shoumik is not wanted.
+- **30 crimes per star** (`data/economy.json → wanted`): 30 = ★, 60 = ★★, 90 = ★★★, 120, 150 = ★★★★★;
+  helicopter after 150 more crimes at 5 stars; maxHeat 400. New `wanted.minStars` (crimes that give
+  at least N stars at once: stealPolice 1, trespassArmy 1, policeHqAttack 1, attackArmy 5) replaces the
+  old 10 / 50 crime counts (`src/features/crime/`). Save v9 (migration 8): a saved crime count × 3.
+- **Tank is bulletproof** (`data/vehicles.json → tank.bulletproof`): police (officers, cars, helicopter)
+  and army bullets only spark; Shoumik's health and the tank's health do not go down.
+- **One class, one reward** (`src/features/studyEscape/`, `src/features/healthQuiz/`): wanted AND health
+  ≤ 50 % → the card asks "পুলিশ থেকে মুক্তি" or "স্বাস্থ্য ফেরত", then the institute; only the chosen
+  reward is given (before, a class opened from the health card also sent the police away). New strings
+  `escape.choiceTitle / choiceText / pickEscape / pickHeal / choiceKeys`, key `studyEscape.keys.heal` (T).
+- Tools: crime-check (30 / 60 / 90 crimes, police-car theft = 1 star, helicopter at 300), escape-check
+  (the choice: heal keeps the chase, police keeps low health), army-check / heli-check (crimes 300).
+- Tested headless: crime-check, escape-check, health-quiz-check, smoke-test pass with no console errors;
+  a scratch check confirmed a police car jacked from traffic = 1 star + chasing officer, and 6 police
+  shots at Shoumik in a tank left his health at 100. One crime-check run failed late because a
+  molotov's building fire happened to burn Shoumik (random; the re-run passed).

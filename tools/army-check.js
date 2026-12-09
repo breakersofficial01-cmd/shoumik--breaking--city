@@ -246,7 +246,7 @@ const server = http.createServer((req, res) => {
     // Sitting in a vehicle does not clear stars. (Owner rule 2026-12-04: the police helicopter only
     // comes after 50 more crimes at 5 stars, so stars can fade during the long chase above when nobody
     // sees him — give him 5 stars + the helicopter again first, as the old 5 stars were.)
-    await page.evaluate(() => window.BC.events.emit('wanted:set', { crimes: 100 }));
+    await page.evaluate(() => window.BC.events.emit('wanted:set', { crimes: 300 })); // 5 stars + 150 more (owner rule 2026-12-09)
     const drove = await page.evaluate(async () => {
       const g = window.BC, p = g.player.position;
       const v = g.fleet.create('sedan', { x: p.x + 2.5, z: p.z, heading: 0 });

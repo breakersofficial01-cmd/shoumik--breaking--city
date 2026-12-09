@@ -170,7 +170,41 @@ const BN = /[০-৯]/;
     check((await curStars()) === 0, 'no new stars during the free time');
     check(!(await cardShown()), 'no offer during the free time');
 
-    // 8. not wanted: a class does nothing special
+    // 8. OWNER RULE 2026-12-09: wanted AND low health → ONE class = ONE reward. The card asks
+    //    "police or health?" and only the chosen one is given.
+    const hp = () => page.evaluate(() => { const h = window.BC.player.health; return h.value / h.max; });
+    const pickAndPlay = async (what) => {
+      await page.click(`.escape-offer [data-pick="${what}"]`);
+      await wait(300);
+      if (await page.evaluate(() => document.querySelector('#class-mode').hidden)) {
+        await page.click('.escape-offer [data-inst]'); // two institutes: the second question
+        await wait(400);
+      }
+      check(await page.evaluate(() => !document.querySelector('#class-mode').hidden), `choosing ${what} opens Class Mode`);
+      await playQuiz(3);
+      await page.keyboard.press('Escape');
+      await wait(600);
+    };
+    const hurtTo = async (share) => {
+      await page.evaluate((k) => { const h = window.BC.player.health; window.BC.events.emit('player:damage', { amount: h.value - h.max * k }); }, share);
+      await wait(400);
+    };
+    await ev('wanted:set', { stars: 1 });
+    await wait(300);
+    await hurtTo(0.4);
+    check(await page.evaluate(() => !!document.querySelector('.escape-offer:not([hidden]) [data-pick="heal"]')), 'wanted + low health: the card asks police or health');
+    check(await page.evaluate(() => !document.querySelector('.health-offer:not([hidden])')), 'no second health card at the same time');
+    await shot('choice');
+    await pickAndPlay('heal');
+    check((await hp()) > 0.99, `chose health: health back to 100% (${(await hp()).toFixed(2)})`);
+    check((await curStars()) === 1, `chose health: the police are still after him (${await curStars()})`);
+    await hurtTo(0.4);
+    check(await page.evaluate(() => !!document.querySelector('.escape-offer:not([hidden]) [data-pick="escape"]')), 'health falls again while wanted: the choice again');
+    await pickAndPlay('escape');
+    check((await curStars()) === 0, `chose police: stars 0 (${await curStars()})`);
+    check((await hp()) < 0.5, `chose police: health NOT restored (${(await hp()).toFixed(2)})`);
+
+    // 9. not wanted: a class does nothing special
     check(problems.length === 0, `no console errors ${problems.slice(0, 3).join(' | ')}`);
   } catch (err) {
     console.error(err);

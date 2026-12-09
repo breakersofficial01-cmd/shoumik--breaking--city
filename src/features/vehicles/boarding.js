@@ -13,8 +13,9 @@
 //   vehicle:entered { id, type, jacked, passenger }    vehicle:exited { id, type, passenger }
 //   vehicle:driverEjected { x, z, heading, archetype, angry, flee, vehicleId } (vehicleId: the owner may come back for it)
 //   crime:committed { type: 'carjack' | 'stealPolice', x, z }   (wanted stars)
-//   A police pickup (driver 'police', tags.police) can be jacked too: its driver is sent out
-//   with police: true and the police feature turns him into an angry officer.
+//   A police pickup / jeep (tags.police: a chasing car, or one in traffic — only police officers
+//   drive them) can be jacked too: its driver is sent out with police: true and the police feature
+//   turns him into an officer who chases him (stealPolice = 1 star at once).
 //   controls:mode { mode: 'driving' | 'onFoot' }       player:action { name, … }
 
 import { gripsOf } from '../../entities/people/reach.js';
@@ -65,8 +66,10 @@ export class Boarding {
     const angry = this.rng.chance(this.cfg.ejectAngry);
     const ev = this.game.events;
     const police = !!v.tags.police;
-    ev.emit('vehicle:driverEjected', { x: _door.x, z: _door.z, heading: v.heading, archetype: v.tags.riderArchetype || null, angry: angry || police, flee: !angry && !police, police, vehicleId: v.id });
+    // The crime first (2026-12-09): stealing a police car = 1 star at once, so the officer thrown
+    // out already knows he is wanted and chases him.
     ev.emit('crime:committed', { type: police ? 'stealPolice' : 'carjack', x: v.x, z: v.z });
+    ev.emit('vehicle:driverEjected', { x: _door.x, z: _door.z, heading: v.heading, archetype: v.tags.riderArchetype || null, angry: angry || police, flee: !angry && !police, police, vehicleId: v.id });
     ev.emit('danger:raised', { x: v.x, z: v.z, radius: this.cfg.jackDangerRadius, source: 'player' });
   }
 

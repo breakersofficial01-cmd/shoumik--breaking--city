@@ -560,6 +560,8 @@
       "handling": 0.35,
       "mass": 42000,
       "health": 2600,
+      "bulletproof": true,
+      "_bulletproof": "Owner 2026-12-09: police and army bullets only spark on the armour: Shoumik inside loses no health and the tank takes no bullet damage (rockets, shells and explosions still hurt it).",
       "colors": ["#56622f", "#4f5a2b"],
       "seat": [0, 1.6, 0],
       "closed": true,

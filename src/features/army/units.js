@@ -236,6 +236,7 @@ export class Units {
       game.events.emit('player:damage', { amount: damage, by: 'army', x, z });
     } else if (p.vehicle) {
       fx.spark(t.x, ty, t.z);
+      if (p.vehicle.T?.bulletproof) return; // 2026-12-09: inside a tank bullets cannot hurt him
       if (p.vehicle.distanceTo) fleet.damage(p.vehicle, damage * 2);
       game.events.emit('player:damage', { amount: damage * this.ctx.combat.player.vehicleBulletShare, by: 'army', x, z });
     }

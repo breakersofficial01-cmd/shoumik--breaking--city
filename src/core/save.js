@@ -13,7 +13,7 @@
 import { events } from './events.js';
 import { log } from './debug.js';
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 // Roadmap 3 C3: the first city's edges in metres (14 x 16 blocks of 96 m + one 14 m road,
 // centred on 0, 0 — data/world.json → grid.anchor). Kept here as a historical fact for migration 6.
@@ -65,6 +65,12 @@ const MIGRATIONS = {
     if (!Number.isFinite(heat) || heat <= 0) return { ...old, wanted: null };
     const stars = OLD_HEAT_STARS.filter((at) => heat >= at).length;
     return { ...old, wanted: { heat: stars * 10 } };
+  },
+  // v8 → v9 (owner 2026-12-09): 30 crimes per star instead of 10 — a saved chase keeps its stars.
+  8: (old) => {
+    const heat = old.wanted?.heat;
+    if (!Number.isFinite(heat) || heat <= 0) return old;
+    return { ...old, wanted: { heat: heat * 3 } };
   },
 };
 

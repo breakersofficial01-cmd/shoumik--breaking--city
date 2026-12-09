@@ -40,6 +40,10 @@
     "leftWeight": 2,
     "rightWeight": 1.5
   },
+  "policeDriven": {
+    "_comment": "Owner 2026-12-09: only police officers drive these. In traffic they carry a police officer (tags.police): dragging him out (or taking the car) is stealPolice = 1 wanted star at once (data/economy.json -> wanted.minStars) and he and the police chase Shoumik. A driver who jumps out of a burning one is an officer who walks away.",
+    "types": ["police_pickup", "police_jeep"]
+  },
   "riderArchetypes": {
     "_comment": "Who is seen riding open vehicles (names from data/pedestrians.json).",
     "rickshaw": { "rickshaw_puller": 1 },

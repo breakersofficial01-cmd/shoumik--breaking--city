@@ -187,7 +187,7 @@ const server = http.createServer((req, res) => {
     await page.keyboard.up('KeyW');
     await shot('far-view');
     // Police at 5 stars: their helicopter flies above him.
-    await ev('wanted:set', { crimes: 100 }); // 5 stars + 50 more crimes = the police helicopter (owner rule 2026-12-04)
+    await ev('wanted:set', { crimes: 300 }); // 5 stars + 150 more crimes = the police helicopter (owner rule 2026-12-09)
     const above = await wait(() => { const h = window.BC.debugPolice?.heli(); const p = window.BC.player.position; return h && h.alive && h.y > p.y + 5; }, null, 90000);
     check(above, 'the police helicopter (5 stars) comes and flies above the flying player');
     await shot('police-heli');
