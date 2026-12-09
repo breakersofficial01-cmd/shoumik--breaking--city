@@ -305,6 +305,7 @@ async function browser() {
   try {
     await page.addInitScript(() => { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } });
     await boot();
+    await page.evaluate(() => { window.__toasts = []; window.BC.events.on('toast:show', (e) => window.__toasts.push(e.key)); });
     check(await M((m) => !!m && m.missions.length === 2 && m.givers.list.length === 2), 'missions feature on: 2 missions, 2 start rings');
 
     // locked start ring → "study first"
@@ -317,7 +318,7 @@ async function browser() {
     // pass two lessons → unlocked (toast) → open card
     await page.evaluate(() => { window.BC.save.data.lessons = { a: { best: 3 }, b: { best: 3 } }; window.BC.events.emit('lesson:completed', { id: 'b', correct: 3, total: 3, earned: 0 }); });
     await wait(400);
-    check(await page.evaluate(() => /মিশন/.test(document.querySelector('.hud-toast')?.textContent || '')), `unlock toast: ${await textOf('.hud-toast')}`);
+    check(await page.evaluate(() => window.__toasts.includes('mission.unlocked')), 'unlock toast sent (queued behind other toasts)');
     await teleport({ x: nil.x + 30, z: nil.z });
     await teleport(nil, 1);
     check((await page.evaluate(() => document.querySelector('.mission-brief').dataset.state)) === 'open', 'open start card after studying');

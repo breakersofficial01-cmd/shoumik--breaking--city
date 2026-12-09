@@ -33,7 +33,7 @@
 .mission-brief {
   position: absolute;
   left: 50%;
-  top: calc(var(--safe-top) + 104px); /* under the toast line, like the study-escape card */
+  top: calc(var(--safe-top) + 122px); /* under the toast line (room for a 2-line toast) */
   transform: translateX(-50%);
   width: min(470px, calc(100vw - 32px));
   max-height: calc(100vh - var(--safe-top) - 200px);
@@ -72,6 +72,7 @@
 .mission-keys { display: block; margin-top: 6px; font-size: 11px; opacity: 0.7; }
 
 /* ------------------------------------------------------------ result screen (overlay, pauses) */
+.mission-result { z-index: 45; } /* above the study-escape / health cards (z 30), which may pop up at the same time */
 .mission-result .panel { width: min(440px, calc(100vw - 40px)); text-align: center; }
 .mission-banner { margin: 2px 0 6px; font-size: 30px; font-weight: 900; letter-spacing: 0.02em; }
 .mission-banner.passed { color: #ffd84d; text-shadow: 0 0 14px rgba(255, 216, 77, 0.7), 0 3px 0 #8a4b00; }
