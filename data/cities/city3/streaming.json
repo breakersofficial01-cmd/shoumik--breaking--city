@@ -1,0 +1,208 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/streaming.json — City 3's streamed areas (countryside zones, the airport + airstrip, the kit buildings of its districts, its two restaurants, park plants). Everything streams from the SAME asset files as Breaking City: City 3 only downloads its small data files (data/cities/city3/) the first time the player travels there.",
+  "areas": [
+    {
+      "id": "northern-fields",
+      "at": [
+        7,
+        -2
+      ],
+      "radius": 600,
+      "assets": [
+        "model.nature.outskirts"
+      ]
+    },
+    {
+      "id": "golden-desert",
+      "at": [
+        -4,
+        4
+      ],
+      "radius": 600,
+      "assets": [
+        "model.nature.outskirts"
+      ]
+    },
+    {
+      "id": "coconut-coast",
+      "at": [
+        17,
+        4
+      ],
+      "radius": 600,
+      "assets": [
+        "model.nature.outskirts"
+      ]
+    },
+    {
+      "id": "char-fields",
+      "at": [
+        3,
+        21
+      ],
+      "radius": 600,
+      "assets": [
+        "model.nature.outskirts"
+      ]
+    },
+    {
+      "_comment": "Roadmap 2 S10: the airport (data/airport.json) is built in code when Shoumik comes this near; the planes are code-built too (no CC0 plane model could be downloaded).",
+      "id": "airport",
+      "at": [
+        11.45,
+        -2.8
+      ],
+      "radius": 760,
+      "assets": []
+    },
+    {
+      "_comment": "Roadmap 2 S10: Sonali Town airstrip, the far stop of the passenger flight.",
+      "id": "town",
+      "at": [
+        -5,
+        -3.8
+      ],
+      "radius": 700,
+      "assets": []
+    },
+    {
+      "_comment": "Roadmap 2 G3: park grass, flowers and lake lilies (28 KB, Medium/High). The radius covers the whole city, so it loads soon after the start; src/world/groundLook/ plants them when it arrives (plain grass until then and on Low).",
+      "id": "parks",
+      "at": [
+        7,
+        8
+      ],
+      "radius": 5000,
+      "assets": [
+        {
+          "id": "model.nature.parks",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildings-westgate",
+      "at": [
+        2,
+        3
+      ],
+      "radius": 640,
+      "assets": [
+        {
+          "id": "model.city.kenneyCommercial",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "model.city.kenneySuburban",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildings-market",
+      "at": [
+        6.5,
+        3.5
+      ],
+      "radius": 680,
+      "assets": [
+        {
+          "id": "model.city.kenneyCommercial",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildings-ledger",
+      "at": [
+        11.5,
+        3.5
+      ],
+      "radius": 700,
+      "assets": [
+        {
+          "id": "model.city.kenneyCommercial",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildings-southbank",
+      "at": [
+        4.5,
+        12
+      ],
+      "radius": 760,
+      "assets": [
+        {
+          "id": "model.city.kenneyCommercial",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "id": "model.city.kenneySuburban",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildings-docklands",
+      "at": [
+        11.5,
+        11.5
+      ],
+      "radius": 720,
+      "assets": [
+        {
+          "id": "model.city.kenneyCommercial",
+          "qualities": [
+            "medium",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotel-riverside-grand-hotel",
+      "at": [
+        4,
+        6
+      ],
+      "radius": 260,
+      "assets": [
+        "model.food.kit"
+      ]
+    },
+    {
+      "id": "hotel-southbank-music-hall",
+      "at": [
+        3,
+        10
+      ],
+      "radius": 260,
+      "assets": [
+        "model.food.kit"
+      ]
+    }
+  ]
+}

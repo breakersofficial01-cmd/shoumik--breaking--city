@@ -32,6 +32,7 @@ export function makeWaterAt(world) {
     const under = B && river && Math.abs(x - B.x) < B.half + 1 && z > river.z0 + 2 && z < river.z1 - 2;
     if (!under && f.heightAt(x, z) > level - draft) return null;
     if (river && z > river.z0 && z < river.z1 && x < f.shoreX(z) - 30) return 'river';
+    if (f.channelAt?.(x, z) && x < f.shoreX(z) - 30) return 'river'; // Roadmap 3 C6: river channels
     if (x > f.shoreX(z) - 60) return 'sea';
     return null; // a pond (boats are not brought there)
   };

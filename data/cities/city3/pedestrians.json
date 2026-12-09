@@ -1,0 +1,87 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/pedestrians.json — City 3's crowds per district (office workers, students, Gen-Z, shoppers). All adults.",
+  "districts": {
+    "westgate": {
+      "density": 0.45,
+      "mix": {
+        "shirt_pant_man": 4,
+        "office_woman": 2,
+        "genz_jacket": 2,
+        "genz_tee_girl": 2,
+        "student_boy": 1,
+        "student_girl": 1,
+        "hawker": 1,
+        "kameez_woman": 1
+      }
+    },
+    "market-lanes": {
+      "density": 0.6,
+      "mix": {
+        "office_man": 5,
+        "office_woman": 4,
+        "genz_oversized": 2,
+        "genz_tee_girl": 2,
+        "genz_jacket_boy": 2,
+        "shirt_pant_man": 2,
+        "hawker": 1,
+        "student_boy": 1,
+        "student_girl": 1
+      }
+    },
+    "riverside-central": {
+      "density": 0.45,
+      "mix": {
+        "office_man": 3,
+        "office_woman": 3,
+        "shirt_pant_man": 2,
+        "genz_jacket": 2,
+        "genz_tee_girl": 1
+      }
+    },
+    "ledger-hill": {
+      "density": 0.55,
+      "mix": {
+        "office_man": 6,
+        "office_woman": 4,
+        "shirt_pant_man": 2,
+        "genz_jacket": 1,
+        "hawker": 1
+      }
+    },
+    "southbank": {
+      "density": 0.4,
+      "mix": {
+        "genz_jacket": 3,
+        "genz_tee_girl": 3,
+        "genz_oversized": 2,
+        "student_boy": 2,
+        "student_girl": 2,
+        "shirt_pant_man": 2
+      }
+    },
+    "docklands": {
+      "density": 0.45,
+      "mix": {
+        "shirt_pant_man": 3,
+        "office_man": 2,
+        "office_woman": 2,
+        "genz_oversized": 2,
+        "genz_tee_girl": 2,
+        "student_girl": 1
+      }
+    },
+    "brickfields": {
+      "density": 0.45,
+      "mix": {
+        "shirt_pant_man": 4,
+        "office_woman": 2,
+        "genz_jacket": 2,
+        "genz_tee_girl": 2,
+        "student_boy": 1,
+        "student_girl": 1,
+        "hawker": 1,
+        "kameez_woman": 1
+      }
+    }
+  }
+}

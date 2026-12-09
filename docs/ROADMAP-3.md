@@ -94,7 +94,8 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   subway entrances, a harbour with a large statue landmark, steam from street vents, night neon.
   Breaking School + Breaking Biology buildings, posters. Its airport, station, port, helipads
   and toll plaza.
-- [ ] **C6 — White Mountain City (City 3, London look).** A river through the middle with bridges, a clock-tower
+- [x] **C6 — White Mountain City (City 3, London look).** (done 2026-12-09, see CHANGELOG; data in
+  `data/cities/city3/`, landmarks `landmarks/london.js`, phone boxes `streetExtras/phoneBoxes.js`, check `tools/city3-check.js`) A river through the middle with bridges, a clock-tower
   parliament-style landmark, a big observation wheel, terraced brick houses, red double-decker
   buses and black cabs (no branding), red phone boxes, underground entrances, frequent drizzle
   and fog. Breaking School + Breaking Biology buildings, posters. Its airport, station, port,

@@ -1,0 +1,771 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6), the London look: its own districts on a 14 x 16 grid (cols 0-13, rows 0-15, see data/cities/city3/world.json). The River Silverbourne (a water area two blocks wide, rows 7-8) runs through the MIDDLE of the city from the west edge to the east edge; the north-south roads at junction cols 3, 5, 8 and 11 stay roads across it as bridges (bridges = pairs of blocks either side of a road), and the city edge roads at cols 0 and 14 cross it too. Outside the city it carries on as terrain river channels (data/cities/city3/terrain.json → river.channels) west into the hills and east into the sea. North bank: white stucco rows (Westgate), the market streets, Riverside Central with the clock tower, the glass towers of Ledger Hill. South bank: Southbank (observation wheel), Docklands, and the terraced brick houses of Brickfields (narrow lots, no gaps). poles: false = no electric poles or wires; tankChance 0 = no roof water tanks. The south edge (the river of data/terrain.json) is the Docklands Reach. Same format as data/districts.json.",
+  "districts": [
+    {
+      "id": "westgate",
+      "name": {
+        "en": "Westgate",
+        "bn": "ওয়েস্টগেট"
+      },
+      "rect": {
+        "col": 0,
+        "row": 0,
+        "cols": 4,
+        "rows": 7
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 14,
+        "max": 22,
+        "gap": [
+          0,
+          0.6
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 4,
+        "max": 7,
+        "bias": 1.2
+      },
+      "towerChance": 0.0,
+      "styles": {
+        "residential": 0.7,
+        "office": 0.05,
+        "glass": 0,
+        "old": 0.25
+      },
+      "shopChance": 0.25,
+      "balconyChance": 0.35,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.65,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#f2efe8",
+          "#ece6da",
+          "#e8e2d4",
+          "#f5f1ea",
+          "#dcd6c8",
+          "#efe9df"
+        ],
+        "shutters": [
+          "#1a1a1c",
+          "#2f3b45",
+          "#3a3a3c"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#5e5a56"
+    },
+    {
+      "id": "market-lanes",
+      "name": {
+        "en": "Market Lanes",
+        "bn": "মার্কেট লেনস"
+      },
+      "rect": {
+        "col": 4,
+        "row": 0,
+        "cols": 5,
+        "rows": 4
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 10,
+        "max": 18,
+        "gap": [
+          0,
+          0.4
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 3,
+        "max": 6,
+        "bias": 1.3
+      },
+      "towerChance": 0.0,
+      "styles": {
+        "residential": 0.45,
+        "office": 0.1,
+        "glass": 0,
+        "old": 0.45
+      },
+      "shopChance": 0.95,
+      "balconyChance": 0.1,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.4,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8e3f2c",
+          "#9a4a34",
+          "#7d3a2a",
+          "#a65a42",
+          "#f2efe8",
+          "#ece6da",
+          "#e8e2d4"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2b2f33",
+          "#3d4146"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#5a4a44"
+    },
+    {
+      "id": "riverside-central",
+      "name": {
+        "en": "Riverside Central",
+        "bn": "রিভারসাইড সেন্ট্রাল"
+      },
+      "rect": {
+        "col": 4,
+        "row": 4,
+        "cols": 5,
+        "rows": 3
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 24,
+        "max": 40,
+        "gap": [
+          0.4,
+          1.2
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 5,
+        "max": 9,
+        "bias": 1.2
+      },
+      "towerChance": 0.0,
+      "styles": {
+        "residential": 0.1,
+        "office": 0.45,
+        "glass": 0,
+        "old": 0.45
+      },
+      "shopChance": 0.55,
+      "balconyChance": 0.1,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.6,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#d8ccb0",
+          "#cbbd9c",
+          "#e0d6bf",
+          "#bfb08f",
+          "#c9c0ae",
+          "#e2dccf"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2b2f33",
+          "#3d4146"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#5a5650"
+    },
+    {
+      "id": "ledger-hill",
+      "name": {
+        "en": "Ledger Hill",
+        "bn": "লেজার হিল"
+      },
+      "rect": {
+        "col": 9,
+        "row": 0,
+        "cols": 5,
+        "rows": 7
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 34,
+        "max": 58,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.96,
+      "floors": {
+        "min": 16,
+        "max": 50,
+        "bias": 1.0
+      },
+      "towerChance": 0.18,
+      "styles": {
+        "residential": 0.05,
+        "office": 0.4,
+        "glass": 0.55,
+        "old": 0
+      },
+      "shopChance": 0.8,
+      "balconyChance": 0.1,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.3,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8fa6b8",
+          "#a9bccb",
+          "#6f8597",
+          "#c4cfd8",
+          "#53687a",
+          "#9db3c2",
+          "#b8c2cc"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2f3b45",
+          "#3d4a57"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#4a5266"
+    },
+    {
+      "id": "southbank",
+      "name": {
+        "en": "Southbank",
+        "bn": "সাউথব্যাংক"
+      },
+      "rect": {
+        "col": 0,
+        "row": 7,
+        "cols": 9,
+        "rows": 4
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 22,
+        "max": 40,
+        "gap": [
+          0.5,
+          1.6
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 5,
+        "max": 12,
+        "bias": 1.2
+      },
+      "towerChance": 0.0,
+      "styles": {
+        "residential": 0.35,
+        "office": 0.35,
+        "glass": 0.1,
+        "old": 0.2
+      },
+      "shopChance": 0.6,
+      "balconyChance": 0.1,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8e3f2c",
+          "#9a4a34",
+          "#7d3a2a",
+          "#d8ccb0",
+          "#cbbd9c",
+          "#e0d6bf",
+          "#9a9890"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2b2f33",
+          "#3d4146"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#56504c"
+    },
+    {
+      "id": "docklands",
+      "name": {
+        "en": "Docklands",
+        "bn": "ডকল্যান্ডস"
+      },
+      "rect": {
+        "col": 9,
+        "row": 7,
+        "cols": 5,
+        "rows": 9
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 30,
+        "max": 56,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.95,
+      "floors": {
+        "min": 8,
+        "max": 44,
+        "bias": 1.0
+      },
+      "towerChance": 0.12,
+      "styles": {
+        "residential": 0.2,
+        "office": 0.3,
+        "glass": 0.45,
+        "old": 0.05
+      },
+      "shopChance": 0.6,
+      "balconyChance": 0.1,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.35,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8fa6b8",
+          "#a9bccb",
+          "#6f8597",
+          "#c4cfd8",
+          "#8e3f2c",
+          "#9a4a34",
+          "#7d3a2a"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2b2f33",
+          "#3d4146"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#4c5260"
+    },
+    {
+      "id": "brickfields",
+      "name": {
+        "en": "Brickfields",
+        "bn": "ব্রিকফিল্ডস"
+      },
+      "rect": {
+        "col": 0,
+        "row": 11,
+        "cols": 9,
+        "rows": 5
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 7,
+        "max": 11,
+        "gap": [
+          0,
+          0.2
+        ]
+      },
+      "density": 0.97,
+      "floors": {
+        "min": 2,
+        "max": 4,
+        "bias": 1.4
+      },
+      "towerChance": 0.0,
+      "styles": {
+        "residential": 0.85,
+        "office": 0.0,
+        "glass": 0,
+        "old": 0.15
+      },
+      "shopChance": 0.3,
+      "balconyChance": 0.02,
+      "tankChance": 0,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8e3f2c",
+          "#9a4a34",
+          "#7d3a2a",
+          "#a65a42",
+          "#874632",
+          "#b06a4c",
+          "#6e3426"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2b2f33",
+          "#3d4146"
+        ],
+        "signs": [
+          "#111111",
+          "#1f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f2f5a",
+          "#c8102e"
+        ],
+        "balcony": [
+          "#1a1a1c",
+          "#2a2a2c"
+        ]
+      },
+      "minimapColor": "#5e4640"
+    }
+  ],
+  "areas": [
+    {
+      "id": "silverbourne",
+      "type": "water",
+      "name": {
+        "en": "River Silverbourne",
+        "bn": "সিলভারবোর্ন নদী"
+      },
+      "rects": [
+        {
+          "col": 0,
+          "row": 7,
+          "cols": 14,
+          "rows": 2
+        }
+      ],
+      "bridges": [
+        [
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        [
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        [
+          [
+            7,
+            7
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            10,
+            7
+          ],
+          [
+            11,
+            7
+          ]
+        ],
+        [
+          [
+            10,
+            8
+          ],
+          [
+            11,
+            8
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "greenwood-park",
+      "type": "park",
+      "name": {
+        "en": "Greenwood Park",
+        "bn": "গ্রিনউড পার্ক"
+      },
+      "rects": [
+        {
+          "col": 1,
+          "row": 2,
+          "cols": 2,
+          "rows": 1
+        },
+        {
+          "col": 1,
+          "row": 3,
+          "cols": 1,
+          "rows": 1
+        },
+        {
+          "col": 1,
+          "row": 4,
+          "cols": 2,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "swan-lake",
+      "type": "water",
+      "name": {
+        "en": "Swan Lake",
+        "bn": "সোয়ান লেক"
+      },
+      "rects": [
+        {
+          "col": 2,
+          "row": 3,
+          "cols": 1,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "clocktower-gardens",
+      "type": "plaza",
+      "name": {
+        "en": "Clock Tower Gardens",
+        "bn": "ক্লক টাওয়ার গার্ডেনস"
+      },
+      "rects": [
+        {
+          "col": 6,
+          "row": 6,
+          "cols": 2,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "lantern-market",
+      "type": "plaza",
+      "name": {
+        "en": "Lantern Market",
+        "bn": "ল্যান্টার্ন মার্কেট"
+      },
+      "rects": [
+        {
+          "col": 5,
+          "row": 1,
+          "cols": 3,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "southbank-square",
+      "type": "plaza",
+      "name": {
+        "en": "Southbank Square",
+        "bn": "সাউথব্যাংক স্কয়ার"
+      },
+      "rects": [
+        {
+          "col": 5,
+          "row": 9,
+          "cols": 2,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "brickfields-common",
+      "type": "park",
+      "name": {
+        "en": "Brickfields Common",
+        "bn": "ব্রিকফিল্ডস কমন"
+      },
+      "rects": [
+        {
+          "col": 3,
+          "row": 13,
+          "cols": 2,
+          "rows": 2
+        }
+      ],
+      "bridges": []
+    }
+  ],
+  "areaTypes": {
+    "park": {
+      "treeDensity": 0.022,
+      "minimapColor": "#3f7a3a"
+    },
+    "plaza": {
+      "treeDensity": 0.0015,
+      "minimapColor": "#9a9080"
+    },
+    "water": {
+      "minimapColor": "#3d7fb0"
+    },
+    "pond": {
+      "treeDensity": 0.016,
+      "inset": 16,
+      "minimapColor": "#3f7a3a"
+    }
+  },
+  "river": {
+    "id": "docklands-reach",
+    "name": {
+      "en": "Docklands Reach",
+      "bn": "ডকল্যান্ডস রিচ"
+    },
+    "side": "south"
+  },
+  "reservedPlots": {
+    "list": []
+  }
+}

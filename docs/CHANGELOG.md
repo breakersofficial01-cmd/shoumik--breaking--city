@@ -2389,3 +2389,43 @@ with the models in "animals" (all of them).
 - Tested headless: city2-check (45 checks), smoke-test, city-check, travel-check (plane, train and
   helicopter into City 2, car and ship back), grow-check against main, c4-check — all pass with no
   console errors. City 2 draws ~245 draw calls / 415k triangles a frame (Breaking City ~430).
+
+## 2026-12-09 — Roadmap 3 C6: White Mountain City (City 3, London look)
+- **The third city is built.** White Mountain City (হোয়াইট মাউন্টেন সিটি) is an original London-style
+  city, 14 × 16 blocks. It uses no real names, logos, crests or brands. Unlock it for ৳25,000 at any travel
+  counter in Breaking City or Shoumik City, then fly, take the train, the ship or a helicopter, or drive
+  through the toll plaza. You can travel back the same ways.
+- **The Silverbourne**: a wide river right through the middle of the city with four road bridges that
+  cars and people cross, embankment roads with lamps, and a boat dock. It flows on west into the hills
+  and east into the sea.
+- **Landmarks** (all original and code-built): a **clock tower** with a long gothic hall by the river (glowing
+  clock faces at night, scenery only), the **Silverbourne Wheel** (a big observation wheel that slowly
+  turns, one turn in 4 minutes), **Lantern Market** (striped stalls and string lights), Lantern Circus
+  (Gen-Z dancers at night), Greenwood Park with Swan Lake, Brickfields Common with a stunt ramp, the
+  Docklands Light Line on pillars and the White Mountain Railway.
+- **Streets**: white stucco rows in Westgate, terraced brick houses in Brickfields, glass towers on
+  Ledger Hill. Red **double-decker buses** and **black cabs** have no company names. Cabs are the hired
+  rides (৳150), and there are no rickshaws or CNGs here. Red **phone boxes**, **UNDERGROUND** entrances, English
+  shop signs, no electric poles. The UI stays Bangla.
+- **Weather**: a grey overcast London sky and frequent **drizzle**. A first visit starts in the rain.
+- **Places**: Breaking School and Breaking Biology Institution, with enterable classrooms and Class Mode in
+  Bangla. Also the Riverside Grand Hotel, Southbank Music Hall (live band), three helipad towers, Police HQ
+  and City Hospital. Three homes are for sale: ৳20,000, ৳120,000 and ৳280,000. There are no churches or
+  other religious buildings among the places.
+- **Arrival points**: the airport, Kingsgate Station, Docklands Pier, the Docklands Heliport tower and
+  the toll plaza on the northern motorway.
+- **Posters**: the three current posters (Breaking City, School and Biology) show here too. There is no
+  City 3 poster yet, because no suitable image exists.
+- **For future missions** (data only, no mission code): North Embankment (race), Silverbourne (boat chase),
+  Lantern Market (chase on foot) and Docklands Heliport (helicopter pickup).
+- **Breaking City and Shoumik City are unchanged**: `grow-check` was compared against main and
+  `city2-check` photos were compared before and after. City 3's files (~105 KB) download only on the
+  first trip there.
+- New code:
+  - `landmarks/london.js`: clock tower, observation wheel and market stalls.
+  - Turning landmark parts (`ctx.spinner`).
+  - Terrain `river.channels`, so a river can cross the city and carry on into the countryside.
+  - The code-built double-decker (`types.bus.decks: 2`).
+  - Phone boxes (`streetExtras/phoneBoxes.js`).
+  - New check `tools/city3-check.js`. `travel-check` now also travels City 2 → City 3 (unlock and
+    plane), City 3 → City 2, Breaking City → City 3 and City 3 → Breaking City.

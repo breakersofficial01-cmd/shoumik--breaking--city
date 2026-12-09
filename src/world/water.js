@@ -61,6 +61,8 @@ export class Water {
       quad(rx0, layout.maxZ, rx1, layout.maxZ + w.riverWidth, own(layout.river.id, river), 1);
     }
     for (const q of extra?.quads || []) quad(q.x0, q.z0, q.x1, q.z1, q.color, 2);
+    // Roadmap 3 C6: river channels outside the city (terrain.json → river.channels).
+    for (const q of extra?.channels || []) quad(q.x0, q.z0, q.x1, q.z1, own(q.id, river), 1);
     for (const d of extra?.discs || []) disc(d.x, d.z, d.r, lake);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

@@ -9,7 +9,11 @@
 //    airport counter of city2 with the fare paid.
 // 4. A car trip back from the toll plaza: he arrives driving the same kind of car.
 // 5. Photos of the trip screen for every mode (train, ship, helicopter too).
-// Fails on any console error. city2 = Shoumik City (Roadmap 3 C5, its own data in data/cities/city2/).
+// 6. Roadmap 3 C6: City 3 (White Mountain City). From City 2 the menu unlocks city3 for its price
+//    and a plane goes there; then trips city3 → City 2, City 2 → Breaking City, Breaking City →
+//    city3 and city3 → Breaking City, each arriving at the right counter of the city it goes to.
+// Fails on any console error. city2 = Shoumik City (Roadmap 3 C5, its own data in data/cities/city2/),
+// city3 = White Mountain City (Roadmap 3 C6, data/cities/city3/).
 
 const http = require('http');
 const fs = require('fs');
@@ -155,6 +159,42 @@ const server = http.createServer((req, res) => {
       check(r.d >= 0 && r.d < 6, `${mode}: arrived at the ${mode} counter (${r.d.toFixed(1)} m, height ${r.y?.toFixed(1)} / ${r.cy?.toFixed(1)})`);
       await page.waitForTimeout(1200);
       await shot(`arrived-${mode}`);
+    }
+
+    // 6) City 3: unlock and fly there from City 2 through the menu, then trips there and back.
+    const here = await page.evaluate(() => window.BC.cityId);
+    check(here === 'city2', `step 6 starts in City 2 (${here})`);
+    await page.evaluate(() => { window.BC.economy.addCash(100000 - window.BC.economy.getCash()); window.BC.travel.open('plane'); });
+    const rows3 = await page.$$eval('#travel-menu .travel-row', (els) => els.map((e) => e.textContent));
+    const i3 = rows3.findIndex((t) => /হোয়াইট|White Mountain/.test(t));
+    check(rows3.length === 2 && i3 >= 0, `City 2's menu lists Breaking City and City 3 (${rows3.join(' | ')})`);
+    await page.click(`#travel-menu .travel-row:nth-child(${i3 + 1}) .travel-btn`);
+    d = await saveData();
+    check(d.unlockedCities.includes('city3') && d.cash === 100000 - 25000, `city3 unlocked for ৳25,000 (cash ${d.cash})`);
+    await page.click(`#travel-menu .travel-row:nth-child(${i3 + 1}) .travel-btn`);
+    await tripPhoto('trip-plane-city3');
+    await running();
+    const arrive = (m) => page.evaluate((m) => {
+      const B = window.BC; const p = B.player.position;
+      const c = B.travel.counters.find((x) => x.def.mode === m);
+      return { city: B.cityId, d: c?.pose ? Math.hypot(c.pose.x - p.x, c.pose.z - p.z) : -1 };
+    }, m);
+    let a3 = await arrive('plane');
+    check(a3.city === 'city3' && a3.d >= 0 && a3.d < 6, `plane City 2 → City 3: at the airport counter (${a3.city}, ${a3.d.toFixed(1)} m)`);
+    await page.waitForTimeout(1500);
+    await shot('arrived-city3-plane');
+    for (const [from, to, mode] of [['city3', 'city2', 'ship'], ['city2', 'breaking', 'train'], ['breaking', 'city3', 'heli'], ['city3', 'breaking', 'train']]) {
+      await page.evaluate(async ({ from, to, mode }) => {
+        const { save } = await import('./src/core/save.js');
+        const { startTrip } = await import('./src/core/trip.js');
+        startTrip(save, { from, to, mode }, 0.1);
+      }, { from, to, mode });
+      await tripPhoto(`trip-${from}-${to}`);
+      await running();
+      a3 = await arrive(mode);
+      check(a3.city === to && a3.d >= 0 && a3.d < 6, `${mode} ${from} → ${to}: at the ${mode} counter (${a3.city}, ${a3.d.toFixed(1)} m)`);
+      await page.waitForTimeout(1200);
+      await shot(`arrived-${to}-${mode}`);
     }
     await page.evaluate(() => localStorage.clear());
   } catch (err) {

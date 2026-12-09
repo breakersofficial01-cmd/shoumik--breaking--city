@@ -1,0 +1,394 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/landmarks.json. types.clockTower / observationWheel / marketStalls = the riverside clock tower (a backdrop), the turning wheel and the market stalls (src/world/landmarks/london.js; sizes in metres, colours); heliTower = shorter glass towers. viaducts = the Docklands Light Line (rideable like the MRT); railways = the line from Kingsgate Station (travel counter) out to Northfield; lakes = lamps on the Silverbourne bridges and boats on Swan Lake.",
+  "types": {
+    "clockTower": {
+      "ground": "plaza",
+      "hallHeight": 22,
+      "towerWidth": 13,
+      "shaftHeight": 60,
+      "spireHeight": 26,
+      "stone": "#cdb98e",
+      "stoneDark": "#a8946a",
+      "roof": "#3c4a4c",
+      "window": "#2c3640",
+      "gold": "#d9b44a",
+      "face": "#f6efd8",
+      "hands": "#1c1c1c",
+      "belfry": "#2a2e30",
+      "paving": "#b9b2a4",
+      "lampPost": "#2a2d32",
+      "lamp": "#fff1c4",
+      "board": "#2f3a3a"
+    },
+    "observationWheel": {
+      "ground": "plaza",
+      "radius": 34,
+      "hubHeight": 41,
+      "wheelZ": 14,
+      "pods": 32,
+      "turnSeconds": 240,
+      "steel": "#e8ecef",
+      "cable": "#c9ced4",
+      "hub": "#b8bec6",
+      "pod": "#a8d8e8",
+      "podEnd": "#e8ecef",
+      "light": "#bfe8ff",
+      "deck": "#8e8a84",
+      "deckTop": "#c9c2b2",
+      "paving": "#c4bcae",
+      "board": "#2f3a3a"
+    },
+    "marketStalls": {
+      "ground": "plaza",
+      "halfLength": 124,
+      "rowOffset": 11,
+      "spacing": 9,
+      "post": "#2a2d32",
+      "counter": "#6b5a46",
+      "counterTop": "#8a7458",
+      "board": "#4a3e32",
+      "canopies": [
+        "#c8102e",
+        "#1f4a7a",
+        "#2f6b3a",
+        "#d98a1a",
+        "#6a2a6a"
+      ],
+      "canopyStripe": "#f4efe2",
+      "light": "#ffd98a",
+      "goods": [
+        "#e8473a",
+        "#f2b632",
+        "#3bb36b",
+        "#8a5a3a",
+        "#f4efe2",
+        "#7a3a8a"
+      ]
+    },
+    "heliTower": {
+      "floors": 30
+    }
+  },
+  "lakes": {
+    "silverbourne": {
+      "boats": 0,
+      "boatColors": [
+        "#ffffff"
+      ],
+      "boatDeck": "#e8e2d0",
+      "canopy": "#2f7fd0",
+      "style": "lamps",
+      "lampSpacing": 18,
+      "lampHeight": 5.2,
+      "lampPost": "#1f2a24",
+      "lamp": "#fff1c4",
+      "lights": [
+        "#fff1c4",
+        "#ffe2a0"
+      ]
+    },
+    "swan-lake": {
+      "boats": 4,
+      "boatColors": [
+        "#ffffff",
+        "#f4efe2"
+      ],
+      "boatDeck": "#e8e2d0",
+      "canopy": "#c8102e",
+      "style": "lamps",
+      "lampSpacing": 22,
+      "lampHeight": 4.4,
+      "lampPost": "#1f2a24",
+      "lamp": "#fff1c4",
+      "lights": [
+        "#fff1c4"
+      ]
+    }
+  },
+  "viaducts": [
+    {
+      "id": "docklands-light-line",
+      "kind": "rail",
+      "name": {
+        "en": "Docklands Light Line",
+        "bn": "ডকল্যান্ডস লাইট লাইন"
+      },
+      "path": [
+        [
+          11,
+          9.55
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          4.5,
+          14
+        ]
+      ],
+      "cornerRadius": 20,
+      "deckY": 8.2,
+      "deckWidth": 8.6,
+      "deckThickness": 1.2,
+      "parapet": 1.0,
+      "step": 8,
+      "sectionLength": 128,
+      "mastEvery": 4,
+      "pillar": {
+        "width": 0.9,
+        "length": 1.7,
+        "head": 1.5,
+        "collider": 0.7,
+        "perBlock": 4,
+        "fromJunction": 12
+      },
+      "station": {
+        "length": 58,
+        "platform": 3.2,
+        "roofHeight": 5.6,
+        "roofRise": 2.3,
+        "legOffset": 8.6
+      },
+      "stations": [
+        {
+          "id": "dl-riverside",
+          "name": {
+            "en": "Riverside Wharf Station",
+            "bn": "রিভারসাইড হোয়ার্ফ স্টেশন"
+          },
+          "at": [
+            11,
+            10.5
+          ]
+        },
+        {
+          "id": "dl-canal",
+          "name": {
+            "en": "Canal Basin Station",
+            "bn": "ক্যানাল বেসিন স্টেশন"
+          },
+          "at": [
+            11,
+            12.6
+          ]
+        },
+        {
+          "id": "dl-brickfields",
+          "name": {
+            "en": "Brickfields Station",
+            "bn": "ব্রিকফিল্ডস স্টেশন"
+          },
+          "at": [
+            7.5,
+            14
+          ]
+        },
+        {
+          "id": "dl-common",
+          "name": {
+            "en": "Common Station",
+            "bn": "কমন স্টেশন"
+          },
+          "at": [
+            5.4,
+            14
+          ]
+        }
+      ],
+      "train": {
+        "_comment": "count = trains (each shuttles up and down its own track). Speeds in metres per second.",
+        "count": 1,
+        "cars": 3,
+        "carLength": 15.5,
+        "carWidth": 2.9,
+        "carHeight": 3.5,
+        "gap": 0.7,
+        "trackOffset": 1.9,
+        "speed": 17,
+        "acceleration": 2.4,
+        "stopSeconds": 7,
+        "visibleDistance": 420,
+        "body": "#e8e8e8",
+        "stripeA": "#c8102e",
+        "stripeB": "#1f3f7a",
+        "window": "#1d2a36",
+        "roof": "#8c9096",
+        "under": "#2b2b2e",
+        "headlight": "#fff3c4",
+        "model": {
+          "_comment": "Real 3D cars on these quality levels (asset ids in data/assets.json); the code-built car is used otherwise. Fronts at both ends, wagons between. Model materials are recoloured with this train's colours. noseAt = which end of the model is the nose (+x/-x). heightScale = height stretch relative to width.",
+          "useOn": [
+            "medium",
+            "high"
+          ],
+          "front": "model.train.highSpeedFront",
+          "wagon": "model.train.highSpeedWagon",
+          "noseAt": "+x",
+          "heightScale": 1.15,
+          "roughness": 0.4,
+          "metalness": 0.3,
+          "recolor": {
+            "White": "body",
+            "Blue": "stripeB",
+            "DarkBlue": "stripeA",
+            "Black": "window",
+            "Grey": "roof",
+            "Wheels": "under"
+          }
+        }
+      }
+    }
+  ],
+  "railways": [
+    {
+      "_comment": "Roadmap 2 S6: a ground railway from Kamalapur (east edge of the city) along the coast fields to Sobujpur in the northern paddy fields. path/at in junction units [col, row] (may be outside the city, see data/terrain.json). track sizes in metres (gauge 1.676 = Bangladesh broad gauge). station: length/edge/width/height of the walkable platform (edge = metres from the track centre), canopy roof, station house. stations[].platformSide: +1 = the platform is on the LEFT of the direction from the first path point to the last, -1 = right. roof 'waves' = Kamalapur-style umbrella roof. train = like the MRT train (data/landmarks.json → viaducts[].train): one train shuttles up and down; model = real cars from the Quaternius Train Pack on Medium/High (front + wagons recoloured with these colours).",
+      "id": "white-mountain-railway",
+      "kind": "railway",
+      "name": {
+        "en": "White Mountain Railway",
+        "bn": "হোয়াইট মাউন্টেন রেলপথ"
+      },
+      "path": [
+        [
+          14.55,
+          5.6
+        ],
+        [
+          14.55,
+          1.2
+        ],
+        [
+          15.4,
+          0.2
+        ],
+        [
+          15.4,
+          -4.6
+        ],
+        [
+          14.4,
+          -5.5
+        ],
+        [
+          9.4,
+          -5.5
+        ]
+      ],
+      "cornerRadius": 45,
+      "sectionLength": 192,
+      "track": {
+        "gauge": 1.676,
+        "railHeight": 0.16,
+        "sleeper": 0.14,
+        "sleeperLength": 2.7,
+        "sleeperEvery": 0.9,
+        "bed": 0.3,
+        "bedWidth": 3.6,
+        "smooth": 6,
+        "minGround": 0
+      },
+      "station": {
+        "length": 74,
+        "edge": 1.8,
+        "width": 5,
+        "height": 0.8,
+        "roofHeight": 3.6,
+        "columnEvery": 9,
+        "waveLength": 6,
+        "waveRise": 1.4,
+        "houseDepth": 7,
+        "houseLength": 26,
+        "houseHeight": 6
+      },
+      "stations": [
+        {
+          "id": "rail-kingsgate",
+          "name": {
+            "en": "Kingsgate Station",
+            "bn": "কিংসগেট স্টেশন"
+          },
+          "at": [
+            14.55,
+            3.6
+          ],
+          "platformSide": 1,
+          "roof": "waves"
+        },
+        {
+          "id": "rail-northgate",
+          "name": {
+            "en": "Northgate Halt",
+            "bn": "নর্থগেট হল্ট"
+          },
+          "at": [
+            15.4,
+            -2.6
+          ],
+          "platformSide": 1,
+          "roof": "gable"
+        },
+        {
+          "id": "rail-northfield",
+          "name": {
+            "en": "Northfield Station",
+            "bn": "নর্থফিল্ড স্টেশন"
+          },
+          "at": [
+            11.4,
+            -5.5
+          ],
+          "platformSide": 1,
+          "roof": "gable"
+        }
+      ],
+      "train": {
+        "_comment": "count = trains on the line (single track: keep 1). Speeds in metres per second.",
+        "count": 1,
+        "cars": 4,
+        "carLength": 15.5,
+        "carWidth": 3.0,
+        "carHeight": 3.7,
+        "gap": 0.8,
+        "trackOffset": 0,
+        "speed": 20,
+        "acceleration": 1.1,
+        "stopSeconds": 14,
+        "visibleDistance": 520,
+        "body": "#2f3a4a",
+        "stripeA": "#e0b84a",
+        "stripeB": "#c8102e",
+        "window": "#1d2a36",
+        "roof": "#9aa0a6",
+        "under": "#2b2b2e",
+        "headlight": "#fff3c4",
+        "model": {
+          "_comment": "Real cars on these qualities: the front is the Quaternius high-speed front recoloured as a diesel engine, the coaches are the Quaternius passenger wagon.",
+          "useOn": [
+            "medium",
+            "high"
+          ],
+          "front": "model.train.highSpeedFront",
+          "wagon": "model.train.locomotivePassengerWagon",
+          "noseAt": "+x",
+          "heightScale": 1.1,
+          "roughness": 0.55,
+          "metalness": 0.2,
+          "recolor": {
+            "White": "body",
+            "Blue": "stripeA",
+            "DarkBlue": "stripeB",
+            "Black": "under",
+            "Grey": "roof",
+            "Green": "body",
+            "DarkGreen": "stripeB",
+            "Red": "stripeA",
+            "Windows": "window",
+            "LightWood": "stripeA",
+            "Wheels": "under"
+          }
+        }
+      }
+    }
+  ]
+}

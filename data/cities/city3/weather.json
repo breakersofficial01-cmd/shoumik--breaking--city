@@ -1,0 +1,45 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/weather.json — frequent light DRIZZLE: short dry spells, long soft showers, fine slow drops, fog closing in and greying, hardly any thunder. A first visit starts in the drizzle.",
+  "dryMinutes": [
+    1,
+    2.5
+  ],
+  "rainMinutes": [
+    2.5,
+    5
+  ],
+  "fadeSeconds": 10,
+  "startRaining": true,
+  "drops": {
+    "count": {
+      "low": 600,
+      "medium": 1400,
+      "high": 2400
+    },
+    "speed": 13,
+    "length": 0.45,
+    "wind": [
+      -1.2,
+      0.6
+    ],
+    "color": "#c8d2e0",
+    "opacity": 0.38
+  },
+  "wet": {
+    "darken": 0.3,
+    "fogFactor": 0.8,
+    "fogColor": "#8e96a2",
+    "fogMix": 0.7,
+    "sunFactor": 0.5,
+    "skyTint": "#9aa2ae",
+    "skyMix": 0.6,
+    "roadShine": 0.65
+  },
+  "thunder": {
+    "everySeconds": [
+      900,
+      1800
+    ],
+    "flash": 0.6
+  }
+}

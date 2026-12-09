@@ -1,0 +1,157 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/traffic.json — black cabs and red double-decker buses everywhere, no rickshaws or CNGs (weights MERGE with the shared ones, so they are set to 0 in default); a jam at Lantern Circus.",
+  "mix": {
+    "default": {
+      "density": 0.8,
+      "types": {
+        "taxi": 5,
+        "sedan": 4,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 2.5,
+        "truck": 0.6,
+        "pickup": 0.5,
+        "motorbike": 1,
+        "bicycle": 1,
+        "classic": 0.5,
+        "rickshaw": 0,
+        "cng": 0
+      }
+    },
+    "westgate": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    },
+    "market-lanes": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    },
+    "riverside-central": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    },
+    "ledger-hill": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 2,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 2,
+        "police_jeep": 0.3,
+        "ambulance": 0.2,
+        "sports": 1
+      }
+    },
+    "southbank": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    },
+    "docklands": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    },
+    "brickfields": {
+      "density": 0.7,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1,
+        "bus": 3,
+        "bicycle": 1,
+        "motorbike": 1,
+        "classic": 0.6,
+        "luxury": 0.5,
+        "police_jeep": 0.3,
+        "ambulance": 0.2
+      }
+    }
+  },
+  "riderArchetypes": {
+    "bicycle": {
+      "shirt_pant_man": 2,
+      "genz_jacket": 2,
+      "office_man": 1
+    }
+  },
+  "jams": [
+    {
+      "id": "lantern-circus",
+      "name": {
+        "en": "Lantern Circus",
+        "bn": "ল্যান্টার্ন সার্কাস"
+      },
+      "col": 6,
+      "row": 4,
+      "radius": 75,
+      "speedFactor": 0.5,
+      "greenFactor": 0.6,
+      "extraVehicles": 1.5
+    }
+  ]
+}

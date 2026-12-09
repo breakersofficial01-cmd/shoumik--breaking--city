@@ -1,0 +1,71 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/travel.json. counters = the travel counters of City 3, which are also its ARRIVAL POINTS (plane = the airport, train = Kingsgate Station platform, ship = Docklands Pier, helicopter = the Docklands Heliport Tower roof, car = the toll plaza on the Northern Motorway).",
+  "counters": [
+    {
+      "id": "airport",
+      "mode": "plane",
+      "anchor": {
+        "type": "airportTicket",
+        "field": "airport"
+      },
+      "offset": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "kingsgate-station",
+      "mode": "train",
+      "anchor": {
+        "type": "railStation",
+        "station": "rail-kingsgate"
+      },
+      "offset": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "docklands-pier",
+      "mode": "ship",
+      "anchor": {
+        "type": "launchGhat",
+        "ghat": "docklands-pier"
+      },
+      "offset": [
+        9,
+        0
+      ]
+    },
+    {
+      "id": "docklands-heliport",
+      "mode": "heli",
+      "anchor": {
+        "type": "heliRoof",
+        "tower": "docklands-heliport"
+      },
+      "offset": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "toll-north",
+      "mode": "car",
+      "anchor": {
+        "type": "highway",
+        "highway": "northern-highway",
+        "at": 0.35
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "tollPlaza": {
+    "canopyColor": "#2b3a4a",
+    "stripeColor": "#e8e2d0",
+    "signColor": "#1a2430"
+  }
+}

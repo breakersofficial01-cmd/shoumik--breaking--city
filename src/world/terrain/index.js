@@ -117,6 +117,11 @@ export class Terrain {
     } else {
       add(b.x0, rz0, seaMin, rz1);
     }
+    // Roadmap 3 C6: river channels (solid like the river; boats use world.waterAt). The ends
+    // that touch the city edge start just inside it, so nobody falls off the edge road there.
+    for (const c of f.channels) {
+      add(c.x0 <= L.minX + 1 ? L.minX + 0.3 : c.x0, c.z0, c.x1 >= L.maxX - 1 ? L.maxX - 0.3 : c.x1, c.z1);
+    }
     // Ponds: a square inside the round water (you can paddle at the edge).
     for (const p of f.ponds) {
       const h = p.r * 0.7;
@@ -136,6 +141,8 @@ export class Terrain {
       riverX: [b.x0, seaX],
       quads: [{ x0: seaX, z0: b.z0 - 1500, x1: f.sea.x + S.farEast, z1: b.z1 + 1500, color: sea }],
       discs: f.ponds.map((p) => ({ x: p.x, z: p.z, r: p.r + 2 })),
+      // Roadmap 3 C6: river channels (water.js draws them like the river; into the sea they overlap it).
+      channels: f.channels.map((c) => ({ id: c.id, x0: c.x0, z0: c.z0, x1: c.x1, z1: c.z1 })),
     };
   }
 

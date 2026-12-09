@@ -1,0 +1,20 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/mapView.json — the clock tower, the wheel and the market are pinned as sights.",
+  "placePins": {
+    "clockTower": {
+      "group": "sights",
+      "icon": "🕰️",
+      "color": "#ffd98a"
+    },
+    "observationWheel": {
+      "group": "sights",
+      "icon": "🎡",
+      "color": "#7dd3ff"
+    },
+    "marketStalls": {
+      "group": "sights",
+      "icon": "🛍️",
+      "color": "#ff9a6a"
+    }
+  }
+}

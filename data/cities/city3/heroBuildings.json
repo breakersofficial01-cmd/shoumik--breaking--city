@@ -1,0 +1,23 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/heroBuildings.json — the zones with real 3D kit-piece buildings (start crossing, Breaking Biology, Lantern Circus).",
+  "zones": [
+    {
+      "id": "start",
+      "at": "spawn",
+      "radius": 130,
+      "maxTriangles": 100000
+    },
+    {
+      "id": "breaking-biology",
+      "at": "breaking-biology",
+      "radius": 110,
+      "maxTriangles": 70000
+    },
+    {
+      "id": "lantern-circus",
+      "at": "lantern-circus",
+      "radius": 110,
+      "maxTriangles": 70000
+    }
+  ]
+}

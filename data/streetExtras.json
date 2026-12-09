@@ -1,5 +1,5 @@
 {
-  "_comment": "Roadmap 3 C5: street details only some cities have (src/features/streetExtras/). This shared file lists none, so Breaking City has none; a city fills them in its own patch (data/cities/city2/streetExtras.json). subways = scenery subway entrances on the sidewalk (stairs going down, railings, two glowing globes, an English sign): list = [{ col, row, corner (NE/NW/SE/SW), side ('ns' = along the north-south sidewalk, 'ew' = the east-west one), along (metres from the corner, optional) }]; length/width/railHeight/lampHeight in metres. steam = steam from street vents: count vents picked by seed in the roads fromJunction [min,max] metres from a junction (minGap metres apart), stackChance = share with an orange-white striped stack; the `active` nearest vents within showDistance puff; puffs = sprites per active vent per quality; life seconds, rise/drift metres, size [start,end] metres, opacity.",
+  "_comment": "Roadmap 3 C5: street details only some cities have (src/features/streetExtras/). This shared file lists none, so Breaking City has none; a city fills them in its own patch (data/cities/city2/streetExtras.json). subways = scenery subway entrances on the sidewalk (stairs going down, railings, two glowing globes, an English sign): list = [{ col, row, corner (NE/NW/SE/SW), side ('ns' = along the north-south sidewalk, 'ew' = the east-west one), along (metres from the corner, optional) }]; length/width/railHeight/lampHeight in metres. steam = steam from street vents: count vents picked by seed in the roads fromJunction [min,max] metres from a junction (minGap metres apart), stackChance = share with an orange-white striped stack; the `active` nearest vents within showDistance puff; puffs = sprites per active vent per quality; life seconds, rise/drift metres, size [start,end] metres, opacity. Roadmap 3 C6: phoneBoxes = red telephone boxes on the sidewalks (count 0 here; White Mountain City sets it): count boxes picked by seed, along [min,max] metres from a corner, minGap metres apart, size [width, height] metres, colours and the lit strip text (src/features/streetExtras/phoneBoxes.js).",
   "subways": {
     "list": [],
     "along": 14,
@@ -46,5 +46,24 @@
       5.5
     ],
     "opacity": 0.42
+  },
+  "phoneBoxes": {
+    "count": 0,
+    "seed": 4404,
+    "along": [
+      5,
+      26
+    ],
+    "minGap": 70,
+    "size": [
+      1.05,
+      2.6
+    ],
+    "color": "#c8102e",
+    "glassColor": "#34444e",
+    "lampColor": "#fff2c0",
+    "stripColor": "#141414",
+    "textColor": "#ffffff",
+    "text": "TELEPHONE"
   }
 }

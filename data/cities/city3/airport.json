@@ -1,0 +1,63 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/airport.json — names and the sightseeing loop (over the river, the clock tower and the wheel); the airport is built on the 'airport' pad of data/cities/city3/terrain.json, Lakeside Airstrip on 'town'.",
+  "flights": {
+    "line": {
+      "en": "Silverwing Air flight",
+      "bn": "সিলভারউইং এয়ার ফ্লাইট"
+    },
+    "via": {
+      "airport-town": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          7.5
+        ],
+        [
+          8,
+          7.5
+        ],
+        [
+          9.5,
+          0.5
+        ]
+      ],
+      "town-airport": [
+        [
+          8,
+          1
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          1.5,
+          5
+        ],
+        [
+          -2.5,
+          1
+        ]
+      ]
+    }
+  },
+  "airport": {
+    "name": {
+      "en": "White Mountain City Airport",
+      "bn": "হোয়াইট মাউন্টেন সিটি বিমানবন্দর"
+    }
+  },
+  "town": {
+    "name": {
+      "en": "Lakeside Airstrip",
+      "bn": "লেকসাইড এয়ারস্ট্রিপ"
+    }
+  }
+}

@@ -714,8 +714,8 @@ Version 6 (Roadmap 3 C1) adds `city` (the city being played), `unlockedCities`, 
 ## 9b. Cities (Roadmap 3, C1 — 2026-12-02)
 The game has room for **three cities**, one loaded at a time (`data/cities.json`):
 **Breaking City** (`breaking`, today's Dhaka, always open), **Shoumik City** (`city2`, সৌমিক সিটি, New York look)
-and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Shoumik City is built (C5, 2026-12-09);
-White Mountain City is not yet (`ready: false`). Renaming = change the name in `data/cities.json` only.
+and **White Mountain City** (`city3`, হোয়াইট মাউন্টেন সিটি, London look). Shoumik City is built (C5, 2026-12-09),
+White Mountain City too (C6, 2026-12-09). Renaming = change the name in `data/cities.json` only.
 - A city can replace any shared data file with its own (`data/cities/<id>/<name>.json`, listed in
   its `files` / `content`), or only change parts of it (`patches`: merged over the shared file); see
   `data/cities/README.md`. Rules, prices, lessons and quizzes are shared.
@@ -767,6 +767,31 @@ Breaking City, all data in `data/cities/city2/` (it downloads only on the first 
 - **Homes**: Uptown walk-up ৳15,000, Harbour loft ৳90,000, Park penthouse ৳250,000.
 - **Mission spots** (data only, for Roadmap 4): Grand Avenue (race), Grand Green Park (chase on foot),
   Harbour Ferry Terminal (boat chase), Financial Heliport (helicopter pickup) — `missionSpot` in places.
+
+### White Mountain City (City 3, Roadmap 3 C6 — 2026-12-09)
+An original London-style city (no real names, logos, crests or brands), 14 × 16 blocks, all data in
+`data/cities/city3/` (it downloads only on the first trip there, ~105 KB). Unlock ৳25,000.
+- **The Silverbourne**: a wide river across the middle of the city with four road bridges (cars and
+  people cross), riverside embankments, a boat dock; it flows on west into the hills and east to the
+  sea. The Docklands Reach at the south edge has the ferry pier and the ship counter.
+- **Districts**: Westgate (white stucco rows), Market Lanes, Riverside Central, Ledger Hill (glass
+  towers), Southbank, Docklands, Brickfields (terraced brick houses). No electric poles, no roof tanks.
+- **Landmarks**: the **clock tower** with its long gothic hall by the river (original, code-built,
+  glowing clock faces at night; a backdrop only), the **Silverbourne Wheel** (a big observation wheel
+  that turns slowly, one turn in 4 minutes), **Lantern Market** (striped stalls, string lights),
+  Lantern Circus (Gen-Z dancers at night), Greenwood Park with Swan Lake, Brickfields Common (stunt
+  ramp), the Docklands Light Line on pillars, the White Mountain Railway, Riverside Grand Hotel,
+  Southbank Music Hall, three helipad towers.
+- **Breaking School** and **Breaking Biology Institution**: same classrooms and Class Mode (Bangla).
+- **Streets**: red **double-decker buses** and **black cabs** (no company names; cabs are the hired
+  rides, ৳150; no rickshaws or CNGs), red **phone boxes**, **UNDERGROUND** entrances (map icon),
+  English shop signs. The UI stays Bangla.
+- **Weather**: grey overcast sky and frequent **drizzle** (a first visit starts in the rain), grey fog.
+- **Travel**: airport, Kingsgate Station, Docklands Pier, Docklands Heliport tower and the toll plaza
+  on the northern motorway.
+- **Homes**: terrace house ৳20,000, stucco mews ৳120,000, Docklands penthouse ৳280,000.
+- **Mission spots** (data only, for Roadmap 4): North Embankment (race), Silverbourne (boat chase),
+  Lantern Market (chase on foot), Docklands Heliport (helicopter pickup).
 
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson

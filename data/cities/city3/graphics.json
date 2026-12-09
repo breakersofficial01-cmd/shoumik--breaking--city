@@ -1,0 +1,17 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/graphics.json — the soft grey London mood: less bloom, calmer colours, cooler grade.",
+  "bloom": {
+    "strength": 0.42,
+    "radius": 0.5
+  },
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.05,
+    "warmth": -0.05,
+    "vignette": 0.3
+  },
+  "neon": {
+    "glow": 2.0,
+    "sign": 1.2
+  }
+}

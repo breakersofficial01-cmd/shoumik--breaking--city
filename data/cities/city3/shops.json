@@ -1,0 +1,438 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/shops.json — City 3's shops (rings on sidewalk corners) and its three homes. Prices are shared (data/economy.json → prices; the homes too).",
+  "shops": [
+    {
+      "id": "heli-shop",
+      "kind": "helicopters",
+      "name": {
+        "en": "Ledger Hill Helicopters",
+        "bn": "লেজার হিল হেলিকপ্টার"
+      },
+      "col": 11,
+      "row": 4,
+      "corner": "NE",
+      "stock": [
+        "skybird",
+        "rescue",
+        "executive"
+      ]
+    },
+    {
+      "id": "plane-shop",
+      "kind": "planes",
+      "name": {
+        "en": "Silverwing Planes",
+        "bn": "সিলভারউইং প্লেন"
+      },
+      "pad": "airport",
+      "at": [
+        -88,
+        4
+      ],
+      "stock": [
+        "sparrow",
+        "falcon"
+      ]
+    },
+    {
+      "id": "boat-shop",
+      "kind": "boats",
+      "name": {
+        "en": "Docklands Boat Club",
+        "bn": "ডকল্যান্ডস বোট ক্লাব"
+      },
+      "col": 12,
+      "row": 16,
+      "corner": "NW",
+      "stock": [
+        "speedboat",
+        "speedboatGreen",
+        "yacht"
+      ]
+    },
+    {
+      "id": "car-showroom",
+      "kind": "vehicles",
+      "name": {
+        "en": "Westgate Motors",
+        "bn": "ওয়েস্টগেট মোটরস"
+      },
+      "col": 12,
+      "row": 5,
+      "corner": "SW",
+      "stock": [
+        "hatchback",
+        "taxi",
+        "sedan",
+        "suv",
+        "sports",
+        "luxury"
+      ]
+    },
+    {
+      "id": "bike-shop",
+      "kind": "vehicles",
+      "name": {
+        "en": "Market Lane Bikes",
+        "bn": "মার্কেট লেন বাইকস"
+      },
+      "col": 4,
+      "row": 2,
+      "corner": "SE",
+      "stock": [
+        "bicycle",
+        "motorbike"
+      ]
+    },
+    {
+      "id": "property-office",
+      "kind": "homes",
+      "name": {
+        "en": "Riverside Estates",
+        "bn": "রিভারসাইড এস্টেটস"
+      },
+      "col": 8,
+      "row": 4,
+      "corner": "SE",
+      "stock": [
+        "terrace-house",
+        "stucco-mews",
+        "docklands-penthouse"
+      ]
+    },
+    {
+      "id": "weapon-shop",
+      "kind": "weapons",
+      "name": {
+        "en": "Southbank Sporting Arms",
+        "bn": "সাউথব্যাংক স্পোর্টিং আর্মস"
+      },
+      "col": 2,
+      "row": 11,
+      "corner": "SW",
+      "stock": [
+        "bat",
+        "knife",
+        "machete",
+        "pistol",
+        "heavyPistol"
+      ]
+    },
+    {
+      "id": "gun-westgate",
+      "kind": "weapons",
+      "name": {
+        "en": "Westgate Gun Room",
+        "bn": "ওয়েস্টগেট গান রুম"
+      },
+      "col": 0,
+      "row": 1,
+      "corner": "SE",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-ledger",
+      "kind": "weapons",
+      "name": {
+        "en": "Ledger Hill Arms",
+        "bn": "লেজার হিল আর্মস"
+      },
+      "col": 13,
+      "row": 2,
+      "corner": "SW",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-docklands",
+      "kind": "weapons",
+      "name": {
+        "en": "Docklands Arms",
+        "bn": "ডকল্যান্ডস আর্মস"
+      },
+      "col": 12,
+      "row": 14,
+      "corner": "NW",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-brickfields",
+      "kind": "weapons",
+      "name": {
+        "en": "Brickfields Arms",
+        "bn": "ব্রিকফিল্ডস আর্মস"
+      },
+      "col": 7,
+      "row": 12,
+      "corner": "NE",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "clothes-shop",
+      "kind": "outfits",
+      "name": {
+        "en": "Market Lane Tailors",
+        "bn": "মার্কেট লেন টেইলার্স"
+      },
+      "col": 7,
+      "row": 2,
+      "corner": "SW",
+      "stock": [
+        "polo_black",
+        "panjabi_grey",
+        "doctor"
+      ]
+    },
+    {
+      "id": "cloth-westgate",
+      "kind": "outfits",
+      "name": {
+        "en": "Westgate Boutique",
+        "bn": "ওয়েস্টগেট বুটিক"
+      },
+      "col": 2,
+      "row": 6,
+      "corner": "NE",
+      "stock": [
+        "polo_black",
+        "panjabi_grey",
+        "doctor"
+      ]
+    },
+    {
+      "id": "rest-chippy",
+      "kind": "food",
+      "name": {
+        "en": "Fish & Chips",
+        "bn": "ফিশ অ্যান্ড চিপস"
+      },
+      "col": 4,
+      "row": 12,
+      "corner": "NE",
+      "stock": [
+        "burger",
+        "fries",
+        "lassi"
+      ],
+      "icon": "🍟"
+    },
+    {
+      "id": "rest-curry",
+      "kind": "food",
+      "name": {
+        "en": "Spice Lane Curry House",
+        "bn": "স্পাইস লেন কারি হাউস"
+      },
+      "col": 6,
+      "row": 13,
+      "corner": "SE",
+      "stock": [
+        "kacchi",
+        "borhani",
+        "kabab"
+      ],
+      "icon": "🍛"
+    },
+    {
+      "id": "rest-tea",
+      "kind": "food",
+      "name": {
+        "en": "Corner Tea Room",
+        "bn": "কর্নার টি রুম"
+      },
+      "col": 9,
+      "row": 2,
+      "corner": "NE",
+      "stock": [
+        "burger",
+        "fries",
+        "kabab"
+      ],
+      "icon": "☕"
+    },
+    {
+      "id": "cart-market",
+      "kind": "food",
+      "name": {
+        "en": "Market food cart",
+        "bn": "মার্কেট ফুড কার্ট"
+      },
+      "col": 5,
+      "row": 2,
+      "corner": "NE",
+      "stock": [
+        "burger",
+        "fries"
+      ],
+      "icon": "🌭"
+    },
+    {
+      "id": "cart-southbank",
+      "kind": "food",
+      "name": {
+        "en": "Southbank food cart",
+        "bn": "সাউথব্যাংক ফুড কার্ট"
+      },
+      "col": 5,
+      "row": 10,
+      "corner": "NE",
+      "stock": [
+        "burger",
+        "fries",
+        "tea"
+      ],
+      "icon": "🌭"
+    },
+    {
+      "id": "cart-docklands",
+      "kind": "food",
+      "name": {
+        "en": "Docklands tea cart",
+        "bn": "ডকল্যান্ডস টি কার্ট"
+      },
+      "col": 11,
+      "row": 15,
+      "corner": "NW",
+      "stock": [
+        "tea",
+        "biscuit"
+      ],
+      "icon": "☕"
+    },
+    {
+      "id": "clinic-westgate",
+      "kind": "health",
+      "name": {
+        "en": "Westgate Clinic",
+        "bn": "ওয়েস্টগেট ক্লিনিক"
+      },
+      "col": 1,
+      "row": 1,
+      "corner": "SE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "clinic-southbank",
+      "kind": "health",
+      "name": {
+        "en": "Southbank Clinic",
+        "bn": "সাউথব্যাংক ক্লিনিক"
+      },
+      "col": 2,
+      "row": 13,
+      "corner": "NE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "hospital-city",
+      "kind": "health",
+      "name": {
+        "en": "City General Hospital",
+        "bn": "সিটি জেনারেল হাসপাতাল"
+      },
+      "col": 3,
+      "row": 12,
+      "corner": "SE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "clinic-ledger",
+      "kind": "health",
+      "name": {
+        "en": "Ledger Hill Clinic",
+        "bn": "লেজার হিল ক্লিনিক"
+      },
+      "col": 12,
+      "row": 1,
+      "corner": "SW",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    }
+  ],
+  "homes": {
+    "terrace-house": {
+      "name": {
+        "en": "Brickfields terraced house",
+        "bn": "ব্রিকফিল্ডসের টেরেস হাউস"
+      },
+      "col": 6,
+      "row": 14,
+      "corner": "NE",
+      "garage": {
+        "col": 6,
+        "row": 14,
+        "dir": "E"
+      }
+    },
+    "stucco-mews": {
+      "name": {
+        "en": "Westgate stucco mews",
+        "bn": "ওয়েস্টগেট স্টাকো মিউজ"
+      },
+      "col": 1,
+      "row": 5,
+      "corner": "SE",
+      "garage": {
+        "col": 1,
+        "row": 5,
+        "dir": "E"
+      }
+    },
+    "docklands-penthouse": {
+      "name": {
+        "en": "Docklands penthouse",
+        "bn": "ডকল্যান্ডস পেন্টহাউস"
+      },
+      "col": 13,
+      "row": 10,
+      "corner": "SW",
+      "garage": {
+        "col": 13,
+        "row": 10,
+        "dir": "W"
+      }
+    }
+  }
+}

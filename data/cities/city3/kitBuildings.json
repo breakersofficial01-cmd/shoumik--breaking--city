@@ -1,0 +1,136 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/kitBuildings.json — kit buildings per City 3 district (towers in Ledger Hill and Docklands, few in the stucco and terraced streets so the code-built rows show) and the roof mix (no water tanks).",
+  "districts": {
+    "westgate": {
+      "groups": [
+        "buildings-westgate"
+      ],
+      "share": 0.25,
+      "minFloors": 3,
+      "maxFloors": 8,
+      "sets": {
+        "apartments": 2,
+        "flatHouses": 2
+      }
+    },
+    "market-lanes": {
+      "groups": [
+        "buildings-market"
+      ],
+      "share": 0.3,
+      "minFloors": 3,
+      "maxFloors": 7,
+      "sets": {
+        "blocks": 2,
+        "apartments": 1
+      }
+    },
+    "riverside-central": {
+      "groups": [
+        "buildings-market"
+      ],
+      "share": 0.35,
+      "minFloors": 3,
+      "maxFloors": 10,
+      "sets": {
+        "blocks": 2,
+        "apartments": 1
+      }
+    },
+    "ledger-hill": {
+      "groups": [
+        "buildings-ledger"
+      ],
+      "share": 0.6,
+      "minFloors": 8,
+      "maxFloors": 70,
+      "sets": {
+        "towers": 5,
+        "blocks": 1
+      }
+    },
+    "southbank": {
+      "groups": [
+        "buildings-southbank"
+      ],
+      "share": 0.45,
+      "minFloors": 5,
+      "maxFloors": 14,
+      "sets": {
+        "apartments": 2,
+        "blocks": 2,
+        "towers": 1
+      }
+    },
+    "docklands": {
+      "groups": [
+        "buildings-docklands"
+      ],
+      "share": 0.55,
+      "minFloors": 5,
+      "maxFloors": 46,
+      "sets": {
+        "towers": 3,
+        "blocks": 2
+      }
+    },
+    "brickfields": {
+      "groups": [
+        "buildings-southbank"
+      ],
+      "share": 0.12,
+      "minFloors": 3,
+      "maxFloors": 4,
+      "sets": {
+        "flatHouses": 3,
+        "apartments": 1
+      }
+    }
+  },
+  "roof": {
+    "mix": {
+      "westgate": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "market-lanes": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "riverside-central": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "ledger-hill": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "southbank": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "docklands": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      },
+      "brickfields": {
+        "ac": 3,
+        "dish": 2,
+        "solar": 1,
+        "tank": 0
+      }
+    }
+  }
+}

@@ -39,6 +39,7 @@ import { heliTower } from './heliTower.js';
 import { villa } from './villa.js';
 import { mosque, hangoutPlaza } from './community.js';
 import { statue } from './statue.js';
+import { clockTower, observationWheel, marketStalls } from './london.js';
 
 export const BUILDERS = {
   sangsad, shaheedMinar, shaplaChattar, curzonHall, dhakaUniversity, tsc, dhakaMedical, buet,
@@ -58,6 +59,9 @@ export const BUILDERS = {
   mosque, hangoutPlaza,
   // Roadmap 3 C5: Shoumik City's harbour statue (on its own island, placed with `at`).
   statue,
+  // Roadmap 3 C6: White Mountain City's riverside clock tower (backdrop) and the observation
+  // wheel (its rim turns: ctx.spinner below).
+  clockTower, observationWheel, marketStalls,
 };
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };
@@ -96,6 +100,7 @@ export class Landmarks {
     this.groundAt = null; // (x, z) → countryside height, set by world.js before build()
     this.platforms = [];
     this.units = [];
+    this.spinners = []; // Roadmap 3 C6: turning parts (the observation wheel) { pivot, wheel, seconds, unit }
     this.group = new THREE.Group();
     this.group.name = 'landmarks';
     const sw = worldCfg.grid.sidewalkWidth;
@@ -205,6 +210,31 @@ export class Landmarks {
     return unit;
   }
 
+  /** Roadmap 3 C6: meshes of a turning part, on a pivot at the hub (inside the unit's group). */
+  addSpinner(unit, kit, { kit: sk, hub, seconds }, angle) {
+    const pivot = new THREE.Group();
+    const wheel = new THREE.Group();
+    pivot.name = `${unit.id}-spinner`;
+    let r = 0;
+    for (const [key, material] of [['lit', this.materials.lit], ['glow', this.materials.glow], ['soft', this.materials.soft]]) {
+      if (!sk.b[key] || sk.b[key].isEmpty) continue;
+      const mesh = new THREE.Mesh(sk.b[key].build(), material);
+      r = Math.max(r, mesh.geometry.boundingSphere.radius);
+      wheel.add(mesh);
+    }
+    const [x, y, z] = kit.P(hub);
+    pivot.position.set(x, y, z);
+    pivot.rotation.y = angle;
+    pivot.add(wheel);
+    pivot.matrixAutoUpdate = wheel.matrixAutoUpdate = false; // set by update() below
+    pivot.updateMatrix();
+    wheel.updateMatrix();
+    for (const m of wheel.children) { m.matrixAutoUpdate = false; m.updateMatrix(); }
+    unit.group.add(pivot);
+    unit.radius = Math.max(unit.radius, r + Math.hypot(x - unit.cx, z - unit.cz));
+    this.spinners.push({ pivot, wheel, seconds, unit });
+  }
+
   /**
    * Build every mesh. Async because the name boards are canvas text (waits for the fonts).
    * @param {{facadeMaterial:THREE.Material}} shared   @param {THREE.Object3D} parent
@@ -235,13 +265,22 @@ export class Landmarks {
     for (const site of this.sites) {
       const kit = new Kit(makeBuilders(), site);
       const ctx = { C: cfg.types[site.type], sign, site, waterY: waterLevel - site.y, rng: new Rng(hashInts(layout.seed, this.sites.indexOf(site), 77)) };
+      // Roadmap 3 C6: ctx.spinner(hub, seconds) = a kit for a part that turns around the local z
+      // axis through `hub` (local [x, y, z]); draw it centred on the hub, in the x-y plane.
+      const spins = [];
+      ctx.spinner = (hub, seconds) => {
+        const sk = new Kit(makeBuilders(), { cx: 0, cz: 0, y: 0, angle: 0 });
+        spins.push({ kit: sk, hub, seconds });
+        return sk;
+      };
       try {
         BUILDERS[site.type](kit, ctx);
       } catch (err) {
         log.error(`landmark "${site.id}" could not be built`, err);
         continue;
       }
-      this.addUnit(site.id, [kit], site.cx, site.cz);
+      const unit = this.addUnit(site.id, [kit], site.cx, site.cz);
+      for (const sp of spins) this.addSpinner(unit, kit, sp, site.angle);
       tris += kit.b.lit.idx.length / 3;
       if (kit.markerAt) this.markers.push({ id: site.id, place: site.place, ...kit.markerAt });
     }
@@ -290,5 +329,14 @@ export class Landmarks {
   update(focus, viewDistance) {
     const margin = this.cfg.viewMargin;
     for (const u of this.units) u.group.visible = Math.hypot(u.cx - focus.x, u.cz - focus.z) < viewDistance + u.radius + margin;
+    // Roadmap 3 C6: turning parts follow the clock (same angle for everyone, smooth when paused).
+    if (this.spinners.length) {
+      const t = performance.now() / 1000;
+      for (const s of this.spinners) {
+        if (!s.unit.group.visible) continue;
+        s.wheel.rotation.z = -((t / s.seconds) % 1) * Math.PI * 2;
+        s.wheel.updateMatrix();
+      }
+    }
   }
 }

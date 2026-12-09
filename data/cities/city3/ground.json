@@ -1,0 +1,35 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/ground.json — road wear per district, the river colours, a walkway round Swan Lake.",
+  "wear": {
+    "districts": {
+      "westgate": 0.5,
+      "market-lanes": 1.0,
+      "riverside-central": 0.55,
+      "ledger-hill": 0.5,
+      "southbank": 0.8,
+      "docklands": 0.6,
+      "brickfields": 1.2
+    }
+  },
+  "kerbPaint": {
+    "districts": {
+      "ledger-hill": 1.1,
+      "riverside-central": 1.1
+    }
+  },
+  "walkways": {
+    "lakes": [
+      "swan-lake"
+    ]
+  },
+  "lilies": {
+    "lakes": []
+  },
+  "water": {
+    "colors": {
+      "silverbourne": "#4f6c76",
+      "docklands-reach": "#56707a",
+      "swan-lake": "#4a7280"
+    }
+  }
+}

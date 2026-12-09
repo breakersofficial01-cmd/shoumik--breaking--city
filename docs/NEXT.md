@@ -484,3 +484,12 @@
 - Rooftop helicopter pickup and the Grand Avenue race as the first City 2 side missions (Roadmap 4).
 - Lighter fog for City 2 at dusk so the skyline shows from the statue (`data/cities/city2/world.json → fog`).
 
+## Ideas noted 2026-12-09 (White Mountain City, C6)
+- Ride the Silverbourne Wheel: step into a pod, a slow camera turn over the river (great for reels).
+- Walk-in phone box: a call opens a fun prank-call mini menu (light comedy, Bangla subtitles).
+- River-boat tours on the Silverbourne under all four bridges; a lifting bridge that opens for tall ships.
+- Real GLB double-decker and black-cab models (no branding) when a pack has them.
+- A City 3 poster of its own (`cities: ["city3"]`), e.g. Breaking Biology on a bus-shelter ad.
+- First City 3 side missions (Roadmap 4): the North Embankment race and the Silverbourne boat chase.
+- A short fog-free hour each morning so the clock tower and the wheel stand out for screenshots.
+

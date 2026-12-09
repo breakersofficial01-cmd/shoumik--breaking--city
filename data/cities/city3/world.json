@@ -1,0 +1,170 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6) — a PATCH over data/world.json: own seed, a 14 x 16 grid, no roof water tanks, plane and oak trees (no palms), a soft grey-blue overcast London sky, cooler light, grey fog close in, and one stunt ramp on Brickfields Common.",
+  "seed": 20261216,
+  "grid": {
+    "cols": 14,
+    "rows": 16,
+    "origin": {
+      "col": 0,
+      "row": 0
+    },
+    "anchor": {
+      "cols": 14,
+      "rows": 16
+    }
+  },
+  "props": {
+    "tree": {
+      "models": {
+        "districts": {
+          "westgate": {
+            "coconutPalm": 0,
+            "plane": 6,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0,
+            "birch": 2
+          },
+          "market-lanes": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "riverside-central": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "ledger-hill": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "southbank": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "docklands": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "brickfields": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "oak": 3,
+            "hornbeam": 2,
+            "fruitTree": 0
+          }
+        },
+        "weights": {
+          "coconutPalm": 0,
+          "fruitTree": 0,
+          "lowpolySakura01": 0.6,
+          "lowpolySakura02": 0.6,
+          "lowpolySakura03": 0.6
+        },
+        "brickfields": {
+          "coconutPalm": 0,
+          "plane": 3,
+          "oak": 3,
+          "birch": 2,
+          "willow": 1,
+          "fruitTree": 0
+        }
+      }
+    }
+  },
+  "water": {
+    "riverColor": "#53707a",
+    "lakeColor": "#4a6e78"
+  },
+  "sky": {
+    "top": "#4a5a78",
+    "upper": "#6f7e98",
+    "middle": "#a8b0bc",
+    "horizon": "#d8cfc4",
+    "painted": {
+      "stops": [
+        [
+          -1,
+          "#22262e"
+        ],
+        [
+          0.0,
+          "#b8b4ae"
+        ],
+        [
+          0.03,
+          "#c9c0b4"
+        ],
+        [
+          0.09,
+          "#c6c4c0"
+        ],
+        [
+          0.2,
+          "#aeb4be"
+        ],
+        [
+          0.38,
+          "#8e98aa"
+        ],
+        [
+          0.62,
+          "#6c7890"
+        ],
+        [
+          1,
+          "#3e4a62"
+        ]
+      ],
+      "glow": {
+        "color": "#ffcf9a"
+      },
+      "clouds": {
+        "lit": "#e6e2dc",
+        "shade": "#6e7482",
+        "rim": "#f4ead8",
+        "cover": 0.78,
+        "seed": 6.3
+      }
+    }
+  },
+  "light": {
+    "sunColor": "#ffe2c0",
+    "sunIntensity": 1.9,
+    "skyColor": "#b4c0d6",
+    "ambientColor": "#b8bccb",
+    "groundColor": "#7a7870",
+    "hemiIntensity": 2.0
+  },
+  "fog": {
+    "color": "#a4abb4",
+    "nearFactor": 0.3,
+    "farFactor": 1.0
+  },
+  "ramps": {
+    "list": [
+      {
+        "id": "common-ramp",
+        "at": [
+          4,
+          14.3
+        ],
+        "heading": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/streetExtras.json — UNDERGROUND entrances (scenery: stairs down behind black railings, two white globe lamps, a plain sign with the word only: no roundel, no company name), red telephone boxes on the sidewalks, and no street steam.",
+  "subways": {
+    "list": [
+      {
+        "col": 4,
+        "row": 2,
+        "corner": "SW",
+        "side": "ew"
+      },
+      {
+        "col": 8,
+        "row": 1,
+        "corner": "SW",
+        "side": "ew"
+      },
+      {
+        "col": 11,
+        "row": 2,
+        "corner": "NW",
+        "side": "ns"
+      },
+      {
+        "col": 1,
+        "row": 5,
+        "corner": "NE",
+        "side": "ns"
+      },
+      {
+        "col": 5,
+        "row": 5,
+        "corner": "SE",
+        "side": "ew"
+      },
+      {
+        "col": 9,
+        "row": 6,
+        "corner": "NE",
+        "side": "ns"
+      },
+      {
+        "col": 12,
+        "row": 5,
+        "corner": "SW",
+        "side": "ew"
+      },
+      {
+        "col": 2,
+        "row": 10,
+        "corner": "SE",
+        "side": "ns"
+      },
+      {
+        "col": 6,
+        "row": 11,
+        "corner": "NE",
+        "side": "ew"
+      },
+      {
+        "col": 10,
+        "row": 12,
+        "corner": "NW",
+        "side": "ns"
+      },
+      {
+        "col": 3,
+        "row": 14,
+        "corner": "NE",
+        "side": "ew"
+      },
+      {
+        "col": 7,
+        "row": 15,
+        "corner": "NW",
+        "side": "ew"
+      },
+      {
+        "col": 12,
+        "row": 15,
+        "corner": "NW",
+        "side": "ew"
+      }
+    ],
+    "railColor": "#1a1c1e",
+    "stairColor": "#8c8a84",
+    "globeColor": "#fff6e0",
+    "signColor": "#1a2a5a",
+    "signText": "#ffffff",
+    "text": "UNDERGROUND",
+    "icon": "🚇",
+    "mapColor": "#6a8cff"
+  },
+  "steam": {
+    "count": 0
+  },
+  "phoneBoxes": {
+    "count": 34
+  }
+}

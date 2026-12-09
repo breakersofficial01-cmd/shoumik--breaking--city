@@ -9,6 +9,9 @@
 //   steam    steam from street vents: a grate (and some striped stacks) in the road near
 //            junctions, picked by seed; soft puffs rise from the vents near Shoumik
 //            (puffs per vent per quality, only the `active` nearest vents puff).
+//   phoneBoxes  (Roadmap 3 C6, White Mountain City) red telephone boxes on the sidewalks,
+//            picked by seed (phoneBoxes.js). The subway entrances' text and colours are data
+//            too, so City 3 shows "UNDERGROUND" entrances with its own colours.
 // All entrances and vents are merged into a few meshes; the puffs are one pool of sprites.
 //
 // Listens game:ready (map blips).  Sends map:blips { id: 'subways' }.
@@ -20,12 +23,14 @@ import { markGlow } from '../../world/graphics/glow.js';
 import { cornerPoint } from '../shops/markers.js';
 import { isRoad, KIND } from '../../world/layout.js';
 import { log } from '../../core/debug.js';
+import { placePhoneBoxes, buildPhoneBoxes } from './phoneBoxes.js';
 
 let game = null;
 let cfg = null;
 let group = null;
 let entrances = [];   // { x, z, y, angle }
 let vents = [];       // { x, z, y, stack }
+let phones = [];      // { x, z, y } (Roadmap 3 C6)
 let puffs = [];       // { sprite, vent, age, life, drift }
 let offs = [];
 let time = 0;
@@ -186,6 +191,7 @@ export default {
     g.scene.add(group);
     if (cfg.subways?.list?.length) { placeSubways(cfg.subways); buildSubways(cfg.subways); }
     if (cfg.steam?.count > 0) { placeVents(cfg.steam); buildPuffs(cfg.steam); }
+    if (cfg.phoneBoxes?.count > 0) { phones = placePhoneBoxes(g.world, cfg.phoneBoxes); buildPhoneBoxes(g.world, group, phones, cfg.phoneBoxes); }
     offs = [g.events.on('game:ready', sendBlips)];
     sendBlips();
     if (entrances.length || vents.length) log.info(`streetExtras: ${entrances.length} subway entrances, ${vents.length} steam vents, ${puffs.length} puffs`);
@@ -194,6 +200,7 @@ export default {
   get entrances() { return entrances; },
   get vents() { return vents; },
   get puffs() { return puffs; },
+  get phones() { return phones; },
 
   update(dt) {
     if (!puffs.length) return;
@@ -236,7 +243,7 @@ export default {
     group?.removeFromParent();
     group?.traverse((o) => { o.geometry?.dispose?.(); o.material?.map?.dispose?.(); o.material?.dispose?.(); });
     group = null;
-    entrances = []; vents = []; puffs = []; activeVents = [];
+    entrances = []; vents = []; puffs = []; activeVents = []; phones = [];
     game?.events.emit('map:blips', { id: 'subways', points: [] });
   },
 };

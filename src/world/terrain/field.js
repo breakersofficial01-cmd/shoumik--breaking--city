@@ -56,6 +56,14 @@ export class TerrainField {
 
     // River: from the city's south edge, river width wide, west bound → the sea.
     this.river = { z0: layout.maxZ, z1: layout.maxZ + worldCfg.water.riverWidth };
+    // Roadmap 3 C6: river CHANNELS = straight stretches of river outside the city (terrain.json →
+    // river.channels, rect in junction units). White Mountain City uses them to carry its river,
+    // which runs through the middle of the city as a lake area (districts.json), on west into the
+    // hills and east into the sea. Same bed and banks as the river; waterAt counts them as 'river'.
+    // Breaking City and Shoumik City have none (nothing changes there).
+    this.channels = (cfg.river.channels || []).map((c) => ({
+      id: c.id, x0: this.X(c.rect.col0), z0: this.Z(c.rect.row0), x1: this.X(c.rect.col1), z1: this.Z(c.rect.row1),
+    }));
     // Sea: the shore line wobbles a little (shoreX(z)).
     const s = cfg.sea;
     this.sea = { x: this.X(s.shoreCol), wobble: s.wobble, period: s.wobbleMetres };
@@ -113,6 +121,11 @@ export class TerrainField {
   cityDistance(x, z) {
     const c = this.city;
     return Math.hypot(Math.max(c.x0 - x, 0, x - c.x1), Math.max(c.z0 - z, 0, z - c.z1));
+  }
+  /** Roadmap 3 C6: the river channel at (x, z) (pad metres wider on every side), or null. */
+  channelAt(x, z, pad = 0) {
+    for (const c of this.channels) if (x > c.x0 - pad && x < c.x1 + pad && z > c.z0 - pad && z < c.z1 + pad) return c;
+    return null;
   }
   shoreX(z) {
     const S = this.sea;
@@ -329,6 +342,25 @@ export class TerrainField {
       }
     }
 
+    // Roadmap 3 C6: river channels (the same bed and banks, any direction).
+    for (const c of this.channels) {
+      const ox = Math.max(c.x0 - x, 0, x - c.x1), oz = Math.max(c.z0 - z, 0, z - c.z1);
+      const bank = R.bankWidth + ms * 1.2;
+      if (ox > bank || oz > bank) continue;
+      const dIn = Math.min(x - c.x0, c.x1 - x, z - c.z0, c.z1 - z); // > 0 inside
+      if (dIn > 0) {
+        h = lerp(this.waterLevel - 0.3, this.waterLevel - R.bedDepth, smoothstep(0, 30, dIn));
+        mix3(col, this.riverSand, this.wetSand, 0.5);
+        field = 0; cls = null;
+      } else {
+        const k = smoothstep(0, bank, Math.hypot(ox, oz));
+        h = Math.min(h, lerp(this.waterLevel - 0.3, h, k));
+        mix3(col, col, this.riverSand, (1 - k) * 0.9);
+        field *= k;
+        if (k < 0.4) cls = null;
+      }
+    }
+
     st.field = field; st.cls = cls;
     return h;
   }
@@ -395,6 +427,7 @@ export class TerrainField {
     const sx = this.shoreX(z);
     if (x > sx) return this.cfg.sea.minimapColor;
     if (z > this.river.z0 && z < this.river.z1) return this.cfg.river.minimapColor;
+    if (this.channelAt(x, z)) return this.cfg.river.minimapColor;
     for (const p of this.ponds) if (Math.hypot(x - p.x, z - p.z) < p.r) return this.cfg.river.minimapColor;
     if (sx - x < this.cfg.sea.beach) return this.cfg.sea.sand;
     const pad = this.padAt(x, z);
@@ -442,6 +475,7 @@ export class TerrainField {
       if (this.mountainRaw(x, z) > 0.1) return false;
       if (this.shoreX(z) - x < this.cfg.sea.beach + 80 + r) return false;
       if (z > this.river.z0 - 80 - r && z < this.river.z1 + 80 + r) return false;
+      if (this.channelAt(x, z, 80 + r)) return false;
       for (const s of this.segs) if (segDistance(x, z, s.ax, s.az, s.bx, s.bz) < this.roadReach + r + 10) return false;
       for (const p of out) if (Math.hypot(x - p.x, z - p.z) < P.minGap + r + p.r) return false;
       for (const p of this.pads) if (this.padDistance(p, x, z) < p.margin + r + 40) return false;

@@ -1,0 +1,376 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): the places of City 3 (replaces data/places.json while this city is loaded; data/cities.json → content). col/row = the road junction of the ride stand / GPS target; landmark = what stands there (block [col,row] = a city block, area = a plaza from districts.json). breaking-school / breaking-biology keep the same ids as in Breaking City, so their classroom doors (data/cities/city3/interiors.json) and Class Mode work the same. The clock tower is a backdrop only (never a target). missionSpot (data only, for Roadmap 4 missions later): race = the North Embankment riverside road, boatChase = the River Silverbourne, footChase = Lantern Market (the market street), heliPickup = the Docklands Heliport roof. Never tag religious places (City 3 has none as places). Names: original, no real brands.",
+  "source": {
+    "type": "local"
+  },
+  "places": [
+    {
+      "id": "breaking-school",
+      "name": {
+        "en": "Breaking School",
+        "bn": "ব্রেকিং স্কুল"
+      },
+      "col": 4,
+      "row": 5,
+      "ride": true,
+      "landmark": {
+        "type": "breakingSchool",
+        "facing": "E",
+        "block": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "id": "breaking-biology",
+      "name": {
+        "en": "Breaking Biology Institution",
+        "bn": "ব্রেকিং বায়োলজি ইনস্টিটিউশন"
+      },
+      "col": 10,
+      "row": 11,
+      "ride": true,
+      "landmark": {
+        "type": "breakingBiology",
+        "facing": "W",
+        "block": [
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "clock-tower",
+      "name": {
+        "en": "Clock Tower",
+        "bn": "ক্লক টাওয়ার"
+      },
+      "col": 7,
+      "row": 6,
+      "ride": true,
+      "landmark": {
+        "type": "clockTower",
+        "facing": "S",
+        "area": "clocktower-gardens"
+      }
+    },
+    {
+      "id": "silverbourne-wheel",
+      "name": {
+        "en": "Silverbourne Wheel",
+        "bn": "সিলভারবোর্ন হুইল"
+      },
+      "col": 7,
+      "row": 10,
+      "ride": true,
+      "landmark": {
+        "type": "observationWheel",
+        "facing": "N",
+        "block": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "id": "lantern-market",
+      "name": {
+        "en": "Lantern Market (market street)",
+        "bn": "ল্যান্টার্ন মার্কেট"
+      },
+      "col": 6,
+      "row": 1,
+      "ride": true,
+      "landmark": {
+        "type": "marketStalls",
+        "facing": "S",
+        "area": "lantern-market"
+      },
+      "missionSpot": true,
+      "missionKinds": [
+        "footChase"
+      ],
+      "missionRoute": [
+        [
+          5,
+          1
+        ],
+        [
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "lantern-circus",
+      "name": {
+        "en": "Lantern Circus",
+        "bn": "ল্যান্টার্ন সার্কাস"
+      },
+      "col": 6,
+      "row": 4,
+      "ride": true,
+      "landmark": {
+        "type": "hangoutPlaza",
+        "facing": "S",
+        "block": [
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "id": "riverside-grand-hotel",
+      "name": {
+        "en": "Riverside Grand Hotel",
+        "bn": "রিভারসাইড গ্র্যান্ড হোটেল"
+      },
+      "col": 4,
+      "row": 6,
+      "ride": true,
+      "landmark": {
+        "type": "breakingHotel",
+        "facing": "S",
+        "block": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "southbank-music-hall",
+      "name": {
+        "en": "Southbank Music Hall",
+        "bn": "সাউথব্যাংক মিউজিক হল"
+      },
+      "col": 3,
+      "row": 10,
+      "ride": true,
+      "landmark": {
+        "type": "liveKitchen",
+        "facing": "N",
+        "block": [
+          3,
+          9
+        ]
+      }
+    },
+    {
+      "id": "ledger-heliport",
+      "name": {
+        "en": "Ledger Hill Heliport Tower",
+        "bn": "লেজার হিল হেলিপোর্ট টাওয়ার"
+      },
+      "col": 11,
+      "row": 3,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "facing": "N",
+        "block": [
+          11,
+          3
+        ]
+      }
+    },
+    {
+      "id": "docklands-heliport",
+      "name": {
+        "en": "Docklands Heliport Tower",
+        "bn": "ডকল্যান্ডস হেলিপোর্ট টাওয়ার"
+      },
+      "col": 12,
+      "row": 13,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "facing": "S",
+        "block": [
+          12,
+          12
+        ]
+      },
+      "missionSpot": true,
+      "missionKinds": [
+        "heliPickup"
+      ]
+    },
+    {
+      "id": "wharf-tower",
+      "name": {
+        "en": "Wharf Tower",
+        "bn": "হোয়ার্ফ টাওয়ার"
+      },
+      "col": 10,
+      "row": 10,
+      "ride": true,
+      "landmark": {
+        "type": "heliTower",
+        "facing": "N",
+        "block": [
+          10,
+          9
+        ]
+      }
+    },
+    {
+      "id": "north-embankment",
+      "name": {
+        "en": "North Embankment (riverside road)",
+        "bn": "নর্থ এমব্যাংকমেন্ট"
+      },
+      "col": 0,
+      "row": 7,
+      "ride": true,
+      "missionSpot": true,
+      "missionKinds": [
+        "race"
+      ],
+      "missionRoute": [
+        [
+          0,
+          7
+        ],
+        [
+          14,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "silverbourne-river",
+      "name": {
+        "en": "River Silverbourne",
+        "bn": "সিলভারবোর্ন নদী"
+      },
+      "col": 6,
+      "row": 7,
+      "ride": true,
+      "missionSpot": true,
+      "missionKinds": [
+        "boatChase"
+      ]
+    },
+    {
+      "id": "greenwood-park",
+      "name": {
+        "en": "Greenwood Park",
+        "bn": "গ্রিনউড পার্ক"
+      },
+      "col": 2,
+      "row": 2,
+      "ride": true
+    },
+    {
+      "id": "brickfields-common",
+      "name": {
+        "en": "Brickfields Common",
+        "bn": "ব্রিকফিল্ডস কমন"
+      },
+      "col": 4,
+      "row": 13,
+      "ride": true
+    },
+    {
+      "id": "police-hq",
+      "name": {
+        "en": "City Police Headquarters",
+        "bn": "সিটি পুলিশ হেডকোয়ার্টার্স"
+      },
+      "col": 9,
+      "row": 4,
+      "ride": true
+    },
+    {
+      "id": "city-hospital",
+      "name": {
+        "en": "City General Hospital",
+        "bn": "সিটি জেনারেল হাসপাতাল"
+      },
+      "col": 3,
+      "row": 12,
+      "ride": true
+    },
+    {
+      "id": "kingsgate-station",
+      "name": {
+        "en": "Kingsgate Station",
+        "bn": "কিংসগেট স্টেশন"
+      },
+      "col": 14,
+      "row": 4,
+      "ride": true
+    },
+    {
+      "id": "docklands-pier",
+      "name": {
+        "en": "Docklands Pier",
+        "bn": "ডকল্যান্ডস পিয়ার"
+      },
+      "col": 10,
+      "row": 16,
+      "ride": true
+    },
+    {
+      "id": "reach-bridge",
+      "name": {
+        "en": "Reach Bridge",
+        "bn": "রিচ ব্রিজ"
+      },
+      "col": 3,
+      "row": 16,
+      "ride": true
+    },
+    {
+      "id": "northern-motorway",
+      "name": {
+        "en": "Northern Motorway (to the airport)",
+        "bn": "নর্দার্ন মোটরওয়ে (বিমানবন্দরের পথে)"
+      },
+      "col": 7,
+      "row": 0,
+      "ride": true
+    },
+    {
+      "id": "estuary-road",
+      "name": {
+        "en": "Estuary Road (to the sea)",
+        "bn": "এস্টুয়ারি রোড (সমুদ্রের পথে)"
+      },
+      "col": 14,
+      "row": 4,
+      "ride": true
+    },
+    {
+      "id": "westgate",
+      "name": {
+        "en": "Westgate",
+        "bn": "ওয়েস্টগেট"
+      },
+      "col": 2,
+      "row": 5,
+      "ride": true
+    },
+    {
+      "id": "ledger-hill",
+      "name": {
+        "en": "Ledger Hill",
+        "bn": "লেজার হিল"
+      },
+      "col": 11,
+      "row": 1,
+      "ride": true
+    },
+    {
+      "id": "brickfields",
+      "name": {
+        "en": "Brickfields",
+        "bn": "ব্রিকফিল্ডস"
+      },
+      "col": 6,
+      "row": 13,
+      "ride": true
+    }
+  ]
+}
