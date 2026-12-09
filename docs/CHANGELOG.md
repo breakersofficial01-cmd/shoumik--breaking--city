@@ -2347,3 +2347,11 @@ with the models in "animals" (all of them).
 - `tools/people-check.js`: `--ids a,b` photographs only those bodies, `--dist` = camera distance,
   plus an idle row.
 - Tested headless: people-check (mixamo, police) and smoke-test pass with no console errors.
+
+## 2026-12-09 — Fix: police shaking while chasing on foot (Claude)
+- Officers on foot no longer vibrate when they catch up with a running Shoumik. Cause: at arrest
+  range they stopped dead, he pulled ahead, they sprinted again — every other frame — so the 3D
+  body flipped between the idle and run animations.
+- `src/features/police/officers.js`: arrest range now has slack (`holdSlack`), next to a running
+  Shoumik the officer keeps pace at his speed (`followGap`), and the animation gets a smoothed
+  speed (`animSmoothing`). All three numbers are in `data/police.json → officer`.

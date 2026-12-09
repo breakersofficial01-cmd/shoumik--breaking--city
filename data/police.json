@@ -18,7 +18,7 @@
     "triesPerSpawn": 10
   },
   "officer": {
-    "_comment": "Officers on foot. speeds in m/s. arrestReach = how close an officer must be to arrest; bustSeconds = how long he must hold Shoumik (on foot and slower than bustMaxSpeed, or in a vehicle slower than bustVehicleSpeed) for BUSTED. sightRange = how far officers can see him (walls block). shootRange, fireEvery (s, random range), accuracy = chance a shot hits at 10 m (less further away and when he sprints), damage = health per hit, swatDamage for the black-uniform unit. meleeEvery / meleePower = baton hits. downSeconds = time on the ground after a punch or car hit.",
+    "_comment": "Officers on foot. speeds in m/s. arrestReach = how close an officer must be to arrest; bustSeconds = how long he must hold Shoumik (on foot and slower than bustMaxSpeed, or in a vehicle slower than bustVehicleSpeed) for BUSTED. sightRange = how far officers can see him (walls block). shootRange, fireEvery (s, random range), accuracy = chance a shot hits at 10 m (less further away and when he sprints), damage = health per hit, swatDamage for the black-uniform unit. meleeEvery / meleePower = baton hits. downSeconds = time on the ground after a punch or car hit. holdSlack = metres past arrestReach before an officer next to Shoumik starts sprinting again; followGap = while next to a running Shoumik he keeps pace and only closes in to arrestReach x followGap; animSmoothing = how fast the run animation follows his real speed (higher = snappier, lower = smoother) — these three stop officers shaking while chasing (2026-12-09).",
     "runSpeed": 5.6,
     "walkSpeed": 1.6,
     "arrestReach": 1.35,
@@ -38,7 +38,10 @@
     "meleeEvery": [0.9, 1.4],
     "meleePower": 0.8,
     "downSeconds": [2.2, 3.6],
-    "stuckSeconds": 1.2
+    "stuckSeconds": 1.2,
+    "holdSlack": 0.8,
+    "followGap": 0.75,
+    "animSmoothing": 7
   },
   "car": {
     "_comment": "Police pickups. type = vehicle type from data/vehicles.json; types = (Roadmap 2 S2) a list to pick from for each new car (a name twice = twice as likely), e.g. pickups and jeeps. ramSpeed = target speed when close (m/s); cruise = speed when far. leadSeconds = they aim where Shoumik will be this many seconds ahead. exitDistance = when Shoumik is on foot this close and the pickup has stopped, its officers get out (crew of them). sirenEvery = seconds between siren blasts. stuckSeconds/reverseSeconds = backing off after getting stuck.",

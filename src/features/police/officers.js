@@ -28,6 +28,8 @@ export class Officer {
     this.y = game.world.heightAt(x, z);
     this.heading = 0;
     this.speed = 0;
+    this.animSpeed = 0;           // smoothed speed for the run/idle animation (no per-frame flicker)
+    this.holding = false;         // next to Shoumik (arrest range, with slack so it does not flip each frame)
     this.state = 'chase';
     this.timer = 0;
     this.life = kind === 'swat' ? combat.people.swatLife : combat.people.policeLife;
@@ -129,6 +131,13 @@ export class Officer {
     }
   }
 
+  /** Close enough to arrest? Enters at arrestReach, leaves only past arrestReach + holdSlack. */
+  updateHolding(dist, O) {
+    if (this.holding) { if (dist > O.arrestReach + O.holdSlack) this.holding = false; }
+    else if (dist <= O.arrestReach) this.holding = true;
+    return this.holding;
+  }
+
   face(dx, dz, dt) {
     this.heading = wrapAngle(this.heading + wrapAngle(Math.atan2(dx, dz) - this.heading) * Math.min(1, 12 * dt));
   }
@@ -168,13 +177,18 @@ export class Officer {
             this.animator.play('shoot');
             this.ctx.hooks.shoot(this);
           }
-        } else if (dist > O.arrestReach) {
+        } else if (!this.updateHolding(dist, O)) {
           if (this.animator.current === 'aim' || this.animator.current === 'shoot') this.animator.stop();
           this.step(dx, dz, O.runSpeed, dt);
           if (dist < 14 && rng.chance(dt * 0.15)) this.ctx.hooks.say(this, 'chase');
         } else {
           // Close: baton hits while the arrest happens (the feature counts the arrest time).
-          this.speed = 0;
+          // 2026-12-09 fix: if Shoumik keeps running, the officer keeps pace at his speed right
+          // behind him instead of stopping dead and sprinting again every other frame (that
+          // flip-flop made the body vibrate between the idle and run animations).
+          const pace = Math.min(O.runSpeed, p.speed || 0);
+          if (dist > O.arrestReach * O.followGap && pace > 0.3) this.step(dx, dz, pace, dt);
+          else this.speed = 0;
           this.face(dx, dz, dt);
           this.meleeIn -= dt;
           if (this.meleeIn <= 0 && p.mode === 'onFoot') {
@@ -196,7 +210,11 @@ export class Officer {
     this.circle.x = this.x; this.circle.z = this.z;
     this.circle.r = this.state === 'chase' || this.state === 'retreat' ? 0.38 : 0;
     this.target.x = this.x; this.target.y = this.y; this.target.z = this.z;
-    this.animator.update(dt, { speed: this.speed });
+    // Feed the animation a smoothed speed: collisions with Shoumik and other officers make the
+    // measured speed jump frame to frame, which made the 3D body switch run/idle clips (shaking).
+    this.animSpeed += (this.speed - this.animSpeed) * Math.min(1, O.animSmoothing * dt);
+    if (this.state === 'dead' || this.state === 'down') this.animSpeed = 0;
+    this.animator.update(dt, { speed: this.animSpeed });
     const person = this.person;
     person.x = this.x; person.y = this.y; person.z = this.z;
     person.heading = this.heading;
