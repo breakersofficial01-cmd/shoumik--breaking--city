@@ -3,7 +3,7 @@
 // timer, step targets with a pink ring + map pin + GPS line, a PASSED / FAILED screen with
 // Try again, small Taka + one-time items as rewards, unlocks by lessons passed.
 //
-// Files:  runner.js (runs the steps)  steps/*.js (one per step type)  giver.js (start rings +
+// Files:  runner.js (runs the steps)  steps/<type>.js (one per step type)  giver.js (start rings +
 //         pins)  markers.js (ring meshes)  places.js (place → world spot)  progress.js (unlocks,
 //         rewards, save)  ui.js (bar, card, result).  Data: data/missions.json (Content Service,
 //         validator src/content/missionValidator.js), text data/strings.json → mission.*.
