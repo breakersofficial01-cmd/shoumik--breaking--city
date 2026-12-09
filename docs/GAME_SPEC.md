@@ -787,11 +787,27 @@ An original London-style city (no real names, logos, crests or brands), 14 × 16
   rides, ৳150; no rickshaws or CNGs), red **phone boxes**, **UNDERGROUND** entrances (map icon),
   English shop signs. The UI stays Bangla.
 - **Weather**: grey overcast sky and frequent **drizzle** (a first visit starts in the rain), grey fog.
+  C7: every morning 6:30–8:30 (game time) is dry and clearer (fog 50 % farther), and the drizzle fog
+  is a little lighter, so the clock tower and the wheel show well in screenshots.
 - **Travel**: airport, Kingsgate Station, Docklands Pier, Docklands Heliport tower and the toll plaza
   on the northern motorway.
 - **Homes**: terrace house ৳20,000, stucco mews ৳120,000, Docklands penthouse ৳280,000.
 - **Mission spots** (data only, for Roadmap 4): North Embankment (race), Silverbourne (boat chase),
   Lantern Market (chase on foot), Docklands Heliport (helicopter pickup).
+
+### Polish + release (Roadmap 3 C7 — 2026-12-09)
+- **A map per city**: the minimap and the full map show only the city you are in — its streets,
+  land, places and names. The full map's title names the city ("সৌমিক সিটি — ম্যাপ").
+- **Different trips**: the travel screen shows one of six journeys, never the same twice in a row:
+  fields at dawn, desert at noon, a sea coast at sunset, snowy mountains by day, a river at dusk,
+  city lights at night (stars, lit windows, lit train / plane windows). From `data/travel.json`.
+- **"New city unlocked!"**: unlocking a city plays an 8-second celebration once: Bangla title, the
+  city's name, an animated postcard of its skyline and landmarks, confetti and a fanfare. Skip
+  button; the game keeps running. `?celebrate=city2` (or `city3`) replays it for screen recordings.
+- **Posters per city from the Google Sheet**: a "Posters" tab with a `cities` column (`all` or
+  `city2, city3`…), see `docs/CONTENT_GUIDE.md → 2a`.
+- **Performance**: every city measured on Low / Medium / High at the start and three busy spots
+  (`tools/c7-check.js`); Shoumik City and White Mountain City draw fewer calls than Breaking City.
 
 ## 10. Content
 - Lessons: `data/lessons.json`, loaded and validated by the Content Service. One test lesson

@@ -491,5 +491,18 @@
 - Real GLB double-decker and black-cab models (no branding) when a pack has them.
 - A City 3 poster of its own (`cities: ["city3"]`), e.g. Breaking Biology on a bus-shelter ad.
 - First City 3 side missions (Roadmap 4): the North Embankment race and the Silverbourne boat chase.
-- A short fog-free hour each morning so the clock tower and the wheel stand out for screenshots.
+- ~~A short fog-free hour each morning so the clock tower and the wheel stand out for screenshots.~~ Done in C7 (`clearHours`, 6:30–8:30).
 
+
+## Ideas noted 2026-12-09 (Polish + release, C7)
+- A real 3D fly-over for the "new city unlocked" moment on the FIRST arrival in a city (camera path
+  past its landmarks for ~6 s before control starts), on top of today's 2D postcard.
+- A "Share" button on the unlock moment that saves a short clip (MediaRecorder on the postcard
+  canvas) the player can post on Reels / TikTok / Shorts with the game's link.
+- Weather during trips: rain on the train window, a sandstorm in the desert, snow over the mountains.
+- More trip variants: a monsoon-flooded delta, tea gardens on hills, a night flight with lightning.
+- Per-city poster images (a Shoumik City LED ad, a White Mountain bus-shelter ad) now that the
+  Posters tab has a `cities` column.
+- A city name chip under the minimap for a second after arriving (nice in recordings).
+- Measure on a real mid-range Android (the sandbox has a software GPU: only draw calls and triangles
+  are meaningful there) and tune `data/quality.json` per city with the numbers.

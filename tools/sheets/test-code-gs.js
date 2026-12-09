@@ -22,7 +22,7 @@ const ctx={
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),ctx);
 const post=b=>ctx.doPost({postData:{contents:JSON.stringify(b)}});
 const a=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)process.exitCode=1;};
-const g=ctx.doGet({parameter:{action:'content'}});a(g.ok&&g.products[0].product_id==='tea'&&!g.players,'content');
+const g=ctx.doGet({parameter:{action:'content'}});a(g.ok&&g.products[0].product_id==='tea'&&!g.players&&Array.isArray(g.posters),'content (+ posters tab, C7)');
 let r=post({action:'signup',phone:'+8801712345678',name:'=HACK()',classLevel:'hsc-2',pin:'1234',save:'{"cash":1}',summary:{cash:1000,vehicles:['taxi'],weapons:['pistol'],homes:[],lessonsDone:0}});a(r.ok&&r.token,'signup '+JSON.stringify(r).slice(0,80));
 a(tabs.Players.rows[1][0]==='01712345678'&&tabs.Players.rows[1][1].startsWith("'")&&tabs.Players.rows[1][12]!=='1234','row stored safely '+tabs.Players.rows[1].slice(0,3));
 a(post({action:'signup',phone:'01712345678',name:'X Y',classLevel:'c',pin:'1111'}).error==='exists','duplicate refused');

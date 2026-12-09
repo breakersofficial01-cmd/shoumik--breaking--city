@@ -22,7 +22,8 @@
     "thunder":      { "kind": "thunder", "gain": 0.9, "length": 3.5 },
     "click":        { "kind": "click", "gain": 0.4 },
     "reward":       { "kind": "chime", "gain": 0.45 },
-    "camera":       { "kind": "shutter", "gain": 0.5 }
+    "camera":       { "kind": "shutter", "gain": 0.5 },
+    "cityUnlock":   { "kind": "fanfare", "gain": 0.5 }
   },
   "loops": {
     "_comment": "Long sounds that fade in and out (beds). kind = synth recipe.",

@@ -48,6 +48,7 @@
   "villa": true,
   "effects": true,
   "travel": true,
+  "cityUnlock": true,
   "studyEscape": true,
   "healthQuiz": true,
   "buildingFire": true,

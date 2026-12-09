@@ -1,11 +1,14 @@
 // Adapter (Session 9): content from the shared Google Sheet "Breaking City — Game Data"
 // through its Apps Script web app (tools/sheets/Code.gs). The sheet itself stays PRIVATE
 // (the Players tab holds phone numbers), so the game never reads it directly: the script
-// answers  GET <apiUrl>?action=content  with the Products, Classes and Questions tabs only.
+// answers  GET <apiUrl>?action=content  with the Products, Classes and Questions tabs only
+// (Roadmap 3 C7: and the Posters tab, if the sheet has one).
 //
 // Used when a content file says  "source": { "type": "sheetApi" }  AND data/sheet.json → apiUrl
 // is filled in. One request serves every content type (memoised per URL).
 // Returns the same shape as the local JSON file, so the same validator checks it.
+
+import { mapPosterRows } from '../posterRows.js';
 
 const cache = new Map(); // url -> Promise<payload>
 
@@ -99,6 +102,8 @@ export class SheetApiAdapter {
       return { lessons, extraSkipped: orphans };
     }
     if (typeDef.name === 'products') return { products: mapProductRows(data.products) };
+    // Roadmap 3 C7: a "Posters" tab (Code.gs sends it when the tab exists), with a `cities` column.
+    if (typeDef.name === 'posters' && Array.isArray(data.posters)) return { posters: mapPosterRows(data.posters) };
     throw new Error(`the sheet has no tab for "${typeDef.name}"`);
   }
 }

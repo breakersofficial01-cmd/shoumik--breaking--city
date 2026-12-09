@@ -67,4 +67,5 @@ Send a message like:
 | `breaking-biology-tall.jpg` | tall | the bone & cartilage YouTube class |
 | `breaking-city-led.jpg` | 16:9 | none |
 
-Later the poster list can come from a Google Sheet, like the lessons (see `docs/CONTENT_GUIDE.md`).
+The poster list can also come from the **Posters** tab of the game's Google Sheet, with a
+`cities` column to choose the cities a poster shows in (`docs/CONTENT_GUIDE.md → 2a`).

@@ -100,7 +100,9 @@ commit + push, then tell the owner how to test on a phone. Tick the box when a s
   buses and black cabs (no branding), red phone boxes, underground entrances, frequent drizzle
   and fog. Breaking School + Breaking Biology buildings, posters. Its airport, station, port,
   helipads and toll plaza.
-- [ ] **C7 — Polish + release.** Per-city world map and minimap, travel-scene variety (fields,
+- [x] **C7 — Polish + release.** (done 2026-12-09, see CHANGELOG; map per city, six trip variants
+  `data/travel.json → scene.variants`, unlock moment `features/cityUnlock/`, Posters tab with `cities`,
+  City 3 clear mornings, perf table `tools/c7-check.js`. **Roadmap 3 is complete** — next: `docs/ROADMAP-4.md` M1.) Per-city world map and minimap, travel-scene variety (fields,
   desert, sea, mountains at different times of day), a phone performance pass in every city,
   poster `cities` filter in the Google Sheet, and a "New city unlocked" moment that's easy to
   screen-record for social media.

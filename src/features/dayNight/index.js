@@ -53,7 +53,8 @@ function apply(force) {
   const q = game.quality;
   const f = game.config.get('world').fog;
   const near = 1 - rain * (1 - wet.fogFactor);
-  const view = game.world.viewDistance ?? q.viewDistance; // Roadmap 2 S9: grows while flying
+  // Roadmap 3 C7: the weather's morning clear spell pushes the fog back (1 = normal).
+  const view = (game.world.viewDistance ?? q.viewDistance) * (game.weather?.fogBoost ?? 1); // S9: grows while flying
   game.scene.fog.near = view * f.nearFactor * near;
   game.scene.fog.far = view * f.farFactor * (0.6 + 0.4 * near);
 

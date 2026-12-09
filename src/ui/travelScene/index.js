@@ -11,11 +11,14 @@
 // Car trips start under a toll plaza with the barrier down; it lifts when the city is ready and
 // the car drives on. The other modes travel at once (plane over clouds, helicopter over hills,
 // train through fields and desert, ship on the sea). Texts: data/strings.json → travel.scene.*.
+// Roadmap 3 C7: every trip shows one of data/travel.json → scene.variants (land + time of day),
+// never the same as the trip before (./variants.js). `variant` forces one (?tripScene=<id>).
 
 import * as THREE from 'three';
 import { t } from '../i18n.js';
 import { makeCraft } from './crafts.js';
 import { Scenery } from './scenery.js';
+import { pickVariant, sceneWithVariant } from './variants.js';
 
 /** Vertical sky gradient as a background texture. */
 function skyTexture([top, horizon]) {
@@ -33,12 +36,13 @@ function skyTexture([top, horizon]) {
 }
 
 export class TravelScene {
-  constructor({ cfg, mode, toName, carColor = null, autoContinue = false }) {
+  constructor({ cfg, mode, toName, carColor = null, autoContinue = false, variant = null }) {
     this.autoContinue = autoContinue; // test tools (?autostart=1): no tap needed
     this.cfg = cfg;
-    this.S = cfg.scene;
     this.M = cfg.modes[mode] || cfg.modes.plane;
     this.mode = cfg.modes[mode] ? mode : 'plane';
+    this.S = sceneWithVariant(cfg.scene, pickVariant(cfg.scene, this.mode, variant));
+    this.variant = this.S.variant; // for tools: which scenery this trip shows
     this.toName = toName;
     this.t = 0;
     this.distance = 0;
@@ -74,13 +78,17 @@ export class TravelScene {
     const far = this.mode === 'plane' ? 2600 : this.mode === 'heli' ? 1600 : 900;
     this.scene.fog = new THREE.Fog(this.S.fog, far * 0.35, far);
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.5, far + 200);
-    this.scene.add(new THREE.HemisphereLight('#cfe6ff', '#6b5a40', 1.6));
-    const sun = new THREE.DirectionalLight(this.S.sun, 2.2);
-    sun.position.set(-300, 400, -200);
+    const [hSky, hGround, hStrength] = this.S.hemi || ['#cfe6ff', '#6b5a40', 1.6];
+    this.scene.add(new THREE.HemisphereLight(hSky, hGround, hStrength));
+    const sun = new THREE.DirectionalLight(this.S.sun, this.S.sunStrength ?? 2.2);
+    sun.position.set(...(this.S.sunAt || [-300, 400, -200]));
     this.scene.add(sun);
+    if (this.S.stars) this.stars = this.makeStars(this.S.stars, far);
+    this.root.dataset.variant = this.variant || '';
+    this.root.classList.toggle('night', !!this.S.night);
 
     this.land = new Scenery(this.scene, this.S, this.mode, (Math.random() * 1e6) | 0);
-    this.craft = makeCraft(this.mode, this.S.crafts, carColor);
+    this.craft = makeCraft(this.mode, this.S.crafts, carColor, this.S.night);
     this.scene.add(this.craft.group);
     if (this.mode === 'car') this.plaza = this.land.tollPlaza(-6, cfg.tollPlaza);
 
@@ -96,6 +104,21 @@ export class TravelScene {
     this.last = performance.now();
     this.frame = this.frame.bind(this);
     requestAnimationFrame(this.frame);
+  }
+
+  /** Night trips: one Points cloud on a dome around the camera (one draw call). */
+  makeStars(count, far) {
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2, up = 0.08 + Math.random() * 0.9;
+      const r = far * 0.9, c = Math.sqrt(1 - up * up);
+      pos.set([Math.cos(a) * c * r, up * r, Math.sin(a) * c * r], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#ffffff', size: 2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 }));
+    this.scene.add(pts);
+    return pts;
   }
 
   progress(fraction, text = null) {
@@ -158,6 +181,7 @@ export class TravelScene {
     g.position.set(this.mode === 'car' ? 3 : 0, h, -this.distance);
     this.craft.update(dt, this.t, this.speed);
     this.placeCamera(g.position);
+    if (this.stars) this.stars.position.copy(this.camera.position);
     if (!this.done && this.canEnd()) this.finish();
     this.renderer.render(this.scene, this.camera);
   }

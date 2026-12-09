@@ -13,5 +13,11 @@
     "minRenderScale": 0.6,
     "maxChecks": 12
   },
-  "contextLostReloadSeconds": 0
+  "contextLostReloadSeconds": 0,
+  "_spots": "Roadmap 3 C7: busy spots per city used by the phone performance check (tools/c7-check.js → perf): place ids of data/places.json or data/cities/<id>/places.json. The check stands Shoumik at the start point and at each spot on Low / Medium / High and writes draw calls, triangles and frame time.",
+  "spots": {
+    "breaking": ["tsc", "farmgate", "gulshan"],
+    "city2": ["neon-square", "grand-avenue", "museum-mile"],
+    "city3": ["lantern-circus", "clock-tower", "ledger-hill"]
+  }
 }

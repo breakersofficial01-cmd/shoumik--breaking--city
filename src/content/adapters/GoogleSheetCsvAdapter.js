@@ -1,12 +1,16 @@
 // Adapter: lessons + questions from a published Google Sheet (two CSV links).
 // SWITCHED OFF by default. It is used only when data/lessons.json has
 //   "source": { "type": "googleSheet", "googleSheet": { "lessonsCsvUrl": "...", "questionsCsvUrl": "..." } }
+// Roadmap 3 C7: also posters, when data/posters.json has
+//   "source": { "type": "googleSheet", "googleSheet": { "postersCsvUrl": "..." } }
+// (a "Posters" tab with a `cities` column, see src/content/posterRows.js).
 // Sheet format: docs/CONTENT_GUIDE.md.
 //
 // It returns the same shape as data/lessons.json ({ lessons: [...] }), so the same
 // validator checks it. ContentService handles caching and falling back to local JSON.
 
 import { csvToObjects } from '../csv.js';
+import { mapPosterRows } from '../posterRows.js';
 
 const FETCH_TIMEOUT_MS = 8000;
 
@@ -68,10 +72,17 @@ export class GoogleSheetCsvAdapter {
   }
 
   /**
-   * @param {object} typeDef  (unused, kept for the common adapter interface)
-   * @param {{lessonsCsvUrl:string, questionsCsvUrl:string}} sourceConfig
+   * @param {{name:string}} typeDef  which content type (lessons or posters)
+   * @param {{lessonsCsvUrl?:string, questionsCsvUrl?:string, postersCsvUrl?:string}} sourceConfig
    */
   async load(typeDef, sourceConfig) {
+    if (typeDef?.name === 'posters') {
+      const url = sourceConfig?.postersCsvUrl;
+      if (!url) throw new Error('the Posters CSV link is not set');
+      const posters = mapPosterRows(csvToObjects(await fetchText(url)));
+      if (posters.length === 0) throw new Error('the Posters tab has no rows');
+      return { posters };
+    }
     const { lessonsCsvUrl, questionsCsvUrl } = sourceConfig || {};
     if (!lessonsCsvUrl || !questionsCsvUrl) throw new Error('Google Sheet CSV links are not set');
     const [lessonsCsv, questionsCsv] = await Promise.all([fetchText(lessonsCsvUrl), fetchText(questionsCsvUrl)]);

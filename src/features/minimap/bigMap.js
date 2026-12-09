@@ -6,6 +6,7 @@
 //   - tap a place → its name + distance + "Show the way" (a yellow GPS route on both maps)
 //   - while wanted, police officers (blue) and cars / helicopter (red) blink on the map
 //   - the legend can hide / show each group
+//   - Roadmap 3 C7: the title names the city being played (game.city, data/cities.json)
 //   - Roadmap 2 S6: a point with `action` { key, when(), run() } gets an extra button (bus stops and
 //     stations while riding: "get off here")
 // The game is paused while it is open, so it draws itself with requestAnimationFrame.
@@ -58,7 +59,7 @@ export class BigMap {
     const place = (id) => pickName(this.game.content.get('places').find((p) => p.id === id)?.name) || id;
     this.ov.panel.innerHTML = `
       <div class="bm-top">
-        <h2>🗺 ${esc(t('map.title'))}</h2>
+        <h2>🗺 ${esc(t('map.title', { city: pickName(this.game.city?.name) || t('game.title') }))}</h2>
         ${this.mv.institutes.map((id) => `<button type="button" class="bm-go" data-go="${esc(id)}">🎓 ${esc(place(id))}</button>`).join('')}
         <span class="bm-gap"></span>
         <button type="button" data-zoom="1" aria-label="zoom in">＋</button>

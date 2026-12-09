@@ -448,7 +448,7 @@
     "landing.reward": { "en": "{money} per right answer · {n} questions", "bn": "প্রতি সঠিক উত্তরে {money} · {n}টি প্রশ্ন" },
     "landing.empty": { "en": "New classes are coming soon!", "bn": "নতুন ক্লাস শিগগিরই আসছে!" },
     "landing.footer": { "en": "Classes open on YouTube, outside the game. Taka comes only from right answers in the quiz.", "bn": "ক্লাস গেমের বাইরে ইউটিউবে খোলে। টাকা আসে শুধু কুইজের সঠিক উত্তর থেকে।" },
-    "map.title": { "en": "Breaking City map", "bn": "ব্রেকিং সিটির ম্যাপ" },
+    "map.title": { "en": "Map of {city}", "bn": "{city} — ম্যাপ" },
     "map.tapToOpen": { "en": "Tap to open the map", "bn": "ম্যাপ খুলতে চাপো" },
     "map.clearRoute": { "en": "Stop route", "bn": "পথ বন্ধ" },
     "map.showWay": { "en": "Show the way", "bn": "পথ দেখাও" },
@@ -542,6 +542,11 @@
     "travel.scene.toll": { "en": "Paying the toll… the barrier opens soon ({pct}%)", "bn": "টোল দিচ্ছি… একটু পরেই গেট খুলবে ({pct}%)" },
     "travel.scene.almost": { "en": "Almost there — {city} is ready", "bn": "প্রায় পৌঁছে গেছি — {city} তৈরি" },
     "travel.scene.arrived": { "en": "Arrived in {city}", "bn": "{city} পৌঁছে গেছ" },
-    "travel.scene.tap": { "en": "Tap to continue", "bn": "চালিয়ে যেতে ট্যাপ করো" }
+    "travel.scene.tap": { "en": "Tap to continue", "bn": "চালিয়ে যেতে ট্যাপ করো" },
+    "cityUnlock.title": { "en": "New city unlocked!", "bn": "নতুন শহর আনলক!" },
+    "cityUnlock.paid": { "en": "Unlocked with {price} earned by studying", "bn": "পড়াশোনা করে আয় করা {price} দিয়ে আনলক" },
+    "cityUnlock.how": { "en": "Go now from any travel counter: ✈️ 🚆 🚢 🚁 🚗", "bn": "যেকোনো ট্রাভেল কাউন্টার থেকে এখনই চলো: ✈️ 🚆 🚢 🚁 🚗" },
+    "cityUnlock.skip": { "en": "Skip ›", "bn": "স্কিপ ›" },
+    "cityUnlock.stamp": { "en": "UNLOCKED", "bn": "আনলকড" }
   }
 }

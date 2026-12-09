@@ -2434,3 +2434,51 @@ with the models in "animals" (all of them).
     grow-check against a baseline from main, c4-check and city2-check all pass with no console errors.
   - City 2 photos before and after are the same scenes (only clouds, lit windows and traffic differ).
   - City 3 draws ~310 draw calls at the start, against ~420 for Breaking City.
+
+## 2026-12-09 — Roadmap 3 C7: Polish + release (Roadmap 3 complete)
+- **Per-city map**: the big map's title now names the city you are in ("শোমিক সিটি — ম্যাপ"), and the
+  countryside pins come from each city's `mapView` patch (`countryside` in `data/mapView.json`). No
+  city shows another city's pins. City 3's bridge id and farm name no longer repeat City 2's.
+- **Travel-scene variety**: 6 trip looks in `data/travel.json → scene.variants`: fields at dawn, desert at
+  noon, sea at sunset, mountains by day, river at dusk and city lights at night (lit windows, stars).
+  Each mode lists the looks it can use, and the same look never comes twice in a row. `?tripScene=<id>`
+  forces one for screenshots.
+- **"New city unlocked" moment** (`src/features/cityUnlock/`): a full-screen Bangla card with the city
+  name, a drifting postcard of its landmarks, confetti and a fanfare. It shows once per city, closes by
+  itself after 8 seconds, has a Skip button and never stops play. `?celebrate=city2` replays it
+  for screen recording. Settings are in `data/cities.json → unlockMoment` and each city's `postcard`.
+- **Posters from the Google Sheet**: the sheet (CSV or the Apps Script) now has a `Posters` tab. Its
+  `cities` column takes `all` or a list such as `breaking, city2`. The validator accepts any case and
+  `;` as well as `,`. Rows with an unknown or empty list are skipped. `tools/sheets/Code.gs` serves the tab.
+  `data/posters.json` uses `sheetApi` and falls back to the local list when there is no tab yet. A
+  sample tab is in `tools/sheets/posters-sample.csv`, and CONTENT_GUIDE §2a explains it.
+- **City 3 clear mornings**: from 06:30 to 08:30 game time there is no drizzle and you can see 1.5× farther.
+  The drizzle fog is a bit lighter all day. Settings are in `data/cities/city3/weather.json → clearHours`.
+- **Phone performance pass** (`tools/c7-check.js --only perf`, the table goes to `perf.md`). The start point and 3
+  busy spots in every city were measured on Low/Medium/High. Most draw calls at the busiest spot:
+
+  | Quality | Breaking City | City 2 | City 3 |
+  |---|---|---|---|
+  | Low    | 128 | 124 | 122 |
+  | Medium | 398 | 355 | 315 |
+  | High   | 527 | 477 | 435 |
+
+  Fixes:
+  - The real 3D gun in Shoumik's hand is now merged per material: 47 draw calls → 5, in every city.
+  - City 2 Low draws posters to 45 m and the city to 165 m (`data/cities/city2/quality.json`).
+  - City 2's street steam uses 1 puff on Low.
+  - Before the fixes, Low was 170 / 208 / 162.
+- New check `tools/c7-check.js` (travel, maps, posters, unlock, fog and perf sections).
+- Breaking City, City 2 and City 3 are unchanged apart from the polish above:
+  - grow-check against a baseline from main passes.
+  - city2-check and city3-check photos show the same scenes. Traffic, clouds and the random
+    drizzle strength differ, and City 3's fog is lighter.
+- Tested headless: smoke-test, city-check, travel-check, grow-check, c4-check, city2-check,
+  city3-check and c7-check all pass with no console errors.
+  - poster-check still fails the same 2 old checks it fails on main (LED screen and entrance note;
+    see NEXT.md).
+- Known issues:
+  - Breaking City on Medium/High still has ~1.5–2.5 M triangles near the campus because of the real
+    3D trees.
+  - FPS in the sandbox comes from a software GPU, so real-phone FPS still has to be checked by hand.
+  - The Posters tab needs the new `Code.gs` deployed.
