@@ -2430,7 +2430,7 @@ with the models in "animals" (all of them).
   - New check `tools/city3-check.js`. `travel-check` now also travels City 2 → City 3 (unlock and
     plane), City 3 → City 2, Breaking City → City 3 and City 3 → Breaking City.
 - Tested headless:
-  - city3-check (64 checks), smoke-test, city-check, travel-check (with the City 3 trips),
+  - city3-check (63 checks), smoke-test, city-check, travel-check (with the City 3 trips),
     grow-check against a baseline from main, c4-check and city2-check all pass with no console errors.
   - City 2 photos before and after are the same scenes (only clouds, lit windows and traffic differ).
   - City 3 draws ~310 draw calls at the start, against ~420 for Breaking City.
