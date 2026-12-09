@@ -1,0 +1,705 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): the land AROUND City 3 (full copy, same format as data/terrain.json). The city covers col 0..14, row 0..16. North: Northfield farms + the airport; west: Westmoor farms (the river channel runs through them into the hills) and Lakeside airstrip; east: the coast, where the River Silverbourne (river.channels) flows into the sea; south: the Docklands Reach (the river of the shared terrain) and the South Downs. Highways never cross a river channel. No army base here.",
+  "enabled": true,
+  "seed": 5523,
+  "bounds": {
+    "col0": -13,
+    "row0": -12,
+    "col1": 23,
+    "row1": 27
+  },
+  "tile": 192,
+  "cell": 8,
+  "farCell": 24,
+  "farDistance": 260,
+  "viewMargin": 60,
+  "flat": 40,
+  "rise": 160,
+  "blend": 70,
+  "underCity": -0.02,
+  "zones": [
+    {
+      "id": "northern-fields",
+      "type": "fields",
+      "name": {
+        "en": "Northfield Farms",
+        "bn": "নর্থফিল্ড খামার"
+      },
+      "rect": {
+        "col0": -2,
+        "row0": -12,
+        "col1": 16,
+        "row1": 0
+      },
+      "ponds": 9
+    },
+    {
+      "id": "golden-desert",
+      "type": "fields",
+      "name": {
+        "en": "Westmoor Farms",
+        "bn": "ওয়েস্টমুর খামার"
+      },
+      "rect": {
+        "col0": -13,
+        "row0": -12,
+        "col1": 0,
+        "row1": 21
+      },
+      "ponds": 2
+    },
+    {
+      "id": "coconut-coast",
+      "type": "coast",
+      "name": {
+        "en": "Silver Estuary Coast",
+        "bn": "সিলভার মোহনা উপকূল"
+      },
+      "rect": {
+        "col0": 14,
+        "row0": -12,
+        "col1": 23,
+        "row1": 21
+      },
+      "ponds": 2
+    },
+    {
+      "id": "char-fields",
+      "type": "fields",
+      "name": {
+        "en": "South Downs",
+        "bn": "সাউথ ডাউনস"
+      },
+      "rect": {
+        "col0": -13,
+        "row0": 20,
+        "col1": 23,
+        "row1": 27
+      },
+      "ponds": 5
+    }
+  ],
+  "types": {
+    "fields": {
+      "height": 0.5,
+      "noiseScale": 90,
+      "colors": {
+        "a": "#5f9a44",
+        "b": "#78ad52",
+        "c": "#9aa85a",
+        "bund": "#6a5e45",
+        "dry": "#8e8a55"
+      },
+      "plot": [
+        38,
+        26
+      ],
+      "bund": 1.2,
+      "minimapColor": "#5f8f3d"
+    },
+    "desert": {
+      "height": 7.5,
+      "noiseScale": 140,
+      "duneSpacing": 70,
+      "colors": {
+        "a": "#e2c07e",
+        "b": "#d4a764",
+        "c": "#efd39a"
+      },
+      "minimapColor": "#c9a868"
+    },
+    "coast": {
+      "height": 0.6,
+      "noiseScale": 80,
+      "colors": {
+        "a": "#6a9e4c",
+        "b": "#86b05a",
+        "c": "#b0a46a"
+      },
+      "minimapColor": "#79a650"
+    }
+  },
+  "mountains": {
+    "name": {
+      "en": "White Mountains",
+      "bn": "হোয়াইট মাউন্টেনস"
+    },
+    "sides": [
+      "west",
+      "north",
+      "south"
+    ],
+    "band": 420,
+    "height": 190,
+    "noiseScale": 160,
+    "colors": {
+      "forest": "#3d5e3a",
+      "high": "#6f7d62",
+      "rock": "#8e8a80",
+      "desertRock": "#9a8a72"
+    }
+  },
+  "river": {
+    "bankWidth": 18,
+    "bedDepth": 3.5,
+    "sand": "#cdb98a",
+    "minimapColor": "#3d6f9a",
+    "channels": [
+      {
+        "id": "silverbourne",
+        "rect": {
+          "col0": -14,
+          "row0": 7.072916666666667,
+          "col1": 0,
+          "row1": 8.927083333333334
+        }
+      },
+      {
+        "id": "silverbourne",
+        "rect": {
+          "col0": 14,
+          "row0": 7.072916666666667,
+          "col1": 22,
+          "row1": 8.927083333333334
+        }
+      }
+    ],
+    "_comment": "Roadmap 3 C6: channels = straight river stretches outside the city (rect in junction units; same bed and banks as the river, boats can use them). The River Silverbourne leaves the city at both edges: west into the hills, east into the sea."
+  },
+  "sea": {
+    "name": {
+      "en": "Silver Estuary",
+      "bn": "সিলভার মোহনা"
+    },
+    "shoreCol": 19.6,
+    "wobble": 26,
+    "wobbleMetres": 520,
+    "beach": 95,
+    "beachTop": 1.1,
+    "dropPerMetre": 0.06,
+    "bedDepth": 5,
+    "wadeMetres": 6,
+    "color": "#3f7a92",
+    "shallowColor": "#6aa6ae",
+    "sand": "#d8c9a0",
+    "wetSand": "#c9b07c",
+    "farEast": 2600,
+    "minimapColor": "#2f7fb5"
+  },
+  "highways": {
+    "width": 13,
+    "shoulder": 5,
+    "fade": 30,
+    "color": "#4a4a4c",
+    "lineColor": "#e8e2c8",
+    "edgeColor": "#d8d0b0",
+    "dash": [
+      5,
+      7
+    ],
+    "minimapColor": "#a8a8ac",
+    "list": [
+      {
+        "id": "northern-highway",
+        "name": {
+          "en": "Northern Motorway",
+          "bn": "নর্দার্ন মোটরওয়ে"
+        },
+        "points": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            -5
+          ],
+          [
+            6,
+            -8
+          ],
+          [
+            6,
+            -10.6
+          ]
+        ]
+      },
+      {
+        "id": "desert-road",
+        "name": {
+          "en": "Westmoor Road",
+          "bn": "ওয়েস্টমুর রোড"
+        },
+        "points": [
+          [
+            0,
+            4
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            -7,
+            3
+          ],
+          [
+            -10.2,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "beach-road",
+        "name": {
+          "en": "Estuary Road",
+          "bn": "এস্টুয়ারি রোড"
+        },
+        "points": [
+          [
+            14,
+            4
+          ],
+          [
+            18.2,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "marine-drive",
+        "name": {
+          "en": "Coast Road North",
+          "bn": "কোস্ট রোড নর্থ"
+        },
+        "points": [
+          [
+            18.2,
+            -10.6
+          ],
+          [
+            18.2,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "north-link",
+        "name": {
+          "en": "Fields Link Road",
+          "bn": "ফিল্ডস লিংক রোড"
+        },
+        "points": [
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            -1
+          ],
+          [
+            18.2,
+            -2
+          ]
+        ]
+      },
+      {
+        "id": "char-road",
+        "name": {
+          "en": "South Downs Road",
+          "bn": "সাউথ ডাউনস রোড"
+        },
+        "points": [
+          [
+            3,
+            20.6
+          ],
+          [
+            3,
+            22
+          ],
+          [
+            8,
+            22.5
+          ],
+          [
+            15,
+            22.5
+          ]
+        ]
+      },
+      {
+        "id": "airport-road",
+        "name": {
+          "en": "Airport Road",
+          "bn": "এয়ারপোর্ট রোড"
+        },
+        "points": [
+          [
+            7,
+            -1.2375
+          ],
+          [
+            8.45,
+            -1.2375
+          ]
+        ]
+      },
+      {
+        "id": "sonali-road",
+        "name": {
+          "en": "Lakeside Road",
+          "bn": "লেকসাইড রোড"
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -1.2,
+            -1.2
+          ],
+          [
+            -4.6,
+            -1.2
+          ],
+          [
+            -4.6,
+            -2.5
+          ]
+        ]
+      },
+      {
+        "id": "coast-road-south",
+        "name": {
+          "en": "Coast Road South",
+          "bn": "কোস্ট রোড সাউথ"
+        },
+        "points": [
+          [
+            14,
+            12
+          ],
+          [
+            18.2,
+            12
+          ],
+          [
+            18.2,
+            15.6
+          ]
+        ]
+      }
+    ]
+  },
+  "bridge": {
+    "id": "harbour-bridge",
+    "name": {
+      "en": "Reach Bridge",
+      "bn": "রিচ ব্রিজ"
+    },
+    "col": 3,
+    "width": 13,
+    "height": 9,
+    "ramp": 110,
+    "railHeight": 1.1,
+    "pierEvery": 40,
+    "deckColor": "#7f8288",
+    "railColor": "#c9ccd2",
+    "pierColor": "#8f9096",
+    "lampEvery": 30
+  },
+  "pads": {
+    "_comment": "Roadmap 2 S8: flat ground for areas built later (cantonment; the airport of S10 can use the same). rect in junction units, height in metres, margin = metres over which the land blends back, color = ground colour, mapColor = colour on the map. Nothing grows on a pad and no pond is placed there; zoneAt names it (the HUD shows the name when Shoumik walks in).",
+    "list": [
+      {
+        "_comment": "Roadmap 2 S10: the airport (data/airport.json → airport), north-east of the city between the city edge and the railway.",
+        "id": "airport",
+        "name": {
+          "en": "White Mountain City Airport",
+          "bn": "হোয়াইট মাউন্টেন সিটি বিমানবন্দর"
+        },
+        "rect": {
+          "col0": 8.3,
+          "row0": -4.9,
+          "col1": 14.6,
+          "row1": -0.7
+        },
+        "height": 0,
+        "margin": 40,
+        "color": "#86965f",
+        "mapColor": "#b9bba8"
+      },
+      {
+        "_comment": "Roadmap 2 S10: Sonali Town airstrip (data/airport.json → town), the far stop of the passenger flight, in the north-west desert at the foot of the hills.",
+        "id": "town",
+        "name": {
+          "en": "Lakeside Airstrip",
+          "bn": "লেকসাইড এয়ারস্ট্রিপ"
+        },
+        "rect": {
+          "col0": -7.6,
+          "row0": -5.0,
+          "col1": -2.4,
+          "row1": -2.6
+        },
+        "height": 0,
+        "margin": 40,
+        "color": "#8fa86a",
+        "mapColor": "#b9c49a"
+      }
+    ]
+  },
+  "ponds": {
+    "radius": [
+      14,
+      30
+    ],
+    "minGap": 60,
+    "depth": 1.8,
+    "edge": 5,
+    "bankColor": "#6b5a3a",
+    "list": [
+      {
+        "id": "westmoor-lake",
+        "at": [
+          -6.2,
+          12.5
+        ],
+        "radius": 40,
+        "palms": false
+      },
+      {
+        "id": "lotus-pond",
+        "at": [
+          5.6,
+          -1.4
+        ],
+        "radius": 26
+      }
+    ]
+  },
+  "props": {
+    "nearDistance": 240,
+    "fields": [
+      {
+        "kind": "bush",
+        "per": 3,
+        "size": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "kind": "grass",
+        "per": 8,
+        "size": [
+          0.4,
+          0.7
+        ]
+      },
+      {
+        "kind": "logs",
+        "per": 0.3,
+        "size": [
+          0.9,
+          1.3
+        ]
+      },
+      {
+        "kind": "tree:round",
+        "per": 2,
+        "size": [
+          6,
+          10
+        ]
+      },
+      {
+        "kind": "tree:oak",
+        "per": 2,
+        "size": [
+          7,
+          11
+        ]
+      }
+    ],
+    "desert": [
+      {
+        "kind": "cactusTall",
+        "per": 4,
+        "size": [
+          2.2,
+          4.2
+        ]
+      },
+      {
+        "kind": "cactusShort",
+        "per": 5,
+        "size": [
+          1.0,
+          1.8
+        ]
+      },
+      {
+        "kind": "desertRock",
+        "per": 1.5,
+        "size": [
+          1.2,
+          3.5
+        ]
+      },
+      {
+        "kind": "desertSpire",
+        "per": 0.4,
+        "size": [
+          6,
+          14
+        ]
+      },
+      {
+        "kind": "dryBush",
+        "per": 6,
+        "size": [
+          0.5,
+          0.9
+        ]
+      }
+    ],
+    "coast": [
+      {
+        "kind": "bush",
+        "per": 3,
+        "size": [
+          0.8,
+          1.5
+        ]
+      },
+      {
+        "kind": "grass",
+        "per": 6,
+        "size": [
+          0.4,
+          0.7
+        ]
+      }
+    ],
+    "beach": [
+      {
+        "kind": "beachRock",
+        "per": 1.2,
+        "size": [
+          0.6,
+          1.4
+        ]
+      },
+      {
+        "kind": "canoe",
+        "per": 2,
+        "size": [
+          0.7,
+          0.9
+        ]
+      }
+    ],
+    "mountains": [
+      {
+        "kind": "tree:oak",
+        "per": 14,
+        "size": [
+          7,
+          12
+        ]
+      },
+      {
+        "kind": "tree:fat",
+        "per": 8,
+        "size": [
+          6,
+          10
+        ]
+      },
+      {
+        "kind": "pine",
+        "per": 6,
+        "size": [
+          8,
+          13
+        ]
+      },
+      {
+        "kind": "boulder",
+        "per": 1.5,
+        "size": [
+          1.5,
+          4
+        ]
+      },
+      {
+        "kind": "crag",
+        "per": 0.4,
+        "size": [
+          5,
+          12
+        ]
+      }
+    ],
+    "oasis": [
+      {
+        "kind": "tree:palm",
+        "per": 40,
+        "size": [
+          7,
+          11
+        ]
+      },
+      {
+        "kind": "tree:palmBend",
+        "per": 20,
+        "size": [
+          6,
+          10
+        ]
+      },
+      {
+        "kind": "grass",
+        "per": 30,
+        "size": [
+          0.4,
+          0.7
+        ]
+      }
+    ],
+    "colliders": [
+      "tree:",
+      "cactusTall",
+      "desertRock",
+      "desertSpire",
+      "boulder",
+      "crag",
+      "pine",
+      "bamboo"
+    ],
+    "umbrellaColors": [
+      "#e8473a",
+      "#f2b632",
+      "#2f8fd8",
+      "#3bb36b",
+      "#ffffff"
+    ]
+  },
+  "backdrop": {
+    "segments": 128,
+    "elevation": [
+      1.6,
+      5.5
+    ],
+    "noiseScale": 9,
+    "seaFrom": 30,
+    "seaTo": 150,
+    "tint": "#6a7282",
+    "haze": 0.55,
+    "radiusShare": 0.86
+  }
+}

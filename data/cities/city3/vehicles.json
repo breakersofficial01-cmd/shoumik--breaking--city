@@ -1,0 +1,134 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/vehicles.json — the buses here are RED DOUBLE-DECKERS (types.bus: decks 2 = the code-built double-decker of src/entities/vehicles/modelsCars.js, model null = no real model, red paint, a cream band, no company name) and the taxis are BLACK CABS (taxi recoloured black; also the hired rides: ride + a back seat, standsPerPlace = taxi; no rickshaws or CNGs). Parked cars per district.",
+  "parked": {
+    "mix": {
+      "westgate": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "market-lanes": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "riverside-central": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "ledger-hill": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "southbank": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "docklands": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "brickfields": {
+        "taxi": 4,
+        "sedan": 3,
+        "hatchback": 2,
+        "suv": 1.5,
+        "luxury": 0.5,
+        "sports": 0.4,
+        "motorbike": 0.8,
+        "bicycle": 1
+      },
+      "default": {
+        "taxi": 3,
+        "sedan": 4,
+        "hatchback": 2,
+        "motorbike": 1,
+        "bicycle": 1,
+        "suv": 1,
+        "cng": 0
+      }
+    }
+  },
+  "types": {
+    "taxi": {
+      "name": {
+        "en": "Black cab",
+        "bn": "ব্ল্যাক ক্যাব"
+      },
+      "colors": [
+        "#141414",
+        "#1a1a1c"
+      ],
+      "ride": true,
+      "passengerSeat": [
+        0.38,
+        0.62,
+        -0.85
+      ]
+    },
+    "bus": {
+      "name": {
+        "en": "Double-decker bus",
+        "bn": "ডাবল-ডেকার বাস"
+      },
+      "decks": 2,
+      "size": [
+        10.4,
+        2.55,
+        4.4
+      ],
+      "colors": [
+        "#c8102e"
+      ],
+      "secondColors": [
+        "#f2ead0"
+      ],
+      "seat": [
+        -0.75,
+        1.3,
+        4.2
+      ],
+      "camera": 2.1,
+      "model": null
+    }
+  },
+  "rides": {
+    "standsPerPlace": [
+      "taxi"
+    ]
+  }
+}

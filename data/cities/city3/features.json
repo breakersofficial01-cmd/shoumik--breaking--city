@@ -1,0 +1,6 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/features.json — no army base (cantonment) here, and Shoumik Villa stays in Breaking City.",
+  "army": false,
+  "villa": false,
+  "arsenal": false
+}

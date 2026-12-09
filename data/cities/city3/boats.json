@@ -1,0 +1,177 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/boats.json — boat ghats on the River Silverbourne (the low bridges split it into reaches), Swan Lake, the Docklands Reach and the coast; the Docklands Ferry on the Reach (ride it like the launch; Docklands Pier is the ship travel counter). Nothing blocked.",
+  "blocked": {
+    "list": []
+  },
+  "docks": {
+    "list": [
+      {
+        "id": "ghat-swan",
+        "name": {
+          "en": "Swan Lake Boathouse",
+          "bn": "সোয়ান লেক বোটহাউস"
+        },
+        "near": [
+          2.5,
+          3.0
+        ],
+        "free": [
+          "nouka"
+        ]
+      },
+      {
+        "id": "ghat-embankment",
+        "name": {
+          "en": "Embankment Pier",
+          "bn": "এমব্যাংকমেন্ট পিয়ার"
+        },
+        "near": [
+          6.5,
+          7.0
+        ],
+        "free": [
+          "speedboat",
+          "nouka"
+        ]
+      },
+      {
+        "id": "ghat-southbank",
+        "name": {
+          "en": "Southbank Steps",
+          "bn": "সাউথব্যাংক স্টেপস"
+        },
+        "near": [
+          2.0,
+          9.0
+        ],
+        "free": [
+          "nouka"
+        ]
+      },
+      {
+        "id": "ghat-docklands",
+        "name": {
+          "en": "Docklands Marina",
+          "bn": "ডকল্যান্ডস মেরিনা"
+        },
+        "near": [
+          12.6,
+          16.1
+        ],
+        "free": [
+          "speedboat",
+          "nouka"
+        ]
+      },
+      {
+        "id": "ghat-beach",
+        "name": {
+          "en": "Estuary Jetty",
+          "bn": "এস্টুয়ারি জেটি"
+        },
+        "near": [
+          18.9,
+          4.0
+        ],
+        "free": [
+          "nouka"
+        ]
+      }
+    ]
+  },
+  "ferry": {
+    "_comment": "The river launch (src/features/ferry): one launch shuttles along the Buriganga between the ghats and you ride it with passengers (like the MRT: walk to the ghat on the bank → E → wait on the pontoon → E to get on). path / ghats in junction units [col, row]. launch = like the trains: carLength/carWidth/carHeight in metres (the model is scaled to them), speed, acceleration, stopSeconds; heightScale = height of the model relative to its width. Fare: data/economy.json → fares.launch.",
+    "id": "docklands-ferry",
+    "name": {
+      "en": "Docklands Ferry",
+      "bn": "ডকল্যান্ডস ফেরি"
+    },
+    "path": [
+      [
+        4.0,
+        16.45
+      ],
+      [
+        12.0,
+        16.5
+      ],
+      [
+        18.7,
+        16.55
+      ]
+    ],
+    "cornerRadius": 40,
+    "pontoon": {
+      "length": 30,
+      "width": 5,
+      "gangwayWidth": 2.4,
+      "colors": {
+        "pontoon": "#4a4a4c",
+        "top": "#8f8a82",
+        "gangway": "#2f5d9e",
+        "rail": "#d8d2c4",
+        "roof": "#1f3f6a"
+      }
+    },
+    "ghats": [
+      {
+        "id": "pier-west",
+        "name": {
+          "en": "Reach West Pier",
+          "bn": "রিচ ওয়েস্ট পিয়ার"
+        },
+        "at": [
+          4.4,
+          16.45
+        ]
+      },
+      {
+        "id": "docklands-pier",
+        "name": {
+          "en": "Docklands Pier",
+          "bn": "ডকল্যান্ডস পিয়ার"
+        },
+        "at": [
+          10.2,
+          16.47
+        ]
+      },
+      {
+        "id": "pier-sea",
+        "name": {
+          "en": "Estuary Pier",
+          "bn": "এস্টুয়ারি পিয়ার"
+        },
+        "at": [
+          18.0,
+          16.55
+        ]
+      }
+    ],
+    "launch": {
+      "count": 1,
+      "cars": 1,
+      "carLength": 44,
+      "carWidth": 11,
+      "carHeight": 12,
+      "gap": 0,
+      "trackOffset": 0,
+      "speed": 9,
+      "acceleration": 0.6,
+      "stopSeconds": 16,
+      "visibleDistance": 700,
+      "model": "launch",
+      "heightScale": 0.55,
+      "rotY": 0,
+      "colors": {
+        "hull": "#1c2a3a",
+        "band": "#c8102e",
+        "deck": "#f2efe6",
+        "upper": "#ffffff",
+        "roof": "#2f4a6a",
+        "window": "#1d2a36",
+        "funnel": "#e0b84a"
+      }
+    }
+  }
+}

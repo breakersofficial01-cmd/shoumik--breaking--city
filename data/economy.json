@@ -72,7 +72,10 @@
       "gulshan-house": 200000,
       "uptown-walkup": 15000,
       "harbour-loft": 90000,
-      "park-penthouse": 250000
+      "park-penthouse": 250000,
+      "terrace-house": 20000,
+      "stucco-mews": 120000,
+      "docklands-penthouse": 280000
     },
     "weapons": {
       "bat": 1200,

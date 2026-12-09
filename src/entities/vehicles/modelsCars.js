@@ -79,6 +79,7 @@ export function buildVan(vb, T, C) {
 }
 
 export function buildBus(vb, T, C) {
+  if (T.decks === 2) return buildDoubleDecker(vb, T, C);
   const [L, W, H] = T.size;
   const hw = W / 2, zf = L / 2, zb = -L / 2;
   const gc = 0.42, sill = 1.45, top = 2.35;
@@ -98,4 +99,41 @@ export function buildBus(vb, T, C) {
   vb.box({ w: hw - 0.25, y0: H, y1: H + 0.16, z0: zb + 1.2, z1: zf - 2.4, c: C.chrome, skip: 'b' }); // roof rack
   vb.box({ w: hw - 0.5, y0: top - 0.02, y1: H - 0.08, z0: zf - 0.03, z1: zf + 0.015, c: second });  // destination board
   ends(vb, C, hw, zb, zf, gc + 0.05, sill - 0.6);
+}
+
+/**
+ * Roadmap 3 C6: a red double-decker (White Mountain City's buses: data/cities/city3/vehicles.json
+ * → types.bus.decks = 2, no real model). Two rows of windows, a rounded roof, a cream band
+ * between the decks, an open platform at the back left and a destination board above the
+ * windscreen. No company name or logo.
+ */
+function buildDoubleDecker(vb, T, C) {
+  const [L, W, H] = T.size;
+  const hw = W / 2, zf = L / 2, zb = -L / 2;
+  const gc = 0.4, sill1 = 1.25, top1 = 2.15, sill2 = 2.55, top2 = H - 0.32;
+  const band = C.second || '#f2ead0';
+  vb.box({ w: hw, y0: gc, y1: sill1, z0: zb, z1: zf, c: C.paint });                        // lower skirt
+  vb.box({ w: hw - 0.02, y0: sill1, y1: top1, z0: zb + 0.02, z1: zf - 0.02, c: C.glass });   // lower windows
+  vb.box({ w: hw, y0: top1, y1: top1 + 0.12, z0: zb, z1: zf, c: band });                    // cream band
+  vb.box({ w: hw, y0: top1 + 0.12, y1: sill2, z0: zb, z1: zf, c: C.paint });                 // between the decks
+  vb.box({ w: hw - 0.02, y0: sill2, y1: top2, z0: zb + 0.02, z1: zf - 0.02, c: C.glass });   // upper windows
+  // Rounded roof: two slanted steps.
+  vb.box({ w: hw, tw: hw - 0.1, y0: top2, y1: H - 0.1, z0: zb, z1: zf, tz0: zb + 0.08, tz1: zf - 0.1, c: { side: C.paint, top: C.paint } });
+  vb.box({ w: hw - 0.1, tw: hw - 0.32, y0: H - 0.1, y1: H, z0: zb + 0.08, z1: zf - 0.1, tz0: zb + 0.2, tz1: zf - 0.22, c: { side: C.paint, top: tint(C.paint, 0.85) } });
+  // Window pillars on both decks (the back corner stays solid).
+  const bays = 6;
+  for (let i = 0; i <= bays; i++) {
+    const z = zb + 0.6 + ((L - 1.6) / bays) * i;
+    vb.box({ w: hw + 0.01, y0: sill1, y1: top1, z0: z - 0.08, z1: z + 0.08, c: C.paint, skip: 'bt' });
+    vb.box({ w: hw + 0.01, y0: sill2, y1: top2, z0: z - 0.08, z1: z + 0.08, c: C.paint, skip: 'bt' });
+  }
+  vb.box({ w: hw + 0.01, y0: sill2, y1: top2, z0: zb, z1: zb + 0.5, c: C.paint, skip: 'bt' });
+  // Front: windscreen frame, a destination board between the decks, the engine grille.
+  vb.box({ w: hw - 0.15, y0: top1 + 0.18, y1: sill2 - 0.06, z0: zf - 0.02, z1: zf + 0.02, c: C.trim });
+  vb.box({ w: hw - 0.4, y0: top1 + 0.24, y1: sill2 - 0.12, z0: zf + 0.02, z1: zf + 0.035, c: '#ffd84a' });
+  vb.box({ w: hw - 0.5, y0: gc + 0.25, y1: sill1 - 0.15, z0: zf, z1: zf + 0.03, c: C.chrome });
+  // Open back platform (dark) on the left side, with a grab pole.
+  vb.box({ x: hw + 0.006, w: 0.012, y0: gc + 0.05, y1: top1 - 0.05, z0: zb + 0.15, z1: zb + 1.25, c: C.trim });
+  vb.box({ x: hw - 0.1, w: 0.04, y0: gc, y1: top1, z0: zb + 1.2, z1: zb + 1.28, c: C.chrome });
+  ends(vb, C, hw, zb, zf, gc + 0.05, sill1 - 0.45);
 }

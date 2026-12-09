@@ -1,0 +1,65 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/posterSlots.json — billboards, wall posters and LED screens (Lantern Circus is the bright one). led.junctions = [col, row] crossings with an LED screen.",
+  "billboard": {
+    "count": 34,
+    "countNew": 0
+  },
+  "wall": {
+    "count": 50,
+    "countNew": 0
+  },
+  "led": {
+    "count": 12,
+    "countNew": 0,
+    "junctions": [
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        12,
+        10
+      ]
+    ]
+  }
+}

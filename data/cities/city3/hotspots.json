@@ -1,0 +1,84 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): the Gen-Z hangout dancers of City 3 (replaces data/hotspots.json in this city; data/cities.json → content). Same format; the settings block must be here too.",
+  "source": {
+    "type": "local"
+  },
+  "settings": {
+    "activeDistance": 95,
+    "joinRadius": 5.5,
+    "spacing": 1.35,
+    "rowGap": 1.4,
+    "clapChance": 0.2,
+    "moveChangeBeats": [
+      8,
+      24
+    ],
+    "matColors": [
+      "#ff4d6d",
+      "#00f5d4",
+      "#fee440",
+      "#9b5de5"
+    ],
+    "neonHeight": 2.2,
+    "audio": {
+      "volume": 0.3,
+      "hearDistance": 48
+    },
+    "dancerArchetypes": {
+      "genz_oversized": 3,
+      "genz_jacket": 3,
+      "genz_tee_girl": 3,
+      "genz_jacket_boy": 2
+    }
+  },
+  "hotspots": [
+    {
+      "id": "lantern-circus",
+      "name": {
+        "en": "Lantern Circus",
+        "bn": "ল্যান্টার্ন সার্কাস"
+      },
+      "col": 6,
+      "row": 3,
+      "side": "S",
+      "along": 0.5,
+      "inset": 30,
+      "rows": 2,
+      "dancers": 10,
+      "bpm": 122,
+      "active": true
+    },
+    {
+      "id": "greenwood-bandstand",
+      "name": {
+        "en": "Greenwood bandstand",
+        "bn": "গ্রিনউড ব্যান্ডস্ট্যান্ড"
+      },
+      "col": 1,
+      "row": 2,
+      "side": "S",
+      "along": 0.5,
+      "inset": 0.75,
+      "rows": 1,
+      "dancers": 7,
+      "bpm": 110,
+      "active": true
+    },
+    {
+      "id": "southbank-square",
+      "name": {
+        "en": "Southbank Square",
+        "bn": "সাউথব্যাংক স্কয়ার"
+      },
+      "col": 5,
+      "row": 9,
+      "side": "N",
+      "along": 0.5,
+      "inset": 0.75,
+      "rows": 1,
+      "dancers": 6,
+      "bpm": 104,
+      "active": true
+    }
+  ]
+}

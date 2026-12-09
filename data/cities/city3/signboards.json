@@ -1,0 +1,216 @@
+{
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/signboards.json — English shop signs (no Bangla line: an English-only name is painted big). Invented generic names, no real brands. Deep heritage colours (green, maroon, navy, black with gold or cream).",
+  "styles": [
+    [
+      "#1f3f2a",
+      "#e8d9a8"
+    ],
+    [
+      "#5a1a22",
+      "#f2e6c8"
+    ],
+    [
+      "#1a2a4a",
+      "#e0b84a"
+    ],
+    [
+      "#111111",
+      "#e0b84a"
+    ],
+    [
+      "#f2efe6",
+      "#1a1a1a"
+    ],
+    [
+      "#c8102e",
+      "#ffffff"
+    ],
+    [
+      "#2a4a3a",
+      "#ffffff"
+    ],
+    [
+      "#3a2a4a",
+      "#f2e6c8"
+    ],
+    [
+      "#0f3f4a",
+      "#ffffff"
+    ],
+    [
+      "#111111",
+      "#ffffff"
+    ]
+  ],
+  "nightGlow": 1.1,
+  "names": [
+    {
+      "en": "Fish & Chips"
+    },
+    {
+      "en": "Tea Room"
+    },
+    {
+      "en": "Bakery"
+    },
+    {
+      "en": "Newsagent"
+    },
+    {
+      "en": "Chemist"
+    },
+    {
+      "en": "Bookshop"
+    },
+    {
+      "en": "Launderette"
+    },
+    {
+      "en": "Barber"
+    },
+    {
+      "en": "Curry House"
+    },
+    {
+      "en": "Bangla Sweets"
+    },
+    {
+      "en": "Sandwich Bar"
+    },
+    {
+      "en": "Flower Stall"
+    },
+    {
+      "en": "Antiques"
+    },
+    {
+      "en": "Record Shop"
+    },
+    {
+      "en": "Tailor"
+    },
+    {
+      "en": "Cobbler"
+    },
+    {
+      "en": "Ice Cream Parlour"
+    },
+    {
+      "en": "Toy Shop"
+    },
+    {
+      "en": "Opticians"
+    },
+    {
+      "en": "Hardware"
+    },
+    {
+      "en": "Electronics"
+    },
+    {
+      "en": "Phone Repair"
+    },
+    {
+      "en": "Coffee House"
+    },
+    {
+      "en": "Noodle Bar"
+    },
+    {
+      "en": "Kebab House"
+    },
+    {
+      "en": "Pie Shop"
+    },
+    {
+      "en": "Theatre"
+    },
+    {
+      "en": "Cinema"
+    },
+    {
+      "en": "Gallery"
+    },
+    {
+      "en": "Arcade"
+    },
+    {
+      "en": "Bowling"
+    },
+    {
+      "en": "Dance Studio"
+    },
+    {
+      "en": "Music School"
+    },
+    {
+      "en": "Jewellers"
+    },
+    {
+      "en": "Fashion"
+    },
+    {
+      "en": "Sneakers"
+    },
+    {
+      "en": "Vintage"
+    },
+    {
+      "en": "Patisserie"
+    },
+    {
+      "en": "Deli"
+    },
+    {
+      "en": "Grocers"
+    },
+    {
+      "en": "Fruit & Veg"
+    },
+    {
+      "en": "Cheese Shop"
+    },
+    {
+      "en": "Biryani House"
+    },
+    {
+      "en": "Bike Hire"
+    },
+    {
+      "en": "Stationers"
+    },
+    {
+      "en": "Umbrella Shop"
+    },
+    {
+      "en": "Hat Shop"
+    },
+    {
+      "en": "Comics"
+    },
+    {
+      "en": "Gym"
+    },
+    {
+      "en": "Pharmacy"
+    },
+    {
+      "en": "Bagel Shop"
+    },
+    {
+      "en": "Pizza"
+    },
+    {
+      "en": "Burger Bar"
+    },
+    {
+      "en": "Juice Bar"
+    },
+    {
+      "en": "Sports Shop"
+    },
+    {
+      "en": "Pet Shop"
+    }
+  ]
+}
