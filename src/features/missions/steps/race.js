@@ -23,11 +23,11 @@ export default {
     const fx = Math.sin(s.heading || 0), fz = Math.cos(s.heading || 0);
     const gap = D(ctx).rivalGap ?? 5;
     for (let i = 0; i < n; i++) {
-      // Side by side and a little behind: left / right of him, then a row further back.
-      const side = (i % 2 === 0 ? 1 : -1) * gap * 0.8;
-      const back = gap * (1 + Math.floor(i / 2));
-      const pos = { x: s.x - fx * back + fz * side, z: s.z - fz * back - fx * side };
-      const h = ctx.actors.spawnVehicle(type, pos, { heading: s.heading, rider: true, color: D(ctx).rivalColors?.[i] });
+      // In a line behind him, every other one in the other lane (snapped to the road, so two
+      // racers never start on the same spot and block each other).
+      const back = gap * (i + 1);
+      const pos = { x: s.x - fx * back, z: s.z - fz * back };
+      const h = ctx.actors.spawnVehicle(type, pos, { heading: s.heading, rider: true, color: D(ctx).rivalColors?.[i], lane: i % 2 ? 'inner' : 'outer' });
       if (h == null) continue;
       ctx.actors.drive(h, r.cps.filter(Boolean), { cruise: ctx.step.rivalSpeed ?? D(ctx).rivalSpeed ?? 0.9 });
       r.rivals.push(h);

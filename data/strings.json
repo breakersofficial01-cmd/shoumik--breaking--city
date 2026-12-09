@@ -565,6 +565,7 @@
     "mission.resumed": { "en": "Mission continues: {title}", "bn": "মিশন চলছে: {title}" },
     "mission.retrying": { "en": "Again from the checkpoint!", "bn": "চেকপয়েন্ট থেকে আবার!" },
     "mission.unlocked": { "en": "🎉 New mission unlocked: {title}", "bn": "🎉 নতুন মিশন খুলেছে: {title}" },
+    "mission.unlockedMore": { "en": "🎉 …and {n} more missions! Look for ❗ on the map", "bn": "🎉 …আর আরও {n}টি মিশন! ম্যাপে ❗ খোঁজো" },
     "mission.picked": { "en": "Got the {item}", "bn": "{item} নেওয়া হলো" },
     "mission.delivered": { "en": "{item} delivered", "bn": "{item} পৌঁছে দেওয়া হলো" },
     "mission.quit": { "en": "Quit mission", "bn": "মিশন ছেড়ে দাও" },

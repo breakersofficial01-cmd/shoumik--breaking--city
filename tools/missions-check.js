@@ -22,6 +22,9 @@
 //   line, timer, the delivery played to MISSION PASSED (+৳ in Bangla digits), the big map with the
 //   mission pin, the escape mission: police stars, fail on time, Try again, quit, save + reload in
 //   the middle of a mission (resumes), and no console errors. Screenshots in --out.
+//   Part B2 (tools/missions-check/browser-m2.js, M2): the map with every start pin, a race against
+//   AI rickshaws, the snatcher chase, the Curzon Hall photo (📷 button), the mission-area warning
+//   and fail, the gang-car takedown.
 //
 //   node tools/missions-check.js [--three <dir>] [--out shots] [--only unit|game] [--quality low]
 
@@ -398,6 +401,11 @@ async function browser() {
     check(await until((m) => m.runner.running && m.runner.active.index === 1 && m.runner.active.carried.has('books'), null, 10000), 'after a reload the mission goes on (step 2, books carried)');
     check(await shown('.mission-bar'), 'objective line back after the reload');
     await shot('resumed');
+    // M2 (part B2): quit the resumed delivery, then race, chase, photo, area warning, takedown.
+    await page.click('.mission-quit');
+    await page.waitForSelector('#mission-result:not([hidden])', { timeout: 8000 }).catch(() => {});
+    await page.click('#mission-result [data-act="close"]').catch(() => {});
+    await require('./missions-check/browser-m2.js')({ page, check, shot, wait, ev, M, until, shown, textOf, giverAt, targetAt, teleport, outcome });
     check(problems.length === 0, `no console errors (${problems.length})${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
   } catch (err) {
     check(false, `browser part crashed: ${err.stack || err}`);

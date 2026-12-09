@@ -3,7 +3,8 @@
 // Steps never touch three.js or the fleet themselves; they call this small service through
 // ctx.actors (runner.js), so tools/missions-check.js can run them with a fake.
 //
-//   spawnVehicle(type, { x, z }, { heading?, rider?, color? }) → handle | null   (on the nearest road lane)
+//   spawnVehicle(type, { x, z }, { heading?, rider?, color?, lane? }) → handle | null   (on the nearest road lane;
+//                lane 'inner' | 'outer' overrides the vehicle type's lane)
 //   drive(handle, [{ x, z }, …], { cruise })   AI drives through those points (road route), then stops
 //   wander(handle, { cruise })                 AI drives around for ever (a runaway, gang cars)
 //   info(handle) → { x, z, speed, ok, health, arrived } | null
@@ -84,10 +85,10 @@ export function createActors(game, fleet, crowd, settings) {
   }
 
   return {
-    spawnVehicle(type, pos, { heading = null, rider = false, color = null } = {}) {
+    spawnVehicle(type, pos, { heading = null, rider = false, color = null, lane: laneName = null } = {}) {
       const T = fleet.cfg.types[type];
       if (!T) return null;
-      const lane = traffic.lanes[T.lane] ?? traffic.lanes.inner;
+      const lane = traffic.lanes[laneName || T.lane] ?? traffic.lanes.inner;
       const spot = onRoad(pos.x, pos.z, heading, lane) || { x: pos.x, z: pos.z, heading: heading || 0 };
       const v = fleet.create(type, { x: spot.x, z: spot.z, heading: spot.heading, color });
       if (!v) return null;

@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v27, after Roadmap 4 · M1 — Mission core)
+# Handoff — how Breaking City is built (v28, after Roadmap 4 · M2 — Storyboard templates)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -28,7 +28,8 @@ time. Quick map of this file:
 - **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
 - **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts) → §12z2 · C4 new places (live-music restaurants, lounge, hangouts, campuses, mosques) → §12z3 · C5 Shoumik City → §12z6 · C6 White Mountain City → §12z7 · C7 polish (map per city, trip variants, unlock moment, poster sheet, perf) → §12z8**
 - **Roadmap 4 (missions, `docs/ROADMAP-4.md`): M1 mission core (runner, step types, start rings, objective + timer, result, unlocks, rewards, save v9, validator guards) → §12z9**
-- **Next: Roadmap 4 session M2 (storyboard templates), Breaking City only.**
+- **M2 storyboard templates: 7 more step types, mission cars / people (actors.js), area + new fail rules, 8 templates, 14 side jobs → §12z9**
+- **Next: Roadmap 4 session M3 (cutscenes), Breaking City only.**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -1820,7 +1821,7 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   - `runner.js` `MissionRunner` — pure logic (no three / DOM): `start(mission, { from })`, `tick(dt,
     state)` → step / done / fail, `fail(reason)`, `retry(state)` from the last checkpoint (step 0 or
     `checkpoint: true`) with the items carried then, `snapshot()` for the save, `objective()`, `timeLeft()`.
-  - `steps/*.js` one per type + `steps/index.js` (`STEPS`, `STEP_TYPES` — also what the validator
+  - `steps/<type>.js` one per type + `steps/index.js` (`STEPS`, `STEP_TYPES` — also what the validator
     accepts). A step = `{ type, marker, driving?, start?(ctx), update(ctx, dt) → done, objective(ctx) }`;
     `ctx` gives `at(r)`, `hold(dt, ok)` (holdSec), `run.carried`, `state`, `emit`, `placeName`, `num`.
     **Add a step type (M2)** = a new file + one line in `steps/index.js` + its strings
@@ -1843,8 +1844,32 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   the same raw shape, so only an adapter mapping is needed.
 - **Save v9** (migration 8): `missions = { done, lastAt, items, titles, story: { chapter, step },
   active, lastRunPaid, unlockedSeen }`; `load()` merges `missions` with the defaults.
-- **Not done in M1** (planned): leaving a mission area as a fail rule, escort / vehicle-destroyed
-  fails, cutscenes (M3), story chapters (M4), titles shown on the profile card (NEXT.md).
+- **M2 — storyboard templates:**
+  - New step types `race`, `chase`, `follow`, `escort`, `eliminate`, `survive`, `photo` (headers of
+    each `steps/<type>.js` list their fields; defaults `settings.steps.<type>`). A step's `update()` may
+    return `{ fail: '<reason>' }` (strings `mission.fail.<reason>`); `ctx.setTarget(pos, moving)` moves
+    the marker (moving = follows a car: ring every frame, pin every `map.movingEvery` s, no GPS line,
+    icon `map.movingIcon`). `action: 'photo'` on a step type shows the 📷 button (`.mission-act`,
+    `onAction`), and `input:photo` (P) sets `state.photo` for one frame.
+  - `actors.js` (`createActors(game, fleet, crowd, settings)`, passed to the runner as `actors`):
+    `spawnVehicle / drive / wander / info / spawnPerson / removePerson / update / clear / dispose`.
+    Vehicles get `driver = 'mission'` (traffic ignores them), `tags.noBoard`, `tags.mission`; routes via
+    `roads.route` junction to junction, the stop like a hired ride; `ignoreSignals` = new opt-in flag of
+    `entities/vehicles/driver.js`. The runner calls `actors.clear()` at every step start, finish and
+    fail; wrecks stay until Shoumik is `actors.cleanupDistance` away. Debug: mission cars =
+    `BC.fleet.vehicles.filter((v) => v.tags.mission)`.
+  - `runner.js`: `mission.area` (`{ radius, warnSec }` or null; validator `cleanArea`) — distance to the
+    route polyline (giver + every step spot, `to`, checkpoints), `a.outside` seconds, objective
+    `{ key: 'mission.warn.area', warn: true }` (red blinking bar), fail `left`. `state` now also has
+    `heading`, `health` + `vehicleOk` (his vehicle), `photo`.
+  - Templates: `src/content/missionTemplates.js → expandTemplate(row, templates)` runs inside the
+    validator before anything else; rows with their own `steps` keep `template` only as a label.
+  - Unlock toasts: at most `settings.unlockToasts`, then one `mission.unlockedMore`.
+  - Tests: part A3 `tools/missions-check/m2.mjs` (fake actors; a scripted player that plays every
+    side job), part B2 `tools/missions-check/browser-m2.js`. The glue test (A2) stubs the fleet /
+    crowd modules (`hooks.mjs` → `stub-fleet.mjs`), so actors is null there.
+- **Not done yet** (planned): cutscenes (M3), story chapters (M4), gang members on foot
+  for `eliminate` (only cars now), titles on the profile card (NEXT.md).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

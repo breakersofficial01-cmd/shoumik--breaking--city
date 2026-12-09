@@ -54,11 +54,11 @@ afterwards (M7). Reward prices are decided later; use the suggested numbers as p
   active }` plus a migration, so existing players keep everything.
 
 ## Sessions
-- [x] **M1 — Mission core.** (2026-12-09; browser checks still to run, see CHANGELOG) Runner, the first step types (`goto`, `enterVehicle`, `driveTo`,
+- [x] **M1 — Mission core.** (2026-12-09; browser-tested + merged, PR #38) Runner, the first step types (`goto`, `enterVehicle`, `driveTo`,
   `pickup`, `dropoff`, `wait`, `loseWanted`), fail/retry, objective line + timer + result screen
   in Bangla, mission markers on the map and minimap, save + migration, validator with the mosque
   / institution guard. Two test side missions. Test tool `tools/missions-check.js`.
-- [ ] **M2 — Storyboard templates.** Remaining step types (`race`, `chase`, `follow`, `escort`,
+- [x] **M2 — Storyboard templates.** (2026-12-09) Remaining step types (`race`, `chase`, `follow`, `escort`,
   `eliminate`, `survive`, `photo`) and the eight templates. 10–15 side jobs across Breaking City
   (book run, fuchka delivery, CNG fare, rickshaw race, lose the police, takedown of a gang car…).
   Repeat cooldowns, lesson unlocks, rewards.

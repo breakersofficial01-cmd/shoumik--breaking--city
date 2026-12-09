@@ -258,7 +258,36 @@ A place whose junction is inside a lake or park is ignored. Bad rows are skipped
 Missions are optional jobs in Breaking City. One mission = **one row** in the `missions` list. You
 do not need any code. (Later, in M6, the same rows can come from a `missions` tab in the Google Sheet.)
 
-**How to add a side job:**
+**The easy way (M2): fill a template.** A template is a ready-made mission with blanks. Copy a row
+that uses the template you want, give it a new `id`, `title`, `brief`, `giver`, `unlock` and `reward`,
+and change only the `fill` values. Example (a delivery):
+
+```json
+{ "id": "side.delivery.tea1", "kind": "side", "template": "delivery", "city": "breaking",
+  "title": { "bn": "চায়ের ফ্লাস্ক", "en": "Tea flask run" }, "brief": { "bn": "…", "en": "…" },
+  "giver": { "place": "karwan-bazar", "corner": "NE" }, "unlock": { "lessonsPassed": 2 },
+  "reward": { "cash": 90, "repeatCash": 45, "items": [] }, "repeatable": true, "cooldownMin": 10,
+  "fill": { "from": "karwan-bazar", "to": "farmgate", "item": "tea", "itemName": { "bn": "চায়ের ফ্লাস্ক", "en": "tea flask" }, "time": 120 } }
+```
+
+The blanks of each template (**bold** = must be filled; the rest have a default):
+
+| template | what happens | blanks in `fill` |
+|---|---|---|
+| `delivery` | pick something up, drive it there, hand it over on foot | **from**, **to**, **item**, **itemName**, fromCorner, toCorner, time (150) |
+| `race` | get the right vehicle, go to the start, race through checkpoints | **start**, **checkpoints** (list of places), vehicleTypes (any), rivals (2), rivalType, rivalSpeed (0.9), time (180) |
+| `chase` | catch a runaway vehicle | **place**, **vehicle** (e.g. `motorbike`), **targetName**, time (150) |
+| `escape` | get a car, lose the police, hide | **hideout**, stars (2), loseTime (180), hideTime (120) |
+| `fare` | taxi / rickshaw / CNG passenger from A to B | **from**, **to**, **passenger** (a people type from pedestrians.json), **passengerName**, vehicleTypes (any), time (150) |
+| `takedown` | wreck gang cars | **place**, **targetName**, targets (1), vehicle (`suv`), color, time (180) |
+| `photo` | stand in the spot, face the landmark, press 📷 | **spot**, **subject** (a place with a landmark), corner, angle (35) |
+| `escort` | like a fare, but too many bumps and the passenger gets out | **from**, **to**, **passenger**, **passengerName**, maxDamage (250), time (220) |
+
+Wrong `fill` (a missing blank, an unknown place, a mosque, an attack at a real institution, a banned
+word) = the row is skipped and the reason is in the admin report. Templates that move around (chase,
+escape, takedown) have no "mission area"; the others fail if the player goes far away from the route.
+
+**How to add a side job by hand:**
 1. Open `data/missions.json` and copy one of the rows (everything from `{` to `}` inside `missions`).
 2. Give it a new `id` (letters, dots, dashes; e.g. `side.delivery.fuchka1`). Every id must be different.
 3. Write the `title` and the `brief` (the story on the start card) in Bangla (`bn`) and English (`en`).
@@ -281,6 +310,13 @@ do not need any code. (Later, in M6, the same rows can come from a `missions` ta
 | `dropoff` | bring that thing to a place | `place`, `item`, `onFoot`? (true = step out first) |
 | `wait` | wait some seconds (inside a place's ring if a `place` is given) | `seconds` |
 | `loseWanted` | get rid of the police stars | `startStars`? (1–5: police come at the start) |
+| `race` | drive through checkpoints in order, beat the AI racers | `checkpoints` (list), `rivals`? 0–4, `rivalType`?, `rivalSpeed`? |
+| `chase` | catch a runaway vehicle (stay next to it or wreck it) | `place`, `vehicle`, `targetName` |
+| `follow` | tail a vehicle to where it goes — not too close | `place`, `to`, `vehicle`, `targetName` |
+| `escort` | pick up a passenger and take him somewhere | `place`, `to`, `passenger`, `passengerName`, `maxDamage`? |
+| `eliminate` | wreck the gang cars | `place`, `targets` 1–6, `vehicle`, `color`, `targetName` |
+| `survive` | stay free for some seconds | `seconds`, `startStars`? |
+| `photo` | stand in the spot, face the landmark, press 📷 | `place`, `subject` (place id), `angle`? |
 
    Any step can also have `timeLimit` (seconds, shows the ⏱ timer), `text` {bn, en} (your own
    objective line instead of the standard one) and `checkpoint: true` (Try again starts here).

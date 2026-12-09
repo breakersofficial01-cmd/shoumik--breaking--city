@@ -23,6 +23,7 @@
     "holdSec": 1.5,
     "slowSpeed": 4,
     "timerWarnSec": 10,
+    "unlockToasts": 2,
     "resultDelaySec": 0.6,
     "_markers": "Look of the rings in the world: giver = where a mission starts (gold), target = where the current step wants you (pink). visibleDistance in metres.",
     "markers": {
@@ -166,7 +167,7 @@
       "race": {
         "rivals": 0,
         "rivalSpeed": 0.9,
-        "rivalGap": 5,
+        "rivalGap": 7,
         "rivalType": "sedan",
         "rivalColors": [
           "#ff3fa4",

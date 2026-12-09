@@ -176,16 +176,23 @@ function onResult(res) {
   }
 }
 
-/** Missions that became open since last time → one toast each (study → new job). */
+/**
+ * Missions that became open since last time → a toast each (study → new job), at most
+ * settings.unlockToasts of them, then one "N more" toast (many can open at once).
+ */
 function announceUnlocks() {
   const M = missionSave(game.save.data);
+  const fresh = [];
   for (const m of missions) {
     if (M.unlockedSeen.includes(m.id) || statusOf(m).state === 'locked') continue;
     M.unlockedSeen.push(m.id);
     if ((M.done[m.id] || 0) > 0) continue;
     game.events.emit('mission:unlocked', { id: m.id });
-    game.events.emit('toast:show', { key: 'mission.unlocked', vars: { title: pickName(m.title) }, seconds: 5 });
+    fresh.push(m);
   }
+  const max = S.unlockToasts ?? 2;
+  for (const m of fresh.slice(0, max)) game.events.emit('toast:show', { key: 'mission.unlocked', vars: { title: pickName(m.title) }, seconds: 4 });
+  if (fresh.length > max) game.events.emit('toast:show', { key: 'mission.unlockedMore', vars: { n: num(fresh.length - max) }, seconds: 4 });
 }
 
 const api = {
