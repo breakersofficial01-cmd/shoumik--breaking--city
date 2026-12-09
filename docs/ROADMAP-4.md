@@ -5,8 +5,9 @@ Work ONE session at a time (CLAUDE.md working rule 1). Each session: build, test
 `tools/`), update CHANGELOG / GAME_SPEC / HANDOFF, commit + push, then tell the owner how to test
 on a phone. Tick the box when a session is done.
 
-Roadmap 3 (cities C5–C7) is still open. The owner picks the order; mission sessions only use
-Breaking City until a new city exists, then each new city gets its own missions (M7).
+**Order (owner, 2026-12-09):** finish Roadmap 3 first (C5 → C6 → C7), then start M1 here.
+Missions start in **Breaking City only** (M1–M6); the other cities get missions gradually
+afterwards (M7). Reward prices are decided later; use the suggested numbers as placeholders.
 
 ## Owner's decisions (2026-12-09)
 - **Missions are allowed now**, as an optional layer on top of free-roam.
