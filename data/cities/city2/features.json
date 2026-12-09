@@ -1,6 +1,7 @@
 {
-  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/features.json — City 2 has no army base (cantonment) and Shoumik Villa stays in Breaking City.",
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/features.json — City 2 has no army base (cantonment) and Shoumik Villa stays in Breaking City. Roadmap 4: missions are Breaking City only for now (M1–M6).",
   "army": false,
   "villa": false,
-  "arsenal": false
+  "arsenal": false,
+  "missions": false
 }

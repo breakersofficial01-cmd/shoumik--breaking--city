@@ -54,7 +54,7 @@ afterwards (M7). Reward prices are decided later; use the suggested numbers as p
   active }` plus a migration, so existing players keep everything.
 
 ## Sessions
-- [ ] **M1 — Mission core.** Runner, the first step types (`goto`, `enterVehicle`, `driveTo`,
+- [x] **M1 — Mission core.** (2026-12-09; browser checks still to run, see CHANGELOG) Runner, the first step types (`goto`, `enterVehicle`, `driveTo`,
   `pickup`, `dropoff`, `wait`, `loseWanted`), fail/retry, objective line + timer + result screen
   in Bangla, mission markers on the map and minimap, save + migration, validator with the mosque
   / institution guard. Two test side missions. Test tool `tools/missions-check.js`.

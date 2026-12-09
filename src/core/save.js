@@ -13,7 +13,7 @@
 import { events } from './events.js';
 import { log } from './debug.js';
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 // Roadmap 3 C3: the first city's edges in metres (14 x 16 blocks of 96 m + one 14 m road,
 // centred on 0, 0 — data/world.json → grid.anchor). Kept here as a historical fact for migration 6.
@@ -66,7 +66,15 @@ const MIGRATIONS = {
     const stars = OLD_HEAT_STARS.filter((at) => heat >= at).length;
     return { ...old, wanted: { heat: stars * 10 } };
   },
+  // Version 9 (Roadmap 4 M1): missions. Nobody has played one yet, so every player starts with
+  // empty mission progress; everything else in the save stays exactly as it was.
+  8: (old) => ({ ...old, missions: emptyMissions() }),
 };
+
+/** Mission progress (src/features/missions/progress.js explains each field). */
+function emptyMissions() {
+  return { done: {}, lastAt: {}, items: [], titles: [], story: { chapter: 0, step: 0 }, active: null, lastRunPaid: null, unlockedSeen: [] };
+}
 
 function defaults({ startCash = 500, starter = null } = {}) {
   // Session 9: a new player starts with data/economy.json → starter (a pistol + 30 bullets in hand).
@@ -111,6 +119,7 @@ function defaults({ startCash = 500, starter = null } = {}) {
     unlockedCities: [],               // ids of cities paid for (the default city is always open)
     cities: {},
     travel: null,                     // C2: { from, to, mode, startedAt } while a trip is under way
+    missions: emptyMissions(),        // Roadmap 4: { done, lastAt, items, titles, story, active, lastRunPaid, unlockedSeen }
   };
 }
 
@@ -152,7 +161,7 @@ class SaveStore {
         log.info('save migrated to v' + v);
       }
       // Fill in any missing fields so later code can rely on them.
-      this.data = { ...fresh, ...obj, settings: { ...fresh.settings, ...obj.settings, volume: { ...fresh.settings.volume, ...obj.settings?.volume } }, owned: { ...fresh.owned, ...obj.owned }, classes: { ...obj.classes } };
+      this.data = { ...fresh, ...obj, settings: { ...fresh.settings, ...obj.settings, volume: { ...fresh.settings.volume, ...obj.settings?.volume } }, owned: { ...fresh.owned, ...obj.owned }, classes: { ...obj.classes }, missions: { ...fresh.missions, ...obj.missions } };
     } catch (err) {
       log.warn('save was unreadable, keeping a backup and starting fresh', err);
       try { localStorage.setItem(this.key + '.broken', raw); } catch { /* ignore */ }

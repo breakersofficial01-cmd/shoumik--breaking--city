@@ -1,4 +1,4 @@
-# Content Guide — lessons, questions, posters
+# Content Guide — lessons, questions, posters, missions
 
 This explains, in plain words, how game content is stored and updated.
 Game code never reads these files directly; everything goes through
@@ -253,3 +253,46 @@ A place whose junction is inside a lake or park is ignored. Bad rows are skipped
   degrees).
 - To give Shoumik a vehicle before the showroom exists, open the game with `?debug=1` and type
   in the browser console: `BC.events.emit('vehicle:grant', { type: 'sports' })`.
+
+## Missions (side jobs) — `data/missions.json` (Roadmap 4)
+Missions are optional jobs in Breaking City. One mission = **one row** in the `missions` list. You
+do not need any code. (Later, in M6, the same rows can come from a `missions` tab in the Google Sheet.)
+
+**How to add a side job:**
+1. Open `data/missions.json` and copy one of the rows (everything from `{` to `}` inside `missions`).
+2. Give it a new `id` (letters, dots, dashes; e.g. `side.delivery.fuchka1`). Every id must be different.
+3. Write the `title` and the `brief` (the story on the start card) in Bangla (`bn`) and English (`en`).
+   Keep it light and funny, like an action-comedy movie.
+4. `giver.place` = where the gold start ring stands: an `id` from `data/places.json` (e.g. `nilkhet`,
+   `farmgate`, `karwan-bazar`). `corner` (`NE`, `NW`, `SE`, `SW`) picks the street corner.
+5. `unlock.lessonsPassed` = how many lessons the player must pass first (study comes first).
+6. `reward.cash` = Taka for the first win (keep it small: ৳80–৳300), `reward.repeatCash` = Taka for
+   later wins, `cooldownMin` = minutes before it can be played again. `reward.items` = a prize
+   money can't buy (`title`, `vehicle` with a `type` from vehicles.json and a `color`, `outfit`, `weapon`),
+   given only once per player.
+7. `steps` = what the player does, in order. Each step has a `type`:
+
+| type | what the player does | main fields |
+|---|---|---|
+| `goto` | walk or drive to a place | `place`, `radius`? |
+| `enterVehicle` | get into the driver's seat of a vehicle | `vehicleTypes`? (e.g. `["cng"]`) |
+| `driveTo` | reach a place in a vehicle | `place` |
+| `pickup` | stand at a place a moment to pick something up | `place`, `item`, `itemName` {bn, en} |
+| `dropoff` | bring that thing to a place | `place`, `item`, `onFoot`? (true = step out first) |
+| `wait` | wait some seconds (inside a place's ring if a `place` is given) | `seconds` |
+| `loseWanted` | get rid of the police stars | `startStars`? (1–5: police come at the start) |
+
+   Any step can also have `timeLimit` (seconds, shows the ⏱ timer), `text` {bn, en} (your own
+   objective line instead of the standard one) and `checkpoint: true` (Try again starts here).
+8. Save the file, reload the game, and check the admin report (`?admin=1`, it lists every content type) or the browser console with `?debug=1`: a bad row is
+   **skipped and logged** with the reason; it never crashes the game.
+
+**The validator refuses a row when:** a step, start or target is a mosque or any religious place, or
+closer than about one block to one; an attack step targets a real institution (colleges, hospitals,
+Police HQ, Sangsad Bhaban); the text has political, religious, romantic or sad words (list in
+`settings.guard.bannedWords`); a place id does not exist; or a field is missing. Real institutions can
+still be backdrops or start points.
+
+**Settings** (`settings` at the top): what counts as a passed lesson (`passMinCorrect`,
+`quizRoundsPerLesson`), ring sizes (`radius`), marker colours (`markers`), map icons (`map`), the
+guard lists (`guard`). Text of the buttons and the objective lines is in `data/strings.json → mission.*`.

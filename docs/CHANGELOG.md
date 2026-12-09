@@ -2482,3 +2482,43 @@ with the models in "animals" (all of them).
     3D trees.
   - FPS in the sandbox comes from a software GPU, so real-phone FPS still has to be checked by hand.
   - The Posters tab needs the new `Code.gs` deployed.
+
+## 2026-12-09 — Roadmap 4 M1: Mission core (Breaking City only)
+- **Optional missions** (CLAUDE.md → Missions): new feature `src/features/missions/` (switch
+  `missions` in `data/features.json`; City 2 and City 3 switch it off in their `features` patch, so
+  they play exactly as before). Free-roam is unchanged: a mission only starts when you choose it.
+- **Start rings**: a gold turning ring with a light beam at each mission's start place (grey and 🔒 on
+  the map while locked), ❗ pins on the minimap and the big map (new map group "মিশন"). Walking or
+  driving into one shows a card that does not pause the game: title, a short Bangla briefing, the
+  reward, **▶ মিশন শুরু করো** / **এখন না** (E also starts on foot). Locked: "📚 আগে পড়াশোনা!"
+  with a **ক্লাসে যাও** button (opens the class landing page). Cooldown / done notes too.
+- **During a mission**: objective line at the bottom (Bangla, Bangla font) with the mission title,
+  a ⏱ timer in Bangla digits that blinks red in the last 10 s, and a ✕ quit button. Each step that has
+  a place gets a pink ring (bigger while driving), a blinking 🎯 pin and the GPS line.
+- **Result screen**: "মিশন সফল!" with the Taka won (৳ in Bangla digits) and new items, or
+  "মিশন ব্যর্থ" with the reason (time up, hurt, busted, quit) and **↻ আবার চেষ্টা** (retry from the last
+  checkpoint step). A busted / wasted fail waits until the jail / hospital screens are closed.
+- **Step types**: `goto`, `enterVehicle`, `driveTo`, `pickup`, `dropoff`, `wait`, `loseWanted`
+  (one file each in `steps/`), per-step and per-mission time limits, checkpoints.
+- **Study comes first**: a mission opens after `unlock.lessonsPassed` lessons are passed (best Lesson
+  Check ≥ 2 right; every 2 Quiz Class rounds count as one more). A toast announces each newly opened
+  mission. Rewards are small (repeat runs pay less, 10–15 min cooldown) plus one-time items money can't
+  buy: a title, a golden retro sports car. All numbers in `data/missions.json → settings`.
+- **Data + validator**: `data/missions.json` through the Content Service, validator
+  `src/content/missionValidator.js` (bad rows skipped + logged). Guards: no start / step / spot at or
+  within 0.8 junction of a mosque (or any religious place), real institutions never targets of attack
+  steps, banned political / religious / romantic / sad words refused. Rows carry a `city` (default
+  `breaking`); other cities' rows are left out.
+- **Two test side jobs**: "নীলক্ষেতের বই ডেলিভারি" (Nilkhet → Farmgate coaching centre, 150 s, ৳120 +
+  title "বই-কুরিয়ার") and "শুটিং না সত্যি?" (a TV drama at Karwan Bazar mistakes Shoumik for the
+  villain: get a car, lose 2 stars, lie low at Hatirjheel; ৳150 + the golden car).
+- **Save v9** (`src/core/save.js`, migration 8): `missions = { done, lastAt, items, titles, story,
+  active, lastRunPaid, unlockedSeen }`. A running mission is saved and goes on after a reload.
+- New check `tools/missions-check.js`: part A (Node: data, every bad-row kind, the mosque and
+  institution guards, both missions to success and failure, retry, rewards once, save mid-mission,
+  v8 → v9, Bangla text), part A2 (the feature itself in Node with a stub three.js + fake DOM: rings,
+  card, pins, GPS, objective, timer, result, busted → retry, quit, reload) and part B (the real game
+  in a headless browser with screenshots; needs `--three`).
+- **Not run in this session**: the sandbox could not download three.js (CDN and npm blocked), so
+  part B and the browser tools (smoke-test, city-check, travel-check, grow-check, c4-check,
+  city2-check, city3-check) were NOT run, and no screenshots were taken. Parts A + A2 pass (112 checks).
