@@ -3,7 +3,7 @@
 // timer, step targets with a pink ring + map pin + GPS line, a PASSED / FAILED screen with
 // Try again, small Taka + one-time items as rewards, unlocks by lessons passed.
 //
-// Files:  runner.js (runs the steps)  steps/*.js (one per step type)  giver.js (start rings +
+// Files:  runner.js (runs the steps)  steps/<type>.js (one per step type)  giver.js (start rings +
 //         pins)  markers.js (ring meshes)  places.js (place → world spot)  progress.js (unlocks,
 //         rewards, save)  ui.js (bar, card, result).  Data: data/missions.json (Content Service,
 //         validator src/content/missionValidator.js), text data/strings.json → mission.*.
@@ -11,7 +11,9 @@
 // Talks to other features ONLY through events:
 //   listens  vehicle:entered / vehicle:exited, controls:mode, wanted:changed, player:died,
 //            player:busted, lesson:completed, class:finished, language:changed, game:ready,
-//            input:action (E = start in a start ring)
+//            input:action (E = start in a start ring), input:photo (P = photo step)
+// M2: mission cars / people come from the shared fleet + crowd through actors.js (driver
+// 'mission', never boardable); everything is cleared when a step or the mission ends.
 //   sends    mission:started { id }  mission:step { id, index, type }  mission:passed { id, cash, items }
 //            mission:failed { id, reason }  mission:unlocked { id }
 //            map:blips { id: 'missions' | 'missionTarget' }  route:set / route:clear
@@ -32,6 +34,9 @@ import { makeRing } from './markers.js';
 import { spotPosition } from './places.js';
 import { missionSave, missionStatus, payReward } from './progress.js';
 import { createMissionUI, num } from './ui.js';
+import { createActors } from './actors.js';
+import { acquireFleet } from '../../entities/vehicles/fleet.js';
+import { acquireCrowd } from '../../entities/people/crowd.js';
 
 let game = null;
 let S = null;            // data/missions.json → settings
@@ -39,6 +44,10 @@ let missions = [];
 let runner = null;
 let givers = null;
 let target = null;       // the pink ring of the current step
+let actors = null;       // M2: cars / people the steps spawn (actors.js)
+let shownVersion = -1;   // runner.active.targetVersion last drawn
+let blipTimer = 0;       // moving targets: map pin refresh
+let photoPressed = false; // P key / 📷 button this frame (photo step)
 let ui = null;
 let offs = [];
 let time = 0;
@@ -47,7 +56,6 @@ let drive = { inVehicle: false, driver: false, type: null };
 let inGiver = null;      // the giver whose card is open
 let dismissed = null;    // giver id the player said "not now" to (until he leaves its ring)
 let pending = null;      // a result screen waiting until nothing else pauses the game
-let lastStep = -1;
 let resumedNote = null;  // title of a mission resumed after a reload (toast once the HUD is up)
 
 const placeName = (step) => {
@@ -59,6 +67,13 @@ const vehicleNames = (step) => {
   return (step.vehicleTypes || []).map((id) => pickName(types[id]?.name) || id).join(' / ');
 };
 const statusOf = (m) => missionStatus(m, game.save.data, S);
+/** Photo subject: the centre of its landmark, else its junction. */
+const subjectPos = (id) => {
+  const site = game.world.landmarks?.sites?.find((x) => x.id === id);
+  if (site) return { x: site.cx, z: site.cz };
+  const p = game.content.get('places').find((x) => x.id === id);
+  return p ? game.world.layout.crossingCentre(p.col, p.row) : null;
+};
 
 /** What the runner needs to know about Shoumik this frame. */
 function snapshot() {
@@ -67,29 +82,50 @@ function snapshot() {
   const pos = v && Number.isFinite(v.x) ? { x: v.x, z: v.z } : pl?.position || { x: 0, z: 0 };
   const onFoot = !drive.inVehicle && (pl?.mode ?? 'onFoot') === 'onFoot';
   const speed = v ? Math.abs(v.speed || 0) : Math.hypot(pl?.velocity?.x || 0, pl?.velocity?.z || 0);
-  return { x: pos.x, z: pos.z, onFoot, inVehicle: !onFoot, driver: !onFoot && drive.driver, vehicleType: v?.type || drive.type, speed, stars };
+  return {
+    x: pos.x, z: pos.z, heading: v ? v.heading : pl?.heading ?? 0,
+    onFoot, inVehicle: !onFoot, driver: !onFoot && drive.driver, vehicleType: v?.type || drive.type, speed, stars,
+    health: v ? v.health : null, vehicleOk: v ? v.state === 'ok' && !v.removed : null, photo: photoPressed,
+  };
 }
 
-/** Pink ring + map pin + GPS line on the current step's place (none for steps without one). */
+/**
+ * Pink ring + map pin + GPS line on the current step's target (none for steps without one).
+ * Fixed targets: drawn once per change (runner.active.targetVersion). Moving targets (a car to
+ * chase / tail / wreck): the ring follows every frame, the pin every mapEvery s, no GPS line.
+ */
 function showTarget() {
   const a = runner.active;
   const step = runner.step;
-  const kind = runner.stepType?.marker;
-  const pos = a?.target;
-  if (!a || kind !== 'target' || !pos) return showTargetOff();
-  const scale = STEPS.get(step.type)?.driving ? S.markers.target.driveScale : (step.radius ? step.radius / (S.radius?.goto ?? 4.5) : 1);
-  target.place(pos.x, game.world.heightAt(pos.x, pos.z), pos.z, Math.max(0.6, scale));
+  shownVersion = a?.targetVersion ?? -1;
+  if (!a || runner.stepType?.marker !== 'target' || !a.target) return showTargetOff();
+  const T = S.markers.target;
+  const scale = a.targetMoving ? T.movingScale ?? 1.4 : runner.stepType.driving ? T.driveScale : (step.radius ? step.radius / (S.radius?.goto ?? 4.5) : 1);
+  target.place(a.target.x, game.world.heightAt(a.target.x, a.target.z), a.target.z, Math.max(0.6, scale));
   target.parked = false;
-  const label = step.place ? game.content.get('places').find((p) => p.id === step.place)?.name : a.mission.title;
-  game.events.emit('map:blips', { id: 'missionTarget', points: [{ id: 'missionTarget', x: pos.x, z: pos.z, color: S.map.targetColor, icon: S.map.targetIcon, label, group: 'missions', big: true, pin: true, blink: true, routeable: true }] });
-  game.events.emit('route:set', { x: pos.x, z: pos.z, label, icon: S.map.targetIcon });
+  const placeLabel = step.place && !a.targetMoving ? game.content.get('places').find((p) => p.id === step.place)?.name : null;
+  const label = placeLabel || a.mission.title;
+  game.events.emit('map:blips', { id: 'missionTarget', points: [{ id: 'missionTarget', x: a.target.x, z: a.target.z, color: S.map.targetColor, icon: a.targetMoving ? S.map.movingIcon || S.map.targetIcon : S.map.targetIcon, label, group: 'missions', big: true, pin: true, blink: true, routeable: !a.targetMoving }] });
+  if (a.targetMoving) game.events.emit('route:clear');
+  else game.events.emit('route:set', { x: a.target.x, z: a.target.z, label, icon: S.map.targetIcon });
+}
+
+/** A moving target: ring every frame, map pin now and then. */
+function followTarget(dt) {
+  const a = runner.active;
+  if (!a?.targetMoving || !a.target || target.parked) return;
+  target.place(a.target.x, game.world.heightAt(a.target.x, a.target.z), a.target.z, S.markers.target.movingScale ?? 1.4);
+  blipTimer -= dt;
+  if (blipTimer > 0) return;
+  blipTimer = S.map.movingEvery ?? 0.5;
+  game.events.emit('map:blips', { id: 'missionTarget', points: [{ id: 'missionTarget', x: a.target.x, z: a.target.z, color: S.map.targetColor, icon: S.map.movingIcon || S.map.targetIcon, label: a.mission.title, group: 'missions', big: true, pin: true, blink: true }] });
 }
 
 function begin(mission, from = null) {
   ui.hideBrief();
   inGiver = null;
   runner.start(mission, { from });
-  lastStep = -1;
+  shownVersion = -1;
   givers.setHidden(true);
   missionSave(game.save.data).active = runner.snapshot();
   game.save.flush();
@@ -170,11 +206,16 @@ const api = {
     missions = g.content.get('missions');
     S = g.content.getDefaults('missions');
     missionSave(g.save.data);
+    // M2: the shared fleet + crowd for mission cars and people (both are made by other features
+    // too; acquire* returns the same one). Without them (tests) steps simply spawn nothing.
+    const [fleet, crowd] = await Promise.all([acquireFleet(g).catch(() => null), acquireCrowd(g).catch(() => null)]);
+    actors = fleet ? createActors(g, fleet, crowd, S) : null;
     runner = new MissionRunner({
       settings: S,
       emit: (name, payload) => g.events.emit(name, payload),
       resolve: (step) => spotPosition(g.world, step, S),
-      describe: { placeName, itemName: (step) => pickName(step.itemName), vehicleNames, num },
+      describe: { placeName, itemName: (step) => pickName(step.itemName), vehicleNames, num, pick: pickName, subjectPos },
+      actors,
     });
     givers = createGivers(g, S, missions, statusOf);
     givers.refresh();
@@ -188,7 +229,7 @@ const api = {
       onRetry: () => {
         const f = runner.failed;
         if (!f || !runner.retry(snapshot())) return;
-        lastStep = -1;
+        shownVersion = -1;
         givers.setHidden(true);
         missionSave(g.save.data).active = runner.snapshot();
         g.save.flush();
@@ -196,6 +237,7 @@ const api = {
         g.events.emit('toast:show', { key: 'mission.retrying' });
       },
       onCloseResult: () => runner.clearFailed(),
+      onAction: () => { photoPressed = true; },
     });
 
     const refreshUnlocks = () => { givers.refresh(); announceUnlocks(); };
@@ -221,6 +263,7 @@ const api = {
         resumedNote = null;
         announceUnlocks();
       }),
+      g.events.on('input:photo', () => { if (runner.running) photoPressed = true; }),
       g.events.on('input:action', () => { if (inGiver && !runner.running && game.player?.mode === 'onFoot' && statusOf(inGiver.mission).state === 'open') start(inGiver.mission.id); }),
     ];
     g.save.onBeforeSave((data) => { missionSave(data).active = runner.snapshot(); });
@@ -248,15 +291,19 @@ const api = {
         pending = null;
       }
     }
+    actors?.update(dt);
     if (runner.running) {
       onResult(runner.tick(dt, st));
+      photoPressed = false;
       if (runner.running) {
-        if (runner.active.index !== lastStep) { lastStep = runner.active.index; showTarget(); }
-        ui.showBar(runner.mission, runner.objective(st), runner.timeLeft(), S.timerWarnSec ?? 10);
+        if (runner.active.targetVersion !== shownVersion) showTarget();
+        followTarget(dt);
+        ui.showBar(runner.mission, runner.objective(st), runner.timeLeft(), S.timerWarnSec ?? 10, runner.stepType?.action);
         if (!target.parked) target.animate(time, st.x, st.z);
       }
       return;
     }
+    photoPressed = false;
     // Free-roam: the start rings.
     const here = givers.update(time, st.x, st.z);
     if (!here) dismissed = null; // "not now" lasts until he leaves that ring
@@ -272,6 +319,8 @@ const api = {
     offs = [];
     givers?.dispose();
     target?.dispose();
+    actors?.dispose();
+    actors = null;
     ui?.dispose();
     game?.events.emit('map:blips', { id: 'missionTarget', points: [] });
     runner = null;

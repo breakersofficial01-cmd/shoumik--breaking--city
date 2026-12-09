@@ -6,13 +6,18 @@
 // in Node):
 //   type          the id used in data/missions.json → steps[].type
 //   marker        'target' when the step shows a ring + map pin at its place (else none)
+//   driving       true = the ring is drawn bigger (a car must hit it)
+//   action        'photo' = index.js shows the 📷 button on the objective line
+//   update()      may also return { fail: '<reason>' } (strings mission.fail.<reason>)
 //   start(ctx)    optional, once when the step begins (or resumes after a reload / retry)
 //   update(ctx, dt) → true when the step is done
 //   objective(ctx) → { key, vars } — the objective line (data/strings.json → mission.obj.*);
 //                  a step's own `text` { en, bn } in the data wins over it
 //
-// ctx (made by runner.js) = { step, run, state, settings, emit, at(radius), hold(dt, ok) }
-//   state = { x, z, onFoot, inVehicle, driver, vehicleType, speed, stars } this frame
+// ctx (made by runner.js) = { step, run, state, settings, emit, at(radius), hold(dt, ok),
+//        resolve(spot), setTarget(pos, moving), actors (spawn cars / people), num, pick, nameOf … }
+//   state = { x, z, heading, onFoot, inVehicle, driver, vehicleType, speed, stars, health,
+//             vehicleOk, photo } this frame
 //   run   = the live mission: { carried: Set, stepTime, holdTime, … }
 
 import goto from './goto.js';
@@ -22,6 +27,14 @@ import pickup from './pickup.js';
 import dropoff from './dropoff.js';
 import wait from './wait.js';
 import loseWanted from './loseWanted.js';
+// Roadmap 4 M2
+import race from './race.js';
+import chase from './chase.js';
+import follow from './follow.js';
+import escort from './escort.js';
+import eliminate from './eliminate.js';
+import survive from './survive.js';
+import photo from './photo.js';
 
-export const STEPS = new Map([goto, enterVehicle, driveTo, pickup, dropoff, wait, loseWanted].map((s) => [s.type, s]));
+export const STEPS = new Map([goto, enterVehicle, driveTo, pickup, dropoff, wait, loseWanted, race, chase, follow, escort, eliminate, survive, photo].map((s) => [s.type, s]));
 export const STEP_TYPES = [...STEPS.keys()];

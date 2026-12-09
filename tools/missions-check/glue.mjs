@@ -94,8 +94,10 @@ const result = () => game.ui.children.find((c) => c.id === 'mission-result');
 const obj = () => bar().querySelector('.mission-obj').textContent;
 
 events.emit('game:ready', {});
+const N = F.missions.length;
+const opensAt2 = F.missions.filter((m) => m.unlock.lessonsPassed <= 2).length;
 let pins = last('map:blips', (p) => p.id === 'missions');
-check(pins?.points.length === 2 && pins.points.every((p) => p.icon === '🔒'), `2 start pins on the map, both locked (${pins?.points.map((p) => p.icon).join(' ')})`);
+check(pins?.points.length === N && pins.points.every((p) => p.icon === '🔒'), `${N} start pins on the map, all locked before studying`);
 const nil = F.givers.list.find((g) => g.mission.id === 'side.delivery.nilkhet1');
 check(nil && nil.ring && nil.ring.group.parent === game.scene, 'Nilkhet start ring is in the scene');
 
@@ -110,10 +112,10 @@ check(brief().hidden, 'card closed after "Go to class"');
 // study → unlocked
 game.save.data.lessons = { a: { best: 3 }, b: { best: 3 } };
 events.emit('lesson:completed', { id: 'b' });
-check(seen.filter(([n]) => n === 'mission:unlocked').length === 2, 'both missions announced as unlocked');
+check(seen.filter(([n]) => n === 'mission:unlocked').length === opensAt2, `2 lessons passed → ${opensAt2} missions announced as unlocked`);
 check(!!last('toast:show', (p) => p.key === 'mission.unlocked'), 'unlock toast sent');
 pins = last('map:blips', (p) => p.id === 'missions');
-check(pins.points.every((p) => p.icon === '❗'), 'pins turn into ❗');
+check(pins.points.filter((p) => p.icon === '❗').length === opensAt2 && pins.points.filter((p) => p.icon === '🔒').length === N - opensAt2, 'opened pins turn into ❗, the rest stay 🔒');
 at(nil, 60); frames(0.2); at(nil, 1); frames(0.2);
 check(!brief().hidden && brief().dataset.state === 'open' && /শুরু/.test(brief().innerHTML), 'open card with the Start button');
 brief().tap('start');
@@ -152,7 +154,7 @@ check(result() && !result().hidden && result().dataset.outcome === 'passed' && /
 check(game.paused, 'the result screen pauses the game');
 result().children[0].tap('close');
 check(!game.paused && result().hidden, 'OK closes it');
-check(last('map:blips', (p) => p.id === 'missions').points.length === 2, 'start pins back after the mission');
+check(last('map:blips', (p) => p.id === 'missions').points.length === N, 'start pins back after the mission');
 frames(2);
 check(game.save.data.cash - cash0 === 120 && game.save.data.missions.done['side.delivery.nilkhet1'] === 1, 'paid once only');
 

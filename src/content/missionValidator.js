@@ -15,13 +15,38 @@
 //     places    = content.get('places') (the running city's places)
 //     stepTypes = the step types the runner knows (src/features/missions/steps/index.js)
 //
+// Roadmap 4 M2: rows may name a template (data/missions.json → templates) and fill its blanks
+// (src/content/missionTemplates.js expands them first); the seven new step types (race, chase,
+// follow, escort, eliminate, survive, photo) carry extra spots (race checkpoints, escort / follow
+// destination `to`, photo `subject`) — EVERY spot goes through the same mosque guard; chase and
+// eliminate are attack steps (settings.guard.attackSteps), so their place / `target` can never be a
+// real institution. `area` = the mission-area fail rule (leave the route too far → fail).
+//
 // Pure JavaScript (no three.js, no DOM): tools/missions-check.js runs it in Node too.
+
+import { expandTemplate } from './missionTemplates.js';
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const CORNERS = ['NE', 'NW', 'SE', 'SW'];
 const KINDS = ['side', 'story'];
 const ITEM_KINDS = ['title', 'vehicle', 'outfit', 'weapon'];
+
+// Steps that need their own place (where they happen / where the target spawns).
+const NEEDS_PLACE = ['goto', 'driveTo', 'pickup', 'dropoff', 'chase', 'follow', 'escort', 'eliminate', 'photo'];
+// Optional number fields per step type: [field, min, max, whole number?]. Defaults: settings.steps.<type>.
+const NUMBERS = {
+  race: [['rivals', 0, 4, true], ['rivalSpeed', 0.3, 2]],
+  chase: [['flee', 0.3, 3], ['catchDistance', 2, 60], ['catchSec', 0.5, 30], ['escapeDistance', 20, 800], ['escapeSec', 1, 60]],
+  follow: [['minDistance', 2, 100], ['maxDistance', 10, 500], ['lostSec', 1, 60], ['spottedSec', 0.5, 30], ['cruise', 0.3, 2]],
+  escort: [['maxDamage', 1, 10000]],
+  eliminate: [['targets', 1, 6, true]],
+  survive: [['seconds', 1, 900], ['startStars', 1, 5, true]],
+  photo: [['angle', 5, 90]],
+};
+// Optional id fields (vehicle types, people archetypes, colours) and { en, bn } text fields.
+const IDS = ['vehicle', 'rivalType', 'passenger', 'color'];
+const TEXTS = ['passengerName', 'targetName'];
 
 /** { en, bn } with at least one language filled → cleaned copy, else null. */
 function text(v) {
@@ -114,7 +139,7 @@ function cleanStep(s, i, ctx) {
   if (!s || typeof s !== 'object') return { error: `${label}: not an object` };
   const type = isText(s.type) ? s.type.trim() : '';
   if (!type) return { error: `${label}: type is empty` };
-  const needsPlace = ['goto', 'driveTo', 'pickup', 'dropoff'].includes(type) || ctx.guard.isAttack(type);
+  const needsPlace = NEEDS_PLACE.includes(type) || ctx.guard.isAttack(type);
   const where = cleanSpot(s, ctx.placesById, ctx.guard, needsPlace, `${label} (${type})`);
   if (where.error) return { error: where.error };
   if (ctx.guard.isAttack(type)) {
@@ -152,7 +177,45 @@ function cleanStep(s, i, ctx) {
     if (!Number.isInteger(s.startStars) || s.startStars < 1 || s.startStars > 5) return { error: `${label} (loseWanted): startStars must be 1 to 5` };
     out.startStars = s.startStars;
   }
+  // ---- M2 step types
+  for (const [k, min, max, whole] of NUMBERS[type] || []) {
+    if (s[k] == null) continue;
+    if (!isNum(s[k]) || s[k] < min || s[k] > max || (whole && !Number.isInteger(s[k]))) return { error: `${label} (${type}): ${k} must be ${whole ? 'a whole number ' : ''}from ${min} to ${max}` };
+    out[k] = s[k];
+  }
+  for (const k of IDS) if (isText(s[k])) out[k] = s[k].trim();
+  for (const k of TEXTS) { const tx = text(s[k]); if (tx) out[k] = tx; }
+  if (type === 'survive' && !isNum(out.seconds)) return { error: `${label} (survive): seconds must be more than 0` };
+  if (type === 'race') {
+    if (!Array.isArray(s.checkpoints) || s.checkpoints.length === 0) return { error: `${label} (race): checkpoints list is empty` };
+    out.checkpoints = [];
+    for (const [ci, cp] of s.checkpoints.entries()) {
+      const r = cleanSpot(typeof cp === 'string' ? { place: cp } : cp, ctx.placesById, ctx.guard, true, `${label} (race) checkpoint ${ci + 1}`);
+      if (r.error) return { error: r.error };
+      out.checkpoints.push(r.spot);
+    }
+  }
+  if (type === 'follow' || type === 'escort') {
+    const r = cleanSpot(typeof s.to === 'string' ? { place: s.to } : s.to, ctx.placesById, ctx.guard, true, `${label} (${type}) destination "to"`);
+    if (r.error) return { error: r.error };
+    out.to = r.spot;
+  }
+  if (type === 'photo') {
+    const subject = isText(s.subject) ? ctx.placesById.get(s.subject.trim()) : null;
+    if (!subject) return { error: `${label} (photo): subject must be a place id from places.json` };
+    if (ctx.guard.forbiddenIds.has(subject.id) || ctx.guard.near(subject.col, subject.row)) return { error: `${label} (photo): "${subject.id}" is a mosque / religious place — missions never go there` };
+    out.subject = subject.id;
+  }
   return { value: out };
+}
+
+/** row.area: false | true | { radius, warnSec } → { radius, warnSec } or null (settings.area = defaults). */
+function cleanArea(area, settings) {
+  const A = settings.area || {};
+  const on = area === undefined ? A.onByDefault === true : area !== false && area !== null;
+  if (!on) return null;
+  const o = area && typeof area === 'object' ? area : {};
+  return { radius: isNum(o.radius) && o.radius > 20 ? o.radius : A.radius ?? 320, warnSec: isNum(o.warnSec) && o.warnSec > 0 ? o.warnSec : A.warnSec ?? 10 };
 }
 
 function cleanReward(r) {
@@ -182,10 +245,13 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
     stepTypes: new Set(stepTypes),
   };
   const seen = new Set();
-  list.forEach((m, i) => {
-    const label = isText(m?.id) ? m.id : `mission #${i + 1}`;
+  list.forEach((m0, i) => {
+    const label = isText(m0?.id) ? m0.id : `mission #${i + 1}`;
     const skip = (reason) => skipped.push({ id: label, reason });
-    if (!m || typeof m !== 'object') return skip('not an object');
+    if (!m0 || typeof m0 !== 'object') return skip('not an object');
+    const ex = expandTemplate(m0, raw.templates);
+    if (ex.error) { if (isText(m0.id)) seen.add(m0.id.trim()); return skip(ex.error); }
+    const m = ex.row;
     if (!isText(m.id)) return skip('id is empty');
     const id = m.id.trim();
     if (seen.has(id)) return skip('duplicate id');
@@ -209,7 +275,7 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
     }
     const reward = cleanReward(m.reward);
     if (reward.error) return skip(reward.error);
-    const banned = ctx.guard.bannedIn([title, brief, ...steps.map((s) => s.text), ...steps.map((s) => s.itemName), ...reward.value.items.map((it) => it.name)]);
+    const banned = ctx.guard.bannedIn([title, brief, ...steps.flatMap((s) => [s.text, s.itemName, s.passengerName, s.targetName]), ...reward.value.items.map((it) => it.name)]);
     if (banned) return skip(`text uses "${banned}" — no political, religious, romantic or sad content in missions`);
     const lessons = m.unlock?.lessonsPassed;
     items.push({
@@ -225,6 +291,7 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
       repeatable: m.repeatable !== false,
       cooldownMin: isNum(m.cooldownMin) && m.cooldownMin >= 0 ? m.cooldownMin : (isNum(settings.defaultCooldownMin) ? settings.defaultCooldownMin : 10),
       timeLimit: isNum(m.timeLimit) && m.timeLimit > 0 ? m.timeLimit : null,
+      area: cleanArea(m.area, settings),
       steps,
     });
   });

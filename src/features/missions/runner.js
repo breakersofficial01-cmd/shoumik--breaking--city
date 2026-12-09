@@ -15,6 +15,15 @@
 //
 // Checkpoints: step 0 always; any step with "checkpoint": true. A retry restarts at the last one
 // reached, with the items that were carried when it was reached.
+//
+// Roadmap 4 M2:
+//   - a step's update() may return { fail: '<reason>' } (lost the race, target escaped, …);
+//   - steps that move their marker call ctx.setTarget({ x, z }, moving) — index.js redraws the ring;
+//   - `actors` (src/features/missions/actors.js in the game, a fake in the tests) spawns the cars and
+//     people a step needs; everything a step spawned is cleared when the step ends, the mission
+//     ends or it fails (actors.clear());
+//   - mission.area { radius, warnSec }: farther than `radius` metres from the mission route (start →
+//     every step spot) for `warnSec` seconds = failed ('left'); the objective line warns first.
 
 import { STEPS } from './steps/index.js';
 
@@ -24,10 +33,12 @@ export class MissionRunner {
    * @param {object} o.settings  data/missions.json → settings
    * @param {(name:string, payload:object) => void} o.emit  game.events.emit
    * @param {(step:object) => ({x:number, z:number} | null)} o.resolve  world position of a step's place
-   * @param {object} o.describe  { placeName(step), itemName(step), vehicleNames(step), num(n) }
+   * @param {object} o.describe  { placeName(step), itemName(step), vehicleNames(step), num(n), pick(text), subjectPos(placeId) }
+   * @param {object} [o.actors]  spawns cars / people for M2 steps (actors.js; null = none)
    */
-  constructor({ settings, emit, resolve, describe }) {
+  constructor({ settings, emit, resolve, describe, actors = null }) {
     this.settings = settings || {};
+    this.actors = actors;
     this.emit = emit || (() => {});
     this.resolve = resolve || (() => null);
     this.describe = describe || {};
@@ -63,16 +74,45 @@ export class MissionRunner {
       waited: 0,
       sawStars: false,
       target: null,
+      targetMoving: false,
+      targetVersion: 0,
+      outside: 0,
+      route: mission.area ? this.routePoints(mission) : null,
       resumed: false,
     };
     this.beginStep(!!from?.resumed, from?.resumed ? from.stepLeft : null);
     return this.active;
   }
 
+  /** World points of the mission route (start + every step spot) for the area rule. */
+  routePoints(mission) {
+    const pts = [];
+    const add = (spot) => { const p = spot && (spot.place || spot.at) ? this.resolve(spot) : null; if (p) pts.push(p); };
+    add(mission.giver);
+    for (const s of mission.steps) { add(s); add(s.to); for (const cp of s.checkpoints || []) add(cp); }
+    return pts;
+  }
+
+  /** Distance from (x, z) to the route polyline (Infinity when it has no points). */
+  routeDistance(x, z) {
+    const R = this.active.route;
+    if (!R?.length) return 0;
+    let best = Math.hypot(x - R[0].x, z - R[0].z);
+    for (let i = 1; i < R.length; i++) {
+      const a = R[i - 1], b = R[i];
+      const dx = b.x - a.x, dz = b.z - a.z;
+      const len2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / len2));
+      best = Math.min(best, Math.hypot(x - (a.x + t * dx), z - (a.z + t * dz)));
+    }
+    return best;
+  }
+
   /** Set up the current step (resumed = after a reload: no side effects like new stars). */
   beginStep(resumed = false, stepLeft = null) {
     const a = this.active;
     const step = this.step;
+    this.actors?.clear();
     a.stepTime = 0;
     a.holdTime = 0;
     a.waited = 0;
@@ -80,6 +120,8 @@ export class MissionRunner {
     a.resumed = resumed;
     a.stepLeft = Number.isFinite(stepLeft) ? stepLeft : step.timeLimit ?? null;
     a.target = step.place || step.at ? this.resolve(step) : null;
+    a.targetMoving = false;
+    a.targetVersion++;
     if (step.checkpoint || a.index === 0) {
       a.checkpoint = a.index;
       a.checkpointCarried = [...a.carried];
@@ -101,7 +143,24 @@ export class MissionRunner {
       settings: S,
       emit: this.emit,
       resumed: a.resumed,
+      actors: this.actors,
+      resolve: (spot) => (spot && (spot.place || spot.at) ? this.resolve(spot) : null),
+      /** Move the step's marker; moving = it follows a car (no GPS line, redrawn every frame). */
+      setTarget(pos, moving = false) {
+        if (!pos) { if (a.target) { a.target = null; a.targetVersion++; } return; }
+        if (moving) { a.target = { x: pos.x, z: pos.z }; if (!a.targetMoving) { a.targetMoving = true; a.targetVersion++; } return; }
+        if (a.target && !a.targetMoving && a.target.x === pos.x && a.target.z === pos.z) return;
+        a.target = { x: pos.x, z: pos.z };
+        a.targetMoving = false;
+        a.targetVersion++;
+      },
       placeName: D.placeName ? D.placeName(step) : step.place || '',
+      nameOf: (spot) => (D.placeName ? D.placeName(spot || {}) : spot?.place || ''),
+      pick: D.pick || ((tx) => tx?.en || ''),
+      passengerName: step.passengerName ? (D.pick ? D.pick(step.passengerName) : step.passengerName.en) : '',
+      subjectName: step.subject ? (D.placeName ? D.placeName({ place: step.subject }) : step.subject) : '',
+      subjectPos: () => (D.subjectPos ? D.subjectPos(step.subject) : step.subject ? this.resolve({ place: step.subject }) : null),
+      vehicleName: (type) => (D.vehicleNames ? D.vehicleNames({ vehicleTypes: [type] }) : type),
       itemName: D.itemName ? D.itemName(step) : step.item || '',
       vehicleNames: D.vehicleNames ? D.vehicleNames(step) : (step.vehicleTypes || []).join(', '),
       num: D.num || ((n) => String(n)),
@@ -125,19 +184,28 @@ export class MissionRunner {
     if (a.missionLeft != null) a.missionLeft -= dt;
     const step = this.step;
     // Try the target again if the world was not ready when the step began.
-    if (!a.target && (step.place || step.at)) a.target = this.resolve(step);
-    if (this.stepType.update(this.ctx(step, state, dt), dt)) {
+    if (!a.target && !a.targetMoving && a.stepTime < 1 && (step.place || step.at)) { a.target = this.resolve(step); a.targetVersion++; }
+    const res = this.stepType.update(this.ctx(step, state, dt), dt);
+    if (res && res.fail) return this.fail(res.fail);
+    if (res === true) {
       if (a.index + 1 >= a.mission.steps.length) return this.finish();
       a.index++;
       this.beginStep(false);
       return { type: 'step', index: a.index };
     }
     if ((a.stepLeft != null && a.stepLeft <= 0) || (a.missionLeft != null && a.missionLeft <= 0)) return this.fail('time');
+    // Mission area: too far from the route for too long = failed.
+    const area = a.mission.area;
+    if (area && state) {
+      a.outside = this.routeDistance(state.x, state.z) > area.radius ? a.outside + dt : 0;
+      if (a.outside >= area.warnSec) return this.fail('left');
+    }
     return null;
   }
 
   finish() {
     const { mission, runId } = this.active;
+    this.actors?.clear();
     this.active = null;
     return { type: 'done', mission, runId };
   }
@@ -147,6 +215,7 @@ export class MissionRunner {
     const a = this.active;
     if (!a) return null;
     this.failed = { mission: a.mission, reason, checkpoint: a.checkpoint, carried: [...a.checkpointCarried] };
+    this.actors?.clear();
     this.active = null;
     return { type: 'fail', reason, mission: a.mission };
   }
@@ -178,7 +247,9 @@ export class MissionRunner {
   objective(state) {
     const step = this.step;
     if (!step) return null;
-    if (step.text) return { text: step.text };
+    const area = this.active.mission.area;
+    if (area && this.active.outside > 0) return { key: 'mission.warn.area', vars: { seconds: (this.describe.num || String)(Math.max(1, Math.ceil(area.warnSec - this.active.outside))) }, warn: true };
+    if (step.text && !this.stepType.liveText) return { text: step.text };
     return this.stepType.objective(this.ctx(step, state || this.lastState, 0));
   }
 
