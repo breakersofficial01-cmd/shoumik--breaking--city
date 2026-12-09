@@ -52,5 +52,6 @@
   "studyEscape": true,
   "healthQuiz": true,
   "buildingFire": true,
-  "arsenal": true
+  "arsenal": true,
+  "missions": true
 }

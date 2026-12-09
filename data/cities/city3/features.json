@@ -1,6 +1,7 @@
 {
-  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/features.json — no army base (cantonment) here, and Shoumik Villa stays in Breaking City.",
+  "_comment": "White Mountain City (Roadmap 3 C6): a PATCH over data/features.json — no army base (cantonment) here, and Shoumik Villa stays in Breaking City. Roadmap 4: missions are Breaking City only for now (M1–M6).",
   "army": false,
   "villa": false,
-  "arsenal": false
+  "arsenal": false,
+  "missions": false
 }

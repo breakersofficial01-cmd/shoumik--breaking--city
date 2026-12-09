@@ -1,4 +1,4 @@
-# Handoff — how Breaking City is built (v26, after Roadmap 3 · C7 — Polish + release; Roadmap 3 complete)
+# Handoff — how Breaking City is built (v27, after Roadmap 4 · M1 — Mission core)
 
 For the next Claude session. Read `/CLAUDE.md` first (rules), then this file, then
 `docs/GAME_SPEC.md` (what exists) and `docs/CHANGELOG.md` (what changed last).
@@ -27,7 +27,8 @@ time. Quick map of this file:
 - **Shoumik Villa: house landmark, interior, rest / sleep, safe house, in-game YouTube TV → §12t**
 - **G2 city buildings: Kenney kit buildings streamed per district + rooftop details → §12u**
 - **Roadmap 3: cities as data → §12y · travel → §12z · C3 grown map (grid origin, new districts) → §12z2 · C4 new places (live-music restaurants, lounge, hangouts, campuses, mosques) → §12z3 · C5 Shoumik City → §12z6 · C6 White Mountain City → §12z7 · C7 polish (map per city, trip variants, unlock moment, poster sheet, perf) → §12z8**
-- **Next: Roadmap 4 (missions), session M1 — `docs/ROADMAP-4.md`, Breaking City only.**
+- **Roadmap 4 (missions, `docs/ROADMAP-4.md`): M1 mission core (runner, step types, start rings, objective + timer, result, unlocks, rewards, save v9, validator guards) → §12z9**
+- **Next: Roadmap 4 session M2 (storyboard templates), Breaking City only.**
 - Roadmap → §14
 
 ## 1. Run and test
@@ -98,6 +99,12 @@ time. Quick map of this file:
   in Bangla; photos (skyline, park, school, statue at dusk, Neon Square / subway / steam at night).
   Breaking City unchanged = `grow-check.js --baseline` with a snapshot of main (§12z3). Trips there
   and back = `travel-check.js`.
+- **Missions (Roadmap 4 M1)**: `node tools/missions-check.js [--three <dir>] [--out <folder>] [--only unit|game]`
+  — part A + A2 run in plain Node (no browser, no three.js: data + validator guards, both missions to
+  success / failure, retry, rewards once, save mid-mission, v8 → v9, Bangla text, and the feature glue
+  with a stub three.js + fake DOM in `tools/missions-check/`); part B boots the game (needs `--three`)
+  and plays both missions with screenshots (start ring, card, objective, timer, map, result, reload).
+  Run it after touching `src/features/missions/`, `data/missions.json`, the validator or `save.js`.
 - **After adding/removing a code file**: `node tools/make-preload.js` (updates the modulepreload
   list in index.html; `--check` tells if it is stale — a stale entry is a 404 in the console).
 - **After adding a GLB**: `node tools/compress-models.js --cli <node_modules/.bin/gltf-transform>`
@@ -437,6 +444,18 @@ Roadmap 2 S8 (army):
 | `army:killed` | `{ x, z, by }` a soldier died (kills stat) | army → crime |
 | `army:alert` | `{ on }` the army level started / ended (attacking the army) | army |
 | crimes `trespassArmy` / `attackArmy` | 1 star / straight to 5 stars (`data/economy.json → wanted.crimes`) | army → crime |
+
+Roadmap 4 M1 (missions):
+
+| Event | Payload | Sent by |
+|---|---|---|
+| `mission:started` | `{ id, retry? }` a mission began (or began again from its checkpoint) | missions |
+| `mission:step` | `{ id, index, type }` the next step began | missions |
+| `mission:passed` | `{ id, cash, items: [ids] }` passed and paid (once per run) | missions |
+| `mission:failed` | `{ id, reason: 'time'\|'died'\|'busted'\|'quit' }` | missions |
+| `mission:unlocked` | `{ id }` studying opened this mission (toast shown) | missions |
+| `map:blips` ids `missions` / `missionTarget` | start pins (group `missions`) / the current step's blinking 🎯 pin | missions → minimap |
+| uses `wanted:set`, `vehicle:grant`, `outfit:owned`, `weapon:owned`, `earn:landing`, `route:set` / `route:clear`, `toast:show` | | missions → crime, vehicles, settings, weapons, earn, minimap, hud |
 
 Add new events to this table.
 
@@ -1784,6 +1803,48 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   now: Low 128 / 124 / 122, Medium 398 / 355 / 315, High 527 / 477 / 435 (Breaking / City 2 / City 3).
 - **Check**: `node tools/c7-check.js --three <dir> --out <dir> [--only travel,maps,posters,unlock,fog,perf]`
   (sections in `tools/c7-check/sections.mjs`; `C7_QUALITIES=low` env narrows the perf run).
+
+## 12z9. Missions (Roadmap 4, M1 — mission core)
+- **Rules first**: `CLAUDE.md → Missions` (optional, study first, small Taka, no mosques, institutions
+  never attacked, no political / religious / emotional / romantic / sexual content, Bangla text).
+- **Feature** `src/features/missions/` (LOADERS after `healthQuiz`; `data/features.json → missions`;
+  City 2 / City 3 `features` patches set it false — Breaking City only until M7):
+  - `index.js` glue: registers content type `missions` (validator closure gets the city's places + the
+    step list), builds givers + the target ring + UI, keeps `drive` (vehicle:entered / exited,
+    controls:mode for boats / helis / planes) and `stars` (wanted:changed), makes the per-frame
+    `snapshot()` { x, z, onFoot, inVehicle, driver, vehicleType, speed, stars } (vehicle x/z when
+    driving), ticks the runner, shows target pin + `route:set` on each new step, pays on `done`,
+    queues the result screen until `game.paused` is false (jail / hospital first). Resumes
+    `save.data.missions.active` at init (toast on `game:ready`). Debug: `BC.features.get('missions')`
+    → `.runner`, `.givers.list`, `.missions`, `.start(id)`, `.state()`.
+  - `runner.js` `MissionRunner` — pure logic (no three / DOM): `start(mission, { from })`, `tick(dt,
+    state)` → step / done / fail, `fail(reason)`, `retry(state)` from the last checkpoint (step 0 or
+    `checkpoint: true`) with the items carried then, `snapshot()` for the save, `objective()`, `timeLeft()`.
+  - `steps/*.js` one per type + `steps/index.js` (`STEPS`, `STEP_TYPES` — also what the validator
+    accepts). A step = `{ type, marker, driving?, start?(ctx), update(ctx, dt) → done, objective(ctx) }`;
+    `ctx` gives `at(r)`, `hold(dt, ok)` (holdSec), `run.carried`, `state`, `emit`, `placeName`, `num`.
+    **Add a step type (M2)** = a new file + one line in `steps/index.js` + its strings
+    `mission.obj.<type>` + a validator branch if it has its own fields.
+  - `giver.js` start rings + `map:blips { id: 'missions' }` (re-made when locked ↔ open: `markGlow`
+    colours are fixed at creation). `markers.js` ring + beam. `places.js` `spotPosition(world, spot,
+    settings)`: place junction → sidewalk corner (`corner` / `defaultCorner`, `cornerOffset` past the
+    road edge, skips water / blocked corners); `at: [col, row]` = exact junction units.
+  - `progress.js` `missionSave`, `lessonsPassed`, `missionStatus` (open / locked {need} / cooldown
+    {minutes} / done), `payReward` (first `cash`, repeats `repeatCash`, items once ever, a `runId` never
+    paid twice). `ui.js` bar / brief card / result overlay (`createOverlay`, reason `missionResult`),
+    `clock()` m:ss in the language's digits. Styles `src/ui/missions.css`.
+- **Data** `data/missions.json` (`settings` + `missions[]`), validator `src/content/missionValidator.js`
+  (`validateMissions(raw, { places, stepTypes, cityId })`). Guard lists in `settings.guard`:
+  `forbiddenTypes` / `forbiddenPlaces` / `forbiddenNameWords` (a place matching any = forbidden),
+  `minJunctions` (0.8: the 4 junctions around a mosque block are refused), `attackSteps` +
+  `noAttackPlaces` / `noAttackTypes` (checked BEFORE the unknown-type check, so M2's attack steps
+  are guarded from day one), `bannedWords` (en + bn, scanned in every text). `city` per row (default
+  `breaking`) — rows of another city are left out silently. M6 adds a Sheet tab: the validator takes
+  the same raw shape, so only an adapter mapping is needed.
+- **Save v9** (migration 8): `missions = { done, lastAt, items, titles, story: { chapter, step },
+  active, lastRunPaid, unlockedSeen }`; `load()` merges `missions` with the defaults.
+- **Not done in M1** (planned): leaving a mission area as a fail rule, escort / vehicle-destroyed
+  fails, cutscenes (M3), story chapters (M4), titles shown on the profile card (NEXT.md).
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

@@ -1,0 +1,92 @@
+{
+  "_comment": "Missions (Roadmap 4). Read docs/CONTENT_GUIDE.md → 'Missions' before editing. Each row in `missions` is ONE mission: an id, Bangla + English text, where it starts (giver), what unlocks it, what it pays and a list of steps. Step types in M1: goto, enterVehicle, driveTo, pickup, dropoff, wait, loseWanted. Places are ids from data/places.json (or at: [col, row] in road-junction units). Loaded through the Content Service; a bad row is skipped and logged, never crashes the game. The validator refuses any mission with a step, start or target at or next to a mosque (guard.forbiddenTypes / forbiddenPlaces / minJunctions), attack steps aimed at real institutions (guard.noAttack*) and text with words from guard.bannedWords. Missions are optional: nothing here blocks free-roam.",
+  "source": { "type": "local" },
+  "settings": {
+    "_unlock": "A lesson counts as PASSED when its best Lesson Check has at least passMinCorrect right answers. Every quizRoundsPerLesson finished Quiz Class rounds count as one more passed lesson. unlock.lessonsPassed in a mission compares with that total.",
+    "passMinCorrect": 2,
+    "quizRoundsPerLesson": 2,
+    "_reward": "Missions pay SMALL Taka (studying stays the main way to earn). reward.cash on the first win; repeats pay reward.repeatCash, or cash x repeatCashFactor when a row has none. Items (titles, vehicles, outfits, weapons) are given once per player, ever.",
+    "repeatCashFactor": 0.5,
+    "defaultCooldownMin": 10,
+    "_places": "A place = the road junction next to it (data/places.json col/row); the marker stands on the sidewalk corner `corner` (NE, NW, SE, SW; free corners are tried in turn) cornerOffset metres past the road edge.",
+    "defaultCorner": "SE",
+    "cornerOffset": 2.2,
+    "radius": { "goto": 4.5, "driveTo": 9, "pickup": 4, "dropoff": 4, "giver": 3.4 },
+    "holdSec": 1.5,
+    "slowSpeed": 4,
+    "timerWarnSec": 10,
+    "resultDelaySec": 0.6,
+    "_markers": "Look of the rings in the world: giver = where a mission starts (gold), target = where the current step wants you (pink). visibleDistance in metres.",
+    "markers": {
+      "giver": { "radius": 2.6, "height": 7, "color": "#ffcc33", "color2": "#ff8a1f", "lockedColor": "#8a8fa3", "spin": 0.25, "bob": 0.12, "visibleDistance": 170 },
+      "target": { "radius": 3.0, "height": 14, "color": "#ff3fa4", "color2": "#ffd84d", "spin": 0.35, "bob": 0.12, "visibleDistance": 600, "driveScale": 2.2 }
+    },
+    "map": { "giverIcon": "❗", "giverColor": "#ffcc33", "lockedIcon": "🔒", "lockedColor": "#8a8fa3", "targetIcon": "🎯", "targetColor": "#ff3fa4" },
+    "fail": { "died": true, "busted": true },
+    "guard": {
+      "_comment": "CLAUDE.md → Missions: mosques are kept out completely; real institutions are never attack targets; no political, religious, emotional, romantic or sexual content. minJunctions = how close (in road-junction units, 1 = one block) a step / start may come to a forbidden place.",
+      "forbiddenTypes": ["mosque", "temple", "church", "pagoda", "shrine"],
+      "forbiddenPlaces": [],
+      "forbiddenNameWords": ["mosque", "masjid", "মসজিদ", "temple", "মন্দির", "church", "গির্জা", "pagoda", "প্যাগোডা"],
+      "minJunctions": 0.8,
+      "attackSteps": ["eliminate", "chase", "explode", "shootout", "takedown", "destroy"],
+      "noAttackPlaces": ["police-hq", "sangsad-bhaban", "dhaka-medical", "ssmc", "notre-dame", "buet", "dhaka-university", "curzon-hall", "breaking-school", "breaking-biology", "banasree-campus", "uttara-campus", "jatrabari-coaching"],
+      "noAttackTypes": ["dhakaMedical", "ssmc", "notreDame", "buet", "dhakaUniversity", "curzonHall", "sangsad", "breakingSchool", "breakingBiology", "coachingCentre"],
+      "bannedWords": ["mosque", "masjid", "temple", "church", "prayer", "namaz", "election", "politic", "minister", "party leader", "girlfriend", "boyfriend", "kiss", "romance", "romantic", "date night", "funeral", "grave", "revenge", "মসজিদ", "মন্দির", "গির্জা", "নামাজ", "নির্বাচন", "রাজনীতি", "মন্ত্রী", "প্রেম", "চুমু", "প্রেমিকা", "প্রেমিক", "জানাজা", "কবর", "প্রতিশোধ"]
+    }
+  },
+  "missions": [
+    {
+      "id": "side.delivery.nilkhet1",
+      "kind": "side",
+      "template": "delivery",
+      "city": "breaking",
+      "title": { "bn": "নীলক্ষেতের বই ডেলিভারি", "en": "Nilkhet book run" },
+      "brief": {
+        "bn": "ফার্মগেটের এক কোচিং সেন্টারের পরীক্ষা কাল সকালে, অথচ গাইড বই এখনও নীলক্ষেতে পড়ে আছে! বইয়ের বান্ডিল তুলে নাও, যেকোনো গাড়িতে ওঠো আর সময়ের মধ্যে ফার্মগেটে পৌঁছে দাও।",
+        "en": "A Farmgate coaching centre has an exam tomorrow morning and the guide books are still sitting in Nilkhet! Grab the bundle, jump in any vehicle and get them to Farmgate in time."
+      },
+      "giver": { "place": "nilkhet", "corner": "SE" },
+      "unlock": { "lessonsPassed": 1 },
+      "reward": {
+        "cash": 120,
+        "repeatCash": 60,
+        "items": [ { "kind": "title", "id": "book-courier", "name": { "bn": "বই-কুরিয়ার", "en": "Book Courier" } } ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "steps": [
+        { "type": "pickup", "place": "nilkhet", "corner": "NE", "item": "books", "itemName": { "bn": "বইয়ের বান্ডিল", "en": "book bundle" }, "checkpoint": true },
+        { "type": "enterVehicle", "text": { "bn": "বই নিয়ে যেকোনো গাড়িতে ওঠো", "en": "Get in any vehicle with the books" } },
+        { "type": "driveTo", "place": "farmgate", "corner": "NW", "timeLimit": 150 },
+        { "type": "dropoff", "place": "farmgate", "corner": "NW", "item": "books", "onFoot": true, "text": { "bn": "গাড়ি থেকে নেমে কোচিং সেন্টারে বই দাও", "en": "Step out and hand the books to the coaching centre" } }
+      ]
+    },
+    {
+      "id": "side.escape.karwan1",
+      "kind": "side",
+      "template": "escape",
+      "city": "breaking",
+      "title": { "bn": "শুটিং না সত্যি?", "en": "Lights, camera, police!" },
+      "brief": {
+        "bn": "কারওয়ান বাজারে এক নাটকের শুটিং চলছে, আর পরিচালক শৌমিককে ভিলেন ভেবে বসেছে। সমস্যা হলো, পুলিশগুলো অভিনেতা না, আসল! একটা গাড়ি নাও, পুলিশকে ধোঁকা দাও আর হাতিরঝিলে গিয়ে গা ঢাকা দাও।",
+        "en": "A TV drama is shooting at Karwan Bazar and the director thinks Shoumik is the villain. Problem: the police are not actors, they are real! Grab a car, lose the cops and lie low at Hatirjheel."
+      },
+      "giver": { "place": "karwan-bazar", "corner": "SW" },
+      "unlock": { "lessonsPassed": 2 },
+      "reward": {
+        "cash": 150,
+        "repeatCash": 70,
+        "items": [ { "kind": "vehicle", "id": "gold-retro", "type": "retro_sports", "color": "#f2c230", "name": { "bn": "সোনালি রেট্রো স্পোর্টস কার", "en": "Golden retro sports car" } } ]
+      },
+      "repeatable": true,
+      "cooldownMin": 15,
+      "steps": [
+        { "type": "enterVehicle", "timeLimit": 60, "checkpoint": true, "text": { "bn": "পুলিশ আসার আগে একটা গাড়িতে ওঠো!", "en": "Get in a vehicle before the police arrive!" } },
+        { "type": "loseWanted", "startStars": 2, "timeLimit": 180, "checkpoint": true },
+        { "type": "driveTo", "place": "hatirjheel", "corner": "SW", "timeLimit": 120 },
+        { "type": "wait", "seconds": 3, "place": "hatirjheel", "corner": "SW", "radius": 12, "text": { "bn": "চুপচাপ গা ঢাকা দাও…", "en": "Lie low…" } }
+      ]
+    }
+  ]
+}

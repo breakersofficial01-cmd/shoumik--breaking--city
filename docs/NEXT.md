@@ -506,3 +506,14 @@
 - A city name chip under the minimap for a second after arriving (nice in recordings).
 - Measure on a real mid-range Android (the sandbox has a software GPU: only draw calls and triangles
   are meaningful there) and tune `data/quality.json` per city with the numbers.
+
+## Ideas noted 2026-12-09 (Mission core, M1)
+- Show earned mission titles (e.g. "বই-কুরিয়ার") on the profile card; let the player pick one to wear.
+- "Mission area" fail rule (leaving a radius around the route) and vehicle-destroyed / escort-hurt
+  fails (planned for M2 with escort / chase).
+- A small "missions" list in the big map's legend panel with lock status and "needs N lessons".
+- Cancel a running mission automatically when he starts a trip to another city (today the mission is
+  kept in the save and goes on when he comes back to Breaking City).
+- Mission-passed share card for TikTok / Reels (M7) — the result screen is already full-screen.
+- Run `tools/missions-check.js --three <dir>` in a session that can reach the three.js CDN / npm, and
+  look at the screenshots (start ring corners at Nilkhet / Karwan Bazar may overlap a shop ring).

@@ -1404,3 +1404,33 @@ rainSplashes, wetReflections, carLights, carSpotLights, birds`.
 against `testCash.keyHash` (SHA-256); the key itself is not in the repo. To give a player money,
 use this link while signed in as them. Do not hand-edit `save_json` in the sheet while their
 game is open: the game overwrites it within a minute.
+
+## 13. Missions (Roadmap 4)
+Plan: `docs/ROADMAP-4.md`; rules: `CLAUDE.md → Missions`. **M1 (mission core) is built; Breaking
+City only.** City 2 and City 3 have the feature switched off (their `features` patch).
+- **Optional.** Gold start rings (🔒 grey while locked) stand at each mission's start place, with ❗ pins on
+  the minimap / big map (group "মিশন"). Walking or driving into one shows a card that never pauses:
+  title, briefing, reward, ▶ start / not now (E starts on foot). Ignoring missions changes nothing.
+- **Study first.** A mission opens after `unlock.lessonsPassed` passed lessons: a lesson is passed when
+  its best Lesson Check has ≥ `passMinCorrect` (2) right; every `quizRoundsPerLesson` (2) Quiz Class rounds
+  count as one more. A locked card sends him to class; each newly opened mission gets a toast.
+- **Playing.** Objective line at the bottom (Bangla), ⏱ timer in Bangla digits (red blink in the last
+  `timerWarnSec` 10 s), ✕ quit. Steps with a place: pink ring (×2.2 while driving), blinking 🎯 pin, GPS
+  line. Start rings hide while a mission runs (one mission at a time).
+- **Step types (M1):** `goto` (reach a place), `enterVehicle` (driver's seat, optionally of given types),
+  `driveTo` (reach a place in a vehicle), `pickup` / `dropoff` (stand `holdSec` 1.5 s, slower than
+  `slowSpeed` 4 m/s; `onFoot` = step out first), `wait` (seconds, optionally inside a place's ring),
+  `loseWanted` (`startStars` = police come for him; done at 0 stars — studying his way out counts).
+- **Fail:** a step's or the mission's `timeLimit` runs out, wasted, busted (`settings.fail`), or quit. The
+  result screen offers ↻ retry from the last checkpoint step (step 1 or a step with `checkpoint: true`)
+  with the items carried then. Busted / wasted results wait for the jail / hospital screens.
+- **Rewards:** first pass `reward.cash`, repeats `repeatCash` (or × `repeatCashFactor` 0.5), after
+  `cooldownMin`; items once per player ever: `title`, `vehicle` (vehicle:grant), `outfit`, `weapon`.
+  A run is never paid twice. Missions never open or pay for YouTube.
+- **Missions now:** "নীলক্ষেতের বই ডেলিভারি" (Nilkhet → Farmgate, needs 1 lesson, ৳120 / ৳60 + title
+  "বই-কুরিয়ার") and "শুটিং না সত্যি?" (Karwan Bazar → lose 2 stars → Hatirjheel, needs 2 lessons,
+  ৳150 / ৳70 + golden retro sports car).
+- **Content guard (validator):** nothing at or within `guard.minJunctions` (0.8) of a mosque / religious
+  place; real institutions never targets of attack steps; banned words refused. Bad rows are skipped.
+- **Save:** v9 `save.data.missions` (done counts, last pass times, items, titles, story progress, the
+  running mission — it resumes after a reload).

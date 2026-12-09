@@ -56,6 +56,8 @@ const LOADERS = {
   studyEscape: () => import('./studyEscape/index.js'),
   // Owner request 2026-12-03: health falls to 50 % / 25 % → a class offer; passing it = full health.
   healthQuiz: () => import('./healthQuiz/index.js'),
+  // Roadmap 4 M1: optional missions (start rings, objective line, timer, result screen).
+  missions: () => import('./missions/index.js'),
   // Session 6: weapons in his hand, wanted stars + stats, the police, busted / jail / wasted.
   weapons: () => import('./weapons/index.js'),
   crime: () => import('./crime/index.js'),
