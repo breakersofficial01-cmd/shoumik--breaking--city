@@ -32,7 +32,10 @@
     "sing": { "clip": "clap", "loop": true },
     "guitar": { "clip": "dance", "loop": true, "variants": ["dance2"] },
     "keys": { "clip": "idle", "loop": true },
-    "drums": { "clip": "drive", "loop": true }
+    "drums": { "clip": "drive", "loop": true },
+    "_m3": "Roadmap 4 M3: cutscene poses (code-built in animActions.js; the 3D bodies use the nearest clip).",
+    "wave": { "clip": "shout" },
+    "talk": { "clip": "idle", "loop": true }
   },
   "carry": { "idle": "carryIdle", "walk": "carryWalk", "trayLift": 0.04 },
   "fade": 0.22,

@@ -121,6 +121,9 @@
         "clap": {
           "clip": "victory",
           "loop": true
+        },
+        "wave": {
+          "clip": "dismiss"
         }
       }
     }

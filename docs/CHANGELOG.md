@@ -2571,3 +2571,43 @@ with the models in "animals" (all of them).
   every tool is the console error from the sandbox blocking Google Fonts (not a game error).
 - Known issues: rival racers start behind Shoumik, so they are off camera at the start. Gang cars
   don't fight back yet. The passenger disappears when he gets in (no seated figure on rickshaws / CNGs).
+
+## 2026-12-09 — Roadmap 4 M3: Cutscenes (Breaking City only)
+- **Two new mission step types**, both pure data in `data/missions.json`:
+  - `cutscene`: black letterbox bars slide in, and the HUD, joystick, buttons and objective line hide.
+    Shoumik can't move. The camera eases in from the normal chase camera and plays its shots: `fixed`,
+    `orbit`, `follow` (behind / beside / in front of a person or vehicle) and `pan` (A → B, eased). Shots
+    change with a hard cut, or blend over `blend` seconds. At the end the camera eases back to the chase
+    camera behind Shoumik.
+  - `dialogue`: subtitles only, while the player keeps playing. With `"wait": false` the next step starts
+    at once and the talk goes on.
+- **Bangla subtitles**: speaker name + line, each with en / bn text, in the Bangla font from the font
+  loader. A line is either timed or "tap to go on"; tapping the screen jumps to the next line.
+- **Skip**: an "এড়িয়ে যাও ⏭" button, or Esc / Space on desktop. Skipping puts every actor on its end mark
+  and Shoumik on his end spot, and the mission moves to the next step.
+- **Actors**: Shoumik, adults from the crowd and vehicles from the fleet. People walk to a mark, turn,
+  wave, talk or clap (new `wave` and `talk` poses). Vehicles drive to a mark, and Shoumik can ride one as
+  a passenger. They are cleared after the scene unless `end.keep` names them for the next step.
+- **Rules**: mission timers and the mission-area rule stop during a scene. Every scene position passes
+  the mosque guard (offsets are capped), and every subtitle and speaker name passes the banned-words
+  check. Bad scene rows are skipped and logged.
+- **Phones**: nothing extra is drawn (no lights, shadows or effects), so Low quality is unaffected. A paused
+  game (tab hidden, phone turned upright) pauses the scene, and it goes on afterwards.
+- **Save**: closing the game in the middle of a scene resumes the mission after the scene. The camera,
+  bars and controls are never left stuck.
+- **Test demo** (only with `?debug=1`): "ডেমো: টিএসসির ফুচকা" at TSC. Shoumik arrives on a rickshaw, gets
+  a comic line from the rickshaw driver and one from a fuchka seller, there is a short talk, then he goes
+  to Curzon Hall. This is not the real chapter 1.
+- Engine changes: `input.block()`, a director hook on the chase camera, the `vehicle:board` event, and
+  people in `actors.js` now use the Animator.
+- Tests: `tools/missions-check.js` part A4 (Node, `missions-check/m3.mjs`) and part B3 (browser,
+  `missions-check/browser-m3.js`; `--only cutscene` runs it alone).
+- Fixed during testing: the invisible cutscene layer caught every tap on the HUD (`#ui > *` turns
+  pointer events on). It now lets taps through unless a scene is playing. Also fixed: a stale ⏱
+  timer could stay on the objective line for a mission with no clock after the line was hidden.
+- Tested headless: missions-check 339 checks pass (Node parts A / A2 / A3 / A4 + browser B / B2 / B3,
+  0 console errors). smoke-test, city-check, travel-check, c4-check, city2-check and city3-check have
+  0 FAIL. grow-check against a baseline from main (before M3) shows nothing in Breaking City moved.
+- Known issues: cutscene cameras don't avoid trees or walls (the TSC orbit passes behind trees).
+  Shoumik is placed on his marks rather than walking to them. The rickshaw passenger seat shows him
+  sitting, but there is no special riding pose.

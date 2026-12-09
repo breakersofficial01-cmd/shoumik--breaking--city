@@ -298,6 +298,24 @@ function drums(o, u, t, ctx) { // sitting on the stool, sticks hit in turn
   arm(o, -1, -0.75 - l * 0.6, 0.35, 0.1, 1.2 + l * 0.4);
 }
 
+// ---- Roadmap 4 M3: cutscene poses.
+function wave(o, u, t) { // right hand up high, waving side to side
+  const k = seg(u, 0, 0.15) * (1 - seg(u, 0.85, 1));
+  const w = sin(t * 9);
+  o.fill(0);
+  o[P.HX] = -0.05 * k; o[P.SZ] = 0.04 * k;
+  arm(o, 1, -2.7 * k, 0, 0.35 + w * 0.3 * k, 0.5 * k);
+  arm(o, -1, 0, 0, 0.08, 0.15);
+}
+
+function talk(o, u, t) { // chatting: both hands move a little, head nods
+  const a = sin(t * 3.1), b = sin(t * 4.3 + 1);
+  o.fill(0);
+  o[P.HX] = 0.05 * sin(t * 5); o[P.HY] = 0.1 * sin(t * 1.7); o[P.SY] = 0.05 * a;
+  arm(o, 1, -0.55 + b * 0.25, 0.3, 0.12, 1.3 + a * 0.3);
+  arm(o, -1, -0.35 + a * 0.15, 0.2, 0.1, 1.0 + b * 0.2);
+}
+
 export const ACTIONS = {
   punch:        { fn: punch, duration: 0.42, mask: 'full', fadeIn: 0.06, fadeOut: 0.16 },
   melee:        { fn: melee, duration: 0.62, mask: 'full', fadeIn: 0.06, fadeOut: 0.18 },
@@ -317,6 +335,8 @@ export const ACTIONS = {
   guitar:       { fn: guitar, duration: null, mask: 'full', fadeIn: 0.2, fadeOut: 0.25 },
   keys:         { fn: keys, duration: null, mask: 'upper', fadeIn: 0.2, fadeOut: 0.25 },
   drums:        { fn: drums, duration: null, mask: 'full', fadeIn: 0.2, fadeOut: 0.25 },
+  wave:         { fn: wave, duration: 1.8, mask: 'upper', fadeIn: 0.15, fadeOut: 0.25 },
+  talk:         { fn: talk, duration: null, mask: 'upper', fadeIn: 0.2, fadeOut: 0.3 },
 };
 
 export const ACTION_NAMES = Object.keys(ACTIONS);

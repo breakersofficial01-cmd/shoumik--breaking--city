@@ -35,7 +35,7 @@ const resolve = (s) => (s?.place ? pos(s.place) : s?.at ? { x: s.at[0] * P100, z
 
 // ---------------------------------------------------------------- templates
 console.log('-- templates');
-check(STEP_TYPES.length === 14, `14 step types: ${STEP_TYPES.join(', ')}`);
+check(STEP_TYPES.length === 16, `16 step types (M3 added cutscene + dialogue): ${STEP_TYPES.join(', ')}`);
 const names = Object.keys(raw.templates || {});
 check(['delivery', 'race', 'chase', 'escape', 'fare', 'takedown', 'photo', 'escort'].every((n) => names.includes(n)), `8 templates: ${names.join(', ')}`);
 check(real.items.length >= 12 && real.skipped.length === 0, `${real.items.length} missions, ${real.skipped.length} skipped`);

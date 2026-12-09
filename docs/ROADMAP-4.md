@@ -62,7 +62,7 @@ afterwards (M7). Reward prices are decided later; use the suggested numbers as p
   `eliminate`, `survive`, `photo`) and the eight templates. 10–15 side jobs across Breaking City
   (book run, fuchka delivery, CNG fare, rickshaw race, lose the police, takedown of a gang car…).
   Repeat cooldowns, lesson unlocks, rewards.
-- [ ] **M3 — Cutscenes.** Camera shots (fixed, orbit, follow, cut), letterbox bars, Bangla
+- [x] **M3 — Cutscenes.** (2026-12-09) Camera shots (fixed, orbit, follow, cut), letterbox bars, Bangla
   subtitles, skip button, characters walking to marks. Works on Low quality phones.
 - [ ] **M4 — Story chapter 1** (3–4 missions): Shoumik's first days, action-comedy, set around
   Old Dhaka and the campus. Chapter unlocks with lessons passed. Script shown to the owner for

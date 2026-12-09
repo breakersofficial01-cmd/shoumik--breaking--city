@@ -23,7 +23,7 @@ A free-roam, Vice-City-flavoured open world set in a compressed Dhaka, made for
 
 Money mainly comes from answering lesson questions. YouTube links open outside the game.
 
-**Missions (rule added 2026-12-09, not built yet):** optional story missions (a Shoumik campaign
+**Missions (rule added 2026-12-09; M1–M3 built: core, side jobs, cutscenes):** optional story missions (a Shoumik campaign
 with cutscenes) and storyboard missions (template side jobs), unlocked by passing lessons, paying
 small Taka plus unique items. No political, religious, emotional or romantic content; mosques are
 kept out of missions. Rules: `/CLAUDE.md → Missions`; plan: `docs/ROADMAP-4.md`.
@@ -1406,8 +1406,8 @@ use this link while signed in as them. Do not hand-edit `save_json` in the sheet
 game is open: the game overwrites it within a minute.
 
 ## 13. Missions (Roadmap 4)
-Plan: `docs/ROADMAP-4.md`; rules: `CLAUDE.md → Missions`. **M1 (mission core) and M2 (storyboard
-templates, 14 side jobs) are built; Breaking City only.** City 2 and City 3 have the feature switched off (their `features` patch).
+Plan: `docs/ROADMAP-4.md`; rules: `CLAUDE.md → Missions`. **M1 (mission core), M2 (storyboard
+templates, 14 side jobs) and M3 (cutscenes) are built; Breaking City only.** City 2 and City 3 have the feature switched off (their `features` patch).
 - **Optional.** Gold start rings (🔒 grey while locked) stand at each mission's start place, with ❗ pins on
   the minimap / big map (group "মিশন"). Walking or driving into one shows a card that never pauses:
   title, briefing, reward, ▶ start / not now (E starts on foot). Ignoring missions changes nothing.
@@ -1428,6 +1428,25 @@ templates, 14 side jobs) are built; Breaking City only.** City 2 and City 3 have
   `targets` gang cars), `survive` (`seconds`, optional `startStars`), `photo` (stand in the spot, face
   the `subject` landmark within `angle`°, 📷 button / P). Defaults: `settings.steps`. Mission cars and
   people never let Shoumik board them and disappear when the step ends.
+- **Cutscenes (M3):** step types `cutscene` and `dialogue`, all data (format in
+  `src/content/cutsceneValidator.js`). A cutscene: black letterbox bars slide in, the HUD, joystick,
+  buttons and objective line hide, the controls stop (Shoumik can't move), the camera eases in from the
+  chase camera and plays its shots — `fixed` (spot + look-at), `orbit` (around a place / actor: radius,
+  height, speed), `follow` (behind / beside / front of an actor or vehicle), `pan` (A → B over the shot,
+  eased) — with hard cuts between shots (or `blend` seconds), then eases back to the chase camera.
+  Actors: Shoumik, adults from the crowd (walk to a mark, turn, wave, talk, clap…) and vehicles from the
+  fleet (drive to a mark; Shoumik can ride one as a passenger). Bangla subtitles (speaker + line, en/bn,
+  Bangla font), each timed or "tap to go on"; tapping the screen jumps to the next line. Skip button
+  "এড়িয়ে যাও ⏭" (Esc / Space on desktop) puts everything where the scene ends and moves the mission on.
+  `end` = where Shoumik stands afterwards and which actors the next step keeps. `dialogue` = subtitles
+  only while he keeps playing (`"wait": false` = the next step starts at once). Mission clocks and the
+  mission area stop during a scene. A paused game (tab hidden, phone upright) pauses the scene. A reload
+  in the middle of a scene resumes the mission AFTER it. Nothing extra is drawn (Low-quality phones).
+  The same guard checks every scene position (no mosque, offsets ≤ `settings.cutscene.maxOffset`) and
+  every subtitle (banned words). Numbers: `settings.cutscene`.
+- **Demo (test only):** "ডেমো: টিএসসির ফুচকা" (`story.demo.cutscene`, `debugOnly`: only with `?debug=1`) —
+  3 shots at TSC: Shoumik arrives on a rickshaw, the rickshaw driver and a fuchka seller's comic lines,
+  a dialogue, then go to Curzon Hall. Not the real story (chapter 1 = M4, script needs the owner's approval).
 - **Templates (M2):** delivery, race, chase, escape, fare, takedown, photo, escort
   (`data/missions.json → templates`): a side job = one row naming a template + `fill` for its blanks.
 - **Mission area (M2):** templates with `area` (delivery, race, fare, photo, escort): more than
