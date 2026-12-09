@@ -1406,8 +1406,8 @@ use this link while signed in as them. Do not hand-edit `save_json` in the sheet
 game is open: the game overwrites it within a minute.
 
 ## 13. Missions (Roadmap 4)
-Plan: `docs/ROADMAP-4.md`; rules: `CLAUDE.md → Missions`. **M1 (mission core) is built; Breaking
-City only.** City 2 and City 3 have the feature switched off (their `features` patch).
+Plan: `docs/ROADMAP-4.md`; rules: `CLAUDE.md → Missions`. **M1 (mission core) and M2 (storyboard
+templates, 14 side jobs) are built; Breaking City only.** City 2 and City 3 have the feature switched off (their `features` patch).
 - **Optional.** Gold start rings (🔒 grey while locked) stand at each mission's start place, with ❗ pins on
   the minimap / big map (group "মিশন"). Walking or driving into one shows a card that never pauses:
   title, briefing, reward, ▶ start / not now (E starts on foot). Ignoring missions changes nothing.
@@ -1421,15 +1421,31 @@ City only.** City 2 and City 3 have the feature switched off (their `features` p
   `driveTo` (reach a place in a vehicle), `pickup` / `dropoff` (stand `holdSec` 1.5 s, slower than
   `slowSpeed` 4 m/s; `onFoot` = step out first), `wait` (seconds, optionally inside a place's ring),
   `loseWanted` (`startStars` = police come for him; done at 0 stars — studying his way out counts).
+- **Step types (M2):** `race` (checkpoints in order; `rivals` AI racers who win if they finish first),
+  `chase` (catch a runaway: stay within `catchDistance` for `catchSec`, or wreck it; `escapeDistance` for
+  `escapeSec` = escaped), `follow` (tail a vehicle to `to`; too far = lost, too close = spotted),
+  `escort` (pick up a passenger, take him to `to`; `maxDamage` / wreck = failed), `eliminate` (wreck
+  `targets` gang cars), `survive` (`seconds`, optional `startStars`), `photo` (stand in the spot, face
+  the `subject` landmark within `angle`°, 📷 button / P). Defaults: `settings.steps`. Mission cars and
+  people never let Shoumik board them and disappear when the step ends.
+- **Templates (M2):** delivery, race, chase, escape, fare, takedown, photo, escort
+  (`data/missions.json → templates`): a side job = one row naming a template + `fill` for its blanks.
+- **Mission area (M2):** templates with `area` (delivery, race, fare, photo, escort): more than
+  `settings.area.radius` (420 m) from the route for `warnSec` (12 s) = failed; the objective line
+  blinks red with a countdown first.
 - **Fail:** a step's or the mission's `timeLimit` runs out, wasted, busted (`settings.fail`), or quit. The
   result screen offers ↻ retry from the last checkpoint step (step 1 or a step with `checkpoint: true`)
   with the items carried then. Busted / wasted results wait for the jail / hospital screens.
 - **Rewards:** first pass `reward.cash`, repeats `repeatCash` (or × `repeatCashFactor` 0.5), after
   `cooldownMin`; items once per player ever: `title`, `vehicle` (vehicle:grant), `outfit`, `weapon`.
   A run is never paid twice. Missions never open or pay for YouTube.
-- **Missions now:** "নীলক্ষেতের বই ডেলিভারি" (Nilkhet → Farmgate, needs 1 lesson, ৳120 / ৳60 + title
-  "বই-কুরিয়ার") and "শুটিং না সত্যি?" (Karwan Bazar → lose 2 stars → Hatirjheel, needs 2 lessons,
-  ৳150 / ৳70 + golden retro sports car).
+- **Missions now (14):** "নীলক্ষেতের বই ডেলিভারি" (Nilkhet → Farmgate, needs 1 lesson, ৳120 / ৳60 + title
+  "বই-কুরিয়ার"), "শুটিং না সত্যি?" (Karwan Bazar → lose 2 stars → Hatirjheel, needs 2 lessons, ৳150 / ৳70
+  + golden retro sports car), and from M2: ফুচকা এক্সপ্রেস (TSC), অফিস টাইমের যাত্রী (Farmgate), লালবাগ
+  যাবো, মামা? (Sadarghat), পুরান ঢাকার রিকশা রেস (Lalbagh; golden rickshaw), জ্যামের রাজা (Banani),
+  ছিনতাইকারী ধরো! (Shahbag), নকল গাইড বইয়ের গ্যাং (Dhanmondi Lake), ক্যাম্পাস ম্যাগাজিনের ছবি (Curzon Hall),
+  গোলাপি প্রাসাদের পোস্টকার্ড (Ahsan Manzil), ভীতু ফুড ভ্লগার (Gulshan), রহস্যময় বিরিয়ানি ভ্যান (Shapla
+  Chattar), ভাইরাল স্টান্ট (Gulshan Heliport). Rewards and unlocks: the rows in `data/missions.json`.
 - **Content guard (validator):** nothing at or within `guard.minJunctions` (0.8) of a mosque / religious
   place; real institutions never targets of attack steps; banned words refused. Bad rows are skipped.
 - **Save:** v9 `save.data.missions` (done counts, last pass times, items, titles, story progress, the

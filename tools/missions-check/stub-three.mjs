@@ -25,3 +25,10 @@ export class MeshBasicMaterial {
 }
 export const DoubleSide = 2;
 export const AdditiveBlending = 2;
+// Maths classes some shared modules create at load time (skeleton.js, …): never used by the test.
+class Any { constructor() { this.x = 0; this.y = 0; this.z = 0; this.w = 1; this.elements = []; } set() { return this; } copy() { return this; } clone() { return new this.constructor(); } }
+export class Euler extends Any {}
+export class Vector2 extends Any {}
+export class Vector3 extends Any {}
+export class Matrix4 extends Any {}
+export class Quaternion extends Any {}

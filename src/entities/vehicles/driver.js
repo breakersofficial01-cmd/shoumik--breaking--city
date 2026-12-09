@@ -33,6 +33,7 @@ export class Driver {
    * @param {object} o  u = metres already driven along the segment; route = directions to take
    *   at the next junctions (when it runs out the driver stops at stopU metres along the last
    *   segment); without a route he wanders for ever. cruise = his normal speed.
+   *   ignoreSignals = drives through red lights (Roadmap 4 M2: mission racers and runaways).
    */
   attach(v, c, r, d, o = {}) {
     const lane = this.cfg.lanes[v.T.lane] ?? this.cfg.lanes.inner;
@@ -43,6 +44,7 @@ export class Driver {
       cruise: o.cruise ?? v.T.cruise,
       blocked: 0, annoyed: 0, honkIn: 0, pushTimer: 0, stuck: 0, idle: 0, reverse: 0,
       busWait: 0, busDone: false,
+      ignoreSignals: !!o.ignoreSignals,
     };
     v.driver = v.driver || 'ai';
     v.input.handbrake = false;
@@ -145,7 +147,7 @@ export class Driver {
       const toEnd = cur.len - u;
       if (b.legs[1]?.curve) limit = Math.min(limit, Math.sqrt(ai.turnSpeed ** 2 + 2 * decel * Math.max(0, toEnd)));
       const D = DIRS[cur.d];
-      if (!this.roads.signalGreen(cur.c + D.dc, cur.r + D.dr, cur.d)) {
+      if (!b.ignoreSignals && !this.roads.signalGreen(cur.c + D.dc, cur.r + D.dr, cur.d)) {
         const toLine = toEnd - this.cfg.signals.stopLineBack - L / 2;
         if (toLine > -1.5) { stopDist = Math.max(0, toLine); waiting = true; }
       }

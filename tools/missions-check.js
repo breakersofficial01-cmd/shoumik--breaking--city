@@ -13,11 +13,18 @@
 //   a tiny fake DOM): start rings + pins, locked / open card, unlock toast, objective + Bangla timer,
 //   GPS, result screen, rewards once, busted → failed → Try again, quit, reload mid-mission.
 //
+// PART A3 — M2 in Node (tools/missions-check/m2.mjs): the 8 templates, bad template rows, guards
+//   for the new step types, every side job played to MISSION PASSED by a scripted player with fake
+//   cars, each new fail rule (lostRace, escaped, lost, spotted, destroyed, hurt, left).
+//
 // PART B — the game in a headless browser (needs --three <dir with three@0.170.0>):
 //   start rings + map pins, locked card ("study first"), unlock after lessons, start card, objective
 //   line, timer, the delivery played to MISSION PASSED (+৳ in Bangla digits), the big map with the
 //   mission pin, the escape mission: police stars, fail on time, Try again, quit, save + reload in
 //   the middle of a mission (resumes), and no console errors. Screenshots in --out.
+//   Part B2 (tools/missions-check/browser-m2.js, M2): the map with every start pin, a race against
+//   AI rickshaws, the snatcher chase, the Curzon Hall photo (📷 button), the mission-area warning
+//   and fail, the gang-car takedown.
 //
 //   node tools/missions-check.js [--three <dir>] [--out shots] [--only unit|game] [--quality low]
 
@@ -65,8 +72,8 @@ async function unit() {
 
   // 1. the real file
   const real = validateMissions(raw, opts);
-  check(real.items.length === 2 && real.skipped.length === 0, `data/missions.json: ${real.items.length} missions, ${real.skipped.length} skipped`);
-  check(STEP_TYPES.join(',') === 'goto,enterVehicle,driveTo,pickup,dropoff,wait,loseWanted', `step types: ${STEP_TYPES.join(', ')}`);
+  check(real.items.length >= 2 && real.skipped.length === 0, `data/missions.json: ${real.items.length} missions, ${real.skipped.length} skipped`);
+  check(STEP_TYPES.slice(0, 7).join(',') === 'goto,enterVehicle,driveTo,pickup,dropoff,wait,loseWanted', `step types: ${STEP_TYPES.join(', ')}`);
   for (const m of real.items) check(m.steps.every((s) => STEP_TYPES.includes(s.type)), `${m.id}: every step type is known`);
   check(validateMissions(raw, { ...opts, cityId: 'city2' }).items.length === 0, 'City 2 gets no Breaking City missions');
 
@@ -101,7 +108,7 @@ async function unit() {
   let threw = false;
   try { res = validateMissions(mixed, opts); } catch (e) { threw = e; }
   check(!threw, 'validator never throws on bad rows');
-  check(res && res.items.length === 2, `good rows kept (${res?.items.length})`);
+  check(res && res.items.length === real.items.length, `good rows kept (${res?.items.length})`);
   for (const [name, row, why] of bad) {
     const id = typeof row === 'object' ? row.id : null;
     const hit = res.skipped.find((s) => (name === 'not-object' ? /mission #/.test(s.id) : s.id === id) && why.test(s.reason));
@@ -306,7 +313,7 @@ async function browser() {
     await page.addInitScript(() => { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } });
     await boot();
     await page.evaluate(() => { window.__toasts = []; window.BC.events.on('toast:show', (e) => window.__toasts.push(e.key)); });
-    check(await M((m) => !!m && m.missions.length === 2 && m.givers.list.length === 2), 'missions feature on: 2 missions, 2 start rings');
+    check(await M((m) => !!m && m.missions.length >= 12 && m.givers.list.length === m.missions.length), `missions feature on: ${await M((m) => m.missions.length)} missions, one start ring each`);
 
     // locked start ring → "study first"
     const nil = await giverAt('side.delivery.nilkhet1');
@@ -394,6 +401,11 @@ async function browser() {
     check(await until((m) => m.runner.running && m.runner.active.index === 1 && m.runner.active.carried.has('books'), null, 10000), 'after a reload the mission goes on (step 2, books carried)');
     check(await shown('.mission-bar'), 'objective line back after the reload');
     await shot('resumed');
+    // M2 (part B2): quit the resumed delivery, then race, chase, photo, area warning, takedown.
+    await page.click('.mission-quit');
+    await page.waitForSelector('#mission-result:not([hidden])', { timeout: 8000 }).catch(() => {});
+    await page.click('#mission-result [data-act="close"]').catch(() => {});
+    await require('./missions-check/browser-m2.js')({ page, check, shot, wait, ev, M, until, shown, textOf, giverAt, targetAt, teleport, outcome });
     check(problems.length === 0, `no console errors (${problems.length})${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
   } catch (err) {
     check(false, `browser part crashed: ${err.stack || err}`);
@@ -403,19 +415,20 @@ async function browser() {
   }
 }
 
-/** Part A2 in a child process (it installs a module hook that maps 'three' to a stub). */
-function glue() {
-  console.log('\n== A2. missions feature glue in Node (stub three.js, fake DOM) ==');
+/** Parts A2 (glue.mjs: installs a module hook that maps 'three' to a stub) and A3 (m2.mjs) in child processes. */
+function child(file, title) {
+  console.log(`\n== ${title} ==`);
   const { spawnSync } = require('child_process');
-  const r = spawnSync(process.execPath, ['--no-warnings', path.join(__dirname, 'missions-check', 'glue.mjs')], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, ['--no-warnings', path.join(__dirname, 'missions-check', file)], { encoding: 'utf8' });
   const out = `${r.stdout || ''}${r.stderr || ''}`;
   for (const line of out.split('\n')) if (/^(ok  |FAIL)/.test(line)) { console.log(line); if (line.startsWith('FAIL')) failures++; }
-  check(r.status === 0, `glue test finished (exit ${r.status})${r.status ? ': ' + out.split('\n').filter((l) => !/^(ok  |FAIL)/.test(l)).slice(-6).join(' | ') : ''}`);
+  check(r.status === 0, `${file} finished (exit ${r.status})${r.status ? ': ' + out.split('\n').filter((l) => !/^(ok  |FAIL)/.test(l)).slice(-6).join(' | ') : ''}`);
 }
 
 (async () => {
   if (!only || only === 'unit') await unit().catch((e) => check(false, `unit part crashed: ${e.stack}`));
-  if (!only || only === 'unit') glue();
+  if (!only || only === 'unit') child('glue.mjs', 'A2. missions feature glue in Node (stub three.js, fake DOM)');
+  if (!only || only === 'unit') child('m2.mjs', 'A3. M2: templates, new step types, every side job, fail rules (Node)');
   if (!only || only === 'game') await browser();
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nall mission checks passed');
   process.exit(failures ? 1 : 0);

@@ -517,3 +517,12 @@
 - Mission-passed share card for TikTok / Reels (M7) — the result screen is already full-screen.
 - Run `tools/missions-check.js --three <dir>` in a session that can reach the three.js CDN / npm, and
   look at the screenshots (start ring corners at Nilkhet / Karwan Bazar may overlap a shop ring).
+
+## Ideas noted 2026-12-09 (Storyboard templates, M2)
+- Gang members on foot for `eliminate` (only cars now), and gang cars that shoot back.
+- Rival racers could get a small catch-up boost when far behind (rubber-banding) so races stay close.
+- A real passenger seated in open vehicles (rickshaw / CNG) during `escort` / `fare` (today he just
+  disappears when he gets in).
+- Show the race position (1st / 2nd / 3rd) on the objective line.
+- Photo step: a real camera frame overlay + a saved photo in the profile card's gallery.
+- A "mission board" in the big map listing every job with its lock and cooldown.

@@ -2522,3 +2522,52 @@ with the models in "animals" (all of them).
 - **Not run in this session**: the sandbox could not download three.js (CDN and npm blocked), so
   part B and the browser tools (smoke-test, city-check, travel-check, grow-check, c4-check,
   city2-check, city3-check) were NOT run, and no screenshots were taken. Parts A + A2 pass (112 checks).
+
+## 2026-12-09 — M1 browser-tested and merged (PR #38)
+- M1 passed every browser check once the sandbox could download three.js: missions-check
+  (parts A, A2, B), smoke-test, city-check, travel-check, grow-check (baseline from main: nothing
+  moved), c4-check, city2-check, city3-check. The only failure in every tool: one console error
+  because the sandbox blocks Google Fonts (`fonts.googleapis.com`), not a game error.
+- Fixed from the screenshots: the result screen now sits above the police "study escape" card, which
+  could cover it. The start card moved down so a two-line toast never overlaps it.
+- Fixed: a `steps/*.js` in a code comment made `tools/make-preload.js` skip every missions file
+  (slower first load, no errors).
+
+## 2026-12-09 — Roadmap 4 M2: Storyboard templates (Breaking City only)
+- **Seven new step types** (`src/features/missions/steps/`): `race` (checkpoints in order, 0–4 AI
+  rivals that drive the same checkpoints and win if they finish first), `chase` (a runaway vehicle:
+  stay next to it or wreck it; it escapes if you fall too far behind), `follow` (tail a vehicle to
+  its destination: not too far, not too close), `escort` (a passenger waits at the kerb, gets in,
+  ride him there; too much damage or a wreck fails it), `eliminate` (wreck the gang cars), `survive`
+  (last N seconds, police come), `photo` (stand in the spot, face the landmark, tap 📷 or press P).
+- **Mission cars and people** (`actors.js`): spawned from the shared fleet / crowd. They drive with
+  the traffic AI; racers and runaways go through red lights. Shoumik can't take them, and they are
+  cleared when the step ends. Wrecks disappear once he is out of sight.
+- **New fail rules**: mission area (warning on a red blinking objective line, then fail after 12 s
+  away from the route), lost race, escaped, lost sight, spotted, wrecked, passenger hurt. All have
+  Bangla result texts.
+- **Eight templates** in `data/missions.json → templates`: delivery, race, chase, escape, fare,
+  takedown, photo, escort. A side job names one and fills its blanks (`src/content/missionTemplates.js`).
+- **12 new side jobs** (14 in all, every one in Bangla): Fuchka Express (TSC → Dhanmondi Lake),
+  rush-hour passenger (Farmgate → Banani), Lalbagh tourist fare, Old Dhaka rickshaw race (2 AI
+  rickshaws, prize: golden rickshaw), King of the Jam (90 s time trial), catch the phone snatcher
+  (Shahbag), the fake guide-book gang takedown (Dhanmondi), Curzon Hall magazine photo, Ahsan Manzil
+  postcard photo, the nervous food vlogger escort (Gulshan → Bengali Heritage), tail the mystery
+  biryani van (Shapla Chattar → Hatirjheel), the viral stunt (survive 60 s with 3★, then lose
+  them). Unlocks from 1 to 5 lessons, ৳80–৳170 first win, about half on repeats, 10–20 min
+  cooldowns, titles and one vehicle.
+- **Guards** for the new steps: race checkpoints, escort / follow destinations and photo subjects
+  pass the mosque check. Chase and eliminate are attack steps and can never be at a real
+  institution.
+- Unlock toasts: at most 2, then one "…and N more" toast.
+- `src/entities/vehicles/driver.js`: new opt-in `ignoreSignals` flag (traffic unchanged).
+- Tests: `tools/missions-check.js` adds part A3 (`missions-check/m2.mjs`: templates, bad template
+  rows, guards, every side job played to MISSION PASSED with fake cars, every new fail rule) and
+  part B2 (`missions-check/browser-m2.js`: map with all pins, a race against 2 AI rickshaws, the
+  chase, the photo button, the area warning, the takedown, with screenshots).
+- Tested headless: `missions-check` 250 checks pass (Node parts A / A2 / A3 + browser parts B / B2).
+  smoke-test, city-check, travel-check, grow-check (baseline from main before M1: nothing moved),
+  c4-check, city2-check and city3-check give exactly the same results as on M1. The only failure in
+  every tool is the console error from the sandbox blocking Google Fonts (not a game error).
+- Known issues: rival racers start behind Shoumik, so they are off camera at the start. Gang cars
+  don't fight back yet. The passenger disappears when he gets in (no seated figure on rickshaws / CNGs).

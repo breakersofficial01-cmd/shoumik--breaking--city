@@ -22,12 +22,14 @@ export function clock(sec) {
 export const money = (n) => moneyIn(getLanguage(), n);
 export const num = (n) => numIn(getLanguage(), n);
 
-export function createMissionUI(game, { onStart, onLater, onStudy, onQuit, onRetry, onCloseResult }) {
+export function createMissionUI(game, { onStart, onLater, onStudy, onQuit, onRetry, onCloseResult, onAction }) {
   const bar = document.createElement('div');
   bar.className = 'mission-bar';
   bar.hidden = true;
-  bar.innerHTML = '<span class="mission-title"></span><span class="mission-obj"></span><span class="mission-timer" hidden></span><button type="button" class="mission-quit">✕</button>';
+  bar.innerHTML = '<span class="mission-title"></span><span class="mission-obj"></span><span class="mission-timer" hidden></span><button type="button" class="mission-act" hidden>📷</button><button type="button" class="mission-quit">✕</button>';
   bar.querySelector('.mission-quit').addEventListener('click', () => onQuit());
+  // M2: the step's own button (📷 for a photo step); pointerdown so a tap works while steering.
+  bar.querySelector('.mission-act').addEventListener('pointerdown', (e) => { e.preventDefault(); onAction?.(); });
   game.ui.appendChild(bar);
 
   const brief = document.createElement('div');
@@ -62,9 +64,15 @@ export function createMissionUI(game, { onStart, onLater, onStudy, onQuit, onRet
     result,
     get briefFor() { return briefFor; },
 
-    /** Objective line: `obj` = { key, vars } or { text: { en, bn } }; timer = seconds or null. */
-    showBar(mission, obj, timer, warnSec) {
+    /**
+     * Objective line: `obj` = { key, vars, warn? } or { text: { en, bn } }; timer = seconds or null;
+     * action = 'photo' shows the 📷 button.
+     */
+    showBar(mission, obj, timer, warnSec, action = null) {
       bar.hidden = false;
+      bar.classList.toggle('warn', !!obj?.warn);
+      const act = bar.querySelector('.mission-act');
+      if (act.hidden !== !action) { act.hidden = !action; act.title = action ? t(`mission.action.${action}`) : ''; }
       const objText = obj ? (obj.text ? pickName(obj.text) : t(obj.key, obj.vars)) : '';
       const title = pickName(mission.title);
       const key = `${title}|${objText}`;

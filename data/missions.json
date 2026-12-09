@@ -1,6 +1,8 @@
 {
   "_comment": "Missions (Roadmap 4). Read docs/CONTENT_GUIDE.md → 'Missions' before editing. Each row in `missions` is ONE mission: an id, Bangla + English text, where it starts (giver), what unlocks it, what it pays and a list of steps. Step types in M1: goto, enterVehicle, driveTo, pickup, dropoff, wait, loseWanted. Places are ids from data/places.json (or at: [col, row] in road-junction units). Loaded through the Content Service; a bad row is skipped and logged, never crashes the game. The validator refuses any mission with a step, start or target at or next to a mosque (guard.forbiddenTypes / forbiddenPlaces / minJunctions), attack steps aimed at real institutions (guard.noAttack*) and text with words from guard.bannedWords. Missions are optional: nothing here blocks free-roam.",
-  "source": { "type": "local" },
+  "source": {
+    "type": "local"
+  },
   "settings": {
     "_unlock": "A lesson counts as PASSED when its best Lesson Check has at least passMinCorrect right answers. Every quizRoundsPerLesson finished Quiz Class rounds count as one more passed lesson. unlock.lessonsPassed in a mission compares with that total.",
     "passMinCorrect": 2,
@@ -11,28 +13,463 @@
     "_places": "A place = the road junction next to it (data/places.json col/row); the marker stands on the sidewalk corner `corner` (NE, NW, SE, SW; free corners are tried in turn) cornerOffset metres past the road edge.",
     "defaultCorner": "SE",
     "cornerOffset": 2.2,
-    "radius": { "goto": 4.5, "driveTo": 9, "pickup": 4, "dropoff": 4, "giver": 3.4 },
+    "radius": {
+      "goto": 4.5,
+      "driveTo": 9,
+      "pickup": 4,
+      "dropoff": 4,
+      "giver": 3.4
+    },
     "holdSec": 1.5,
     "slowSpeed": 4,
     "timerWarnSec": 10,
+    "unlockToasts": 2,
     "resultDelaySec": 0.6,
     "_markers": "Look of the rings in the world: giver = where a mission starts (gold), target = where the current step wants you (pink). visibleDistance in metres.",
     "markers": {
-      "giver": { "radius": 2.6, "height": 7, "color": "#ffcc33", "color2": "#ff8a1f", "lockedColor": "#8a8fa3", "spin": 0.25, "bob": 0.12, "visibleDistance": 170 },
-      "target": { "radius": 3.0, "height": 14, "color": "#ff3fa4", "color2": "#ffd84d", "spin": 0.35, "bob": 0.12, "visibleDistance": 600, "driveScale": 2.2 }
+      "giver": {
+        "radius": 2.6,
+        "height": 7,
+        "color": "#ffcc33",
+        "color2": "#ff8a1f",
+        "lockedColor": "#8a8fa3",
+        "spin": 0.25,
+        "bob": 0.12,
+        "visibleDistance": 170
+      },
+      "target": {
+        "radius": 3.0,
+        "height": 14,
+        "color": "#ff3fa4",
+        "color2": "#ffd84d",
+        "spin": 0.35,
+        "bob": 0.12,
+        "visibleDistance": 600,
+        "driveScale": 2.2,
+        "movingScale": 1.4
+      }
     },
-    "map": { "giverIcon": "❗", "giverColor": "#ffcc33", "lockedIcon": "🔒", "lockedColor": "#8a8fa3", "targetIcon": "🎯", "targetColor": "#ff3fa4" },
-    "fail": { "died": true, "busted": true },
+    "map": {
+      "giverIcon": "❗",
+      "giverColor": "#ffcc33",
+      "lockedIcon": "🔒",
+      "lockedColor": "#8a8fa3",
+      "targetIcon": "🎯",
+      "targetColor": "#ff3fa4",
+      "movingIcon": "🚨",
+      "movingEvery": 0.5
+    },
+    "fail": {
+      "died": true,
+      "busted": true
+    },
     "guard": {
       "_comment": "CLAUDE.md → Missions: mosques are kept out completely; real institutions are never attack targets; no political, religious, emotional, romantic or sexual content. minJunctions = how close (in road-junction units, 1 = one block) a step / start may come to a forbidden place.",
-      "forbiddenTypes": ["mosque", "temple", "church", "pagoda", "shrine"],
+      "forbiddenTypes": [
+        "mosque",
+        "temple",
+        "church",
+        "pagoda",
+        "shrine"
+      ],
       "forbiddenPlaces": [],
-      "forbiddenNameWords": ["mosque", "masjid", "মসজিদ", "temple", "মন্দির", "church", "গির্জা", "pagoda", "প্যাগোডা"],
+      "forbiddenNameWords": [
+        "mosque",
+        "masjid",
+        "মসজিদ",
+        "temple",
+        "মন্দির",
+        "church",
+        "গির্জা",
+        "pagoda",
+        "প্যাগোডা"
+      ],
       "minJunctions": 0.8,
-      "attackSteps": ["eliminate", "chase", "explode", "shootout", "takedown", "destroy"],
-      "noAttackPlaces": ["police-hq", "sangsad-bhaban", "dhaka-medical", "ssmc", "notre-dame", "buet", "dhaka-university", "curzon-hall", "breaking-school", "breaking-biology", "banasree-campus", "uttara-campus", "jatrabari-coaching"],
-      "noAttackTypes": ["dhakaMedical", "ssmc", "notreDame", "buet", "dhakaUniversity", "curzonHall", "sangsad", "breakingSchool", "breakingBiology", "coachingCentre"],
-      "bannedWords": ["mosque", "masjid", "temple", "church", "prayer", "namaz", "election", "politic", "minister", "party leader", "girlfriend", "boyfriend", "kiss", "romance", "romantic", "date night", "funeral", "grave", "revenge", "মসজিদ", "মন্দির", "গির্জা", "নামাজ", "নির্বাচন", "রাজনীতি", "মন্ত্রী", "প্রেম", "চুমু", "প্রেমিকা", "প্রেমিক", "জানাজা", "কবর", "প্রতিশোধ"]
+      "attackSteps": [
+        "eliminate",
+        "chase",
+        "explode",
+        "shootout",
+        "takedown",
+        "destroy"
+      ],
+      "noAttackPlaces": [
+        "police-hq",
+        "sangsad-bhaban",
+        "dhaka-medical",
+        "ssmc",
+        "notre-dame",
+        "buet",
+        "dhaka-university",
+        "curzon-hall",
+        "breaking-school",
+        "breaking-biology",
+        "banasree-campus",
+        "uttara-campus",
+        "jatrabari-coaching"
+      ],
+      "noAttackTypes": [
+        "dhakaMedical",
+        "ssmc",
+        "notreDame",
+        "buet",
+        "dhakaUniversity",
+        "curzonHall",
+        "sangsad",
+        "breakingSchool",
+        "breakingBiology",
+        "coachingCentre"
+      ],
+      "bannedWords": [
+        "mosque",
+        "masjid",
+        "temple",
+        "church",
+        "prayer",
+        "namaz",
+        "election",
+        "politic",
+        "minister",
+        "party leader",
+        "girlfriend",
+        "boyfriend",
+        "kiss",
+        "romance",
+        "romantic",
+        "date night",
+        "funeral",
+        "grave",
+        "revenge",
+        "মসজিদ",
+        "মন্দির",
+        "গির্জা",
+        "নামাজ",
+        "নির্বাচন",
+        "রাজনীতি",
+        "মন্ত্রী",
+        "প্রেম",
+        "চুমু",
+        "প্রেমিকা",
+        "প্রেমিক",
+        "জানাজা",
+        "কবর",
+        "প্রতিশোধ"
+      ]
+    },
+    "_area": "Mission-area fail rule (M2): farther than radius metres from the mission route (start → every step spot) for warnSec seconds = failed. onByDefault applies to rows without `area`; templates set their own (chases and takedowns move around, so they have none). A row can say \"area\": false or { \"radius\": 500 }.",
+    "area": {
+      "onByDefault": false,
+      "radius": 420,
+      "warnSec": 12
+    },
+    "_steps": "Defaults for the M2 step types (a step's own field wins). Distances in metres, times in seconds, speeds as × the vehicle's normal AI speed.",
+    "steps": {
+      "race": {
+        "rivals": 0,
+        "rivalSpeed": 0.9,
+        "rivalGap": 7,
+        "rivalType": "sedan",
+        "rivalColors": [
+          "#ff3fa4",
+          "#4be3ff",
+          "#7dff9b",
+          "#ffd84d"
+        ]
+      },
+      "chase": {
+        "vehicle": "motorbike",
+        "flee": 1.3,
+        "catchDistance": 8,
+        "catchSec": 3,
+        "escapeDistance": 220,
+        "escapeSec": 8,
+        "giveUpSec": 6
+      },
+      "follow": {
+        "vehicle": "microbus",
+        "cruise": 0.8,
+        "minDistance": 10,
+        "maxDistance": 90,
+        "lostSec": 8,
+        "spottedSec": 3,
+        "giveUpSec": 6
+      },
+      "escort": {
+        "passenger": "office_man"
+      },
+      "eliminate": {
+        "vehicle": "suv",
+        "color": "#1a1a1a",
+        "targets": 1,
+        "gap": 9,
+        "cruise": 0.6,
+        "giveUpSec": 6
+      },
+      "photo": {
+        "angle": 35
+      }
+    },
+    "_actors": "Mission cars and people (src/features/missions/actors.js): ignoreSignals = racers / runaways drive through red lights; stopBack = a driven car stops this far before the end of its last road; cleanupDistance = a wrecked mission car is removed once Shoumik is this far away; person = archetype when a row names none.",
+    "actors": {
+      "ignoreSignals": true,
+      "stopBack": 8,
+      "cleanupDistance": 90,
+      "person": "office_man"
+    }
+  },
+  "_templates": "Templates (M2): ready-made step lists with BLANKS in {curly brackets}. A side job names a template and fills the blanks in `fill` (docs/CONTENT_GUIDE.md → Missions). `blanks` = must be filled; `defaults` = used when not filled; `area` = the mission-area fail rule on (true) or off (false).",
+  "templates": {
+    "delivery": {
+      "blanks": [
+        "from",
+        "to",
+        "item",
+        "itemName"
+      ],
+      "defaults": {
+        "fromCorner": "SE",
+        "toCorner": "NW",
+        "time": 150
+      },
+      "area": true,
+      "steps": [
+        {
+          "type": "pickup",
+          "place": "{from}",
+          "corner": "{fromCorner}",
+          "item": "{item}",
+          "itemName": "{itemName}",
+          "checkpoint": true
+        },
+        {
+          "type": "enterVehicle"
+        },
+        {
+          "type": "driveTo",
+          "place": "{to}",
+          "corner": "{toCorner}",
+          "timeLimit": "{time}"
+        },
+        {
+          "type": "dropoff",
+          "place": "{to}",
+          "corner": "{toCorner}",
+          "item": "{item}",
+          "itemName": "{itemName}",
+          "onFoot": true
+        }
+      ]
+    },
+    "race": {
+      "blanks": [
+        "start",
+        "checkpoints"
+      ],
+      "defaults": {
+        "startCorner": "SE",
+        "vehicleTypes": null,
+        "rivals": 2,
+        "rivalType": "sedan",
+        "rivalSpeed": 0.9,
+        "time": 180
+      },
+      "area": true,
+      "steps": [
+        {
+          "type": "enterVehicle",
+          "vehicleTypes": "{vehicleTypes}"
+        },
+        {
+          "type": "driveTo",
+          "place": "{start}",
+          "corner": "{startCorner}",
+          "checkpoint": true
+        },
+        {
+          "type": "race",
+          "checkpoints": "{checkpoints}",
+          "rivals": "{rivals}",
+          "rivalType": "{rivalType}",
+          "rivalSpeed": "{rivalSpeed}",
+          "timeLimit": "{time}"
+        }
+      ]
+    },
+    "chase": {
+      "blanks": [
+        "place",
+        "vehicle",
+        "targetName"
+      ],
+      "defaults": {
+        "time": 150
+      },
+      "area": false,
+      "steps": [
+        {
+          "type": "enterVehicle"
+        },
+        {
+          "type": "chase",
+          "place": "{place}",
+          "vehicle": "{vehicle}",
+          "targetName": "{targetName}",
+          "timeLimit": "{time}",
+          "checkpoint": true
+        }
+      ]
+    },
+    "escape": {
+      "blanks": [
+        "hideout"
+      ],
+      "defaults": {
+        "stars": 2,
+        "loseTime": 180,
+        "hideTime": 120,
+        "hideCorner": "SW"
+      },
+      "area": false,
+      "steps": [
+        {
+          "type": "enterVehicle",
+          "timeLimit": 60,
+          "checkpoint": true
+        },
+        {
+          "type": "loseWanted",
+          "startStars": "{stars}",
+          "timeLimit": "{loseTime}",
+          "checkpoint": true
+        },
+        {
+          "type": "driveTo",
+          "place": "{hideout}",
+          "corner": "{hideCorner}",
+          "timeLimit": "{hideTime}"
+        },
+        {
+          "type": "wait",
+          "seconds": 3,
+          "place": "{hideout}",
+          "corner": "{hideCorner}",
+          "radius": 12
+        }
+      ]
+    },
+    "fare": {
+      "blanks": [
+        "from",
+        "to",
+        "passenger",
+        "passengerName"
+      ],
+      "defaults": {
+        "vehicleTypes": null,
+        "time": 150,
+        "fromCorner": "SE",
+        "toCorner": "NW"
+      },
+      "area": true,
+      "steps": [
+        {
+          "type": "enterVehicle",
+          "vehicleTypes": "{vehicleTypes}"
+        },
+        {
+          "type": "escort",
+          "place": "{from}",
+          "corner": "{fromCorner}",
+          "to": {
+            "place": "{to}",
+            "corner": "{toCorner}"
+          },
+          "passenger": "{passenger}",
+          "passengerName": "{passengerName}",
+          "timeLimit": "{time}",
+          "checkpoint": true
+        }
+      ]
+    },
+    "takedown": {
+      "blanks": [
+        "place",
+        "targetName"
+      ],
+      "defaults": {
+        "targets": 1,
+        "vehicle": "suv",
+        "color": "#1a1a1a",
+        "time": 180
+      },
+      "area": false,
+      "steps": [
+        {
+          "type": "eliminate",
+          "place": "{place}",
+          "targets": "{targets}",
+          "vehicle": "{vehicle}",
+          "color": "{color}",
+          "targetName": "{targetName}",
+          "timeLimit": "{time}",
+          "checkpoint": true
+        }
+      ]
+    },
+    "photo": {
+      "blanks": [
+        "spot",
+        "subject"
+      ],
+      "defaults": {
+        "corner": "SE",
+        "angle": 35
+      },
+      "area": true,
+      "steps": [
+        {
+          "type": "photo",
+          "place": "{spot}",
+          "corner": "{corner}",
+          "subject": "{subject}",
+          "angle": "{angle}",
+          "checkpoint": true
+        }
+      ]
+    },
+    "escort": {
+      "blanks": [
+        "from",
+        "to",
+        "passenger",
+        "passengerName"
+      ],
+      "defaults": {
+        "maxDamage": 250,
+        "time": 220,
+        "fromCorner": "SE",
+        "toCorner": "NW"
+      },
+      "area": true,
+      "steps": [
+        {
+          "type": "enterVehicle"
+        },
+        {
+          "type": "escort",
+          "place": "{from}",
+          "corner": "{fromCorner}",
+          "to": {
+            "place": "{to}",
+            "corner": "{toCorner}"
+          },
+          "passenger": "{passenger}",
+          "passengerName": "{passengerName}",
+          "maxDamage": "{maxDamage}",
+          "timeLimit": "{time}",
+          "checkpoint": true
+        }
+      ]
     }
   },
   "missions": [
@@ -41,25 +478,73 @@
       "kind": "side",
       "template": "delivery",
       "city": "breaking",
-      "title": { "bn": "নীলক্ষেতের বই ডেলিভারি", "en": "Nilkhet book run" },
+      "title": {
+        "bn": "নীলক্ষেতের বই ডেলিভারি",
+        "en": "Nilkhet book run"
+      },
       "brief": {
         "bn": "ফার্মগেটের এক কোচিং সেন্টারের পরীক্ষা কাল সকালে, অথচ গাইড বই এখনও নীলক্ষেতে পড়ে আছে! বইয়ের বান্ডিল তুলে নাও, যেকোনো গাড়িতে ওঠো আর সময়ের মধ্যে ফার্মগেটে পৌঁছে দাও।",
         "en": "A Farmgate coaching centre has an exam tomorrow morning and the guide books are still sitting in Nilkhet! Grab the bundle, jump in any vehicle and get them to Farmgate in time."
       },
-      "giver": { "place": "nilkhet", "corner": "SE" },
-      "unlock": { "lessonsPassed": 1 },
+      "giver": {
+        "place": "nilkhet",
+        "corner": "SE"
+      },
+      "unlock": {
+        "lessonsPassed": 1
+      },
       "reward": {
         "cash": 120,
         "repeatCash": 60,
-        "items": [ { "kind": "title", "id": "book-courier", "name": { "bn": "বই-কুরিয়ার", "en": "Book Courier" } } ]
+        "items": [
+          {
+            "kind": "title",
+            "id": "book-courier",
+            "name": {
+              "bn": "বই-কুরিয়ার",
+              "en": "Book Courier"
+            }
+          }
+        ]
       },
       "repeatable": true,
       "cooldownMin": 10,
       "steps": [
-        { "type": "pickup", "place": "nilkhet", "corner": "NE", "item": "books", "itemName": { "bn": "বইয়ের বান্ডিল", "en": "book bundle" }, "checkpoint": true },
-        { "type": "enterVehicle", "text": { "bn": "বই নিয়ে যেকোনো গাড়িতে ওঠো", "en": "Get in any vehicle with the books" } },
-        { "type": "driveTo", "place": "farmgate", "corner": "NW", "timeLimit": 150 },
-        { "type": "dropoff", "place": "farmgate", "corner": "NW", "item": "books", "onFoot": true, "text": { "bn": "গাড়ি থেকে নেমে কোচিং সেন্টারে বই দাও", "en": "Step out and hand the books to the coaching centre" } }
+        {
+          "type": "pickup",
+          "place": "nilkhet",
+          "corner": "NE",
+          "item": "books",
+          "itemName": {
+            "bn": "বইয়ের বান্ডিল",
+            "en": "book bundle"
+          },
+          "checkpoint": true
+        },
+        {
+          "type": "enterVehicle",
+          "text": {
+            "bn": "বই নিয়ে যেকোনো গাড়িতে ওঠো",
+            "en": "Get in any vehicle with the books"
+          }
+        },
+        {
+          "type": "driveTo",
+          "place": "farmgate",
+          "corner": "NW",
+          "timeLimit": 150
+        },
+        {
+          "type": "dropoff",
+          "place": "farmgate",
+          "corner": "NW",
+          "item": "books",
+          "onFoot": true,
+          "text": {
+            "bn": "গাড়ি থেকে নেমে কোচিং সেন্টারে বই দাও",
+            "en": "Step out and hand the books to the coaching centre"
+          }
+        }
       ]
     },
     {
@@ -67,25 +552,648 @@
       "kind": "side",
       "template": "escape",
       "city": "breaking",
-      "title": { "bn": "শুটিং না সত্যি?", "en": "Lights, camera, police!" },
+      "title": {
+        "bn": "শুটিং না সত্যি?",
+        "en": "Lights, camera, police!"
+      },
       "brief": {
         "bn": "কারওয়ান বাজারে এক নাটকের শুটিং চলছে, আর পরিচালক শৌমিককে ভিলেন ভেবে বসেছে। সমস্যা হলো, পুলিশগুলো অভিনেতা না, আসল! একটা গাড়ি নাও, পুলিশকে ধোঁকা দাও আর হাতিরঝিলে গিয়ে গা ঢাকা দাও।",
         "en": "A TV drama is shooting at Karwan Bazar and the director thinks Shoumik is the villain. Problem: the police are not actors, they are real! Grab a car, lose the cops and lie low at Hatirjheel."
       },
-      "giver": { "place": "karwan-bazar", "corner": "SW" },
-      "unlock": { "lessonsPassed": 2 },
+      "giver": {
+        "place": "karwan-bazar",
+        "corner": "SW"
+      },
+      "unlock": {
+        "lessonsPassed": 2
+      },
       "reward": {
         "cash": 150,
         "repeatCash": 70,
-        "items": [ { "kind": "vehicle", "id": "gold-retro", "type": "retro_sports", "color": "#f2c230", "name": { "bn": "সোনালি রেট্রো স্পোর্টস কার", "en": "Golden retro sports car" } } ]
+        "items": [
+          {
+            "kind": "vehicle",
+            "id": "gold-retro",
+            "type": "retro_sports",
+            "color": "#f2c230",
+            "name": {
+              "bn": "সোনালি রেট্রো স্পোর্টস কার",
+              "en": "Golden retro sports car"
+            }
+          }
+        ]
       },
       "repeatable": true,
       "cooldownMin": 15,
       "steps": [
-        { "type": "enterVehicle", "timeLimit": 60, "checkpoint": true, "text": { "bn": "পুলিশ আসার আগে একটা গাড়িতে ওঠো!", "en": "Get in a vehicle before the police arrive!" } },
-        { "type": "loseWanted", "startStars": 2, "timeLimit": 180, "checkpoint": true },
-        { "type": "driveTo", "place": "hatirjheel", "corner": "SW", "timeLimit": 120 },
-        { "type": "wait", "seconds": 3, "place": "hatirjheel", "corner": "SW", "radius": 12, "text": { "bn": "চুপচাপ গা ঢাকা দাও…", "en": "Lie low…" } }
+        {
+          "type": "enterVehicle",
+          "timeLimit": 60,
+          "checkpoint": true,
+          "text": {
+            "bn": "পুলিশ আসার আগে একটা গাড়িতে ওঠো!",
+            "en": "Get in a vehicle before the police arrive!"
+          }
+        },
+        {
+          "type": "loseWanted",
+          "startStars": 2,
+          "timeLimit": 180,
+          "checkpoint": true
+        },
+        {
+          "type": "driveTo",
+          "place": "hatirjheel",
+          "corner": "SW",
+          "timeLimit": 120
+        },
+        {
+          "type": "wait",
+          "seconds": 3,
+          "place": "hatirjheel",
+          "corner": "SW",
+          "radius": 12,
+          "text": {
+            "bn": "চুপচাপ গা ঢাকা দাও…",
+            "en": "Lie low…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side.delivery.fuchka1",
+      "kind": "side",
+      "template": "delivery",
+      "city": "breaking",
+      "title": {
+        "bn": "ফুচকা এক্সপ্রেস",
+        "en": "Fuchka Express"
+      },
+      "brief": {
+        "bn": "ধানমন্ডি লেকের পাড়ে এক জন্মদিনের পার্টিতে ফুচকা শেষ! টিএসসির মামার স্টল থেকে গরম ফুচকার বাক্স তুলে নাও আর টক জল ঠান্ডা হওয়ার আগেই পৌঁছে দাও।",
+        "en": "A birthday party by Dhanmondi Lake ran out of fuchka! Grab a hot box from the TSC stall and get it there before the tamarind water goes cold."
+      },
+      "giver": {
+        "place": "tsc",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 1
+      },
+      "reward": {
+        "cash": 100,
+        "repeatCash": 50,
+        "items": [
+          {
+            "kind": "title",
+            "id": "fuchka-express",
+            "name": {
+              "bn": "ফুচকা এক্সপ্রেস",
+              "en": "Fuchka Express"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "from": "tsc",
+        "fromCorner": "NE",
+        "to": "dhanmondi-lake",
+        "toCorner": "SE",
+        "item": "fuchka",
+        "itemName": {
+          "bn": "ফুচকার বাক্স",
+          "en": "fuchka box"
+        },
+        "time": 140
+      }
+    },
+    {
+      "id": "side.fare.office1",
+      "kind": "side",
+      "template": "fare",
+      "city": "breaking",
+      "title": {
+        "bn": "অফিস টাইমের যাত্রী",
+        "en": "Rush-hour passenger"
+      },
+      "brief": {
+        "bn": "ফার্মগেটে এক ভাই হাত তুলে দাঁড়িয়ে আছেন — দশটার মিটিং, অথচ ঘড়িতে নয়টা পঞ্চান্ন! যেকোনো গাড়িতে তুলে নাও আর বনানীতে সময়মতো নামিয়ে দাও।",
+        "en": "A man at Farmgate is waving — his meeting is at ten and it's 9:55! Pick him up in any vehicle and drop him in Banani on time."
+      },
+      "giver": {
+        "place": "farmgate",
+        "corner": "SE"
+      },
+      "unlock": {
+        "lessonsPassed": 2
+      },
+      "reward": {
+        "cash": 110,
+        "repeatCash": 55,
+        "items": []
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "from": "farmgate",
+        "fromCorner": "SE",
+        "to": "banani",
+        "toCorner": "SW",
+        "passenger": "office_man",
+        "passengerName": {
+          "bn": "অফিসের ভাই",
+          "en": "office guy"
+        },
+        "time": 150
+      }
+    },
+    {
+      "id": "side.fare.tourist1",
+      "kind": "side",
+      "template": "fare",
+      "city": "breaking",
+      "title": {
+        "bn": "লালবাগ যাবো, মামা?",
+        "en": "Lalbagh, please!"
+      },
+      "brief": {
+        "bn": "সদরঘাটে লঞ্চ থেকে নেমে এক ট্যুরিস্ট ঠিক করেছেন আজই লালবাগ কেল্লা দেখবেন। ছোট রাস্তা, বড় ভিড় — ভাড়া তুলে নাও আর পথ দেখাও!",
+        "en": "A tourist just off the Sadarghat launch wants Lalbagh Fort today. Narrow lanes, big crowds — pick up the fare and show the way!"
+      },
+      "giver": {
+        "place": "sadarghat",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 2
+      },
+      "reward": {
+        "cash": 90,
+        "repeatCash": 45,
+        "items": [
+          {
+            "kind": "title",
+            "id": "dhaka-guide",
+            "name": {
+              "bn": "ঢাকার গাইড",
+              "en": "Dhaka Guide"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "from": "sadarghat",
+        "fromCorner": "NE",
+        "to": "lalbagh-fort",
+        "toCorner": "SE",
+        "passenger": "genz_jacket",
+        "passengerName": {
+          "bn": "ট্যুরিস্ট",
+          "en": "tourist"
+        },
+        "time": 130
+      }
+    },
+    {
+      "id": "side.race.oldDhaka1",
+      "kind": "side",
+      "template": "race",
+      "city": "breaking",
+      "title": {
+        "bn": "পুরান ঢাকার রিকশা রেস",
+        "en": "Old Dhaka rickshaw race"
+      },
+      "brief": {
+        "bn": "পুরান ঢাকার দুই চ্যাম্পিয়ন রিকশাওয়ালা বলছে শৌমিক নাকি প্যাডেলই মারতে জানে না! রিকশা বা সাইকেল নাও, লালবাগ থেকে আহসান মঞ্জিল হয়ে সদরঘাট — আগে পৌঁছাও।",
+        "en": "Two champion rickshaw pullers say Shoumik can't even pedal! Grab a rickshaw or bicycle and race from Lalbagh past Ahsan Manzil to Sadarghat — get there first."
+      },
+      "giver": {
+        "place": "lalbagh-fort",
+        "corner": "SE"
+      },
+      "unlock": {
+        "lessonsPassed": 2
+      },
+      "reward": {
+        "cash": 150,
+        "repeatCash": 70,
+        "items": [
+          {
+            "kind": "vehicle",
+            "id": "gold-rickshaw",
+            "type": "rickshaw",
+            "color": "#f2c230",
+            "name": {
+              "bn": "সোনালি রিকশা",
+              "en": "Golden rickshaw"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 15,
+      "fill": {
+        "start": "lalbagh-fort",
+        "startCorner": "SE",
+        "checkpoints": [
+          "ahsan-manzil",
+          "sadarghat"
+        ],
+        "vehicleTypes": [
+          "rickshaw",
+          "bicycle",
+          "motorbike"
+        ],
+        "rivals": 2,
+        "rivalType": "rickshaw",
+        "rivalSpeed": 0.95,
+        "time": 200
+      }
+    },
+    {
+      "id": "side.race.jam1",
+      "kind": "side",
+      "template": "race",
+      "city": "breaking",
+      "title": {
+        "bn": "জ্যামের রাজা",
+        "en": "King of the jam"
+      },
+      "brief": {
+        "bn": "বন্ধুরা বাজি ধরেছে — অফিস টাইমে বনানী থেকে ফার্মগেট হয়ে কারওয়ান বাজার নব্বই সেকেন্ডে কেউ যেতে পারবে না। শৌমিক বলে, পারবে!",
+        "en": "Friends bet nobody can get from Banani via Farmgate to Karwan Bazar in rush hour in 90 seconds. Shoumik says he can!"
+      },
+      "giver": {
+        "place": "banani",
+        "corner": "SW"
+      },
+      "unlock": {
+        "lessonsPassed": 3
+      },
+      "reward": {
+        "cash": 120,
+        "repeatCash": 60,
+        "items": [
+          {
+            "kind": "title",
+            "id": "jam-king",
+            "name": {
+              "bn": "জ্যামের রাজা",
+              "en": "King of the Jam"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "start": "banani",
+        "startCorner": "SW",
+        "checkpoints": [
+          "farmgate",
+          "karwan-bazar"
+        ],
+        "rivals": 0,
+        "time": 90
+      }
+    },
+    {
+      "id": "side.chase.snatcher1",
+      "kind": "side",
+      "template": "chase",
+      "city": "breaking",
+      "title": {
+        "bn": "ছিনতাইকারী ধরো!",
+        "en": "Catch the snatcher!"
+      },
+      "brief": {
+        "bn": "শাহবাগে এক মোটরবাইকওয়ালা এক আপুর মোবাইল টান দিয়ে পালাচ্ছে! যেকোনো গাড়িতে উঠে পিছু নাও, পাশে লেগে থাকো বা ওর বাইক থামিয়ে দাও।",
+        "en": "A biker just snatched a phone at Shahbag and is speeding off! Jump in any vehicle, stay on his tail or stop his bike."
+      },
+      "giver": {
+        "place": "shahbag",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 3
+      },
+      "reward": {
+        "cash": 140,
+        "repeatCash": 70,
+        "items": [
+          {
+            "kind": "title",
+            "id": "snatcher-hunter",
+            "name": {
+              "bn": "ছিনতাই-শিকারি",
+              "en": "Snatcher Hunter"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "place": "shahbag",
+        "vehicle": "motorbike",
+        "targetName": {
+          "bn": "ছিনতাইকারী",
+          "en": "snatcher"
+        },
+        "time": 150
+      }
+    },
+    {
+      "id": "side.takedown.gang1",
+      "kind": "side",
+      "template": "takedown",
+      "city": "breaking",
+      "title": {
+        "bn": "নকল গাইড বইয়ের গ্যাং",
+        "en": "The fake guide-book gang"
+      },
+      "brief": {
+        "bn": "দুটো কালো গাড়িতে করে এক গ্যাং ধানমন্ডিতে নকল গাইড বই বিক্রি করছে — ভুলে ভরা! ওদের গাড়ি দুটো ভেঙে দাও, যেভাবে পারো।",
+        "en": "A gang in two black cars is selling fake guide books full of mistakes around Dhanmondi! Wreck both cars, any way you like."
+      },
+      "giver": {
+        "place": "dhanmondi-lake",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 4
+      },
+      "reward": {
+        "cash": 160,
+        "repeatCash": 80,
+        "items": [
+          {
+            "kind": "title",
+            "id": "gang-breaker",
+            "name": {
+              "bn": "গ্যাং ব্রেকার",
+              "en": "Gang Breaker"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 15,
+      "fill": {
+        "place": "dhanmondi-lake",
+        "targets": 2,
+        "vehicle": "suv",
+        "color": "#1a1a1a",
+        "targetName": {
+          "bn": "গ্যাংয়ের গাড়ি",
+          "en": "gang cars"
+        },
+        "time": 200
+      }
+    },
+    {
+      "id": "side.photo.curzon1",
+      "kind": "side",
+      "template": "photo",
+      "city": "breaking",
+      "title": {
+        "bn": "ক্যাম্পাস ম্যাগাজিনের ছবি",
+        "en": "Campus magazine shot"
+      },
+      "brief": {
+        "bn": "ক্যাম্পাস ম্যাগাজিনের প্রচ্ছদে কার্জন হলের একটা ঝকঝকে ছবি চাই। ঠিক জায়গায় দাঁড়াও, কার্জন হলের দিকে ঘোরো আর 📷 চাপো!",
+        "en": "The campus magazine needs a sharp Curzon Hall cover shot. Stand in the spot, face Curzon Hall and press 📷!"
+      },
+      "giver": {
+        "place": "curzon-hall",
+        "corner": "NW"
+      },
+      "unlock": {
+        "lessonsPassed": 1
+      },
+      "reward": {
+        "cash": 80,
+        "repeatCash": 40,
+        "items": [
+          {
+            "kind": "title",
+            "id": "campus-photographer",
+            "name": {
+              "bn": "ক্যাম্পাস ফটোগ্রাফার",
+              "en": "Campus Photographer"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "spot": "curzon-hall",
+        "corner": "SW",
+        "subject": "curzon-hall"
+      }
+    },
+    {
+      "id": "side.photo.ahsan1",
+      "kind": "side",
+      "template": "photo",
+      "city": "breaking",
+      "title": {
+        "bn": "গোলাপি প্রাসাদের পোস্টকার্ড",
+        "en": "Pink palace postcard"
+      },
+      "brief": {
+        "bn": "এক পোস্টকার্ড কোম্পানির চাই আহসান মঞ্জিলের নতুন ছবি — আগেরটায় একটা কাক ঢুকে পড়েছিল! ঠিক জায়গা থেকে প্রাসাদের দিকে ঘুরে ছবি তোলো।",
+        "en": "A postcard company needs a new Ahsan Manzil photo — a crow photobombed the last one! Face the palace from the spot and take it."
+      },
+      "giver": {
+        "place": "ahsan-manzil",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 2
+      },
+      "reward": {
+        "cash": 90,
+        "repeatCash": 45,
+        "items": []
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "spot": "ahsan-manzil",
+        "corner": "SW",
+        "subject": "ahsan-manzil"
+      }
+    },
+    {
+      "id": "side.escort.vlogger1",
+      "kind": "side",
+      "template": "escort",
+      "city": "breaking",
+      "title": {
+        "bn": "ভীতু ফুড ভ্লগার",
+        "en": "The nervous food vlogger"
+      },
+      "brief": {
+        "bn": "গুলশানের এক ফুড ভ্লগার পুরান ঢাকার বিরিয়ানি রিভিউ করবেন, কিন্তু জ্যাম আর ঝাঁকুনিতে তাঁর ভয়! তাঁকে তুলে বেঙ্গলি হেরিটেজে নিয়ে যাও — গাড়ি বেশি ঠুকলে তিনি নেমে যাবেন।",
+        "en": "A Gulshan food vlogger wants to review Old Dhaka biryani but hates bumps! Drive him to Bengali Heritage — dent the car too much and he hops out."
+      },
+      "giver": {
+        "place": "gulshan",
+        "corner": "SE"
+      },
+      "unlock": {
+        "lessonsPassed": 3
+      },
+      "reward": {
+        "cash": 170,
+        "repeatCash": 85,
+        "items": [
+          {
+            "kind": "title",
+            "id": "vlogger-driver",
+            "name": {
+              "bn": "ভ্লগারের ড্রাইভার",
+              "en": "Vlogger's Driver"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "fill": {
+        "from": "gulshan",
+        "fromCorner": "SE",
+        "to": "bengali-heritage",
+        "toCorner": "NW",
+        "passenger": "genz_jacket_boy",
+        "passengerName": {
+          "bn": "ফুড ভ্লগার",
+          "en": "food vlogger"
+        },
+        "maxDamage": 250,
+        "time": 240
+      }
+    },
+    {
+      "id": "side.follow.biryani1",
+      "kind": "side",
+      "template": "follow",
+      "city": "breaking",
+      "title": {
+        "bn": "রহস্যময় বিরিয়ানি ভ্যান",
+        "en": "The mystery biryani van"
+      },
+      "brief": {
+        "bn": "শাপলা চত্বরে এক মাইক্রোবাস থেকে এমন বিরিয়ানির গন্ধ আসছে যে পুরো মতিঝিল পাগল! ওর গোপন রান্নাঘর কোথায়? দূর থেকে পিছু নাও — খুব কাছে গেলে ধরা পড়বে।",
+        "en": "A microbus at Shapla Chattar smells of biryani so good all Motijheel is going crazy! Where's the secret kitchen? Tail it — too close and you're spotted."
+      },
+      "giver": {
+        "place": "shapla-chattar",
+        "corner": "SW"
+      },
+      "unlock": {
+        "lessonsPassed": 3
+      },
+      "reward": {
+        "cash": 130,
+        "repeatCash": 65,
+        "items": [
+          {
+            "kind": "title",
+            "id": "detective",
+            "name": {
+              "bn": "গোয়েন্দা শৌমিক",
+              "en": "Detective Shoumik"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 10,
+      "steps": [
+        {
+          "type": "enterVehicle",
+          "text": {
+            "bn": "পিছু নিতে একটা গাড়িতে ওঠো",
+            "en": "Get in a vehicle to tail it"
+          }
+        },
+        {
+          "type": "follow",
+          "place": "shapla-chattar",
+          "corner": "SW",
+          "to": {
+            "place": "hatirjheel",
+            "corner": "SE"
+          },
+          "vehicle": "microbus",
+          "color": "#f2f2f2",
+          "targetName": {
+            "bn": "বিরিয়ানি ভ্যান",
+            "en": "biryani van"
+          },
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "id": "side.survive.stunt1",
+      "kind": "side",
+      "template": "survive",
+      "city": "breaking",
+      "title": {
+        "bn": "ভাইরাল স্টান্ট",
+        "en": "The viral stunt"
+      },
+      "brief": {
+        "bn": "এক ভিডিও-ভ্লগার চায় \"পুলিশের তাড়া খেয়ে এক মিনিট টিকে থাকা\" — আর শৌমিক রাজি! গাড়িতে ওঠো, ষাট সেকেন্ড টিকে থাকো, তারপর পুলিশকে ধোঁকা দাও।",
+        "en": "A video creator wants \"one minute dodging the police\" — and Shoumik is in! Get in a car, hold on for 60 seconds, then lose the cops."
+      },
+      "giver": {
+        "place": "gulshan-heliport",
+        "corner": "SW"
+      },
+      "unlock": {
+        "lessonsPassed": 5
+      },
+      "reward": {
+        "cash": 150,
+        "repeatCash": 75,
+        "items": [
+          {
+            "kind": "title",
+            "id": "stuntman",
+            "name": {
+              "bn": "ভাইরাল স্টান্টম্যান",
+              "en": "Viral Stuntman"
+            }
+          }
+        ]
+      },
+      "repeatable": true,
+      "cooldownMin": 20,
+      "steps": [
+        {
+          "type": "enterVehicle",
+          "timeLimit": 60,
+          "checkpoint": true
+        },
+        {
+          "type": "survive",
+          "seconds": 60,
+          "startStars": 3,
+          "checkpoint": true
+        },
+        {
+          "type": "loseWanted",
+          "timeLimit": 180
+        }
       ]
     }
   ]
