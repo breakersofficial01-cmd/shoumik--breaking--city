@@ -24,6 +24,14 @@ export function isLive(poster, today) {
   return true;
 }
 
+/**
+ * Roadmap 3 C5: is the poster shown in this city? `cities` = 'all' (every city, the default)
+ * or a list of city ids from data/cities.json (e.g. ["breaking", "city2"]).
+ */
+export function inCity(poster, cityId) {
+  return !poster.cities || poster.cities === 'all' || !cityId || poster.cities.includes(cityId);
+}
+
 /** Live posters that may appear in a slot of this shape and district. */
 export function eligible(posters, shape, district) {
   return posters.filter((p) => p.shape === shape && (p.districts === 'all' || p.districts.includes(district)));

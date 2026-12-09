@@ -1,0 +1,29 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/ground.json — road wear per City 2 district (cleaner Midtown, more patches Uptown), the Reservoir's walkway and lilies.",
+  "wear": {
+    "districts": {
+      "uptown": 1.25,
+      "west-side": 0.55,
+      "park-side": 0.55,
+      "east-side": 0.55,
+      "midtown": 0.55,
+      "financial": 0.55
+    }
+  },
+  "kerbPaint": {
+    "districts": {
+      "midtown": 1.2,
+      "financial": 1.2
+    }
+  },
+  "walkways": {
+    "lakes": [
+      "park-reservoir"
+    ]
+  },
+  "lilies": {
+    "lakes": [
+      "riverside-pond"
+    ]
+  }
+}

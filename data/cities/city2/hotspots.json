@@ -1,0 +1,84 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): the Gen-Z hangout dancers of City 2 (replaces data/hotspots.json in this city; data/cities.json → content). Same format.",
+  "source": {
+    "type": "local"
+  },
+  "settings": {
+    "activeDistance": 95,
+    "joinRadius": 5.5,
+    "spacing": 1.35,
+    "rowGap": 1.4,
+    "clapChance": 0.2,
+    "moveChangeBeats": [
+      8,
+      24
+    ],
+    "matColors": [
+      "#ff4d6d",
+      "#00f5d4",
+      "#fee440",
+      "#9b5de5"
+    ],
+    "neonHeight": 2.2,
+    "audio": {
+      "volume": 0.3,
+      "hearDistance": 48
+    },
+    "dancerArchetypes": {
+      "genz_oversized": 3,
+      "genz_jacket": 3,
+      "genz_tee_girl": 3,
+      "genz_jacket_boy": 2
+    }
+  },
+  "hotspots": [
+    {
+      "id": "neon-square",
+      "name": {
+        "en": "Neon Square",
+        "bn": "নিয়ন স্কয়ার"
+      },
+      "col": 6,
+      "row": 11,
+      "side": "S",
+      "along": 0.5,
+      "inset": 30,
+      "rows": 2,
+      "dancers": 10,
+      "bpm": 124,
+      "active": true
+    },
+    {
+      "id": "park-bandstand",
+      "name": {
+        "en": "Park bandstand",
+        "bn": "পার্ক ব্যান্ডস্ট্যান্ড"
+      },
+      "col": 5,
+      "row": 4,
+      "side": "S",
+      "along": 0.5,
+      "inset": 0.75,
+      "rows": 1,
+      "dancers": 7,
+      "bpm": 112,
+      "active": true
+    },
+    {
+      "id": "harbour-point",
+      "name": {
+        "en": "Harbour Point",
+        "bn": "হারবার পয়েন্ট"
+      },
+      "col": 6,
+      "row": 15,
+      "side": "S",
+      "along": 0.5,
+      "inset": 0.75,
+      "rows": 1,
+      "dancers": 6,
+      "bpm": 106,
+      "active": true
+    }
+  ]
+}

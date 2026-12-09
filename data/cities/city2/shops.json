@@ -1,0 +1,438 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/shops.json — City 2's shops (rings on sidewalk corners) and its three homes. Prices are shared (data/economy.json → prices; the homes too).",
+  "shops": [
+    {
+      "id": "heli-shop",
+      "kind": "helicopters",
+      "name": {
+        "en": "Skyline Helicopters",
+        "bn": "স্কাইলাইন হেলিকপ্টার"
+      },
+      "col": 11,
+      "row": 14,
+      "corner": "NE",
+      "stock": [
+        "skybird",
+        "rescue",
+        "executive"
+      ]
+    },
+    {
+      "id": "plane-shop",
+      "kind": "planes",
+      "name": {
+        "en": "Skyline Air Planes",
+        "bn": "স্কাইলাইন এয়ার প্লেন"
+      },
+      "pad": "airport",
+      "at": [
+        -88,
+        4
+      ],
+      "stock": [
+        "sparrow",
+        "falcon"
+      ]
+    },
+    {
+      "id": "boat-shop",
+      "kind": "boats",
+      "name": {
+        "en": "Harbour Boat Club",
+        "bn": "হারবার বোট ক্লাব"
+      },
+      "col": 11,
+      "row": 16,
+      "corner": "NW",
+      "stock": [
+        "speedboat",
+        "speedboatGreen",
+        "yacht"
+      ]
+    },
+    {
+      "id": "car-showroom",
+      "kind": "vehicles",
+      "name": {
+        "en": "Park Avenue Motors",
+        "bn": "পার্ক অ্যাভিনিউ মোটরস"
+      },
+      "col": 12,
+      "row": 5,
+      "corner": "SW",
+      "stock": [
+        "hatchback",
+        "taxi",
+        "sedan",
+        "suv",
+        "sports",
+        "luxury"
+      ]
+    },
+    {
+      "id": "bike-shop",
+      "kind": "vehicles",
+      "name": {
+        "en": "Uptown Bikes",
+        "bn": "আপটাউন বাইকস"
+      },
+      "col": 4,
+      "row": 2,
+      "corner": "SE",
+      "stock": [
+        "bicycle",
+        "motorbike"
+      ]
+    },
+    {
+      "id": "property-office",
+      "kind": "homes",
+      "name": {
+        "en": "City Realty",
+        "bn": "সিটি রিয়েলটি"
+      },
+      "col": 9,
+      "row": 12,
+      "corner": "SE",
+      "stock": [
+        "harbour-loft",
+        "uptown-walkup",
+        "park-penthouse"
+      ]
+    },
+    {
+      "id": "weapon-shop",
+      "kind": "weapons",
+      "name": {
+        "en": "Midtown Sporting Arms",
+        "bn": "মিডটাউন স্পোর্টিং আর্মস"
+      },
+      "col": 3,
+      "row": 11,
+      "corner": "SW",
+      "stock": [
+        "bat",
+        "knife",
+        "machete",
+        "pistol",
+        "heavyPistol"
+      ]
+    },
+    {
+      "id": "gun-uptown",
+      "kind": "weapons",
+      "name": {
+        "en": "Uptown Gun Store",
+        "bn": "আপটাউন গান স্টোর"
+      },
+      "col": 7,
+      "row": 2,
+      "corner": "NE",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-westside",
+      "kind": "weapons",
+      "name": {
+        "en": "West Side Guns",
+        "bn": "ওয়েস্ট সাইড গানস"
+      },
+      "col": 1,
+      "row": 7,
+      "corner": "SE",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-eastside",
+      "kind": "weapons",
+      "name": {
+        "en": "East Side Guns",
+        "bn": "ইস্ট সাইড গানস"
+      },
+      "col": 13,
+      "row": 8,
+      "corner": "NW",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "gun-financial",
+      "kind": "weapons",
+      "name": {
+        "en": "Harbour Guns",
+        "bn": "হারবার গানস"
+      },
+      "col": 5,
+      "row": 15,
+      "corner": "NE",
+      "stock": [
+        "pistol",
+        "heavyPistol",
+        "revolver",
+        "smg",
+        "uzi"
+      ]
+    },
+    {
+      "id": "clothes-shop",
+      "kind": "outfits",
+      "name": {
+        "en": "Fifth Street Fashion",
+        "bn": "ফিফথ স্ট্রিট ফ্যাশন"
+      },
+      "col": 8,
+      "row": 11,
+      "corner": "SW",
+      "stock": [
+        "polo_black",
+        "panjabi_grey",
+        "doctor"
+      ]
+    },
+    {
+      "id": "cloth-uptown",
+      "kind": "outfits",
+      "name": {
+        "en": "Uptown Style",
+        "bn": "আপটাউন স্টাইল"
+      },
+      "col": 2,
+      "row": 3,
+      "corner": "NE",
+      "stock": [
+        "polo_black",
+        "panjabi_grey",
+        "doctor"
+      ]
+    },
+    {
+      "id": "rest-diner",
+      "kind": "food",
+      "name": {
+        "en": "24 Hour Diner",
+        "bn": "২৪ ঘণ্টার ডাইনার"
+      },
+      "col": 4,
+      "row": 13,
+      "corner": "NE",
+      "stock": [
+        "burger",
+        "fries",
+        "lassi"
+      ],
+      "icon": "🍔"
+    },
+    {
+      "id": "rest-curry",
+      "kind": "food",
+      "name": {
+        "en": "Bangla Curry House",
+        "bn": "বাংলা কারি হাউস"
+      },
+      "col": 1,
+      "row": 2,
+      "corner": "SE",
+      "stock": [
+        "kacchi",
+        "borhani",
+        "kabab"
+      ],
+      "icon": "🍛"
+    },
+    {
+      "id": "rest-uptown",
+      "kind": "food",
+      "name": {
+        "en": "Uptown Grill",
+        "bn": "আপটাউন গ্রিল"
+      },
+      "col": 11,
+      "row": 3,
+      "corner": "SW",
+      "stock": [
+        "burger",
+        "fries",
+        "kabab"
+      ],
+      "icon": "🍔"
+    },
+    {
+      "id": "cart-park",
+      "kind": "food",
+      "name": {
+        "en": "Park Food Cart",
+        "bn": "পার্ক ফুড কার্ট"
+      },
+      "col": 4,
+      "row": 6,
+      "corner": "NW",
+      "stock": [
+        "burger",
+        "fries"
+      ],
+      "icon": "🌭"
+    },
+    {
+      "id": "cart-neon",
+      "kind": "food",
+      "name": {
+        "en": "Neon Square Food Cart",
+        "bn": "নিয়ন স্কয়ার ফুড কার্ট"
+      },
+      "col": 7,
+      "row": 11,
+      "corner": "NW",
+      "stock": [
+        "burger",
+        "fries",
+        "tea"
+      ],
+      "icon": "🌭"
+    },
+    {
+      "id": "cart-harbour",
+      "kind": "food",
+      "name": {
+        "en": "Harbour Coffee Cart",
+        "bn": "হারবার কফি কার্ট"
+      },
+      "col": 8,
+      "row": 16,
+      "corner": "NW",
+      "stock": [
+        "tea",
+        "biscuit"
+      ],
+      "icon": "☕"
+    },
+    {
+      "id": "clinic-uptown",
+      "kind": "health",
+      "name": {
+        "en": "Uptown Clinic",
+        "bn": "আপটাউন ক্লিনিক"
+      },
+      "col": 6,
+      "row": 1,
+      "corner": "SE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "clinic-westside",
+      "kind": "health",
+      "name": {
+        "en": "West Side Clinic",
+        "bn": "ওয়েস্ট সাইড ক্লিনিক"
+      },
+      "col": 3,
+      "row": 8,
+      "corner": "NE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "hospital-city",
+      "kind": "health",
+      "name": {
+        "en": "City General Hospital",
+        "bn": "সিটি জেনারেল হাসপাতাল"
+      },
+      "col": 12,
+      "row": 10,
+      "corner": "SE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    },
+    {
+      "id": "clinic-financial",
+      "kind": "health",
+      "name": {
+        "en": "Harbour Clinic",
+        "bn": "হারবার ক্লিনিক"
+      },
+      "col": 9,
+      "row": 14,
+      "corner": "NE",
+      "stock": [
+        "healthpack",
+        "firstaid",
+        "treatment"
+      ],
+      "icon": "🏥"
+    }
+  ],
+  "homes": {
+    "uptown-walkup": {
+      "name": {
+        "en": "Uptown walk-up flat",
+        "bn": "আপটাউনের ওয়াক-আপ ফ্ল্যাট"
+      },
+      "col": 3,
+      "row": 1,
+      "corner": "SE",
+      "garage": {
+        "col": 3,
+        "row": 1,
+        "dir": "E"
+      }
+    },
+    "harbour-loft": {
+      "name": {
+        "en": "Harbour loft",
+        "bn": "হারবার লফট"
+      },
+      "col": 2,
+      "row": 15,
+      "corner": "NE",
+      "garage": {
+        "col": 2,
+        "row": 15,
+        "dir": "E"
+      }
+    },
+    "park-penthouse": {
+      "name": {
+        "en": "Park penthouse",
+        "bn": "পার্ক পেন্টহাউস"
+      },
+      "col": 10,
+      "row": 7,
+      "corner": "SE",
+      "garage": {
+        "col": 10,
+        "row": 7,
+        "dir": "E"
+      }
+    }
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5, the New York look): its own districts on a 14 x 16 grid (cols 0-13, rows 0-15, see data/cities/city2/world.json). Long straight avenues (no lanes inside the blocks: subdivide 1 x 1), brick walk-ups in Uptown, glass and stone towers in Midtown and the Financial District. poles: false = no electric poles or overhead wires (src/world/blockgen.js). tankChance = wooden water towers on the roofs (world.json → props.tank.style 'tower'). areas: Grand Green Park (with the Reservoir) in the middle, Harbour Point gardens at the south tip. The harbour (river = south) is the river of data/cities/city2/terrain.json. Same format as data/districts.json.",
+  "districts": [
+    {
+      "id": "uptown",
+      "name": {
+        "en": "Uptown Heights",
+        "bn": "আপটাউন হাইটস"
+      },
+      "rect": {
+        "col": 0,
+        "row": 0,
+        "cols": 14,
+        "rows": 4
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 18,
+        "max": 30,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 4,
+        "max": 12,
+        "bias": 1.3
+      },
+      "towerChance": 0.02,
+      "styles": {
+        "residential": 0.55,
+        "office": 0.05,
+        "glass": 0,
+        "old": 0.4
+      },
+      "shopChance": 0.55,
+      "balconyChance": 0.08,
+      "tankChance": 0.75,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8e4a36",
+          "#9c5a3f",
+          "#7a3f2e",
+          "#a86a4e",
+          "#6f3a2c",
+          "#b07a5a",
+          "#c9b79a"
+        ],
+        "shutters": [
+          "#2b2f33",
+          "#3d4146",
+          "#4a3a2e"
+        ],
+        "signs": [
+          "#111111",
+          "#0f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f3f7a"
+        ],
+        "balcony": [
+          "#2a2a2c",
+          "#3a3a3c"
+        ]
+      },
+      "minimapColor": "#5a4a44"
+    },
+    {
+      "id": "west-side",
+      "name": {
+        "en": "West Side",
+        "bn": "ওয়েস্ট সাইড"
+      },
+      "rect": {
+        "col": 0,
+        "row": 4,
+        "cols": 4,
+        "rows": 6
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 24,
+        "max": 40,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 7,
+        "max": 24,
+        "bias": 1.2
+      },
+      "towerChance": 0.04,
+      "styles": {
+        "residential": 0.45,
+        "office": 0.25,
+        "glass": 0.15,
+        "old": 0.15
+      },
+      "shopChance": 0.6,
+      "balconyChance": 0.08,
+      "tankChance": 0.6,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8e4a36",
+          "#9c5a3f",
+          "#7a3f2e",
+          "#a86a4e",
+          "#6f3a2c",
+          "#b07a5a",
+          "#c9b79a"
+        ],
+        "shutters": [
+          "#2b2f33",
+          "#3d4146",
+          "#4a3a2e"
+        ],
+        "signs": [
+          "#111111",
+          "#0f3f2a",
+          "#7a1f2b",
+          "#f2efe6",
+          "#1f3f7a"
+        ],
+        "balcony": [
+          "#2a2a2c",
+          "#3a3a3c"
+        ]
+      },
+      "minimapColor": "#56504c"
+    },
+    {
+      "id": "park-side",
+      "name": {
+        "en": "Park Side",
+        "bn": "পার্ক সাইড"
+      },
+      "rect": {
+        "col": 4,
+        "row": 4,
+        "cols": 6,
+        "rows": 6
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 26,
+        "max": 44,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 5,
+        "max": 10,
+        "bias": 1.2
+      },
+      "towerChance": 0.04,
+      "styles": {
+        "residential": 0.2,
+        "office": 0.3,
+        "glass": 0,
+        "old": 0.5
+      },
+      "shopChance": 0.6,
+      "balconyChance": 0.08,
+      "tankChance": 0.4,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#d8d0c0",
+          "#c9c0ae",
+          "#b9b2a4",
+          "#e2dccf",
+          "#a8a196",
+          "#cfc3a8"
+        ],
+        "shutters": [
+          "#2f3b45",
+          "#3d4a57",
+          "#5a5f66"
+        ],
+        "signs": [
+          "#111111",
+          "#f2efe6",
+          "#0f5a6a",
+          "#b0282e",
+          "#d9a521"
+        ],
+        "balcony": [
+          "#3a3a3c",
+          "#5a5a5c"
+        ]
+      },
+      "minimapColor": "#4e5a4a"
+    },
+    {
+      "id": "east-side",
+      "name": {
+        "en": "East Side",
+        "bn": "ইস্ট সাইড"
+      },
+      "rect": {
+        "col": 10,
+        "row": 4,
+        "cols": 4,
+        "rows": 6
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 24,
+        "max": 42,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.92,
+      "floors": {
+        "min": 8,
+        "max": 28,
+        "bias": 1.2
+      },
+      "towerChance": 0.05,
+      "styles": {
+        "residential": 0.4,
+        "office": 0.25,
+        "glass": 0.25,
+        "old": 0.1
+      },
+      "shopChance": 0.6,
+      "balconyChance": 0.08,
+      "tankChance": 0.55,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.55,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#d8d0c0",
+          "#c9c0ae",
+          "#b9b2a4",
+          "#e2dccf",
+          "#a8a196",
+          "#cfc3a8"
+        ],
+        "shutters": [
+          "#2f3b45",
+          "#3d4a57",
+          "#5a5f66"
+        ],
+        "signs": [
+          "#111111",
+          "#f2efe6",
+          "#0f5a6a",
+          "#b0282e",
+          "#d9a521"
+        ],
+        "balcony": [
+          "#3a3a3c",
+          "#5a5a5c"
+        ]
+      },
+      "minimapColor": "#545660"
+    },
+    {
+      "id": "midtown",
+      "name": {
+        "en": "Midtown",
+        "bn": "মিডটাউন"
+      },
+      "rect": {
+        "col": 0,
+        "row": 10,
+        "cols": 14,
+        "rows": 3
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 34,
+        "max": 60,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.96,
+      "floors": {
+        "min": 16,
+        "max": 46,
+        "bias": 1.0
+      },
+      "towerChance": 0.14,
+      "styles": {
+        "residential": 0.1,
+        "office": 0.4,
+        "glass": 0.5,
+        "old": 0
+      },
+      "shopChance": 0.85,
+      "balconyChance": 0.08,
+      "tankChance": 0.25,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.35,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8fa6b8",
+          "#a9bccb",
+          "#6f8597",
+          "#c4cfd8",
+          "#53687a",
+          "#9db3c2",
+          "#b8c2cc"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2f3b45",
+          "#3d4a57"
+        ],
+        "signs": [
+          "#111111",
+          "#f2efe6",
+          "#ff2e88",
+          "#2ee6ff",
+          "#ffd23a"
+        ],
+        "balcony": [
+          "#5a6670",
+          "#7f8a90"
+        ]
+      },
+      "minimapColor": "#4a5266"
+    },
+    {
+      "id": "financial",
+      "name": {
+        "en": "Financial District",
+        "bn": "ফিনান্সিয়াল ডিস্ট্রিক্ট"
+      },
+      "rect": {
+        "col": 0,
+        "row": 13,
+        "cols": 14,
+        "rows": 3
+      },
+      "subdivide": {
+        "x": 1,
+        "z": 1,
+        "laneWidth": 7
+      },
+      "lot": {
+        "min": 36,
+        "max": 64,
+        "gap": [
+          0.6,
+          2
+        ]
+      },
+      "density": 0.96,
+      "floors": {
+        "min": 20,
+        "max": 56,
+        "bias": 1.0
+      },
+      "towerChance": 0.16,
+      "styles": {
+        "residential": 0.05,
+        "office": 0.45,
+        "glass": 0.5,
+        "old": 0
+      },
+      "shopChance": 0.8,
+      "balconyChance": 0.08,
+      "tankChance": 0.15,
+      "wireStrands": 0,
+      "poles": false,
+      "streetTreeChance": 0.3,
+      "greenTreeDensity": 0.008,
+      "palette": {
+        "walls": [
+          "#8fa6b8",
+          "#a9bccb",
+          "#6f8597",
+          "#c4cfd8",
+          "#53687a",
+          "#9db3c2",
+          "#b8c2cc"
+        ],
+        "shutters": [
+          "#1f2a33",
+          "#2f3b45",
+          "#3d4a57"
+        ],
+        "signs": [
+          "#111111",
+          "#f2efe6",
+          "#ff2e88",
+          "#2ee6ff",
+          "#ffd23a"
+        ],
+        "balcony": [
+          "#5a6670",
+          "#7f8a90"
+        ]
+      },
+      "minimapColor": "#46505e"
+    }
+  ],
+  "areas": [
+    {
+      "id": "grand-green-park",
+      "type": "park",
+      "name": {
+        "en": "Grand Green Park",
+        "bn": "গ্র্যান্ড গ্রিন পার্ক"
+      },
+      "rects": [
+        {
+          "col": 4,
+          "row": 4,
+          "cols": 6,
+          "rows": 1
+        },
+        {
+          "col": 4,
+          "row": 5,
+          "cols": 2,
+          "rows": 2
+        },
+        {
+          "col": 8,
+          "row": 5,
+          "cols": 2,
+          "rows": 2
+        },
+        {
+          "col": 4,
+          "row": 7,
+          "cols": 6,
+          "rows": 2
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "park-reservoir",
+      "type": "water",
+      "name": {
+        "en": "The Reservoir",
+        "bn": "দ্য রিজারভয়ার"
+      },
+      "rects": [
+        {
+          "col": 6,
+          "row": 5,
+          "cols": 2,
+          "rows": 2
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "harbour-point-west",
+      "type": "park",
+      "name": {
+        "en": "Harbour Point Gardens",
+        "bn": "হারবার পয়েন্ট গার্ডেন"
+      },
+      "rects": [
+        {
+          "col": 4,
+          "row": 15,
+          "cols": 2,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "harbour-point-east",
+      "type": "plaza",
+      "name": {
+        "en": "Harbour Point Plaza",
+        "bn": "হারবার পয়েন্ট প্লাজা"
+      },
+      "rects": [
+        {
+          "col": 6,
+          "row": 15,
+          "cols": 2,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    },
+    {
+      "id": "riverside-pond",
+      "type": "pond",
+      "name": {
+        "en": "Riverside Pond",
+        "bn": "রিভারসাইড পুকুর"
+      },
+      "rects": [
+        {
+          "col": 0,
+          "row": 6,
+          "cols": 1,
+          "rows": 1
+        }
+      ],
+      "bridges": []
+    }
+  ],
+  "areaTypes": {
+    "park": {
+      "treeDensity": 0.022,
+      "minimapColor": "#3f7a3a"
+    },
+    "plaza": {
+      "treeDensity": 0.0015,
+      "minimapColor": "#9a9080"
+    },
+    "water": {
+      "minimapColor": "#3d7fb0"
+    },
+    "pond": {
+      "treeDensity": 0.016,
+      "inset": 16,
+      "minimapColor": "#3f7a3a"
+    }
+  },
+  "river": {
+    "id": "shoumik-harbour",
+    "name": {
+      "en": "Shoumik Harbour",
+      "bn": "সৌমিক হারবার"
+    },
+    "side": "south"
+  },
+  "reservedPlots": {
+    "list": []
+  }
+}

@@ -4,7 +4,7 @@ You are the lead developer of **Breaking City**, a browser-based 3D open-world g
 **Breaking School** and **Breaking Biology**, ed-tech brands in Bangladesh. The owner is not a
 programmer. Be practical, finish what you start, and keep the game runnable after every session.
 
-Build sessions are listed in `docs/SESSIONS.md`. **Current plan: `docs/ROADMAP-3.md` (read it first; `docs/ROADMAP-2.md` is done).** Content formats are in `docs/CONTENT_GUIDE.md`.
+Build sessions are listed in `docs/SESSIONS.md`. **Current plans: `docs/ROADMAP-3.md` (cities) and `docs/ROADMAP-4.md` (missions) — read both first; `docs/ROADMAP-2.md` is done.** Content formats are in `docs/CONTENT_GUIDE.md`.
 Always read `docs/GAME_SPEC.md`, `docs/CHANGELOG.md` and `docs/CHARACTER.md` (if present) first.
 
 ## Tech (do not change without the owner's approval)
@@ -69,8 +69,8 @@ docs/GAME_SPEC.md docs/SESSIONS.md docs/CONTENT_GUIDE.md docs/CHANGELOG.md docs/
 ```
 
 ## The game
-- Free-roam, no missions. Vice-City-inspired but fully original: no Rockstar names, logos,
-  fonts or music.
+- Free-roam open world **with optional missions** (owner-approved 2026-12-09, see "Missions"
+  below). Vice-City-inspired but fully original: no Rockstar names, logos, fonts or music.
 - City "Breaking City" = a compressed, simplified real Dhaka with real place names: Old Dhaka
   (Sir Salimullah Medical College, Ahsan Manzil, Lalbagh Fort, Sadarghat), Shahbag/Campus (Dhaka
   University, Curzon Hall, TSC, Shaheed Minar, Dhaka Medical College, BUET, Nilkhet,
@@ -105,6 +105,35 @@ player from `youtube-nocookie.com`, started only by the player's tap. **Players 
 YouTube** (owner 2026-12-02): they only browse the tabs the game offers (our channels' videos and
 Shorts, a "Popular Shorts" list the game picks with safe search strict, trending). Nowhere else embeds YouTube, nothing is
 earned while watching, and the game sends no watching data anywhere.
+
+## Missions (owner-approved 2026-12-09, never break)
+Missions are optional: the player can always ignore them and free-roam. Plan: `docs/ROADMAP-4.md`.
+- **Two kinds, both built from the same templates:**
+  1. **Story missions**: a short Shoumik campaign in chapters, with cutscenes (in-engine camera
+     shots + Bangla subtitles), played in order.
+  2. **Storyboard missions** (side jobs): short, repeatable missions made from ready-made
+     templates (delivery, race, chase, escape the police, taxi/rickshaw fare, takedown,
+     photo, escort…). New ones are added by filling a row of data, no code.
+- **Templates + data.** A mission is a list of steps from a fixed set of step types in
+  `data/missions.json` (later also a Google Sheet tab through the Content Service). Code lives in
+  `src/features/missions/` (one feature module); it talks to other features only through the
+  event bus. Bad mission rows are skipped and logged, never crash the game.
+- **Study comes first.** Missions unlock by passing lessons (Lesson Check / Quiz Class), e.g. a
+  story chapter opens after N lessons. Missions pay **small** Taka plus rewards money can't buy
+  (special cars, outfits, weapons, titles). Studying must stay the main way to earn Taka; all
+  rewards and unlock rules live in data.
+- **Content limits for every mission (story and side):** no political, religious, emotional
+  (tear-jerker / family tragedy / grief / revenge-for-a-loved-one) or romantic content, and no
+  sexual content. Keep it fun, light, action-and-comedy, like an action movie.
+- **Mosques are kept out of missions completely:** no mission step, marker, target, chase
+  route end, shoot-out, explosion or cutscene at or inside a mosque. Real institutions (colleges,
+  hospitals, Police HQ, Sangsad Bhaban) may be backdrops or start points but are never targets of
+  attacks, and no official logos or crests appear.
+- Vice-City-level action is allowed in missions (chases, shoot-outs, explosions) under the same
+  17+ and Blood On/Off rules. All mission NPCs are adults. All mission text (titles, briefings,
+  subtitles, objectives, results) is in `data/strings.json`-style en/bn fields, Bangla by default,
+  in the Bangla font, with Bangla digits for timers and Taka.
+- Missions are never paid for watching YouTube and never open YouTube by themselves.
 
 ## Controls
 Mobile: left joystick (move/steer); right-half drag = camera; buttons Attack/Shoot,

@@ -3,6 +3,8 @@
 The owner starts each session in Claude Code with a single line such as:
 `Do Session 1 from docs/SESSIONS.md.`
 Project rules are in `/CLAUDE.md` (loaded automatically). Do one session at a time.
+Later plans: `docs/ROADMAP-2.md` (done), `docs/ROADMAP-3.md` (cities), `docs/ROADMAP-4.md` (missions,
+start with `Do Session M1 from docs/ROADMAP-4.md.`).
 If a session is cut off, the next chat says: `Continue Session X from docs/CHANGELOG.md.`
 
 ---

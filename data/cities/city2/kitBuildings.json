@@ -1,0 +1,122 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/kitBuildings.json — the kit buildings of City 2's districts (towers in Midtown and the Financial District, apartments and houses Uptown) and the roof mix (more AC units, no solar, few dishes).",
+  "districts": {
+    "uptown": {
+      "groups": [
+        "buildings-uptown-west",
+        "buildings-uptown-east"
+      ],
+      "share": 0.45,
+      "minFloors": 3,
+      "maxFloors": 14,
+      "sets": {
+        "apartments": 3,
+        "blocks": 2,
+        "flatHouses": 1
+      }
+    },
+    "west-side": {
+      "groups": [
+        "buildings-west-side"
+      ],
+      "share": 0.55,
+      "minFloors": 5,
+      "maxFloors": 30,
+      "sets": {
+        "apartments": 2,
+        "blocks": 2,
+        "towers": 1
+      }
+    },
+    "park-side": {
+      "groups": [
+        "buildings-west-side",
+        "buildings-east-side"
+      ],
+      "share": 0.4,
+      "minFloors": 3,
+      "maxFloors": 12,
+      "sets": {
+        "blocks": 2,
+        "apartments": 1
+      }
+    },
+    "east-side": {
+      "groups": [
+        "buildings-east-side"
+      ],
+      "share": 0.55,
+      "minFloors": 5,
+      "maxFloors": 32,
+      "sets": {
+        "apartments": 2,
+        "blocks": 2,
+        "towers": 2
+      }
+    },
+    "midtown": {
+      "groups": [
+        "buildings-midtown"
+      ],
+      "share": 0.6,
+      "minFloors": 8,
+      "maxFloors": 60,
+      "sets": {
+        "towers": 5,
+        "blocks": 1
+      }
+    },
+    "financial": {
+      "groups": [
+        "buildings-financial"
+      ],
+      "share": 0.6,
+      "minFloors": 8,
+      "maxFloors": 70,
+      "sets": {
+        "towers": 5,
+        "blocks": 1
+      }
+    }
+  },
+  "roof": {
+    "mix": {
+      "uptown": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      },
+      "west-side": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      },
+      "park-side": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      },
+      "east-side": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      },
+      "midtown": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      },
+      "financial": {
+        "ac": 6,
+        "dish": 1,
+        "solar": 0,
+        "tank": 0
+      }
+    }
+  }
+}

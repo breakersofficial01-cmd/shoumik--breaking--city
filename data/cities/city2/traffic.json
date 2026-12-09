@@ -1,0 +1,123 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/traffic.json — City 2's traffic: lots of yellow cabs (no company name on them), no rickshaws or CNGs; a jam at Neon Square. Lists of weights MERGE with the shared ones, so rickshaw and cng are set to 0 in default.",
+  "mix": {
+    "default": {
+      "density": 0.8,
+      "types": {
+        "taxi": 5,
+        "sedan": 4,
+        "suv": 2,
+        "pickup": 1,
+        "truck": 1,
+        "bus": 1,
+        "motorbike": 1,
+        "classic": 0.5,
+        "rickshaw": 0,
+        "cng": 0
+      }
+    },
+    "uptown": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 4,
+        "suv": 2,
+        "hatchback": 2,
+        "bus": 1,
+        "motorbike": 1,
+        "bicycle": 1,
+        "pickup": 1,
+        "microbus": 1,
+        "classic": 1
+      }
+    },
+    "west-side": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 4,
+        "suv": 2,
+        "hatchback": 1,
+        "bus": 1,
+        "motorbike": 1,
+        "sports": 0.5,
+        "luxury": 0.5,
+        "pickup": 1
+      }
+    },
+    "park-side": {
+      "density": 0.7,
+      "types": {
+        "taxi": 6,
+        "sedan": 3,
+        "suv": 2,
+        "bicycle": 1,
+        "bus": 1,
+        "luxury": 1,
+        "classic": 1
+      }
+    },
+    "east-side": {
+      "density": 0.85,
+      "types": {
+        "taxi": 6,
+        "sedan": 4,
+        "suv": 2,
+        "luxury": 1,
+        "sports": 0.5,
+        "bus": 1,
+        "microbus": 1
+      }
+    },
+    "midtown": {
+      "density": 1.0,
+      "types": {
+        "taxi": 10,
+        "sedan": 3,
+        "suv": 2,
+        "bus": 2,
+        "luxury": 1,
+        "sports": 1,
+        "police_pickup": 0.5,
+        "police_jeep": 0.4,
+        "ambulance": 0.3,
+        "truck": 0.5
+      }
+    },
+    "financial": {
+      "density": 1.0,
+      "types": {
+        "taxi": 9,
+        "sedan": 4,
+        "suv": 2,
+        "luxury": 2,
+        "sports": 1,
+        "bus": 1,
+        "police_jeep": 0.4,
+        "truck": 0.5
+      }
+    }
+  },
+  "riderArchetypes": {
+    "bicycle": {
+      "shirt_pant_man": 2,
+      "genz_jacket": 2,
+      "office_man": 1
+    }
+  },
+  "jams": [
+    {
+      "id": "neon-square",
+      "name": {
+        "en": "Neon Square",
+        "bn": "নিয়ন স্কয়ার"
+      },
+      "col": 7,
+      "row": 12,
+      "radius": 75,
+      "speedFactor": 0.5,
+      "greenFactor": 0.6,
+      "extraVehicles": 1.5
+    }
+  ]
+}

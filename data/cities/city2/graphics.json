@@ -1,0 +1,17 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/graphics.json — the night-neon New York mood: a little more bloom and neon, cooler colour grade.",
+  "bloom": {
+    "strength": 0.68,
+    "radius": 0.55
+  },
+  "grade": {
+    "saturation": 1.16,
+    "contrast": 1.09,
+    "warmth": -0.02,
+    "vignette": 0.34
+  },
+  "neon": {
+    "glow": 2.7,
+    "sign": 1.45
+  }
+}

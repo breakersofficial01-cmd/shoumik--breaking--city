@@ -1,0 +1,6 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/dayNight.json — no load-shedding here.",
+  "loadShedding": {
+    "enabled": false
+  }
+}

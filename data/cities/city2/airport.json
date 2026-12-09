@@ -1,0 +1,63 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/airport.json — only the names and the sightseeing loop over City 2 change; the airport is built on the 'airport' pad of data/cities/city2/terrain.json, Lakeside Airstrip on 'town'.",
+  "flights": {
+    "line": {
+      "en": "Skyline Air flight",
+      "bn": "স্কাইলাইন এয়ার ফ্লাইট"
+    },
+    "via": {
+      "airport-town": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          8,
+          5.5
+        ],
+        [
+          9.5,
+          0.5
+        ]
+      ],
+      "town-airport": [
+        [
+          8,
+          1
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          1.5,
+          5
+        ],
+        [
+          -2.5,
+          1
+        ]
+      ]
+    }
+  },
+  "airport": {
+    "name": {
+      "en": "Shoumik City International Airport",
+      "bn": "সৌমিক সিটি আন্তর্জাতিক বিমানবন্দর"
+    }
+  },
+  "town": {
+    "name": {
+      "en": "Lakeside Airstrip",
+      "bn": "লেকসাইড এয়ারস্ট্রিপ"
+    }
+  }
+}

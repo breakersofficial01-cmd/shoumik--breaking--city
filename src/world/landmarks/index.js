@@ -38,6 +38,7 @@ import { hotel } from './hotels.js';
 import { heliTower } from './heliTower.js';
 import { villa } from './villa.js';
 import { mosque, hangoutPlaza } from './community.js';
+import { statue } from './statue.js';
 
 export const BUILDERS = {
   sangsad, shaheedMinar, shaplaChattar, curzonHall, dhakaUniversity, tsc, dhakaMedical, buet,
@@ -55,6 +56,8 @@ export const BUILDERS = {
   coachingCentre: breakingCampus,
   liveKitchen: hotel, musicCafe: hotel, nightLounge: hotel,
   mosque, hangoutPlaza,
+  // Roadmap 3 C5: Shoumik City's harbour statue (on its own island, placed with `at`).
+  statue,
 };
 const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
 const WORLD_SITE = { cx: 0, cz: 0, y: 0, angle: 0 };
@@ -106,6 +109,10 @@ export class Landmarks {
         if (!piece || piece.kind !== KIND.BLOCK || piece.landmark !== place.id) { log.warn(`landmark "${place.id}": block ${lm.block} is not free`); continue; }
         Object.assign(site, { cx: piece.x + piece.w / 2, cz: piece.z + piece.d / 2, y: piece.y, half: piece.w / 2 - sw, piece });
         this.plantTrees(site);
+      } else if (Array.isArray(lm.at)) {
+        // Roadmap 3 C5: a landmark at a free spot [col, row] in junction units (may be outside
+        // the city, e.g. Shoumik City's statue on its island in the harbour). No plot, no trees.
+        Object.assign(site, { cx: layout.jx(lm.at[0]), cz: layout.jz(lm.at[1]), y: 0, half: lm.half || 30 });
       } else {
         const pieces = layout.pieces.filter((p) => p.area && p.area.id === lm.area);
         if (!pieces.length) { log.warn(`landmark "${place.id}": area "${lm.area}" not found`); continue; }

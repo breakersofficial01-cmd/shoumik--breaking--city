@@ -1,0 +1,170 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5) — a PATCH over data/world.json (data/cities.json → patches): only the numbers written here change. Own seed, a 14 x 16 grid (no growth: origin 0,0, anchor = the whole grid), wooden water towers on the roofs, a cooler blue-violet New York dusk with pink clouds, and two stunt ramps in Grand Green Park.",
+  "seed": 20261209,
+  "grid": {
+    "cols": 14,
+    "rows": 16,
+    "origin": {
+      "col": 0,
+      "row": 0
+    },
+    "anchor": {
+      "cols": 14,
+      "rows": 16
+    }
+  },
+  "props": {
+    "tank": {
+      "style": "tower",
+      "radius": 1.45,
+      "height": 4.6,
+      "minFloors": 5,
+      "colors": [
+        "#8a5a3a",
+        "#7a4e33",
+        "#94684a",
+        "#6e4a34",
+        "#5d4a3c"
+      ]
+    },
+    "tree": {
+      "models": {
+        "districts": {
+          "uptown": {
+            "coconutPalm": 0,
+            "plane": 4,
+            "oak": 3,
+            "maple": 3,
+            "beech": 2,
+            "fruitTree": 0
+          },
+          "west-side": {
+            "coconutPalm": 0,
+            "plane": 4,
+            "maple": 3,
+            "oak": 2,
+            "fruitTree": 0
+          },
+          "east-side": {
+            "coconutPalm": 0,
+            "plane": 4,
+            "maple": 3,
+            "birch": 2,
+            "fruitTree": 0
+          },
+          "park-side": {
+            "coconutPalm": 0,
+            "oak": 4,
+            "maple": 4,
+            "beech": 3,
+            "willow": 2,
+            "fruitTree": 0
+          },
+          "midtown": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "hornbeam": 2,
+            "fruitTree": 0
+          },
+          "financial": {
+            "coconutPalm": 0,
+            "plane": 5,
+            "hornbeam": 2,
+            "fruitTree": 0
+          }
+        },
+        "weights": {
+          "coconutPalm": 0,
+          "fruitTree": 0,
+          "lowpolySakura01": 0.6,
+          "lowpolySakura02": 0.6,
+          "lowpolySakura03": 0.6
+        }
+      }
+    }
+  },
+  "water": {
+    "riverColor": "#4f6f7c",
+    "lakeColor": "#3f6f86"
+  },
+  "sky": {
+    "top": "#1d2357",
+    "upper": "#4a3f8f",
+    "middle": "#e0688f",
+    "horizon": "#ffaa70",
+    "painted": {
+      "stops": [
+        [
+          -1,
+          "#1a1426"
+        ],
+        [
+          0.0,
+          "#c9687a"
+        ],
+        [
+          0.03,
+          "#e27052"
+        ],
+        [
+          0.09,
+          "#f08a4a"
+        ],
+        [
+          0.2,
+          "#c46a7e"
+        ],
+        [
+          0.38,
+          "#7a4f8a"
+        ],
+        [
+          0.62,
+          "#3f3a78"
+        ],
+        [
+          1,
+          "#151a3e"
+        ]
+      ],
+      "glow": {
+        "color": "#ff6a5a"
+      },
+      "clouds": {
+        "lit": "#ff8a6a",
+        "shade": "#4a3460",
+        "rim": "#ffc8a0",
+        "cover": 0.48,
+        "seed": 9.1
+      }
+    }
+  },
+  "light": {
+    "skyColor": "#9aa6e6",
+    "ambientColor": "#c89ad6",
+    "groundColor": "#7a6a7a"
+  },
+  "fog": {
+    "color": "#b8708a"
+  },
+  "ramps": {
+    "list": [
+      {
+        "id": "grand-park-east-west",
+        "at": [
+          7,
+          7.45
+        ],
+        "heading": 90
+      },
+      {
+        "id": "grand-park-north-south",
+        "at": [
+          4.5,
+          8.3
+        ],
+        "heading": 0
+      }
+    ]
+  }
+}

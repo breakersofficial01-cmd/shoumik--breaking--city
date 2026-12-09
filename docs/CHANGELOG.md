@@ -2347,3 +2347,45 @@ with the models in "animals" (all of them).
 - `tools/people-check.js`: `--ids a,b` photographs only those bodies, `--dist` = camera distance,
   plus an idle row.
 - Tested headless: people-check (mixamo, police) and smoke-test pass with no console errors.
+
+## 2026-12-09 — Missions allowed (rules only, no code)
+- Owner approved missions. `CLAUDE.md`: "Free-roam, no missions" replaced by optional missions,
+  and a new "Missions" rules section: story missions (campaign + cutscenes) and storyboard
+  missions (template side jobs) built from the same step templates in `data/missions.json`;
+  unlocked by lessons; small Taka + unique rewards so studying stays the main income; no
+  political, religious, emotional or romantic content; mosques kept out of missions completely;
+  real institutions never attack targets; all mission text in Bangla by default.
+- New plan `docs/ROADMAP-4.md` (sessions M1–M7). `GAME_SPEC.md`, `SESSIONS.md`, `NEXT.md` point to it.
+- No game code changed; the game plays exactly as before.
+
+## 2026-12-09 — Roadmap 3 C5: Shoumik City (City 2, New York look)
+- **A second city you can travel to.** Shoumik City (সৌমিক সিটি) is built: an original New-York-style
+  city, 14 × 16 blocks, no real names, logos or brands. Unlock it for ৳15,000 at any travel counter,
+  then fly, take the train, the ship, a helicopter or drive through the toll plaza.
+- **What it looks like**: long straight avenues; glass towers in Midtown and the Financial District,
+  brick walk-ups with wooden **water towers** on the roofs in Uptown; the big **Grand Green Park** with
+  a reservoir; the **Skyline Elevated** train on pillars (5 stations); **subway entrances** on the
+  sidewalks; **steam** rising from street vents and striped stacks; **yellow cabs** everywhere (no company
+  name); English shop signs; a cooler night-neon colour grade; no electric poles or tangled wires.
+- **The harbour**: the **Statue of Learning** (a robed graduate raising a glowing open book, code-built)
+  on its own island, the Harbour Ferry, piers, the Harbour Bridge and the Shoumik Railway.
+- **Places**: Breaking School and Breaking Biology Institution (enter → classroom → Class Mode in
+  Bangla, same lessons and money rules), Neon Square (Gen-Z dancers at night), Skyline Hotel, the
+  Harbour Jazz Kitchen (live band), three helipad towers, Police HQ, City Hospital, Museum Mile.
+  Hired rides here are yellow cabs (৳150 to any place). Three homes to buy (৳15,000 / ৳90,000 / ৳250,000).
+- **Arrival points**: airport, Central Station, Harbour Ferry Terminal, Financial Heliport tower and
+  the toll plaza on the Northern Turnpike.
+- **Posters** can now be limited to cities (`data/posters.json → cities`); the current three posters
+  show in every city.
+- **For future missions** (data only, no mission code): Grand Avenue (race), Grand Green Park (chase on
+  foot), Harbour Ferry Terminal (boat chase) and Financial Heliport (helicopter pickup) are tagged
+  `missionSpot` in City 2's places.
+- **Breaking City is unchanged** (checked against main: every place, slot, station and building in the
+  same spot). City 2's files (~90 KB) download only on the first trip there.
+- Code: city **patches** (`data/cities.json → patches`, `config.js → mergePatch`), landmarks off the
+  grid (`at`), `landmarks/statue.js`, feature `streetExtras` (subways + steam), water-tower roofs,
+  `poles: false` districts, English-only signs, `posters → cities`. New check `tools/city2-check.js`;
+  `city-check` / `grow-check` no longer expect an old save version.
+- Tested headless: city2-check (45 checks), smoke-test, city-check, travel-check (plane, train and
+  helicopter into City 2, car and ship back), grow-check against main, c4-check — all pass with no
+  console errors. City 2 draws ~245 draw calls / 415k triangles a frame (Breaking City ~430).

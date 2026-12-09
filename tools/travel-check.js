@@ -9,7 +9,7 @@
 //    airport counter of city2 with the fare paid.
 // 4. A car trip back from the toll plaza: he arrives driving the same kind of car.
 // 5. Photos of the trip screen for every mode (train, ship, helicopter too).
-// Fails on any console error. city2 has no data of its own yet, so it is a copy of Breaking City.
+// Fails on any console error. city2 = Shoumik City (Roadmap 3 C5, its own data in data/cities/city2/).
 
 const http = require('http');
 const fs = require('fs');

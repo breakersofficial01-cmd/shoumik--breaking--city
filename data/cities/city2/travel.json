@@ -1,0 +1,71 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/travel.json. counters = the travel counters of City 2, which are also its ARRIVAL POINTS (arriving by plane = the airport, train = Central Station platform, ship = the Harbour Ferry Terminal, helicopter = the Financial Heliport Tower roof, car = the toll plaza on the Northern Turnpike). Same anchor types as Breaking City.",
+  "counters": [
+    {
+      "id": "airport",
+      "mode": "plane",
+      "anchor": {
+        "type": "airportTicket",
+        "field": "airport"
+      },
+      "offset": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "central-station",
+      "mode": "train",
+      "anchor": {
+        "type": "railStation",
+        "station": "rail-central"
+      },
+      "offset": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "ferry-terminal",
+      "mode": "ship",
+      "anchor": {
+        "type": "launchGhat",
+        "ghat": "ferry-terminal"
+      },
+      "offset": [
+        9,
+        0
+      ]
+    },
+    {
+      "id": "financial-heliport",
+      "mode": "heli",
+      "anchor": {
+        "type": "heliRoof",
+        "tower": "financial-heliport"
+      },
+      "offset": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "toll-north",
+      "mode": "car",
+      "anchor": {
+        "type": "highway",
+        "highway": "northern-highway",
+        "at": 0.35
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "tollPlaza": {
+    "canopyColor": "#2f4f9e",
+    "stripeColor": "#ffd23a",
+    "signColor": "#0b1f3d"
+  }
+}

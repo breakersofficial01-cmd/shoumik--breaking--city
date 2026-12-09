@@ -174,7 +174,10 @@ export function validatePlaces(raw) {
     const lm = p.landmark;
     if (lm && typeof lm === 'object') {
       const blockOk = Array.isArray(lm.block) && lm.block.length === 2 && lm.block.every((n) => Number.isInteger(n));
-      if (!isText(lm.type) || (!blockOk && !isText(lm.area))) skipped.push({ id: `${label} / landmark`, reason: 'landmark needs a type and a block [col,row] or an area' });
+      // Roadmap 3 C5: or a free spot `at` [col, row] (fractions allowed, may be outside the city).
+      const atOk = !blockOk && Array.isArray(lm.at) && lm.at.length === 2 && lm.at.every((n) => Number.isFinite(n));
+      if (isText(lm.type) && atOk) landmark = { type: lm.type.trim(), block: null, area: null, at: lm.at, half: Number.isFinite(lm.half) ? lm.half : null, facing: SIDES.includes(lm.facing) ? lm.facing : 'S', clear: null };
+      else if (!isText(lm.type) || (!blockOk && !isText(lm.area))) skipped.push({ id: `${label} / landmark`, reason: 'landmark needs a type and a block [col,row], an area or a spot at [col,row]' });
       else if (blockOk && blocks.has(lm.block.join(','))) skipped.push({ id: `${label} / landmark`, reason: `block ${lm.block.join(',')} already has a landmark` });
       else {
         if (blockOk) blocks.add(lm.block.join(','));
@@ -214,12 +217,16 @@ export function validatePosters(raw) {
     let districts = 'all';
     if (Array.isArray(p.districts)) districts = p.districts.filter(isText).map((d) => d.trim());
     else if (isText(p.districts) && p.districts.trim() !== 'all') districts = p.districts.split(',').map((d) => d.trim()).filter(Boolean);
+    // Roadmap 3 C5: cities = 'all' (default) or city ids (list or "breaking,city2").
+    let cities = 'all';
+    if (Array.isArray(p.cities)) cities = p.cities.filter(isText).map((c) => c.trim());
+    else if (isText(p.cities) && p.cities.trim() !== 'all') cities = p.cities.split(',').map((c) => c.trim()).filter(Boolean);
     const weight = Number(p.weight);
     seen.add(p.id);
     items.push({
       id: p.id.trim(), image: p.image.trim(), shape, link,
       startDate: isText(p.startDate) ? p.startDate.trim() : '', endDate: isText(p.endDate) ? p.endDate.trim() : '',
-      districts, weight: Number.isFinite(weight) && weight > 0 ? weight : 1, active: p.active !== false,
+      districts, cities, weight: Number.isFinite(weight) && weight > 0 ? weight : 1, active: p.active !== false,
     });
   });
   return { items, defaults: raw?.settings || {}, skipped };

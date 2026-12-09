@@ -74,6 +74,12 @@ export class SignAtlas {
         ctx.font = `700 ${s}px ${font}`;
         while (ctx.measureText(text).width > maxW && s > 10) { s -= 2; ctx.font = `700 ${s}px ${font}`; }
       };
+      if (!n.bn) {
+        // Roadmap 3 C5: an English-only name (City 2's signs) fills the board in the English font.
+        fit(n.en.toUpperCase(), fontStack('en'), Math.round(ch * 0.5), cw * 0.9);
+        ctx.fillText(n.en.toUpperCase(), x + cw / 2, y + ch * 0.53);
+        return;
+      }
       fit(n.bn, fontStack('bn'), Math.round(ch * (two ? 0.5 : 0.62)), cw * 0.9);
       ctx.fillText(n.bn, x + cw / 2, y + ch * (two ? 0.38 : 0.53));
       if (two) {

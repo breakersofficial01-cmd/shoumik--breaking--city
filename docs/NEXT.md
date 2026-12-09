@@ -294,8 +294,8 @@
   ground, ripples on water, people ducking under a landing helicopter.
 - A searchlight on his helicopter at night; a camera button that looks straight down for landing.
 - Helicopter tours: a passenger seat, a sightseeing ride from a tower to Sadarghat for a fare.
-- Hover over the river and lower a rope to pick up a crate (a mission-free "job" for Taka is off
-  the rules — keep it as sightseeing / photos only).
+- Hover over the river and lower a rope to pick up a crate (was off the rules; since 2026-12-09
+  missions are allowed, so this can become a storyboard mission in `docs/ROADMAP-4.md`).
 - Police / army helicopters that chase him in the air at 4–5 stars and try to force him down;
   missiles from the army at the 5-star army level (S8 rules).
 - More pads: the hotels' roofs (Breaking Hotel, Shoumik's Culinary), the airport (S10), the
@@ -475,3 +475,12 @@
 - A Settings slider for the Apache view distance (`data/camera.json → gunship.distance`) for players who
   want the helicopter bigger on screen.
 - Police HQ fight: officers could take cover behind the front desk; a lockdown of the HQ door.
+
+## Ideas noted 2026-12-09 (Shoumik City, C5)
+- A ferry stop at the Statue of Learning island (walk around the pedestal, photo spot for reels).
+- Walk-down subway: entrances lead to a small underground platform with a train ride between two of them.
+- City 2 posters of its own (e.g. a Neon Square LED ad for Breaking School) with `cities: ["city2"]`.
+- Real GLB yellow-cab model with a roof light; hot-dog / pretzel carts and food trucks as street stalls.
+- Rooftop helicopter pickup and the Grand Avenue race as the first City 2 side missions (Roadmap 4).
+- Lighter fog for City 2 at dusk so the skyline shows from the statue (`data/cities/city2/world.json → fog`).
+

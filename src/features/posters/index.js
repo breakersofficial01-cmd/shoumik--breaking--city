@@ -22,7 +22,7 @@ import { planSlots } from './slots.js';
 import { buildFrames, cullFrames } from './frames.js';
 import { PosterLibrary } from './library.js';
 import { VehiclePosters } from './vehicles.js';
-import { todayString, dayNumber, isLive, eligible, weightedPick, playlist } from './schedule.js';
+import { inCity, todayString, dayNumber, isLive, eligible, weightedPick, playlist } from './schedule.js';
 
 let game = null;
 let cfg = null;         // data/posterSlots.json
@@ -53,7 +53,7 @@ function pickFor(shape, district, seed) {
 /** Work out what every slot shows (start of game, every minute, after midnight). */
 function schedule() {
   today = todayString();
-  live = game.content.get('posters').filter((p) => isLive(p, today));
+  live = game.content.get('posters').filter((p) => isLive(p, today) && inCity(p, game.cityId));
   for (const p of live) library.register(p.id, p.image);
   slots.forEach((s, i) => {
     if (s.kind === 'led') {
@@ -201,7 +201,7 @@ export default {
     root.add(frames);
     vehicles = new VehiclePosters(g, cfg.vehicles, pickFor);
     // Read-only handle for debug tools (tools/poster-check.js) and later features.
-    g.posters = { get slots() { return slots; }, get vehicleSlots() { return vehicles.slots; }, get target() { return target; }, library };
+    g.posters = { get slots() { return slots; }, get live() { return live; }, get vehicleSlots() { return vehicles.slots; }, get target() { return target; }, library };
     schedule();
     const counts = {};
     for (const s of slots) counts[s.kind] = (counts[s.kind] || 0) + 1;

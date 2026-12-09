@@ -69,7 +69,10 @@
     "homes": {
       "old-dhaka-mess": 12000,
       "dhanmondi-flat": 60000,
-      "gulshan-house": 200000
+      "gulshan-house": 200000,
+      "uptown-walkup": 15000,
+      "harbour-loft": 90000,
+      "park-penthouse": 250000
     },
     "weapons": {
       "bat": 1200,

@@ -1,0 +1,9 @@
+{
+  "_comment": "Shoumik City (Roadmap 3 C5): a PATCH over data/economy.json — the hospital place used after WASTED, and the yellow-cab ride fare.",
+  "wasted": {
+    "hospitalPlace": "city-hospital"
+  },
+  "rides": {
+    "taxi": 150
+  }
+}
