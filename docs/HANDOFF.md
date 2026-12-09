@@ -1868,8 +1868,59 @@ pictures are painted on canvases (`textures.js`), so nothing goes in `data/strea
   - Tests: part A3 `tools/missions-check/m2.mjs` (fake actors; a scripted player that plays every
     side job), part B2 `tools/missions-check/browser-m2.js`. The glue test (A2) stubs the fleet /
     crowd modules (`hooks.mjs` → `stub-fleet.mjs`), so actors is null there.
-- **Not done yet** (planned): cutscenes (M3), story chapters (M4), gang members on foot
+- **Not done yet** (planned): story chapters (M4), gang members on foot
   for `eliminate` (only cars now), titles on the profile card (NEXT.md).
+
+## 12z10. Cutscenes (Roadmap 4, M3)
+- **Two step types** `steps/cutscene.js` (`cinematic: true`) and `steps/dialogue.js`. They hold no logic:
+  they call the **director** through `ctx.cutscene` (`play(step, { instant })` / `say(step, { instant })` /
+  `isDone(scene)`), passed to `MissionRunner` as `cutscene`. While a cinematic step runs the runner stops
+  the step + mission clocks and the area rule; `finish()` / `fail()` call `cutscene.stop()` (a last
+  `wait: false` dialogue may finish its lines) and `actors.clear(true)`.
+- **Director** `src/features/missions/cutscene.js` (`createDirector(game, settings, { actors, resolve })`,
+  made in `index.js`, `.director` in the debug API). One scene at a time; a cutscene replaces a running
+  dialogue. First frame of a scene (`enter`): spawn the cast, `game.input.block('cutscene', true)`,
+  `player:freeze`, `body.cutscene-on` (CSS hides everything in `#ui` except `.cutscene-layer` and
+  `.overlay`), bars, Skip, `game.cameraRig.director = applyCamera`. `finish(skipped)`: the remaining shot
+  actions run **instant** (walks / drives snap to their marks), `end.player` (teleport; if he sits in a
+  vehicle → `vehicle:forceExit` first, the rest waits until he is on foot: `onFoot(fn)`), `end.keep`
+  → `actors.keep(h)`, then everything is given back and the camera eases out (`blendOut`) to the chase
+  view (the rig's yaw is reset behind him). `stop()` = no end positions. Events: `cutscene:started
+  { id }`, `cutscene:ended { id, skipped }`.
+- **Camera hook** `src/entities/chaseCamera.js`: `update()` = `updateChase()` (the old update) then
+  `this.director?.(camera, dt)`. The director reads the chase pose the chase camera just set, so it can
+  blend in (`blendIn`) and out from it. Shot change = hard cut unless `shot.blend`.
+- **Pure maths** `cutsceneShots.js` (Node-tested): `resolvePos(spec, env)` (place / at / actor +
+  offset, y above ground; place offsets are [east, north], actor offsets [right, forward]),
+  `shotPose(camera, t, sec, env, C)` for fixed / orbit / follow / pan, `SceneClock` (shots, timed lines,
+  `tap` lines wait, `tap()` = next line / end of shot), `lineSeconds` (from the text length).
+- **Screen** `cutsceneUi.js`: bars, subtitle box (speaker + line via `pickName`, font `var(--font-ui)`),
+  Skip (`cutscene.skip`), tap hint (`cutscene.tap`); tapping the layer = next line. Styles at the end of
+  `src/ui/missions.css`. Esc / Space skip (window keydown in the director).
+- **Actors** (`actors.js`): people now have an `Animator` (so real 3D bodies on Medium/High, walking);
+  new `walkTo / face / act / place / placeVehicle / vehicleId / personInfo / keep`, `info()` has
+  `heading`, `clear(all)`. A whole cutscene vehicle he sat in is removed as soon as he is on foot.
+  New poses `wave` + `talk` (`animActions.js`; 3D: `data/people.json → actions`, Shoumik's GLB:
+  `data/player.json`).
+- **Engine bits:** `Input.block(reason, on)` / `.blocked` (stick, buttons, look and input:* events off);
+  `vehicle:board { id, passenger }` → `boarding.boardNow(v, passenger)` (sit at once).
+- **Validator** `src/content/cutsceneValidator.js` (`cleanScene`, `sceneTexts`), called from
+  `missionValidator.cleanStep`. Every place / junction position goes through `cleanSpot` (mosque guard);
+  offsets capped by `settings.cutscene.maxOffset`; subtitles + speaker names in the banned-words check.
+  Rows with `"debugOnly": true` are kept only with `validateMissions(…, { debug: true })` (index.js passes
+  `debug.enabled`).
+- **Save / resume:** nothing of a scene is saved. A reload with the mission on a cutscene / dialogue step
+  starts it with `ctx.resumed` → `instant`: the end state is applied on the first frame and the mission
+  goes on (no camera, bars or blocked input).
+- **Data:** `settings.cutscene` (blend times, default heights / distances, line timing, limits, poses),
+  `settings.actors.walkSpeed / runSpeed`; demo row `story.demo.cutscene` (debugOnly). Strings
+  `cutscene.skip`, `cutscene.tap`, `mission.obj.cutscene`, `mission.obj.dialogue`.
+- **Tests:** part A4 `tools/missions-check/m3.mjs` (Node), part B3 `tools/missions-check/browser-m3.js`
+  (browser; `--only cutscene` runs B3 alone).
+- **Writing a scene (M4):** keep actor marks within a block of the step's `place`; use `follow` for
+  moving vehicles, `fixed` with actor-relative spots for faces (`{ actor, offset: [1.5, 4], y: 1.9 }` looks
+  at a person from the front); give every line `sec` or let the length decide; end with `end.player` so
+  the player never ends up inside a shop.
 
 ## 13. Notes for the next sessions (historical)
 - **Session 4 is done** (the old notes below are kept for reference).

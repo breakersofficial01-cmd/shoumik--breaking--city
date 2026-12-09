@@ -214,7 +214,39 @@
       "ignoreSignals": true,
       "stopBack": 8,
       "cleanupDistance": 90,
-      "person": "office_man"
+      "person": "office_man",
+      "walkSpeed": 1.4,
+      "runSpeed": 4.5
+    },
+    "_cutscene": "Roadmap 4 M3 cutscenes (src/features/missions/cutscene.js). blendIn / blendOut = seconds the camera eases from / back to the chase camera. cameraY / lookY = default height (m) of camera spots / look-at spots. Subtitle line time when a line has no sec: lineBaseSec + lineCharSec per letter, at most lineMaxSec. shotSec = a shot with no sec and no lines. driveCruise = share of a vehicle's cruise speed while it drives to its mark. maxOffset = the biggest offset (m) a scene position may have (keeps every spot near its guarded place). poses = what actors may play.",
+    "cutscene": {
+      "blendIn": 0.6,
+      "blendOut": 0.7,
+      "cameraY": 3,
+      "lookY": 1.4,
+      "orbitRadius": 12,
+      "orbitHeight": 5,
+      "orbitSpeed": 12,
+      "followDistance": 6,
+      "followHeight": 2.4,
+      "lineBaseSec": 1.4,
+      "lineCharSec": 0.055,
+      "lineMaxSec": 7,
+      "shotSec": 3,
+      "driveCruise": 0.7,
+      "maxOffset": 40,
+      "maxActors": 8,
+      "maxShots": 20,
+      "maxLines": 20,
+      "poses": [
+        "wave",
+        "talk",
+        "clap",
+        "shout",
+        "dance",
+        "cower",
+        "sit"
+      ]
     }
   },
   "_templates": "Templates (M2): ready-made step lists with BLANKS in {curly brackets}. A side job names a template and fills the blanks in `fill` (docs/CONTENT_GUIDE.md → Missions). `blanks` = must be filled; `defaults` = used when not filled; `area` = the mission-area fail rule on (true) or off (false).",
@@ -1193,6 +1225,238 @@
         {
           "type": "loseWanted",
           "timeLimit": 180
+        }
+      ]
+    },
+    {
+      "id": "story.demo.cutscene",
+      "kind": "story",
+      "city": "breaking",
+      "debugOnly": true,
+      "_comment": "TEST ONLY (Roadmap 4 M3): shows every cutscene feature. Kept only with ?debug=1 (debugOnly). Not the real chapter 1 (that is M4, script needs the owner's approval).",
+      "title": {
+        "bn": "ডেমো: টিএসসির ফুচকা",
+        "en": "Demo: Fuchka at TSC"
+      },
+      "brief": {
+        "bn": "পরীক্ষার দৃশ্য: শৌমিক রিকশায় টিএসসিতে আসে, ফুচকা মামার সাথে মজার কথা, তারপর কার্জন হলে যাও।",
+        "en": "Test scene: Shoumik rides a rickshaw to TSC, a funny chat with the fuchka seller, then go to Curzon Hall."
+      },
+      "giver": {
+        "place": "tsc",
+        "corner": "NE"
+      },
+      "unlock": {
+        "lessonsPassed": 0
+      },
+      "reward": {
+        "cash": 0,
+        "items": []
+      },
+      "repeatable": true,
+      "cooldownMin": 0,
+      "steps": [
+        {
+          "type": "cutscene",
+          "place": "tsc",
+          "actors": [
+            {
+              "id": "shoumik",
+              "player": true
+            },
+            {
+              "id": "rick",
+              "vehicle": "rickshaw",
+              "at": {
+                "place": "tsc",
+                "offset": [
+                  0,
+                  40
+                ]
+              },
+              "face": {
+                "place": "tsc"
+              },
+              "board": true
+            },
+            {
+              "id": "vendor",
+              "person": "hawker",
+              "at": {
+                "place": "tsc",
+                "corner": "SE",
+                "offset": [
+                  1.5,
+                  0
+                ]
+              },
+              "face": "rick",
+              "act": "talk"
+            }
+          ],
+          "shots": [
+            {
+              "camera": {
+                "type": "orbit",
+                "around": {
+                  "place": "tsc"
+                },
+                "radius": 22,
+                "height": 9,
+                "speed": 8,
+                "angle": 20
+              },
+              "sec": 4,
+              "do": [
+                {
+                  "actor": "rick",
+                  "driveTo": {
+                    "place": "tsc",
+                    "offset": [
+                      0,
+                      10
+                    ]
+                  }
+                }
+              ],
+              "lines": [
+                {
+                  "text": {
+                    "bn": "টিএসসি, বিকেল পাঁচটা। চা, ফুচকা আর গল্পের সময়।",
+                    "en": "TSC, five in the afternoon. Time for tea, fuchka and gossip."
+                  },
+                  "sec": 4
+                }
+              ]
+            },
+            {
+              "camera": {
+                "type": "follow",
+                "actor": "rick",
+                "side": "beside",
+                "distance": 5,
+                "height": 2.2
+              },
+              "sec": 5,
+              "lines": [
+                {
+                  "speaker": {
+                    "bn": "শৌমিক",
+                    "en": "Shoumik"
+                  },
+                  "text": {
+                    "bn": "মামা, একটু জোরে চালান! ক্লাসে দেরি হয়ে যাচ্ছে!",
+                    "en": "Faster, mama! I'm late for class!"
+                  },
+                  "sec": 2.5
+                },
+                {
+                  "speaker": {
+                    "bn": "রিকশাওয়ালা মামা",
+                    "en": "Rickshaw driver"
+                  },
+                  "text": {
+                    "bn": "মামা, এইটা রিকশা, রকেট না!",
+                    "en": "Mama, this is a rickshaw, not a rocket!"
+                  },
+                  "sec": 2.5
+                }
+              ]
+            },
+            {
+              "camera": {
+                "type": "fixed",
+                "from": {
+                  "actor": "vendor",
+                  "offset": [
+                    1.6,
+                    4.2
+                  ],
+                  "y": 1.9
+                },
+                "look": {
+                  "actor": "vendor",
+                  "y": 1.5
+                }
+              },
+              "blend": 0.8,
+              "do": [
+                {
+                  "actor": "vendor",
+                  "face": "player",
+                  "play": "wave"
+                },
+                {
+                  "actor": "vendor",
+                  "at": 1.8,
+                  "play": "talk"
+                }
+              ],
+              "lines": [
+                {
+                  "speaker": {
+                    "bn": "ফুচকা মামা",
+                    "en": "Fuchka seller"
+                  },
+                  "text": {
+                    "bn": "শৌমিক ভাই! আজকে ফুচকা ফ্রি… যদি টক ছাড়া খাইতে পারেন!",
+                    "en": "Shoumik bhai! Fuchka is free today… if you can eat it without the tamarind!"
+                  },
+                  "sec": 3.5
+                },
+                {
+                  "speaker": {
+                    "bn": "শৌমিক",
+                    "en": "Shoumik"
+                  },
+                  "text": {
+                    "bn": "টক ছাড়া ফুচকা? ওইটা তো শুধু গোল বিস্কুট!",
+                    "en": "Fuchka without tamarind? That's just a round biscuit!"
+                  },
+                  "sec": 3
+                }
+              ]
+            }
+          ],
+          "end": {
+            "player": {
+              "place": "tsc",
+              "corner": "SE",
+              "offset": [
+                -1.5,
+                1
+              ]
+            },
+            "face": "vendor",
+            "keep": [
+              "vendor"
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "wait": false,
+          "lines": [
+            {
+              "speaker": {
+                "bn": "ফুচকা মামা",
+                "en": "Fuchka seller"
+              },
+              "text": {
+                "bn": "আগে কার্জন হলে বইটা দিয়ে আসো, তারপর ফুচকা!",
+                "en": "Drop the book at Curzon Hall first, then fuchka!"
+              },
+              "sec": 3.5
+            }
+          ]
+        },
+        {
+          "type": "goto",
+          "place": "curzon-hall",
+          "text": {
+            "bn": "কার্জন হলের সামনে যাও",
+            "en": "Go to the front of Curzon Hall"
+          }
         }
       ]
     }

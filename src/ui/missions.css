@@ -86,3 +86,39 @@
 .mission-note { margin: 0 0 6px; font-size: 13px; opacity: 0.85; }
 .mission-reason { margin: 0 0 12px; font-size: 16px; }
 .mission-result .mission-row { margin-top: 10px; }
+
+/* ------------------------------------------------------------ Roadmap 4 M3: cutscenes
+   Letterbox bars slide in / out, subtitles in the game language's font (--font-ui, set by the
+   font loader: the Bangla font in Bangla). body.cutscene-on hides the HUD, joystick, buttons
+   and the objective line (everything in #ui except this layer and pausing overlays). */
+.cutscene-layer { position: absolute; inset: 0; z-index: 25; pointer-events: none; font-family: var(--font-ui); }
+.cutscene-bar {
+  position: absolute; left: 0; right: 0; height: 11vh; background: #000;
+  transition: transform 0.5s ease-in-out; will-change: transform;
+}
+.cutscene-top { top: 0; transform: translateY(-100%); }
+.cutscene-bottom { bottom: 0; transform: translateY(100%); }
+/* #ui > * turns pointer events on for every HUD piece (styles.css): this full-screen layer must
+   stay click-through unless a scene is on (then a tap anywhere = next line). */
+#ui > .cutscene-layer { pointer-events: none; }
+#ui > .cutscene-layer.cutscene-bars-on { pointer-events: auto; }
+.cutscene-bars-on .cutscene-top, .cutscene-bars-on .cutscene-bottom { transform: translateY(0); }
+.cutscene-sub {
+  position: absolute; left: 50%; bottom: calc(11vh + 10px); transform: translateX(-50%);
+  max-width: min(760px, calc(100vw - 140px)); padding: 6px 14px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55); color: #fff; text-align: center; pointer-events: auto;
+  font-size: clamp(15px, 2.4vw, 21px); line-height: 1.45; text-shadow: 0 2px 3px #000;
+}
+.cutscene-layer:not(.cutscene-bars-on) .cutscene-sub { bottom: 128px; } /* dialogue during play: above the objective line */
+.cutscene-speaker { display: block; font-size: 0.8em; color: #ffd84d; letter-spacing: 0.02em; }
+.cutscene-nospeaker .cutscene-speaker { display: none; }
+.cutscene-line { display: block; }
+.cutscene-tap[hidden] { display: none; }
+.cutscene-tap { display: block; margin-top: 2px; font-size: 0.7em; opacity: 0.8; animation: cutscene-blink 1s infinite; }
+@keyframes cutscene-blink { 50% { opacity: 0.3; } }
+.cutscene-skip {
+  position: absolute; right: max(14px, env(safe-area-inset-right)); top: calc(11vh + 10px);
+  min-height: 38px; padding: 4px 14px; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 18px;
+  background: rgba(0, 0, 0, 0.5); color: #fff; font: inherit; font-size: 15px; font-weight: 700; pointer-events: auto;
+}
+body.cutscene-on #ui > :not(.cutscene-layer):not(.overlay) { visibility: hidden !important; }

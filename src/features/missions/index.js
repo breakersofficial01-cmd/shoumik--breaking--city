@@ -22,9 +22,13 @@
 // Only Breaking City has missions for now (M1–M6): the validator keeps the rows whose `city` is
 // the running city, and City 2 / City 3 switch the feature off in their features patch.
 //
-// Debug (?debug=1): BC.features.get('missions') → .runner, .givers, .start(id), .state()
+// M3: cutscene / dialogue steps are played by the director (cutscene.js: camera shots, letterbox
+// bars, Bangla subtitles, Skip) — no objective line or ring while a scene runs. Test-only rows
+// ("debugOnly": true, e.g. story.demo.cutscene) are kept only with ?debug=1.
+//
+// Debug (?debug=1): BC.features.get('missions') → .runner, .givers, .start(id), .state(), .director
 
-import { log } from '../../core/debug.js';
+import { log, debug } from '../../core/debug.js';
 import { pickName, t } from '../../ui/i18n.js';
 import { validateMissions } from '../../content/missionValidator.js';
 import { STEPS, STEP_TYPES } from './steps/index.js';
@@ -35,6 +39,7 @@ import { spotPosition } from './places.js';
 import { missionSave, missionStatus, payReward } from './progress.js';
 import { createMissionUI, num } from './ui.js';
 import { createActors } from './actors.js';
+import { createDirector } from './cutscene.js';
 import { acquireFleet } from '../../entities/vehicles/fleet.js';
 import { acquireCrowd } from '../../entities/people/crowd.js';
 
@@ -45,6 +50,7 @@ let runner = null;
 let givers = null;
 let target = null;       // the pink ring of the current step
 let actors = null;       // M2: cars / people the steps spawn (actors.js)
+let director = null;     // M3: plays cutscene / dialogue steps (cutscene.js)
 let shownVersion = -1;   // runner.active.targetVersion last drawn
 let blipTimer = 0;       // moving targets: map pin refresh
 let photoPressed = false; // P key / 📷 button this frame (photo step)
@@ -200,6 +206,7 @@ const api = {
   get runner() { return runner; },
   get givers() { return givers; },
   get missions() { return missions; },
+  get director() { return director; },
   start,
   state: () => snapshot(),
 
@@ -207,7 +214,7 @@ const api = {
     game = g;
     g.content.registerType('missions', {
       localPath: 'data/missions.json',
-      validate: (raw) => validateMissions(raw, { places: g.content.get('places'), stepTypes: STEP_TYPES, cityId: g.cityId || 'breaking' }),
+      validate: (raw) => validateMissions(raw, { places: g.content.get('places'), stepTypes: STEP_TYPES, cityId: g.cityId || 'breaking', debug: !!debug.enabled }),
     });
     await g.content.load('missions');
     missions = g.content.get('missions');
@@ -217,12 +224,15 @@ const api = {
     // too; acquire* returns the same one). Without them (tests) steps simply spawn nothing.
     const [fleet, crowd] = await Promise.all([acquireFleet(g).catch(() => null), acquireCrowd(g).catch(() => null)]);
     actors = fleet ? createActors(g, fleet, crowd, S) : null;
+    const resolve = (step) => spotPosition(g.world, step, S);
+    director = createDirector(g, S, { actors, resolve });
     runner = new MissionRunner({
       settings: S,
       emit: (name, payload) => g.events.emit(name, payload),
-      resolve: (step) => spotPosition(g.world, step, S),
+      resolve,
       describe: { placeName, itemName: (step) => pickName(step.itemName), vehicleNames, num, pick: pickName, subjectPos },
       actors,
+      cutscene: director,
     });
     givers = createGivers(g, S, missions, statusOf);
     givers.refresh();
@@ -299,13 +309,15 @@ const api = {
       }
     }
     actors?.update(dt);
+    director?.update(dt);
     if (runner.running) {
       onResult(runner.tick(dt, st));
       photoPressed = false;
       if (runner.running) {
         if (runner.active.targetVersion !== shownVersion) showTarget();
         followTarget(dt);
-        ui.showBar(runner.mission, runner.objective(st), runner.timeLeft(), S.timerWarnSec ?? 10, runner.stepType?.action);
+        if (runner.stepType?.cinematic) ui.hideBar(); // M3: a cutscene hides the objective line
+        else ui.showBar(runner.mission, runner.objective(st), runner.timeLeft(), S.timerWarnSec ?? 10, runner.stepType?.action);
         if (!target.parked) target.animate(time, st.x, st.z);
       }
       return;
@@ -326,6 +338,8 @@ const api = {
     offs = [];
     givers?.dispose();
     target?.dispose();
+    director?.dispose();
+    director = null;
     actors?.dispose();
     actors = null;
     ui?.dispose();

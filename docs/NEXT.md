@@ -526,3 +526,11 @@
 - Show the race position (1st / 2nd / 3rd) on the objective line.
 - Photo step: a real camera frame overlay + a saved photo in the profile card's gallery.
 - A "mission board" in the big map listing every job with its lock and cooldown.
+
+## Ideas from Roadmap 4 M3 (cutscenes), 2026-12-09
+- Cutscene camera collision: shots can look through a tree or a wall (the orbit at TSC passes trees).
+  Either hide near props in front of the lens (graphics nearFade) or pick camera spots that avoid them.
+- Shoumik walking to a mark in a scene (now he is placed / teleported; people and vehicles walk / drive).
+- A seated figure for Shoumik on rickshaw / CNG passenger seats (also the M2 escort passenger).
+- Subtitle voice blips (a short "bla-bla" sound per line) so scenes feel alive without voice acting.
+- A "share this scene" button after story cutscenes (M7: Reels / Shorts).

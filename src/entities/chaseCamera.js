@@ -61,6 +61,16 @@ export class ChaseCamera {
     this.insideLimits = { yaw: 1.6, pitch: 0.6 };
     // ?debug=1&camdebug=1: closest mesh in front of the lens, every frame (src/entities/cameraDebug.js).
     this.dbg = CameraDebug.create(camera, world, config.get('graphics').nearFade?.hidden ?? 0.8);
+    // Roadmap 4 M3: a cutscene director (src/features/missions/cutscene.js) — a function
+    // (camera, dt) called AFTER the chase view has been worked out every frame, so it can blend
+    // from / back to it or replace it. null = the normal chase camera.
+    this.director = null;
+  }
+
+  /** Every frame: the chase view, then the cutscene director (if one is set) on top. */
+  update(dt) {
+    this.updateChase(dt);
+    if (this.director) this.director(this.camera, dt);
   }
 
   /**
@@ -142,7 +152,7 @@ export class ChaseCamera {
   forward() { return { x: Math.sin(this.yaw), z: Math.cos(this.yaw) }; }
   right() { return { x: -Math.cos(this.yaw), z: Math.sin(this.yaw) }; }
 
-  update(dt) {
+  updateChase(dt) {
     if (this.inside) {
       // Inside view: from the eye, along the vehicle plus the dragged head turn.
       const e = this.inside;

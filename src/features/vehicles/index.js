@@ -20,6 +20,7 @@
 //            vehicle:exploded { id }          he is thrown out if he was inside
 //            vehicle:horn { x, z, kind, ai }  play a horn (AI drivers send these)
 //            vehicle:forceExit {}             throw him out at once (busted / wasted)
+//            vehicle:board { id, passenger }  Roadmap 4 M3: sit in that vehicle at once (cutscenes)
 //            vehicle:pullOut { id, x, z }     2026-12-03: the car's owner drags him out (pedestrians/carOwner.js)
 //            vehicle:arrive { type, color, x, z, heading }  Roadmap 3 C2: he arrives in this city
 //                                             driving this vehicle (made here, he sits in it at once)
@@ -204,6 +205,12 @@ export default {
         const v = cfg.types[type] ? fleet.create(type, { x, z, heading, color }) : null;
         if (v) boarding.enterNow(v);
         else log.warn(`vehicles: cannot arrive in a "${type}"`);
+      }),
+      // Roadmap 4 M3: a cutscene seats him in a (mission) vehicle at once: passenger = its driver stays.
+      g.events.on('vehicle:board', ({ id, passenger = true }) => {
+        const v = fleet.byId(id);
+        if (!v || v.removed || !boarding.onFoot) return;
+        boarding.boardNow(v, passenger);
       }),
       g.events.on('vehicle:exploded', ({ id, x, z }) => {
         if (boarding.vehicle?.id !== id) return;

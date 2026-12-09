@@ -9,6 +9,10 @@
 //   input.look      { x, y }   camera turn collected this frame (radians)
 // Each press also emits an event: `input:jump`, `input:action`, `input:attack`, ...
 // Key bindings and sensitivities: data/controls.json.
+//
+// Roadmap 4 M3: input.block(reason, on) — while any reason blocks (a cutscene), the stick, the
+// buttons and the camera drag do nothing (no input:* events either). Releasing a button still
+// works, so nothing stays "held" afterwards.
 
 import { events } from './events.js';
 
@@ -32,6 +36,7 @@ export class Input {
     this.pointerLocked = false;
     this.dragging = false;
     this.usingTouch = false;
+    this.blocks = new Set(); // M3: reasons that block all player input (cutscenes)
 
     // code -> action name lookup
     this.keyMap = new Map();
@@ -113,8 +118,21 @@ export class Input {
     if (active) this.usingTouch = true;
   }
 
+  /** Roadmap 4 M3: block / unblock all player input for a reason (e.g. 'cutscene'). */
+  block(reason, on) {
+    if (on) {
+      this.blocks.add(reason);
+      for (const a of ACTIONS) this.held[a] = this.pressed[a] = false;
+      this.move.x = this.move.y = 0;
+      this.look.x = this.look.y = 0;
+    } else this.blocks.delete(reason);
+  }
+
+  get blocked() { return this.blocks.size > 0; }
+
   /** Buttons (keyboard, mouse or touch). */
   setButton(action, down) {
+    if (down && this.blocks.size) return; // M3: a cutscene is playing
     if (down && !this.held[action]) {
       this.pressed[action] = true;
       events.emit(`input:${action}`, {});
@@ -123,12 +141,14 @@ export class Input {
   }
 
   addLook(dx, dy) {
+    if (this.blocks.size) return;
     this.look.x += dx;
     this.look.y += dy;
   }
 
   /** Call at the start of each frame. */
   update() {
+    if (this.blocks.size) { this.move.x = this.move.y = 0; return; }
     let x = 0, y = 0;
     if (this.anyKeyDown('forward')) y += 1;
     if (this.anyKeyDown('back')) y -= 1;

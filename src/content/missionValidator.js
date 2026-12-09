@@ -22,9 +22,15 @@
 // eliminate are attack steps (settings.guard.attackSteps), so their place / `target` can never be a
 // real institution. `area` = the mission-area fail rule (leave the route too far → fail).
 //
+// Roadmap 4 M3: `cutscene` and `dialogue` steps are checked by cutsceneValidator.js (every
+// position with a place / junction through the same mosque guard; subtitle lines and speaker names
+// through the banned-words check). Rows with "debugOnly": true (test missions such as
+// story.demo.cutscene) are kept only when validateMissions gets { debug: true } (?debug=1).
+//
 // Pure JavaScript (no three.js, no DOM): tools/missions-check.js runs it in Node too.
 
 import { expandTemplate } from './missionTemplates.js';
+import { cleanScene, sceneTexts } from './cutsceneValidator.js';
 
 const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -200,6 +206,10 @@ function cleanStep(s, i, ctx) {
     if (r.error) return { error: r.error };
     out.to = r.spot;
   }
+  if (type === 'cutscene' || type === 'dialogue') {
+    const err = cleanScene(s, out, `${label} (${type})`, { spot: (src, l) => cleanSpot(src, ctx.placesById, ctx.guard, true, l), text, settings: ctx.settings });
+    if (err) return { error: err };
+  }
   if (type === 'photo') {
     const subject = isText(s.subject) ? ctx.placesById.get(s.subject.trim()) : null;
     if (!subject) return { error: `${label} (photo): subject must be a place id from places.json` };
@@ -233,7 +243,7 @@ function cleanReward(r) {
  * Validate data/missions.json (or the missions tab of the Google Sheet later).
  * @returns {{ items:any[], defaults:object, skipped:{id:string, reason:string}[] }}
  */
-export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'breaking' } = {}) {
+export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'breaking', debug = false } = {}) {
   const skipped = [];
   const items = [];
   const settings = raw?.settings && typeof raw.settings === 'object' ? raw.settings : {};
@@ -243,6 +253,7 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
     placesById: new Map(places.map((p) => [p.id, p])),
     guard: makeGuard(settings.guard, places),
     stepTypes: new Set(stepTypes),
+    settings,
   };
   const seen = new Set();
   list.forEach((m0, i) => {
@@ -257,6 +268,7 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
     if (seen.has(id)) return skip('duplicate id');
     seen.add(id);
     if (m.active === false) return; // switched off on purpose: not an error
+    if (m.debugOnly === true && !debug) return; // M3: test-only rows need ?debug=1
     const city = isText(m.city) ? m.city.trim() : 'breaking';
     if (city !== cityId) return; // another city's mission (M7): quietly left out here
     const kind = isText(m.kind) ? m.kind.trim() : 'side';
@@ -275,7 +287,7 @@ export function validateMissions(raw, { places = [], stepTypes = [], cityId = 'b
     }
     const reward = cleanReward(m.reward);
     if (reward.error) return skip(reward.error);
-    const banned = ctx.guard.bannedIn([title, brief, ...steps.flatMap((s) => [s.text, s.itemName, s.passengerName, s.targetName]), ...reward.value.items.map((it) => it.name)]);
+    const banned = ctx.guard.bannedIn([title, brief, ...steps.flatMap((s) => [s.text, s.itemName, s.passengerName, s.targetName, ...sceneTexts(s)]), ...reward.value.items.map((it) => it.name)]);
     if (banned) return skip(`text uses "${banned}" — no political, religious, romantic or sad content in missions`);
     const lessons = m.unlock?.lessonsPassed;
     items.push({

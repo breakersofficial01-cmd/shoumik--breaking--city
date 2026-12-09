@@ -24,6 +24,11 @@
 //     ends or it fails (actors.clear());
 //   - mission.area { radius, warnSec }: farther than `radius` metres from the mission route (start →
 //     every step spot) for `warnSec` seconds = failed ('left'); the objective line warns first.
+//
+// Roadmap 4 M3: `cutscene` (the director, cutscene.js; null in tests = scenes end at once) is
+// passed to the steps as ctx.cutscene. While a `cinematic` step (a cutscene) runs, the mission and
+// step clocks and the mission-area rule stop. A scene can't be saved half-way: after a reload the
+// cutscene step starts with ctx.resumed and only puts everything where the scene ends.
 
 import { STEPS } from './steps/index.js';
 
@@ -35,10 +40,12 @@ export class MissionRunner {
    * @param {(step:object) => ({x:number, z:number} | null)} o.resolve  world position of a step's place
    * @param {object} o.describe  { placeName(step), itemName(step), vehicleNames(step), num(n), pick(text), subjectPos(placeId) }
    * @param {object} [o.actors]  spawns cars / people for M2 steps (actors.js; null = none)
+   * @param {object} [o.cutscene]  M3: plays cutscene / dialogue steps (cutscene.js; null = none)
    */
-  constructor({ settings, emit, resolve, describe, actors = null }) {
+  constructor({ settings, emit, resolve, describe, actors = null, cutscene = null }) {
     this.settings = settings || {};
     this.actors = actors;
+    this.cutscene = cutscene;
     this.emit = emit || (() => {});
     this.resolve = resolve || (() => null);
     this.describe = describe || {};
@@ -144,6 +151,7 @@ export class MissionRunner {
       emit: this.emit,
       resumed: a.resumed,
       actors: this.actors,
+      cutscene: this.cutscene,
       resolve: (spot) => (spot && (spot.place || spot.at) ? this.resolve(spot) : null),
       /** Move the step's marker; moving = it follows a car (no GPS line, redrawn every frame). */
       setTarget(pos, moving = false) {
@@ -180,8 +188,9 @@ export class MissionRunner {
     if (!a) return null;
     this.lastState = state;
     a.stepTime += dt;
-    if (a.stepLeft != null) a.stepLeft -= dt;
-    if (a.missionLeft != null) a.missionLeft -= dt;
+    const cinematic = !!this.stepType.cinematic; // M3: clocks stop during a cutscene
+    if (a.stepLeft != null && !cinematic) a.stepLeft -= dt;
+    if (a.missionLeft != null && !cinematic) a.missionLeft -= dt;
     const step = this.step;
     // Try the target again if the world was not ready when the step began.
     if (!a.target && !a.targetMoving && a.stepTime < 1 && (step.place || step.at)) { a.target = this.resolve(step); a.targetVersion++; }
@@ -196,7 +205,7 @@ export class MissionRunner {
     if ((a.stepLeft != null && a.stepLeft <= 0) || (a.missionLeft != null && a.missionLeft <= 0)) return this.fail('time');
     // Mission area: too far from the route for too long = failed.
     const area = a.mission.area;
-    if (area && state) {
+    if (area && state && !cinematic) {
       a.outside = this.routeDistance(state.x, state.z) > area.radius ? a.outside + dt : 0;
       if (a.outside >= area.warnSec) return this.fail('left');
     }
@@ -205,7 +214,8 @@ export class MissionRunner {
 
   finish() {
     const { mission, runId } = this.active;
-    this.actors?.clear();
+    this.cutscene?.stop({ keepTalk: true }); // a last "wait": false dialogue may finish its lines
+    this.actors?.clear(true);
     this.active = null;
     return { type: 'done', mission, runId };
   }
@@ -215,7 +225,8 @@ export class MissionRunner {
     const a = this.active;
     if (!a) return null;
     this.failed = { mission: a.mission, reason, checkpoint: a.checkpoint, carried: [...a.checkpointCarried] };
-    this.actors?.clear();
+    this.cutscene?.stop();
+    this.actors?.clear(true);
     this.active = null;
     return { type: 'fail', reason, mission: a.mission };
   }

@@ -77,6 +77,13 @@ export class Boarding {
     this.animStarted = true;
   }
 
+  /** Roadmap 4 M3: sit in a seat at once (a cutscene puts him on a mission rickshaw as a passenger). */
+  boardNow(v, passenger = true) {
+    this.enter(v, passenger);
+    this.t = this.cfg.walkSeconds + this.cfg.enterSeconds + 1;
+    this.animStarted = true;
+  }
+
   /** Start getting in. passenger = hired ride (the driver stays). */
   enter(v, passenger = false) {
     const player = this.game.player;

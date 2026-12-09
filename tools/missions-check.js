@@ -17,6 +17,10 @@
 //   for the new step types, every side job played to MISSION PASSED by a scripted player with fake
 //   cars, each new fail rule (lostRace, escaped, lost, spotted, destroyed, hurt, left).
 //
+// PART A4 — M3 in Node (tools/missions-check/m3.mjs): cutscene + dialogue validation, bad scene rows
+//   skipped with a reason, the mosque guard on scene positions, banned words in subtitles, camera
+//   maths + the scene clock, the runner with a fake director (clocks stop, skip, resume after a reload).
+//
 // PART B — the game in a headless browser (needs --three <dir with three@0.170.0>):
 //   start rings + map pins, locked card ("study first"), unlock after lessons, start card, objective
 //   line, timer, the delivery played to MISSION PASSED (+৳ in Bangla digits), the big map with the
@@ -25,8 +29,11 @@
 //   Part B2 (tools/missions-check/browser-m2.js, M2): the map with every start pin, a race against
 //   AI rickshaws, the snatcher chase, the Curzon Hall photo (📷 button), the mission-area warning
 //   and fail, the gang-car takedown.
+//   Part B3 (tools/missions-check/browser-m3.js, M3): the demo cutscene (letterbox, subtitles,
+//   HUD hidden, controls blocked, Shoumik on a rickshaw), pause + rotate mid-scene, Skip (Space and
+//   the button), camera / HUD / controls back, played to the end, reload mid-scene.
 //
-//   node tools/missions-check.js [--three <dir>] [--out shots] [--only unit|game] [--quality low]
+//   node tools/missions-check.js [--three <dir>] [--out shots] [--only unit|game|cutscene] [--quality low]
 
 const http = require('http');
 const fs = require('fs');
@@ -312,6 +319,11 @@ async function browser() {
   try {
     await page.addInitScript(() => { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } });
     await boot();
+    if (only === 'cutscene') { // part B3 alone (quick re-runs while working on cutscenes)
+      await require('./missions-check/browser-m3.js')({ page, check, shot, wait, ev, M, until, shown, textOf, giverAt, targetAt, teleport, outcome, boot });
+      check(problems.length === 0, `no console errors (${problems.length})${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
+      return;
+    }
     await page.evaluate(() => { window.__toasts = []; window.BC.events.on('toast:show', (e) => window.__toasts.push(e.key)); });
     check(await M((m) => !!m && m.missions.length >= 12 && m.givers.list.length === m.missions.length), `missions feature on: ${await M((m) => m.missions.length)} missions, one start ring each`);
 
@@ -406,6 +418,7 @@ async function browser() {
     await page.waitForSelector('#mission-result:not([hidden])', { timeout: 8000 }).catch(() => {});
     await page.click('#mission-result [data-act="close"]').catch(() => {});
     await require('./missions-check/browser-m2.js')({ page, check, shot, wait, ev, M, until, shown, textOf, giverAt, targetAt, teleport, outcome });
+    await require('./missions-check/browser-m3.js')({ page, check, shot, wait, ev, M, until, shown, textOf, giverAt, targetAt, teleport, outcome, boot });
     check(problems.length === 0, `no console errors (${problems.length})${problems.length ? ': ' + problems.slice(0, 3).join(' | ') : ''}`);
   } catch (err) {
     check(false, `browser part crashed: ${err.stack || err}`);
@@ -429,7 +442,8 @@ function child(file, title) {
   if (!only || only === 'unit') await unit().catch((e) => check(false, `unit part crashed: ${e.stack}`));
   if (!only || only === 'unit') child('glue.mjs', 'A2. missions feature glue in Node (stub three.js, fake DOM)');
   if (!only || only === 'unit') child('m2.mjs', 'A3. M2: templates, new step types, every side job, fail rules (Node)');
-  if (!only || only === 'game') await browser();
+  if (!only || only === 'unit') child('m3.mjs', 'A4. M3: cutscenes + dialogue — validation, guard, camera maths, runner (Node)');
+  if (!only || only === 'game' || only === 'cutscene') await browser();
   console.log(failures ? `\n${failures} check(s) FAILED` : '\nall mission checks passed');
   process.exit(failures ? 1 : 0);
 })();

@@ -92,7 +92,12 @@ export function createMissionUI(game, { onStart, onLater, onStudy, onQuit, onRet
       }
       tEl.classList.toggle('warn', timer != null && timer <= warnSec);
     },
-    hideBar() { bar.hidden = true; lastObj = ''; lastTimer = ''; },
+    hideBar() {
+      bar.hidden = true;
+      lastObj = '';
+      lastTimer = '';
+      bar.querySelector('.mission-timer').hidden = true; // else a stale ⏱ stays for a mission with no clock
+    },
 
     /** The start card for `mission` with its status ({ state, need?, minutes? }). */
     showBrief(mission, status) {
